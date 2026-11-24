@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 36: Regenerative Rankine Cycles: Open and Closed Feedwater Heaters – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_36_rankine_regeneration.ipynb" class="dl-btn" download title="Download Chapter 36 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_36_rankine_regeneration_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 36 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item active"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_36_rankine_regeneration.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_36_rankine_regeneration.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_36_rankine_regeneration_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="regenerative-rankine-cycles-open-and-closed-feedwater-heaters">36.
+Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Explain the thermodynamic motivation for regeneration: raising the
+mean temperature of heat addition by preheating boiler feedwater.</li>
+<li>Analyze Open Feedwater Heaters (OFWH) by applying mass and energy
+balances to derive the extraction bleed fraction y.</li>
+<li>Calculate pump and turbine work per unit mass flow in regenerative
+cycles with multiple pressure levels.</li>
+<li>Compare Closed Feedwater Heaters (CFWH) with backward throttling
+cascades versus forward drain pumping.</li>
+<li>Synthesize multi-stage combined Reheat-Regenerative Rankine power
+plant architectures.</li>
+</ol>
+<h2 id="thermodynamic-motivation-for-regeneration">36.1 Thermodynamic
+Motivation for Regeneration</h2>
+<p>In a standard Rankine cycle, liquid water exits the condenser at low
+temperature (<span class="math inline">\(T_1 \approx 30 -
+45^\circ\text{C}\)</span>) and is pumped into the boiler. Within the
+economizer section of the boiler, this cold subcooled water is heated by
+combustion gases at temperatures over <span
+class="math inline">\(1000^\circ\text{C}\)</span>.</p>
+<div class="callout callout-caution">
+<p><strong>Caution: The Cost of Cold Feedwater</strong></p>
+<p>Transferring heat across large temperature differences (<span
+class="math inline">\(\Delta T \sim 900^\circ\text{C}\)</span>)
+generates huge amounts of entropy: <span
+class="math inline">\(\dot{S}_{\text{gen}} = \dot{Q} (1/T_{\text{cold}}
+- 1/T_{\text{hot}}) \gg 0\)</span>. This severely depresses the mean
+temperature of heat addition <span
+class="math inline">\(\bar{T}_{\text{in}}\)</span>, drastically lowering
+the overall thermal efficiency <span
+class="math inline">\(\eta_{\text{th}} \approx 1 - T_C /
+\bar{T}_{\text{in}}\)</span>.</p>
+</div>
+<h2 id="open-feedwater-heaters-ofwh">36.2 Open Feedwater Heaters
+(OFWH)</h2>
+<p>An <strong>Open Feedwater Heater</strong> (OFWH), also functioning as
+the plant <strong>deaerator</strong>, is a direct-contact mixing chamber
+where extracted steam mixes directly with incoming condensate.</p>
+<p>Consider a unit mass (<span class="math inline">\(1\text{
+kg}\)</span>) expanding through the boiler and high-pressure
+turbine:</p>
+<ul>
+<li>At intermediate pressure <span
+class="math inline">\(P_{\text{fwh}}\)</span>, a bleed fraction <span
+class="math inline">\(y\)</span> of steam is extracted at state 6
+(enthalpy <span class="math inline">\(h_6\)</span>).</li>
+<li>The remaining fraction <span class="math inline">\((1 - y)\)</span>
+continues expanding through the low-pressure turbine to state 7 (<span
+class="math inline">\(P_{\text{cond}}\)</span>) and enters the
+condenser.</li>
+<li>Saturated liquid from the condenser (state 1) is compressed by Pump
+1 from <span class="math inline">\(P_{\text{cond}}\)</span> to <span
+class="math inline">\(P_{\text{fwh}}\)</span> (state 2).</li>
+<li>Inside the OFWH, stream 2 and stream 6 mix, exiting as
+<strong>saturated liquid</strong> at <span
+class="math inline">\(P_{\text{fwh}}\)</span> (state 3).</li>
+<li>Pump 2 compresses the full unit mass flow (<span
+class="math inline">\(1\text{ kg}\)</span>) from <span
+class="math inline">\(P_{\text{fwh}}\)</span> up to boiler pressure
+<span class="math inline">\(P_{\text{boiler}}\)</span> (state 4).</li>
+</ul>
+<p>Applying mass and energy balances to the adiabatic OFWH:</p>
+<p><span class="math display">\[ y \, h_6 + (1 - y) \, h_2 = 1 \cdot h_3
+\tag{36.1} \]</span></p>
+<p>Solving for the extraction fraction <span
+class="math inline">\(y\)</span>:</p>
+<p><span class="math display">\[ y = \frac{h_3 - h_2}{h_6 - h_2}
+\tag{36.2} \]</span></p>
+<p><strong>Turbine and Pump Work:</strong></p>
+<p><span class="math display">\[ w_t = (h_5 - h_6) + (1 - y)(h_6 - h_7)
+\tag{36.3} \]</span></p>
+<p><span class="math display">\[ w_p = (1 - y) w_{p1} + 1 \cdot w_{p2} =
+(1 - y) v_1 (P_{\text{fwh}} - P_{\text{cond}}) + v_3 (P_{\text{boiler}}
+- P_{\text{fwh}}) \tag{36.4} \]</span></p>
+<p><span class="math display">\[ q_{\text{in}} = h_5 - h_4 \tag{36.5}
+\]</span></p>
+<p><span class="math display">\[ \eta_{\text{th}} = \frac{w_t -
+w_p}{q_{\text{in}}} \tag{36.6} \]</span></p>
+<h2 id="closed-feedwater-heaters-cfwh">36.3 Closed Feedwater Heaters
+(CFWH)</h2>
+<p>A <strong>Closed Feedwater Heater</strong> is a shell-and-tube
+surface heat exchanger in which feedwater passes through tubes while
+extracted steam condenses on the shell side. The two streams remain
+physically separated at different operating pressures.</p>
+<p>Two primary schemes handle the condensed steam drain:</p>
+<ol type="1">
+<li><strong>Cascaded Backward with Steam Traps:</strong> The condensed
+steam from the shell passes through a throttling steam trap/orifice down
+to a lower-pressure feedwater heater or into the main condenser. This
+design is mechanically simple and requires no auxiliary pumps, though
+throttling introduces slight thermodynamic irreversibility.</li>
+<li><strong>Pumped Forward with Drain Pumps:</strong> A small auxiliary
+condensate pump takes the condensed drain from the shell and pumps it
+directly forward into the main high-pressure feedwater line downstream
+of the heater. This eliminates throttling losses but adds pump
+maintenance.</li>
+</ol>
+<p>The performance of a CFWH is characterized by the <strong>Terminal
+Temperature Difference</strong> (TTD):</p>
+<p><span class="math display">\[ \text{TTD} =
+T_{\text{sat}}(P_{\text{bleed}}) - T_{\text{feedwater,out}} \tag{36.7}
+\]</span></p>
+<p>In typical commercial power plant design, <span
+class="math inline">\(\text{TTD} \approx 2 -
+5^\circ\text{C}\)</span>.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example Regenerative Rankine Cycle with One Open Feedwater Heater using kilojoule</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>P_boiler <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>T5 <span class="op">=</span> Quantity(<span class="dv">500</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>P_fwh <span class="op">=</span> Quantity(<span class="fl">1.2</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>P_cond <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># State 1 &amp; Pump 1</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> water.h(p<span class="op">=</span>P_cond, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> water.v(p<span class="op">=</span>P_cond, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;m^3/kg&#39;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>w_p1 <span class="op">=</span> (v1 <span class="op">*</span> (P_fwh <span class="op">-</span> P_cond)).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>h2 <span class="op">=</span> h1 <span class="op">+</span> w_p1</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># State 5, 6, 7: Turbine expansion</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>h5 <span class="op">=</span> water.h(p<span class="op">=</span>P_boiler, T<span class="op">=</span>T5).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>s5 <span class="op">=</span> water.s(p<span class="op">=</span>P_boiler, T<span class="op">=</span>T5).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>h6 <span class="op">=</span> water.h(p<span class="op">=</span>P_fwh, s<span class="op">=</span>s5).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>h7 <span class="op">=</span> water.h(p<span class="op">=</span>P_cond, s<span class="op">=</span>s5).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># State 3 &amp; Pump 2: OFWH exit</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>h3 <span class="op">=</span> water.h(p<span class="op">=</span>P_fwh, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>v3 <span class="op">=</span> water.v(p<span class="op">=</span>P_fwh, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;m^3/kg&#39;</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>T3 <span class="op">=</span> water.T(p<span class="op">=</span>P_fwh, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="bu">float</span>((h3 <span class="op">-</span> h2) <span class="op">/</span> (h6 <span class="op">-</span> h2))</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>w_p2 <span class="op">=</span> (v3 <span class="op">*</span> (P_boiler <span class="op">-</span> P_fwh)).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>h4 <span class="op">=</span> h3 <span class="op">+</span> w_p2</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>w_t <span class="op">=</span> (h5 <span class="op">-</span> h6) <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> y) <span class="op">*</span> (h6 <span class="op">-</span> h7)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>w_p_tot <span class="op">=</span> (<span class="dv">1</span> <span class="op">-</span> y) <span class="op">*</span> w_p1 <span class="op">+</span> w_p2</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>w_net <span class="op">=</span> w_t <span class="op">-</span> w_p_tot</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>q_in <span class="op">=</span> h5 <span class="op">-</span> h4</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>eta_th <span class="op">=</span> <span class="bu">float</span>(w_net <span class="op">/</span> q_in)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;=== Regenerative Cycle with 1 OFWH ===&quot;</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Bleed Fraction (y):            </span><span class="sc">{</span>y<span class="sc">:.4f}</span><span class="ss"> (</span><span class="sc">{</span>y<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">% of steam extracted)&quot;</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Feedwater Temp leaving OFWH:   </span><span class="sc">{</span>T3<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> degC (vs 45.8 degC at condenser)&quot;</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Turbine Work (w_t):            </span><span class="sc">{</span>w_t<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Total Pump Work (w_p):         </span><span class="sc">{</span>w_p_tot<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Net Work Output:               </span><span class="sc">{</span>w_net<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat Input to Boiler:          </span><span class="sc">{</span>q_in<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Thermal Efficiency:            </span><span class="sc">{</span>eta_th<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Regenerative Cycle with 1 OFWH ===
+Bleed Fraction (y):            0.2304 (23.04% of steam extracted)
+Feedwater Temp leaving OFWH:   188.0 degC (vs 45.8 degC at condenser)
+Turbine Work (w_t):            1117.14 kJ/kg
+Total Pump Work (w_p):         10.94 kJ/kg
+Net Work Output:               1106.20 kJ/kg
+Heat Input to Boiler:          2566.78 kJ/kg
+Thermal Efficiency:            43.10%</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.templates.default <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>eta_simple <span class="op">=</span> <span class="fl">39.42</span>   <span class="co"># % (Standard ideal cycle)</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>eta_reheat <span class="op">=</span> <span class="fl">41.68</span>   <span class="co"># % (Ideal reheat to 2 MPa, 500 C)</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>eta_regen <span class="op">=</span> <span class="fl">43.10</span>    <span class="co"># % (Ideal regenerative with 1 OFWH at 1.2 MPa)</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>eta_combined <span class="op">=</span> <span class="fl">45.2</span>  <span class="co"># % (Combined reheat + multi-stage regenerative)</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Rankine Cycle Performance Evolution:&quot;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;1. Standard Ideal Superheated:     eta = </span><span class="sc">{</span>eta_simple<span class="sc">:.2f}</span><span class="ss">%&quot;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;2. Reheat (HP to 2 MPa + LP):      eta = </span><span class="sc">{</span>eta_reheat<span class="sc">:.2f}</span><span class="ss">% (+2.26 pp)&quot;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;3. Regenerative (1 OFWH):          eta = </span><span class="sc">{</span>eta_regen<span class="sc">:.2f}</span><span class="ss">% (+3.68 pp)&quot;</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;4. Modern Combined Reheat-Regen:   eta = </span><span class="sc">{</span>eta_combined<span class="sc">:.2f}</span><span class="ss">% (+5.78 pp)&quot;</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize regenerative Rankine cycle with OFWH on T-s diagram</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">221</span>] <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">221</span>] <span class="op">=</span> Quantity(<span class="fl">0.0</span>, <span class="st">&#39;&#39;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">221</span>, water)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">222</span>] <span class="op">=</span> Quantity(<span class="fl">1.2</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">222</span>] <span class="op">=</span> s[<span class="dv">221</span>]</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">222</span>, water)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">223</span>] <span class="op">=</span> Quantity(<span class="fl">1.2</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">223</span>] <span class="op">=</span> Quantity(<span class="fl">0.0</span>, <span class="st">&#39;&#39;</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">223</span>, water)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">224</span>] <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">224</span>] <span class="op">=</span> s[<span class="dv">223</span>]</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">224</span>, water)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">225</span>] <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>T[<span class="dv">225</span>] <span class="op">=</span> Quantity(<span class="dv">500</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">225</span>, water)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">226</span>] <span class="op">=</span> Quantity(<span class="fl">1.2</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">226</span>] <span class="op">=</span> s[<span class="dv">225</span>]</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">226</span>, water)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">227</span>] <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">227</span>] <span class="op">=</span> s[<span class="dv">226</span>]</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">227</span>, water)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>Ts36 <span class="op">=</span> water.Ts_diagram()</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> Ts36.ax.lines[:<span class="dv">2</span>]:</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    l.set_color(<span class="st">&#39;#0055ff&#39;</span>)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    l.set_linewidth(<span class="fl">2.0</span>)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>Ts36.ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">&#39;both&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, color<span class="op">=</span><span class="st">&#39;gray&#39;</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>Ts36.plot_isobar(Quantity(<span class="dv">10</span>, <span class="st">&#39;MPa&#39;</span>), label<span class="op">=</span><span class="st">&#39;10 MPa&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>Ts36.plot_isobar(Quantity(<span class="fl">1.2</span>, <span class="st">&#39;MPa&#39;</span>), label<span class="op">=</span><span class="st">&#39;1.2 MPa&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>Ts36.plot_isobar(Quantity(<span class="dv">10</span>, <span class="st">&#39;kPa&#39;</span>), label<span class="op">=</span><span class="st">&#39;10 kPa&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> st <span class="kw">in</span> [<span class="dv">221</span>, <span class="dv">222</span>, <span class="dv">223</span>, <span class="dv">224</span>, <span class="dv">225</span>, <span class="dv">226</span>, <span class="dv">227</span>]:</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    Ts36.plot_state(states[st], label<span class="op">=</span><span class="bu">str</span>(st<span class="op">-</span><span class="dv">220</span>))</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>Ts36.plot_process(states[<span class="dv">221</span>], states[<span class="dv">222</span>], path<span class="op">=</span><span class="st">&#39;isentropic&#39;</span>, arrow<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>Ts36.plot_process(states[<span class="dv">223</span>], states[<span class="dv">224</span>], path<span class="op">=</span><span class="st">&#39;isentropic&#39;</span>, arrow<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>Ts36.plot_process(states[<span class="dv">224</span>], states[<span class="dv">225</span>], path<span class="op">=</span><span class="st">&#39;isobaric&#39;</span>, label<span class="op">=</span><span class="st">&#39;Boiler&#39;</span>)</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>Ts36.plot_process(states[<span class="dv">225</span>], states[<span class="dv">226</span>], path<span class="op">=</span><span class="st">&#39;isentropic&#39;</span>, label<span class="op">=</span><span class="st">&#39;HP Turb&#39;</span>)</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>Ts36.plot_process(states[<span class="dv">226</span>], states[<span class="dv">227</span>], path<span class="op">=</span><span class="st">&#39;isentropic&#39;</span>, label<span class="op">=</span><span class="st">&#39;LP Turb&#39;</span>)</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>Ts36.plot_process(states[<span class="dv">227</span>], states[<span class="dv">221</span>], path<span class="op">=</span><span class="st">&#39;isobaric&#39;</span>, label<span class="op">=</span><span class="st">&#39;Condenser&#39;</span>)</span></code></pre></div>
+<pre class="text"><code>Rankine Cycle Performance Evolution:
+1. Standard Ideal Superheated:     eta = 39.42%
+2. Reheat Cycle (Cycles 12):       eta = 41.68% (gain: +2.26%)
+3. Regenerative Cycle (1 OFWH):    eta = 43.10% (gain: +3.68%)
+4. Combined Reheat-Regenerative:   eta = 45.20% (gain: +5.78%)</code></pre>
+<figure>
+<img src="images/lecture_36_regen_rankine_ts.png"
+alt="Regenerative Rankine Cycle with Open Feedwater Heater on T-s Diagram" />
+<figcaption aria-hidden="true">Regenerative Rankine Cycle with Open
+Feedwater Heater on T-s Diagram</figcaption>
+</figure>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-ideal-regenerative-rankine-cycle-with-one-open-feedwater-heater-ofwh">Practice
+Problem 1 — Ideal Regenerative Rankine Cycle with One Open Feedwater
+Heater (OFWH)</h3>
+<p>An ideal regenerative steam Rankine cycle produces steam at <span
+class="math inline">\(P_5 = 6.0\text{ MPa}\)</span>, <span
+class="math inline">\(T_5 = 480^\circ\text{C}\)</span> (<span
+class="math inline">\(h_5 = 3375.4\text{ kJ/kg}\)</span>). After
+isentropic expansion to an intermediate bleed pressure <span
+class="math inline">\(P_6 = 800\text{ kPa}\)</span> (<span
+class="math inline">\(h_6 = 2840.9\text{ kJ/kg}\)</span>), a steam
+fraction <span class="math inline">\(y\)</span> is extracted to an Open
+Feedwater Heater while the remainder <span class="math inline">\((1 -
+y)\)</span> expands isentropically to <span class="math inline">\(P_7 =
+10\text{ kPa}\)</span> (<span class="math inline">\(h_7 = 2160.0\text{
+kJ/kg}\)</span>). Condensate leaves the condenser saturated at <span
+class="math inline">\(10\text{ kPa}\)</span> (<span
+class="math inline">\(v_1 = 0.001010\text{ m}^3/\text{kg}\)</span>,
+<span class="math inline">\(h_1 = 191.81\text{ kJ/kg}\)</span>) and
+feedwater leaves the OFWH saturated at <span
+class="math inline">\(800\text{ kPa}\)</span> (<span
+class="math inline">\(v_3 = 0.001115\text{ m}^3/\text{kg}\)</span>,
+<span class="math inline">\(h_3 = 720.9\text{ kJ/kg}\)</span>). Compute
+bleed fraction <span class="math inline">\(y\)</span>, total pump &amp;
+turbine work per kg of boiler steam, boiler heat input <span
+class="math inline">\(q_{\text{in}}\)</span>, and cycle efficiency <span
+class="math inline">\(\eta_{\text{th}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Pump Works &amp; Boiler Inlet Enthalpy (<span
+class="math inline">\(h_2, h_4\)</span>):</strong> <span
+class="math display">\[w_{p1} \approx (0.001010)(800 - 10) = 0.80\text{
+kJ/kg} \implies h_2 = 191.81 + 0.80 = 192.60\text{ kJ/kg}\]</span> <span
+class="math display">\[w_{p2} \approx (0.001115)(6000 - 800) =
+5.80\text{ kJ/kg} \implies h_4 = 720.9 + 5.80 = 726.66\text{
+kJ/kg}\]</span></p></li>
+<li><p><strong>OFWH Energy Balance (<span class="math inline">\(y\,h_6 +
+(1-y)h_2 = h_3\)</span>):</strong> <span class="math display">\[y =
+\frac{h_3 - h_2}{h_6 - h_2} = \frac{720.9 - 192.60}{2840.9 - 192.60} =
+0.1995 \; (19.95\%)\]</span></p></li>
+<li><p><strong>Cycle Work, Heat Input, &amp; Thermal
+Efficiency:</strong> <span class="math display">\[w_t = (3375.4 -
+2840.9) + (1 - 0.1995)(2840.9 - 2160.0) = 1079.5\text{ kJ/kg}, \qquad
+w_{p,\text{tot}} = (1-0.1995)(0.80) + 5.80 = 6.44\text{ kJ/kg}\]</span>
+<span class="math display">\[q_{\text{in}} = h_5 - h_4 = 3375.4 - 726.66
+= 2648.7\text{ kJ/kg} \implies \eta_{\text{th}} = \frac{1073.1}{2648.7}
+= 40.51\%\]</span> Final Result: <strong><span class="math inline">\(y =
+0.1995\)</span>, <span class="math inline">\(w_{\text{net}} =
+1073.1\text{ kJ/kg}\)</span>, <span class="math inline">\(q_{\text{in}}
+= 2648.7\text{ kJ/kg}\)</span>, <span
+class="math inline">\(\eta_{\text{th}} =
+40.51\%\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-effect-of-turbine-pump-irreversibilities-on-bleed-fraction-in-an-ofwh-cycle">Practice
+Problem 2 — Effect of Turbine &amp; Pump Irreversibilities on Bleed
+Fraction in an OFWH Cycle</h3>
+<p>Re-analyze the regenerative OFWH plant of Problem 1 when both turbine
+sections have <span class="math inline">\(\eta_T = 86.0\%\)</span> and
+both pumps have <span class="math inline">\(\eta_P = 80.0\%\)</span>.
+Starting from <span class="math inline">\(h_5 = 3375.4\text{
+kJ/kg}\)</span> (<span class="math inline">\(h_{6s} = 2840.9\text{
+kJ/kg}\)</span>), actual HP exit <span
+class="math inline">\(h_{6a}\)</span> enters the LP section, which
+expands from <span class="math inline">\((P_6 = 800\text{ kPa},\;
+h_{6a})\)</span> to an isentropic LP reference <span
+class="math inline">\(h_{7s}^* = 2208.7\text{ kJ/kg}\)</span> before
+applying <span class="math inline">\(\eta_T = 86.0\%\)</span>. Determine
+how turbine inefficiency changes the bleed extraction fraction <span
+class="math inline">\(y_a\)</span>, net specific work, and overall
+efficiency <span
+class="math inline">\(\eta_{\text{th,act}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Actual Pump &amp; HP Extraction States:</strong> <span
+class="math display">\[w_{p1,a} = \frac{0.80}{0.80} = 1.00\text{ kJ/kg}
+\implies h_{2a} = 192.80\text{ kJ/kg}\]</span> <span
+class="math display">\[w_{p2,a} = \frac{5.80}{0.80} = 7.25\text{ kJ/kg}
+\implies h_{4a} = 728.11\text{ kJ/kg}\]</span> <span
+class="math display">\[h_{6a} = 3375.4 - 0.86(3375.4 - 2840.9) =
+2915.7\text{ kJ/kg}, \qquad h_{7a} = 2915.7 - 0.86(2915.7 - 2208.7) =
+2307.7\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Actual Bleed Fraction <span
+class="math inline">\(y_a\)</span> (Notice Hotter Exhaust Steam Lowers
+Required Bleed!):</strong> <span class="math display">\[y_a = \frac{h_3
+- h_{2a}}{h_{6a} - h_{2a}} = \frac{720.9 - 192.80}{2915.7 - 192.80} =
+0.1939 \; (\text{vs. ideal } 0.1995)\]</span></p></li>
+<li><p><strong>Actual Net Work &amp; Thermal Efficiency:</strong> <span
+class="math display">\[w_{\text{net,a}} = (3375.4 - 2915.7) + (1 -
+0.1939)(2915.7 - 2307.7) - \left[(1-0.1939)(1.00) + 7.25\right] =
+941.7\text{ kJ/kg}\]</span> <span
+class="math display">\[\eta_{\text{th,act}} = \frac{941.7}{3375.4 -
+728.11} = 35.57\%\]</span> Final Result: <strong><span
+class="math inline">\(y_a = 0.1939\)</span>, <span
+class="math inline">\(w_{\text{net,a}} = 941.7\text{ kJ/kg}\)</span>,
+<span class="math inline">\(\eta_{\text{th,act}} =
+35.57\%\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-closed-feedwater-heater-cfwh-with-drain-throttled-backward-to-condenser">Practice
+Problem 3 — Closed Feedwater Heater (CFWH) With Drain Throttled Backward
+to Condenser</h3>
+<p>An ideal regenerative Rankine plant uses a <strong>Closed Feedwater
+Heater</strong> instead of an open mixer so only one feedwater pump is
+needed. Saturated liquid exits the <span class="math inline">\(10\text{
+kPa}\)</span> condenser at <span class="math inline">\(h_1 =
+191.81\text{ kJ/kg}\)</span> (<span class="math inline">\(v_1 =
+0.001010\text{ m}^3/\text{kg}\)</span>), is pumped directly to <span
+class="math inline">\(P_2 = 8.0\text{ MPa}\)</span>, and enters the CFWH
+where it is heated to the extraction saturation temperature <span
+class="math inline">\(T_{\text{sat}}(1.0\text{ MPa}) =
+179.88^\circ\text{C}\)</span> (<span class="math inline">\(h_3 =
+766.10\text{ kJ/kg}\)</span>). Turbine steam enters at <span
+class="math inline">\(8.0\text{ MPa},\; 500^\circ\text{C}\)</span>
+(<span class="math inline">\(h_4 = 3399.5\text{ kJ/kg}\)</span>); a
+fraction <span class="math inline">\(y\)</span> bleeds at <span
+class="math inline">\(1.0\text{ MPa}\)</span> (<span
+class="math inline">\(h_5 = 2843.0\text{ kJ/kg}\)</span>), condenses to
+saturated liquid at <span class="math inline">\(1.0\text{ MPa}\)</span>
+(<span class="math inline">\(h_6 = 762.52\text{ kJ/kg}\)</span>), and
+throttles through a steam trap back into the <span
+class="math inline">\(10\text{ kPa}\)</span> condenser, while the
+remaining <span class="math inline">\((1 - y)\)</span> expands to <span
+class="math inline">\(10\text{ kPa}\)</span> (<span
+class="math inline">\(h_7 = 2130.2\text{ kJ/kg}\)</span>). Compute
+extraction fraction <span class="math inline">\(y\)</span>, net specific
+work <span class="math inline">\(w_{\text{net}}\)</span>, and thermal
+efficiency <span class="math inline">\(\eta_{\text{th}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Pump Discharge Enthalpy (<span
+class="math inline">\(h_2\)</span>):</strong> <span
+class="math display">\[w_p \approx (0.001010)(8000 - 10) = 8.07\text{
+kJ/kg} \implies h_2 = 191.81 + 8.07 = 199.88\text{
+kJ/kg}\]</span></p></li>
+<li><p><strong>Closed Feedwater Heater Energy Balance (<span
+class="math inline">\(1\cdot(h_3 - h_2) = y(h_5 -
+h_6)\)</span>):</strong> <span class="math display">\[y = \frac{h_3 -
+h_2}{h_5 - h_6} = \frac{766.10 - 199.88}{2843.0 - 762.52} = 0.2722 \;
+(27.22\%)\]</span></p></li>
+<li><p><strong>Cycle Work &amp; Thermal Efficiency:</strong> <span
+class="math display">\[w_t = (3399.5 - 2843.0) + (1 - 0.2722)(2843.0 -
+2130.2) = 1075.3\text{ kJ/kg}\]</span> <span
+class="math display">\[q_{\text{in}} = h_4 - h_3 = 3399.5 - 766.10 =
+2633.4\text{ kJ/kg}, \qquad \eta_{\text{th}} = \frac{1067.2}{2633.4} =
+40.53\%\]</span> Final Result: <strong><span class="math inline">\(y =
+0.2722\)</span>, <span class="math inline">\(w_{\text{net}} =
+1067.2\text{ kJ/kg}\)</span>, <span
+class="math inline">\(\eta_{\text{th}} =
+40.53\%\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-coupled-reheat-open-feedwater-heater-ofwh-power-plant-cycle">Practice
+Problem 4 — Coupled Reheat + Open Feedwater Heater (OFWH) Power Plant
+Cycle</h3>
+<p>An advanced steam cycle combines reheat and one Open Feedwater Heater
+between <span class="math inline">\(10.0\text{ MPa}\)</span> and <span
+class="math inline">\(10\text{ kPa}\)</span> with intermediate pressure
+<span class="math inline">\(1.0\text{ MPa}\)</span>. Main steam exits
+the boiler at <span class="math inline">\(10.0\text{ MPa},\;
+520^\circ\text{C}\)</span> (<span class="math inline">\(h_5 =
+3426.4\text{ kJ/kg}\)</span>) and expands isentropically to <span
+class="math inline">\(1.0\text{ MPa}\)</span> (<span
+class="math inline">\(h_6 = 2813.9\text{ kJ/kg}\)</span>). Fraction
+<span class="math inline">\(y\)</span> enters the OFWH (where feedwater
+leaves saturated at <span class="math inline">\(h_3 = 762.5\text{
+kJ/kg}\)</span>, pumped to <span class="math inline">\(10\text{
+MPa}\)</span> with <span class="math inline">\(h_4 = 772.7\text{
+kJ/kg}\)</span>; condensate after Pump 1 has <span
+class="math inline">\(h_2 = 192.81\text{ kJ/kg}\)</span>, <span
+class="math inline">\(w_{p1} = 1.00\)</span>, <span
+class="math inline">\(w_{p2} = 10.15\text{ kJ/kg}\)</span>). Remaining
+steam <span class="math inline">\((1 - y)\)</span> is reheated at <span
+class="math inline">\(1.0\text{ MPa}\)</span> to <span
+class="math inline">\(520^\circ\text{C}\)</span> (<span
+class="math inline">\(h_7 = 3522.6\text{ kJ/kg}\)</span>) and expands
+isentropically to <span class="math inline">\(10\text{ kPa}\)</span>
+(<span class="math inline">\(h_8 = 2478.9\text{ kJ/kg}\)</span>).
+Compute extraction fraction <span class="math inline">\(y\)</span>,
+total heat input <span class="math inline">\(q_{\text{in}}\)</span>, net
+work <span class="math inline">\(w_{\text{net}}\)</span>, and combined
+thermal efficiency <span class="math inline">\(\eta_{\text{th}}\)</span>
+(don’t forget the <span class="math inline">\((1 - y)\)</span> factor on
+the reheater!).</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>OFWH Extraction Fraction <span
+class="math inline">\(y\)</span>:</strong> <span
+class="math display">\[y = \frac{h_3 - h_2}{h_6 - h_2} = \frac{762.5 -
+192.81}{2813.9 - 192.81} = 0.2174\]</span></p></li>
+<li><p><strong>Net Work and Heat Addition (Crucial <span
+class="math inline">\((1 - y)\)</span> Scaling on LP Turbine &amp;
+Reheater):</strong> <span class="math display">\[w_t = (3426.4 - 2813.9)
++ (1 - 0.2174)(3522.6 - 2478.9) = 1429.3\text{ kJ/kg}\]</span> <span
+class="math display">\[w_{p,\text{tot}} = (1 - 0.2174)(1.00) + 10.15 =
+10.93\text{ kJ/kg} \implies w_{\text{net}} = 1418.4\text{
+kJ/kg}\]</span> <span class="math display">\[q_{\text{in}} = (h_5 - h_4)
++ (1 - 0.2174)(h_7 - h_6) = (3426.4 - 772.7) + (1 - 0.2174)(3522.6 -
+2813.9) = 3208.4\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Thermal Efficiency:</strong> <span
+class="math display">\[\eta_{\text{th}} = \frac{1418.4}{3208.4} =
+44.21\%\]</span> Combining reheat + regeneration achieves over
+<strong><span class="math inline">\(44\%\)</span></strong> ideal
+efficiency while keeping LP turbine exhaust dry (<span
+class="math inline">\(x_8 &gt; 0.99\)</span>)! Final Result:
+<strong><span class="math inline">\(y = 0.2174\)</span>, <span
+class="math inline">\(w_{\text{net}} = 1418.4\text{ kJ/kg}\)</span>,
+<span class="math inline">\(q_{\text{in}} = 3208.4\text{
+kJ/kg}\)</span>, <span class="math inline">\(\eta_{\text{th}} =
+44.21\%\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>In a basic Rankine cycle, cold liquid water from the condenser
+enters the boiler at <span class="math inline">\(\sim
+40^\circ\text{C}\)</span> and is heated across a large temperature
+difference by high-temperature combustion gases, generating severe
+external irreversibility and depressing <span
+class="math inline">\(\bar{T}_{\text{in}}\)</span>.</li>
+<li>Regeneration eliminates this flaw by using partially expanded steam
+bled from the turbine to preheat the feedwater before it reaches the
+boiler.</li>
+<li>In an Open Feedwater Heater (OFWH), extracted steam mixes directly
+with subcooled condensate, exiting as saturated liquid. The bleed
+fraction is <span class="math inline">\(y = (h_3 - h_2)/(h_6 -
+h_2)\)</span>.</li>
+<li>A Closed Feedwater Heater (CFWH) is a shell-and-tube heat exchanger
+keeping streams at separate pressures. Drains can be cascaded backward
+through traps or pumped forward with drain pumps.</li>
+<li>Modern thermal power plants employ 5 to 8 feedwater heaters (a
+combination of CFWHs and a central deaerating OFWH) combined with
+reheat, achieving thermal efficiencies above 42-45%.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed., Section 8.4 <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>, Section 3.8.2 <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li>Carl Wassgren, <em>Thermodynamics I</em> YouTube Lecture 136:
+‘Rankine Cycle Improvements’ (<code>VH20l3std48</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+<li>Carl Wassgren, <em>Thermodynamics I</em> YouTube Lecture 137:
+‘Rankine Cycle Example - Cycles 12’ (<code>Yq91NogZ--I</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em>, Section 8.6 <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_35.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">35. Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_37.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">37. Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

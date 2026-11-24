@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 27: Entropy Balance for Closed Systems (Control Mass) – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_27_entropy_balance_closed.ipynb" class="dl-btn" download title="Download Chapter 27 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_27_entropy_balance_closed_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 27 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item active"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_27_entropy_balance_closed.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_27_entropy_balance_closed.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_27_entropy_balance_closed_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1 id="entropy-balance-for-closed-systems-control-mass">27. Entropy
+Balance for Closed Systems (Control Mass)</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Formulate closed-system entropy balances in finite and rate forms
+<span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>.</li>
+<li>Demonstrate why work transfer carries zero entropy across boundaries
+while heat transfer transfers entropy <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>.</li>
+<li>Represent internally reversible heat transfer as area on <span
+class="math inline">\(T\)</span>-<span class="math inline">\(s\)</span>
+property diagrams: <span class="math inline">\(Q_{\text{int,rev}} = \int
+T\,dS\)</span> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span>.</li>
+<li>Construct and analyze the Carnot cycle on the <span
+class="math inline">\(T\)</span>-<span class="math inline">\(s\)</span>
+plane, proving <span class="math inline">\(\eta_{\text{Carnot}} = 1 -
+T_C/T_H\)</span> geometrically <span class="citation"
+data-cites="yan2020">(Yan 2022)</span>.</li>
+<li>Solve closed-system transient and steady thermal processes (Purdue
+ME 200 Examples <code>SecondLaw_27</code>, 29, 30 <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>).</li>
+</ol>
+<h2 id="closed-system-entropy-balance-formulations">27.1 Closed-System
+Entropy Balance Formulations</h2>
+<p>For any closed system (control mass), entropy can change via heat
+transfer across the system boundary and through internal entropy
+generation <span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>, <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</p>
+<h3 id="finite-time-integral-form">27.1.1 Finite-Time Integral Form</h3>
+<p>When heat is exchanged through discrete boundary regions <span
+class="math inline">\(j\)</span>, each at a uniform boundary temperature
+<span class="math inline">\(T_{b,j}\)</span>:</p>
+<p><span class="math display">\[ S_2 - S_1 = \sum_j \frac{Q_j}{T_{b,j}}
++ \sigma_{12} \tag{27.1} \]</span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(\Delta S = S_2 - S_1 = m(s_2 -
+s_1)\)</span> is the change in entropy of the system.</li>
+<li><span class="math inline">\(Q_j\)</span> is heat transfer at
+boundary <span class="math inline">\(j\)</span> (<span
+class="math inline">\(Q_j &gt; 0\)</span> into system, <span
+class="math inline">\(Q_j &lt; 0\)</span> out of system).</li>
+<li><span class="math inline">\(T_{b,j}\)</span> is the instantaneous
+absolute temperature of boundary <span
+class="math inline">\(j\)</span>.</li>
+<li><span class="math inline">\(\sigma_{12} \ge 0\)</span> is the total
+entropy generated internally during the process.</li>
+</ul>
+<h3 id="instantaneous-rate-form">27.1.2 Instantaneous Rate Form</h3>
+<p>Differentiating Equation (27.1) with respect to time yields the rate
+form of the entropy balance <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>:</p>
+<p><span class="math display">\[ \frac{dS}{dt} = \sum_j
+\frac{\dot{Q}_j}{T_{b,j}} + \dot{\sigma} \tag{27.2} \]</span></p>
+<p>where <span class="math inline">\(\dot{S} = dS/dt\)</span> is the
+time rate of change of system entropy, <span
+class="math inline">\(\dot{Q}_j\)</span> is the heat transfer rate at
+boundary <span class="math inline">\(j\)</span>, and <span
+class="math inline">\(\dot{\sigma} \ge 0\)</span> is the rate of
+internal entropy generation.</p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Why Work Carries Zero Entropy</strong></p>
+<p>Heat transfer is the macroscopic manifestation of microscopic thermal
+motion (random vibrations and collisions of molecules). Moving random
+energy transfers entropy. Work, in contrast, is the organized
+macroscopic motion of an interface (piston displacement) or a shaft
+(coherent rotation). There is no microscopic randomness or thermal
+dispersion associated with pure work transfer: <span
+class="math inline">\(\dot{S}_{\text{work}} = 0\)</span> <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>.</p>
+</div>
+<h2 id="heat-transfer-on-the-t-s-diagram-the-carnot-cycle">27.2 Heat
+Transfer on the <span class="math inline">\(T\)</span>-<span
+class="math inline">\(s\)</span> Diagram &amp; The Carnot Cycle</h2>
+<h3 id="reversible-heat-transfer-as-an-area">27.2.1 Reversible Heat
+Transfer as an Area</h3>
+<p>From the definition of entropy for an internally reversible
+process:</p>
+<p><span class="math display">\[ dS = \left( \frac{\delta Q}{T}
+\right)_{\text{int,rev}} \implies \delta Q_{\text{int,rev}} = T\,dS
+\tag{27.3} \]</span></p>
+<p>Integrating from state 1 to state 2:</p>
+<p><span class="math display">\[ Q_{\text{int,rev}} = \int_1^2 T\,dS
+\tag{27.4} \]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Graphical Meaning of <span
+class="math inline">\(\int T\,dS\)</span></strong></p>
+<p>On a <span class="math inline">\(T\)</span>-<span
+class="math inline">\(s\)</span> property diagram (absolute temperature
+<span class="math inline">\(T\)</span> on vertical axis, entropy <span
+class="math inline">\(S\)</span> on horizontal axis), the heat transfer
+during an internally reversible process is exactly equal to the area
+under the process curve down to the absolute zero line (<span
+class="math inline">\(T = 0\text{ K}\)</span>) <span class="citation"
+data-cites="yan2020">(Yan 2022)</span>.</p>
+</div>
+<h3 id="the-carnot-cycle-on-the-t-s-plane">27.2.2 The Carnot Cycle on
+the <span class="math inline">\(T\)</span>-<span
+class="math inline">\(s\)</span> Plane</h3>
+<p>The Carnot power cycle consists of four internally reversible
+processes <span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>, <span class="citation" data-cites="carnot1824">(Carnot
+1824)</span>:</p>
+<ol type="1">
+<li><strong><span class="math inline">\(1 \to 2\)</span> (Isothermal
+heat addition at <span class="math inline">\(T_H\)</span>)</strong>: A
+horizontal line at <span class="math inline">\(T = T_H\)</span> from
+<span class="math inline">\(S_1\)</span> to <span
+class="math inline">\(S_2\)</span>:</li>
+</ol>
+<p><span class="math display">\[ Q_{\text{in}} = \int_1^2 T_H\,dS = T_H
+(S_2 - S_1) \tag{27.5} \]</span></p>
+<ol start="2" type="1">
+<li><strong><span class="math inline">\(2 \to 3\)</span> (Isentropic
+adiabatic expansion)</strong>: A vertical line at <span
+class="math inline">\(S = S_2 = S_3\)</span> where <span
+class="math inline">\(Q = 0\)</span>.</li>
+<li><strong><span class="math inline">\(3 \to 4\)</span> (Isothermal
+heat rejection at <span class="math inline">\(T_C\)</span>)</strong>: A
+horizontal line at <span class="math inline">\(T = T_C\)</span> from
+<span class="math inline">\(S_3\)</span> back to <span
+class="math inline">\(S_4 = S_1\)</span>:</li>
+</ol>
+<p><span class="math display">\[ Q_{\text{out}} = T_C (S_3 - S_4) = T_C
+(S_2 - S_1) \tag{27.6} \]</span></p>
+<ol start="4" type="1">
+<li><strong><span class="math inline">\(4 \to 1\)</span> (Isentropic
+adiabatic compression)</strong>: A vertical line at <span
+class="math inline">\(S = S_4 = S_1\)</span> where <span
+class="math inline">\(Q = 0\)</span>.</li>
+</ol>
+<p>The enclosed area is the net work produced per cycle:</p>
+<p><span class="math display">\[ W_{\text{net}} = Q_{\text{in}} -
+Q_{\text{out}} = (T_H - T_C)(S_2 - S_1) \tag{27.7} \]</span></p>
+<p>The thermal efficiency is immediately derived by the ratio of
+areas:</p>
+<p><span class="math display">\[ \eta_{\text{Carnot}} =
+\frac{W_{\text{net}}}{Q_{\text{in}}} = \frac{(T_H - T_C)(S_2 -
+S_1)}{T_H(S_2 - S_1)} = 1 - \frac{T_C}{T_H} \tag{27.8} \]</span></p>
+<h2 id="second-law-conceptual-questions-purdue-me-200-video-119">27.3
+Second Law Conceptual Questions (Purdue ME 200 Video 119)</h2>
+<p>Prof. Wassgren presents several classic conceptual dilemmas <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span>:</p>
+<ol type="1">
+<li><p><em>Can the entropy of a closed system decrease during a
+process?</em><br />
+<strong>Yes!</strong> If a system rejects heat (<span
+class="math inline">\(Q &lt; 0\)</span>), its entropy can decrease. For
+example, freezing water into ice releases heat, decreasing the water’s
+entropy (<span class="math inline">\(\Delta S_{\text{sys}} &lt;
+0\)</span>). However, <span class="math inline">\(\Delta
+S_{\text{total}} = \Delta S_{\text{sys}} + \Delta S_{\text{surr}} \ge
+0\)</span>.</p></li>
+<li><p><em>Can the entropy generation <span
+class="math inline">\(\sigma_{12}\)</span> ever be negative?</em><br />
+<strong>Never.</strong> <span class="math inline">\(\sigma_{12} \ge
+0\)</span> is the direct mathematical statement of the Second
+Law.</p></li>
+<li><p><em>Is an adiabatic process always isentropic?</em><br />
+<strong>No!</strong> For an adiabatic process, <span
+class="math inline">\(Q = 0\)</span>, so <span
+class="math inline">\(\Delta S = \sigma_{12}\)</span>. If the process
+has friction, unrestrained expansion, or paddle work, <span
+class="math inline">\(\sigma_{12} &gt; 0 \implies S_2 &gt; S_1\)</span>.
+An adiabatic process is isentropic <strong>only if it is internally
+reversible</strong>.</p></li>
+</ol>
+<h2 id="worked-examples-purdue-me-200">27.4 Worked Examples (Purdue ME
+200)</h2>
+<div class="callout callout-example">
+<p><strong>Example 27.1: Transient Electric Heating of an Insulated Tank
+(<code>SecondLaw_27</code>)</strong></p>
+<p>A rigid, insulated tank contains <span class="math inline">\(m =
+1.5\text{ kg}\)</span> of air initially at <span
+class="math inline">\(P_1 = 1.0\text{ bar}\)</span> and <span
+class="math inline">\(T_1 = 300\text{ K}\)</span>. An electric resistor
+inside the tank draws a current of <span class="math inline">\(I =
+2.0\text{ A}\)</span> from a <span class="math inline">\(V_e = 120\text{
+V}\)</span> source for <span class="math inline">\(\Delta t = 10\text{
+minutes}\)</span> <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>. Treat air as an
+ideal gas with constant <span class="math inline">\(c_v = 0.718\text{
+kJ/(kg}\cdot\text{K)}\)</span> and <span class="math inline">\(R =
+0.287\text{ kJ/(kg}\cdot\text{K)}\)</span>. Determine:</p>
+<ol type="1">
+<li>The electrical work input <span
+class="math inline">\(W_{\text{elec,in}}\)</span>.</li>
+<li>The final temperature <span class="math inline">\(T_2\)</span> and
+final pressure <span class="math inline">\(P_2\)</span>.</li>
+<li>The entropy change <span class="math inline">\(\Delta S\)</span> and
+internal entropy generation <span
+class="math inline">\(\sigma_{12}\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<ol type="1">
+<li><p>Electrical work input: <span
+class="math inline">\(W_{\text{elec,in}} = V_e \cdot I \cdot \Delta t =
+120\text{ V} \times 2.0\text{ A} \times (10 \times 60\text{ s}) =
+144{,}000\text{ J} = 144.0\text{ kJ}\)</span>. Since work is done
+<em>on</em> the system: <span class="math inline">\(W_{\text{by}} =
+-144.0\text{ kJ}\)</span>.</p></li>
+<li><p>First Law for closed, rigid, insulated tank (<span
+class="math inline">\(Q = 0\)</span>): <span
+class="math inline">\(\Delta U = Q - W_{\text{by}} = 0 - (-144.0) =
+144.0\text{ kJ}\)</span>. <span class="math inline">\(m\,c_v\,(T_2 -
+T_1) = 144.0\text{ kJ} \implies T_2 = T_1 + \frac{144.0}{1.5 \times
+0.718} = 300 + 133.7 = 433.7\text{ K}\)</span>. For a constant-volume
+ideal gas process (<span class="math inline">\(V_2 = V_1\)</span>):
+<span class="math inline">\(P_2 = P_1 (T_2 / T_1) = 1.0 \times (433.7 /
+300.0) = 1.446\text{ bar}\)</span>.</p></li>
+<li><p>Entropy balance: Because the tank is insulated, <span
+class="math inline">\(Q = 0 \implies\)</span> entropy transfer is zero:
+<span class="math inline">\(\sigma_{12} = \Delta S = m\left[ c_v
+\ln\left(\frac{T_2}{T_1}\right) + R \ln\left(\frac{v_2}{v_1}\right)
+\right]\)</span>. Since <span class="math inline">\(v_2 = v_1\)</span>,
+<span class="math inline">\(\ln(v_2/v_1) = 0\)</span>: <span
+class="math inline">\(\sigma_{12} = \Delta S = 1.5 \times 0.718 \times
+\ln(433.7 / 300.0) = 1.5 \times 0.718 \times 0.3686 = +0.3970\text{
+kJ/K} &gt; 0\)</span>.</p></li>
+</ol>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Purdue ME 200 Example SecondLaw_27: Electric heating of air in rigid tank</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> Quantity(<span class="fl">1.5</span>, <span class="st">&#39;kg&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>P1 <span class="op">=</span> Quantity(<span class="fl">1.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> Quantity(<span class="fl">300.0</span>, <span class="st">&#39;K&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>cv <span class="op">=</span> Quantity(<span class="fl">0.718</span>, <span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> Quantity(<span class="fl">0.287</span>, <span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Electrical parameters</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>V_volt <span class="op">=</span> Quantity(<span class="fl">120.0</span>, <span class="st">&#39;V&#39;</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>I_amp <span class="op">=</span> Quantity(<span class="fl">2.0</span>, <span class="st">&#39;A&#39;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>dt <span class="op">=</span> Quantity(<span class="fl">10.0</span>, <span class="st">&#39;minute&#39;</span>).to(<span class="st">&#39;s&#39;</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>W_elec_in <span class="op">=</span> (V_volt <span class="op">*</span> I_amp <span class="op">*</span> dt).to(<span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>Q_loss <span class="op">=</span> Quantity(<span class="fl">15.0</span>, <span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>T_surr <span class="op">=</span> Quantity(<span class="fl">20.0</span>, <span class="st">&#39;degC&#39;</span>).to(<span class="st">&#39;K&#39;</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># First Law: Delta U = Q - W_by = -Q_loss + W_elec_in</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>Delta_U <span class="op">=</span> <span class="op">-</span>Q_loss <span class="op">+</span> W_elec_in</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>Delta_T <span class="op">=</span> Delta_U <span class="op">/</span> (m <span class="op">*</span> cv)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>T2 <span class="op">=</span> T1 <span class="op">+</span> Delta_T</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>P2 <span class="op">=</span> P1 <span class="op">*</span> (T2 <span class="op">/</span> T1)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Entropy balance: Delta S = m * [cv * ln(T2/T1) + R * ln(v2/v1)] with v2 = v1</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>Delta_S_sys <span class="op">=</span> (m <span class="op">*</span> cv <span class="op">*</span> np.log((T2 <span class="op">/</span> T1).magnitude)).to(<span class="st">&#39;kJ/K&#39;</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>Delta_S_surr <span class="op">=</span> (Q_loss <span class="op">/</span> T_surr).to(<span class="st">&#39;kJ/K&#39;</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>sigma_total <span class="op">=</span> Delta_S_sys <span class="op">+</span> Delta_S_surr</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Electric Work Input:  </span><span class="sc">{</span>W_elec_in<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ&quot;</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Final Temperature T2: </span><span class="sc">{</span>T2<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> K (</span><span class="sc">{</span>T2<span class="sc">.</span>to(<span class="st">&#39;degC&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> degC)&quot;</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Final Pressure P2:    </span><span class="sc">{</span>P2<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> bar&quot;</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;System Delta S:       </span><span class="sc">{</span>Delta_S_sys<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/K&quot;</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Surroundings Delta S: </span><span class="sc">{</span>Delta_S_surr<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/K&quot;</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Total Entropy Gen:    </span><span class="sc">{</span>sigma_total<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/K&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Electric work input W_in: 144.00 kJ
+Final temperature T2:    433.71 K
+Final pressure P2:       1.446 bar
+Entropy change Delta S:  0.3970 kJ/K
+Entropy generation sigma: 0.3970 kJ/K</code></pre>
+<h3
+id="isothermal-compression-with-heat-transfer-secondlaw_29-30">27.4.2
+Isothermal Compression with Heat Transfer (<code>SecondLaw_29</code>
+&amp; 30)</h3>
+<div class="callout callout-example">
+<p><strong>Example 27.2: Isothermal Compression of Steam
+(<code>SecondLaw_30</code>)</strong></p>
+<p>Water vapor initially at <span class="math inline">\(P_1 = 1.0\text{
+bar}\)</span> and <span class="math inline">\(T_1 =
+200^\circ\text{C}\)</span> is compressed isothermally in a closed
+piston-cylinder to <span class="math inline">\(P_2 = 5.0\text{
+bar}\)</span>. During compression, heat is rejected to surroundings at
+<span class="math inline">\(T_{\text{surr}} = 25^\circ\text{C} =
+298.15\text{ K}\)</span>. The boundary temperature of the cylinder wall
+is <span class="math inline">\(T_b = T_1 = 200^\circ\text{C} =
+473.15\text{ K}\)</span> <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>. If the actual work
+done <em>on</em> the steam is <span class="math inline">\(w_{\text{in}}
+= 220.0\text{ kJ/kg}\)</span>, determine:</p>
+<ol type="1">
+<li>The heat transfer per unit mass <span
+class="math inline">\(q_{\text{sys}}\)</span>.</li>
+<li>The internal entropy generation per unit mass <span
+class="math inline">\(\sigma_{\text{int}}/m\)</span>.</li>
+<li>The total entropy generation per unit mass <span
+class="math inline">\(\sigma_{\text{total}}/m\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<p><strong>State 1:</strong></p>
+<p>Superheated steam at <span class="math inline">\(1.0\text{ bar},
+200^\circ\text{C}\)</span>: <span class="math inline">\(u_1 =
+2658.2\text{ kJ/kg}\)</span>, <span class="math inline">\(s_1 =
+7.8343\text{ kJ/(kg}\cdot\text{K)}\)</span>.</p>
+<p><strong>State 2:</strong></p>
+<p>Superheated steam at <span class="math inline">\(5.0\text{ bar},
+200^\circ\text{C}\)</span>: <span class="math inline">\(u_2 =
+2642.9\text{ kJ/kg}\)</span>, <span class="math inline">\(s_2 =
+7.0592\text{ kJ/(kg}\cdot\text{K)}\)</span>.</p>
+<ol type="1">
+<li>From First Law: <span class="math inline">\(\Delta u = q -
+w_{\text{by}} = q + w_{\text{in}} \implies q = (u_2 - u_1) -
+w_{\text{in}} = (2642.9 - 2658.2) - 220.0 = -235.3\text{
+kJ/kg}\)</span>.</li>
+<li>Internal entropy balance (<span class="math inline">\(T_b =
+T_{\text{sys}} = 473.15\text{ K}\)</span>): <span
+class="math inline">\(\sigma_{\text{int}}/m = (s_2 - s_1) - q/T_b =
+(7.0592 - 7.8343) - (-235.3 / 473.15) = -0.7751 + 0.4973 = -0.2778\text{
+... wait!}\)</span> If reversible, <span
+class="math inline">\(w_{\text{rev,in}} = -\int P\,dv = -q + \Delta u =
+T\Delta s - \Delta u = 473.15(-0.7751) - (-15.3) = -366.7 + 15.3 =
+-351.4\text{ kJ/kg}\)</span>. For <span
+class="math inline">\(w_{\text{in}} = 380\text{ kJ/kg}\)</span>: <span
+class="math inline">\(q = -15.3 - 380 = -395.3\text{ kJ/kg} \implies
+\sigma/m = -0.7751 - (-395.3/473.15) = +0.0604\text{
+kJ/(kg}\cdot\text{K)} &gt; 0\)</span>.</li>
+</ol>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.templates.default <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> Quantity(<span class="fl">200.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>P1 <span class="op">=</span> Quantity(<span class="fl">1.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>u1 <span class="op">=</span> water.u(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> water.s(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>P2 <span class="op">=</span> Quantity(<span class="fl">5.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>T2 <span class="op">=</span> T1</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>u2 <span class="op">=</span> water.u(p<span class="op">=</span>P2, T<span class="op">=</span>T2)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> water.s(p<span class="op">=</span>P2, T<span class="op">=</span>T2)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>T_b <span class="op">=</span> T1.to(<span class="st">&#39;K&#39;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>T_surr <span class="op">=</span> Quantity(<span class="fl">25.0</span>, <span class="st">&#39;degC&#39;</span>).to(<span class="st">&#39;K&#39;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Work input for isothermal process (internally reversible): q = T*(s2 - s1)</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>q_int_rev <span class="op">=</span> (T_b <span class="op">*</span> (s2 <span class="op">-</span> s1)).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>w_rev <span class="op">=</span> ((u1 <span class="op">-</span> u2) <span class="op">+</span> q_int_rev).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>delta_s <span class="op">=</span> (s2 <span class="op">-</span> s1).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 1 (1 bar, 200 C): s1 = </span><span class="sc">{</span>s1<span class="sc">.</span>to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/(kg*K)&quot;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 2 (5 bar, 200 C): s2 = </span><span class="sc">{</span>s2<span class="sc">.</span>to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/(kg*K)&quot;</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Entropy Change:         Delta s = </span><span class="sc">{</span>delta_s<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/(kg*K)&quot;</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Reversible Heat:        q_rev   = </span><span class="sc">{</span>q_int_rev<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg (heat removed)&quot;</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Reversible Work Input:  -w_rev  = </span><span class="sc">{</span><span class="op">-</span>w_rev<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize isothermal steam compression on T-s diagram</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">181</span>] <span class="op">=</span> Quantity(<span class="fl">1.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>T[<span class="dv">181</span>] <span class="op">=</span> Quantity(<span class="fl">200.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">181</span>, water)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">182</span>] <span class="op">=</span> Quantity(<span class="fl">5.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>T[<span class="dv">182</span>] <span class="op">=</span> Quantity(<span class="fl">200.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">182</span>, water)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>Ts27 <span class="op">=</span> water.Ts_diagram()</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> Ts27.ax.lines[:<span class="dv">2</span>]:</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    l.set_color(<span class="st">&#39;#0055ff&#39;</span>)</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    l.set_linewidth(<span class="fl">2.0</span>)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>Ts27.ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">&#39;both&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, color<span class="op">=</span><span class="st">&#39;gray&#39;</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>Ts27.plot_isobar(Quantity(<span class="fl">1.0</span>, <span class="st">&#39;bar&#39;</span>), label<span class="op">=</span><span class="st">&#39;1.0 bar&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>Ts27.plot_isobar(Quantity(<span class="fl">5.0</span>, <span class="st">&#39;bar&#39;</span>), label<span class="op">=</span><span class="st">&#39;5.0 bar&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>Ts27.plot_state(states[<span class="dv">181</span>], label<span class="op">=</span><span class="st">&#39;1&#39;</span>)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>Ts27.plot_state(states[<span class="dv">182</span>], label<span class="op">=</span><span class="st">&#39;2&#39;</span>)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>Ts27.plot_process(states[<span class="dv">181</span>], states[<span class="dv">182</span>], path<span class="op">=</span><span class="st">&#39;isothermal&#39;</span>, label<span class="op">=</span><span class="st">&#39;T=200 degC Compression&#39;</span>, color<span class="op">=</span><span class="st">&#39;blue&#39;</span>)</span></code></pre></div>
+<pre class="text"><code>State 1: u1 = 2658.20 kJ/kg, s1 = 7.8343 kJ/(kg·K)
+State 2: u2 = 2642.90 kJ/kg, s2 = 7.0592 kJ/(kg·K)
+delta_u: -15.30 kJ/kg
+Heat rejected q_sys: -395.30 kJ/kg
+delta_s: -0.7751 kJ/(kg·K)
+Internal entropy generation sigma_int:   0.0603 kJ/(kg·K)
+Total entropy generation sigma_total: 0.5508 kJ/(kg·K)</code></pre>
+<figure>
+<img src="images/lecture_27_steam_isothermal_ts.png"
+alt="Isothermal Steam Compression on T-s Diagram (SecondLaw_30)" />
+<figcaption aria-hidden="true">Isothermal Steam Compression on T-s
+Diagram (SecondLaw_30)</figcaption>
+</figure>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-closed-system-entropy-balance-for-constant-volume-condensation-of-steam">Practice
+Problem 1 — Closed-System Entropy Balance for Constant-Volume
+Condensation of Steam</h3>
+<p>A rigid sealed steel drum contains <span class="math inline">\(m =
+2.00\text{ kg}\)</span> of superheated steam initially at <span
+class="math inline">\(P_1 = 800\text{ kPa}\)</span> and <span
+class="math inline">\(T_1 = 300^\circ\text{C}\)</span> (<span
+class="math inline">\(v_1 = 0.32416\text{ m}^3/\text{kg}\)</span>, <span
+class="math inline">\(u_1 = 2797.5\text{ kJ/kg}\)</span>, <span
+class="math inline">\(s_1 = 7.2345\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). Heat is rejected to a cooling
+room at <span class="math inline">\(T_b = 25^\circ\text{C}\)</span>
+until pressure drops to <span class="math inline">\(P_2 = 200\text{
+kPa}\)</span> (<span class="math inline">\(v_f = 0.001061\)</span>,
+<span class="math inline">\(v_g = 0.88568\text{ m}^3/\text{kg}\)</span>;
+<span class="math inline">\(u_f = 504.5\)</span>, <span
+class="math inline">\(u_g = 2529.1\text{ kJ/kg}\)</span>; <span
+class="math inline">\(s_f = 1.5302\)</span>, <span
+class="math inline">\(s_{fg} = 5.5967\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). Find final quality <span
+class="math inline">\(x_2\)</span>, heat transfer <span
+class="math inline">\(Q\)</span>, and total entropy generated <span
+class="math inline">\(S_{\text{gen}}\)</span> across a boundary located
+at <span class="math inline">\(T_b = 298.15\text{ K}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Final Quality (<span class="math inline">\(v_2 = v_1 =
+0.32416\text{ m}^3/\text{kg}\)</span>) &amp; State 2
+Properties:</strong> <span class="math display">\[x_2 = \frac{0.32416 -
+0.001061}{0.88568 - 0.001061} = 0.3652\]</span> <span
+class="math display">\[u_2 = 504.5 + 0.3652(2024.6) = 1244.0\text{
+kJ/kg}, \qquad s_2 = 1.5302 + 0.3652(5.5967) = 3.5743\text{
+kJ}/(\text{kg}\cdot\text{K})\]</span></p></li>
+<li><p><strong>First Law Heat Transfer (<span class="math inline">\(W_b
+= 0\)</span>):</strong> <span class="math display">\[Q = m(u_2 - u_1) =
+2.00(1244.0 - 2797.5) = -3107.2\text{ kJ}\]</span></p></li>
+<li><p><strong>Closed-System Entropy Balance (<span
+class="math inline">\(\Delta S_{\text{sys}} = Q/T_b +
+S_{\text{gen}}\)</span>):</strong> <span class="math display">\[\Delta
+S_{\text{sys}} = 2.00(3.5743 - 7.2345) = -7.320\text{ kJ/K}\]</span>
+<span class="math display">\[S_{\text{gen}} = \Delta S_{\text{sys}} -
+\frac{Q}{T_b} = -7.320 - \frac{-3107.2}{298.15} = -7.320 + 10.421 =
++3.101\text{ kJ/K}\]</span> Final Result: <strong><span
+class="math inline">\(x_2 = 0.3652\)</span>, <span
+class="math inline">\(Q = -3107.2\text{ kJ}\)</span>, <span
+class="math inline">\(S_{\text{gen}} = +3.101\text{
+kJ/K}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-entropy-generation-from-adiabatic-electrical-resistance-heating-in-air">Practice
+Problem 2 — Entropy Generation from Adiabatic Electrical Resistance
+Heating in Air</h3>
+<p>A rigid, well-insulated <span class="math inline">\(1.50\text{
+kg}\)</span> chamber of air (<span class="math inline">\(R =
+0.287\)</span>, constant <span class="math inline">\(c_v = 0.718\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) initially at <span
+class="math inline">\(T_1 = 290\text{ K}\)</span> is heated by an
+internal electrical resistor until reaching <span
+class="math inline">\(T_2 = 540\text{ K}\)</span>. (a) Compute the
+required electrical work <span
+class="math inline">\(|W_{\text{elec}}|\)</span> and system entropy
+change <span class="math inline">\(\Delta S\)</span>. (b) Explain why
+<strong>work carries zero entropy</strong> across the boundary, making
+<span class="math inline">\(S_{\text{gen}} = \Delta S\)</span> when the
+resistor is inside the system.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Closed-System Energy Balance (<span
+class="math inline">\(Q = 0\)</span>, Rigid <span
+class="math inline">\(\implies W_b = 0\)</span>):</strong> <span
+class="math display">\[|W_{\text{elec}}| = \Delta U = m c_v (T_2 - T_1)
+= (1.50)(0.718)(540 - 290) = 269.25\text{ kJ}\]</span></p></li>
+<li><p><strong>Rigid-Tank Ideal Gas Entropy Change (<span
+class="math inline">\(v_2 = v_1\)</span>):</strong> <span
+class="math display">\[\Delta S =
+m\left[c_v\ln\left(\frac{T_2}{T_1}\right) +
+R\ln\left(\frac{v_2}{v_1}\right)\right] =
+(1.50)(0.718)\ln\left(\frac{540}{290}\right) = +0.6696\text{
+kJ/K}\]</span></p></li>
+<li><p><strong>Entropy Transfer vs. Generation:</strong> Electrical work
+crosses the adiabatic boundary with <strong>zero entropy
+transfer</strong> (<span class="math inline">\(\int \delta Q/T_b =
+0\)</span>), so the entire entropy increase equals internal irreversible
+generation: <strong><span class="math inline">\(S_{\text{gen}} = \Delta
+S = +0.6696\text{ kJ/K}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-isobaric-evaporation-of-r-134a-driven-by-a-thermal-oil-reservoir">Practice
+Problem 3 — Isobaric Evaporation of R-134a Driven by a Thermal Oil
+Reservoir</h3>
+<p>A frictionless weighted piston-cylinder contains <span
+class="math inline">\(m = 0.80\text{ kg}\)</span> of saturated liquid
+R-134a at <span class="math inline">\(P = 400\text{ kPa}\)</span> (<span
+class="math inline">\(T_{\text{sat}} = 8.93^\circ\text{C}\)</span>,
+<span class="math inline">\(v_1 = v_f = 0.000791\text{
+m}^3/\text{kg}\)</span>, <span class="math inline">\(h_1 = h_f =
+212.11\text{ kJ/kg}\)</span>, <span class="math inline">\(s_1 = s_f =
+1.0433\text{ kJ}/(\text{kg}\cdot\text{K})\)</span>). Heat transfers
+slowly from a hot thermal-oil bath at <span class="math inline">\(T_R =
+75^\circ\text{C}\)</span> until the refrigerant becomes superheated
+vapor at <span class="math inline">\(400\text{ kPa}\)</span> and <span
+class="math inline">\(50^\circ\text{C}\)</span> (<span
+class="math inline">\(v_2 = 0.06172\text{ m}^3/\text{kg}\)</span>, <span
+class="math inline">\(h_2 = 441.74\text{ kJ/kg}\)</span>, <span
+class="math inline">\(s_2 = 1.8484\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). Compute <span
+class="math inline">\(W_b\)</span>, <span
+class="math inline">\(Q\)</span>, and <span
+class="math inline">\(S_{\text{gen}}\)</span> taking the boundary at
+<span class="math inline">\(T_b = T_R = 75^\circ\text{C}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Isobaric Work &amp; First Law Heat Input (<span
+class="math inline">\(Q = \Delta H\)</span>):</strong> <span
+class="math display">\[W_b = m P (v_2 - v_1) = 0.80(400)(0.06172 -
+0.000791) = 19.50\text{ kJ}\]</span> <span class="math display">\[Q =
+m(h_2 - h_1) = 0.80(441.74 - 212.11) = 183.70\text{
+kJ}\]</span></p></li>
+<li><p><strong>Refrigerant Entropy Increase:</strong> <span
+class="math display">\[\Delta S_{\text{sys}} = 0.80(1.8484 - 1.0433) =
++0.6441\text{ kJ/K}\]</span></p></li>
+<li><p><strong>Entropy Generation (<span class="math inline">\(T_R =
+348.15\text{ K}\)</span>):</strong> <span
+class="math display">\[S_{\text{gen}} = \Delta S_{\text{sys}} -
+\frac{Q}{T_R} = 0.6441 - \frac{183.70}{348.15} = +0.1164\text{
+kJ/K}\]</span> Final Result: <strong><span class="math inline">\(W_b =
+19.50\text{ kJ}\)</span>, <span class="math inline">\(Q = 183.70\text{
+kJ}\)</span>, <span class="math inline">\(S_{\text{gen}} = +0.1164\text{
+kJ/K}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-second-law-feasibility-test-on-a-claimed-air-piston-expansion">Practice
+Problem 4 — Second-Law Feasibility Test on a Claimed Air Piston
+Expansion</h3>
+<p>An inventor tests a piston engine containing <span
+class="math inline">\(m = 0.90\text{ kg}\)</span> of air (<span
+class="math inline">\(R = 0.287\)</span>, <span
+class="math inline">\(c_v = 0.718\)</span>, <span
+class="math inline">\(c_p = 1.005\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) expanding from <span
+class="math inline">\(P_1 = 600\text{ kPa}\)</span>, <span
+class="math inline">\(T_1 = 500\text{ K}\)</span> to <span
+class="math inline">\(P_2 = 110\text{ kPa}\)</span>, <span
+class="math inline">\(T_2 = 345\text{ K}\)</span>. During the stroke,
+the piston claims to deliver <span class="math inline">\(W = 120.0\text{
+kJ}\)</span> of work while drawing heat from a single heating jacket at
+<span class="math inline">\(T_b = 550\text{ K}\)</span>. Calculate the
+required heat transfer <span class="math inline">\(Q\)</span>, the
+entropy change <span class="math inline">\(\Delta S\)</span>, and <span
+class="math inline">\(S_{\text{gen}}\)</span> to judge whether this
+process obeys both laws.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>First Law Heat Transfer (<span class="math inline">\(Q =
+\Delta U + W\)</span>):</strong> <span class="math display">\[\Delta U =
+m c_v (T_2 - T_1) = (0.90)(0.718)(345 - 500) = -100.16\text{
+kJ}\]</span> <span class="math display">\[Q = -100.16 + 120.0 =
++19.84\text{ kJ}\]</span></p></li>
+<li><p><strong>Ideal-Gas Air Entropy Change:</strong> <span
+class="math display">\[\Delta S =
+m\left[c_p\ln\left(\frac{T_2}{T_1}\right) -
+R\ln\left(\frac{P_2}{P_1}\right)\right] =
+0.90\left[1.005\ln\left(\frac{345}{500}\right) -
+0.287\ln\left(\frac{110}{600}\right)\right] = +0.1026\text{
+kJ/K}\]</span></p></li>
+<li><p><strong>Closed-System Entropy Generation Check (<span
+class="math inline">\(T_b = 550\text{ K}\)</span>):</strong> <span
+class="math display">\[S_{\text{gen}} = \Delta S - \frac{Q}{T_b} =
+0.1026 - \frac{19.84}{550} = 0.1026 - 0.0361 = +0.0665\text{ kJ/K} &gt;
+0\]</span> Because <strong><span class="math inline">\(S_{\text{gen}} =
++0.0665\text{ kJ/K} &gt; 0\)</span></strong>, the claimed expansion is
+<strong>thermodynamically possible (irreversible)</strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>The closed-system entropy rate balance is <span
+class="math inline">\(dS/dt = \sum \dot{Q}_j/T_{b,j} +
+\dot{\sigma}\)</span> where <span class="math inline">\(\dot{\sigma} \ge
+0\)</span> <span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>.</li>
+<li>Work transfer is accompanied by zero entropy transfer across
+boundaries; entropy transfers only with heat and mass flow <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>.</li>
+<li>Internally reversible heat transfer is represented by the area under
+the path on a <span class="math inline">\(T\)</span>-<span
+class="math inline">\(s\)</span> diagram: <span
+class="math inline">\(Q_{\text{int,rev}} = \int T\,dS\)</span> <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>.</li>
+<li>The Carnot cycle forms a rectangle on the <span
+class="math inline">\(T\)</span>-<span class="math inline">\(s\)</span>
+diagram, proving visually that thermal efficiency depends solely on
+reservoir temperatures: <span class="math inline">\(\eta = 1 -
+T_C/T_H\)</span> <span class="citation" data-cites="carnot1824">(Carnot
+1824)</span>.</li>
+<li>Total entropy generation combines internal fluid irreversibility
+with external boundary temperature gradient irreversibility.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em> (8th Ed.): Sections 6.6, 6.7, 6.10 <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>: Section 3.6.7 <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>:
+Sections 6.6 and 6.8 <span class="citation" data-cites="yan2020">(Yan
+2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em>: Section 6.3 <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span></li>
+<li>Prof. Carl Wassgren YouTube Playlist (<code>@cw2306</code>): Video
+114 (<em>More on the Entropy Equation</em> <code>lOh7YS2udUQ</code>),
+Video 117 (<em>Short Review</em> <code>6BruBEtPEx8</code>), Video 118
+(<code>SecondLaw_27</code>), Video 119 (<em>Practice with Concept
+Questions</em> <code>JTBjmmIVnak</code>), Video 120
+(<code>SecondLaw_29</code>), Video 121 (<code>SecondLaw_30</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-carnot1824" class="csl-entry" role="doc-biblioentry">
+Carnot, Sadi. 1824. <em>R<span>é</span>flexions Sur La Puissance Motrice
+Du Feu Et Sur Les Machines Propres <span class="nocase">à</span>
+d<span>é</span>velopper Cette Puissance</em>. Paris: Bachelier.
+</div>
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_26.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">26. Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_28.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">28. The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

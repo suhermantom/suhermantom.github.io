@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 12: The Incompressible Substance Model and Transient Thermal Equilibration – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_12_incompressible.ipynb" class="dl-btn" download title="Download Chapter 12 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_12_incompressible_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 12 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item active"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_12_incompressible.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_12_incompressible.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_12_incompressible_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="the-incompressible-substance-model-and-transient-thermal-equilibration">12.
+The Incompressible Substance Model and Transient Thermal
+Equilibration</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Formulate the incompressible substance model: constant specific
+volume (<span class="math inline">\(v = \text{const}\)</span>) and
+uniform density (<span class="math inline">\(\rho =
+\text{const}\)</span>).</li>
+<li>Prove that for an incompressible substance, constant-volume and
+constant-pressure specific heats are identical: <span
+class="math inline">\(c_p = c_v = c(T)\)</span>.</li>
+<li>Evaluate changes in internal energy <span
+class="math inline">\(\Delta u = c\Delta T\)</span> and enthalpy <span
+class="math inline">\(\Delta h = c\Delta T + v\Delta P\)</span>,
+identifying when the flow work term <span class="math inline">\(v\Delta
+P\)</span> is essential.</li>
+<li>Solve solid-liquid thermal equilibration (quenching) problems using
+isolated-system energy balances (COE 28, COE 39).</li>
+<li>Derive and simulate the transient lumped-capacitance cooling ODE
+<span class="math inline">\(\frac{dT}{dt} =
+-\frac{h_{\text{conv}}A}{mc}(T - T_\infty)\)</span> for cooling liquids
+(COE 72).</li>
+</ol>
+<h2 id="the-incompressible-substance-model">12.1 The Incompressible
+Substance Model</h2>
+<p>Liquids and solids exhibit very low compressibility under everyday
+engineering pressures. In many practical problems, the variation of
+specific volume with pressure and temperature is negligible compared to
+other effects. This idealization is the <strong>incompressible substance
+model</strong> <span class="citation" data-cites="moran2014">(Moran et
+al. 2014)</span>, <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>:</p>
+<p><span class="math display">\[ v = \text{constant} \quad \iff \quad
+\rho = \text{constant} \tag{12.1} \]</span></p>
+<p>Because specific volume is constant, the boundary work of expansion
+or compression is identically zero:</p>
+<p><span class="math display">\[ w_b = \int P \, dv = 0 \tag{12.2}
+\]</span></p>
+<h3 id="equality-of-specific-heats">12.1.1 Equality of Specific
+Heats</h3>
+<p>For any simple compressible substance, calculus relates <span
+class="math inline">\(c_p\)</span> and <span
+class="math inline">\(c_v\)</span> through thermal expansion and
+compressibility. When specific volume is fixed (<span
+class="math inline">\(dv = 0\)</span>), temperature change cannot induce
+expansion work. Therefore:</p>
+<p><span class="math display">\[ c_p = c_v = c(T) \tag{12.3}
+\]</span></p>
+<p>Liquids and solids require only a single specific heat capacity <span
+class="math inline">\(c\)</span>, tabulated as a function of temperature
+or taken as a constant mean value <span
+class="math inline">\(c_{\text{avg}}\)</span> <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>.</p>
+<div class="callout callout-definition">
+<p><strong>Definition: Incompressible Substance</strong></p>
+<p>A substance whose specific volume remains constant regardless of
+pressure or temperature (<span class="math inline">\(v =
+\text{const}\)</span>). For such substances, <span
+class="math inline">\(c_p = c_v = c\)</span>, and internal energy
+depends solely on temperature: <span class="math inline">\(u =
+u(T)\)</span>.</p>
+</div>
+<h2 id="changes-in-internal-energy-and-enthalpy">12.2 Changes in
+Internal Energy and Enthalpy</h2>
+<h3 id="internal-energy-change">12.2.1 Internal Energy Change</h3>
+<p>Since <span class="math inline">\(du = c(T)dT\)</span>, the internal
+energy change between states 1 and 2 is:</p>
+<p><span class="math display">\[ u_2 - u_1 = \int_{T_1}^{T_2} c(T) \, dT
+\approx c_{\text{avg}} (T_2 - T_1) \tag{12.4} \]</span></p>
+<h3 id="enthalpy-change">12.2.2 Enthalpy Change</h3>
+<p>From the fundamental definition of enthalpy <span
+class="math inline">\(h = u + Pv\)</span>:</p>
+<p><span class="math display">\[ dh = du + d(Pv) = du + P \, dv + v \,
+dP \]</span></p>
+<p>Since <span class="math inline">\(v\)</span> is constant, <span
+class="math inline">\(dv = 0\)</span>, reducing the relation to <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>:</p>
+<p><span class="math display">\[ dh = c(T) \, dT + v \, dP \tag{12.5}
+\]</span></p>
+<p>Integrating Eq. (12.5) between states 1 and 2 yields:</p>
+<p><span class="math display">\[ h_2 - h_1 = \int_{T_1}^{T_2} c(T) \, dT
++ v(P_2 - P_1) \approx c_{\text{avg}}(T_2 - T_1) + v(P_2 - P_1)
+\tag{12.6} \]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: When Does <span class="math inline">\(v\Delta
+P\)</span> Matter?</strong></p>
+<ul>
+<li>For a constant-pressure process (<span class="math inline">\(P_1 =
+P_2\)</span>) or atmospheric heating of water, <span
+class="math inline">\(v\Delta P = 0\)</span>, so <span
+class="math inline">\(\Delta h = \Delta u \approx c\Delta
+T\)</span>.</li>
+<li>For an isothermal liquid pump (e.g., boiler feedwater pump where
+<span class="math inline">\(\Delta T \approx 0\)</span> but <span
+class="math inline">\(P\)</span> rises from <span
+class="math inline">\(100\text{ kPa}\)</span> to <span
+class="math inline">\(15\text{ MPa}\)</span>), <span
+class="math inline">\(\Delta h \approx v(P_2 - P_1)\)</span>. This <span
+class="math inline">\(v\Delta P\)</span> represents the flow work
+required to pressurize the incompressible liquid!</li>
+</ul>
+</div>
+<h2 id="quenching-and-thermal-equilibration">12.3 Quenching and Thermal
+Equilibration</h2>
+<p>When a hot solid is immersed in a liquid bath inside an insulated
+container, thermal energy transfers until an equilibrium temperature
+<span class="math inline">\(T_f\)</span> is established <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span>.</p>
+<p>Treating the combined system (solid + liquid) as an insulated closed
+system (<span class="math inline">\(Q = 0\)</span>, <span
+class="math inline">\(W = 0\)</span>):</p>
+<p><span class="math display">\[ \Delta U_{\text{system}} = \Delta
+U_{\text{solid}} + \Delta U_{\text{liquid}} = 0 \tag{12.7} \]</span></p>
+<p><span class="math display">\[ m_s c_s (T_f - T_{s,1}) + m_l c_l (T_f
+- T_{l,1}) = 0 \tag{12.8} \]</span></p>
+<p>Solving for the final equilibrium temperature:</p>
+<p><span class="math display">\[ T_f = \frac{m_s c_s T_{s,1} + m_l c_l
+T_{l,1}}{m_s c_s + m_l c_l} \tag{12.9} \]</span></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Hot copper billet quenched in a water tank</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>m_cu <span class="op">=</span> Quantity(<span class="fl">2.5</span>, <span class="st">&#39;kg&#39;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>c_cu <span class="op">=</span> Quantity(<span class="fl">0.385</span>, <span class="st">&#39;kJ/(kg*K)&#39;</span>)  <span class="co"># Copper specific heat</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>T_cu1 <span class="op">=</span> Quantity(<span class="dv">500</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>m_w <span class="op">=</span> Quantity(<span class="fl">15.0</span>, <span class="st">&#39;kg&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>c_w <span class="op">=</span> Quantity(<span class="fl">4.184</span>, <span class="st">&#39;kJ/(kg*K)&#39;</span>)   <span class="co"># Liquid water specific heat</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>T_w1 <span class="op">=</span> Quantity(<span class="dv">20</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Isolated energy balance: m_cu * c_cu * (Tf - T_cu1) + m_w * c_w * (Tf - T_w1) = 0</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>C_cu <span class="op">=</span> m_cu <span class="op">*</span> c_cu</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>C_w <span class="op">=</span> m_w <span class="op">*</span> c_w</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>Tf <span class="op">=</span> (C_cu <span class="op">*</span> T_cu1.to(<span class="st">&#39;K&#39;</span>) <span class="op">+</span> C_w <span class="op">*</span> T_w1.to(<span class="st">&#39;K&#39;</span>)) <span class="op">/</span> (C_cu <span class="op">+</span> C_w)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>Tf_C <span class="op">=</span> Tf.to(<span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Individual internal energy changes</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>Delta_U_cu <span class="op">=</span> (C_cu <span class="op">*</span> (Tf <span class="op">-</span> T_cu1.to(<span class="st">&#39;K&#39;</span>))).to(<span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>Delta_U_w <span class="op">=</span> (C_w <span class="op">*</span> (Tf <span class="op">-</span> T_w1.to(<span class="st">&#39;K&#39;</span>))).to(<span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;--- Quenching Thermal Equilibration ---&quot;</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Final Equilibrium Temperature : </span><span class="sc">{</span>Tf_C<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Copper Internal Energy Change : </span><span class="sc">{</span>Delta_U_cu<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Water Internal Energy Change  : </span><span class="sc">{</span>Delta_U_w<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Total System Energy Change    : </span><span class="sc">{</span>(Delta_U_cu <span class="op">+</span> Delta_U_w)<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>--- Quenching Thermal Equilibration ---
+Final Equilibrium Temperature : 27.28 degC
+Copper Internal Energy Change : -455.00 kJ
+Water Internal Energy Change  : 455.00 kJ
+Total System Energy Change    : 0.0000 kJ</code></pre>
+<h2 id="transient-lumped-capacitance-cooling-coe-72">12.4 Transient
+Lumped-Capacitance Cooling (COE 72)</h2>
+<p>When an object cools in ambient air, the rate of energy loss is
+governed by convection: <span class="math inline">\(\dot{Q}_{\text{out}}
+= h_{\text{conv}} A (T - T_\infty)\)</span>. If internal conduction is
+much faster than surface convection (Biot number <span
+class="math inline">\(\text{Bi} = h_{\text{conv}} L_c / k_{\text{cond}}
+&lt; 0.1\)</span>), temperature throughout the body is uniform <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>, <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span>.</p>
+<p>The First Law on an unsteady basis yields:</p>
+<p><span class="math display">\[ \frac{dE}{dt} = \frac{dU}{dt} =
+\dot{Q}_{\text{into}} - \dot{W}_{\text{by}} \]</span></p>
+<p><span class="math display">\[ m c \frac{dT}{dt} = - h_{\text{conv}} A
+(T(t) - T_\infty) \tag{12.10} \]</span></p>
+<p>Separating variables and defining the thermal time constant <span
+class="math inline">\(\tau = \frac{mc}{h_{\text{conv}} A}\)</span>:</p>
+<p><span class="math display">\[ \frac{dT}{T - T_\infty} =
+-\frac{1}{\tau} \, dt \tag{12.11} \]</span></p>
+<p>Integrating from initial temperature <span class="math inline">\(T(0)
+= T_0\)</span>:</p>
+<p><span class="math display">\[ \frac{T(t) - T_\infty}{T_0 - T_\infty}
+= \exp\left( -\frac{t}{\tau} \right) \tag{12.12} \]</span></p>
+<p><span class="math display">\[ T(t) = T_\infty + (T_0 - T_\infty)
+\exp\left( -\frac{t}{\tau} \right) \tag{12.13} \]</span></p>
+<h2 id="worked-example-predicting-the-temperature-of-tea-coe-72">12.5
+Worked Example: Predicting the Temperature of Tea (COE 72)</h2>
+<div class="callout callout-example">
+<p><strong>Example 12.1: Cooling of a Mug of Hot Tea (COE
+72)</strong></p>
+<p>A ceramic mug holds <span class="math inline">\(m = 0.35 \text{
+kg}\)</span> of hot tea (<span class="math inline">\(c \approx 4.18
+\text{ kJ/(kg}\cdot\text{K)}\)</span>) initially at <span
+class="math inline">\(T_0 = 85^\circ\text{C}\)</span> in a room at <span
+class="math inline">\(T_\infty = 22^\circ\text{C}\)</span>. Convective
+and radiative heat loss occurs from the exposed surface and mug walls
+with effective product <span class="math inline">\(h_{\text{conv}} A =
+3.2 \text{ W/K} = 0.0032 \text{ kW/K}\)</span>.</p>
+<ol type="1">
+<li>Determine the thermal time constant <span
+class="math inline">\(\tau\)</span> of the cup of tea in minutes.</li>
+<li>Predict the tea temperature after <span class="math inline">\(15
+\text{ minutes}\)</span> and after <span class="math inline">\(30 \text{
+minutes}\)</span>.</li>
+<li>Calculate the time required for the tea to reach a drinkable
+temperature of <span
+class="math inline">\(50^\circ\text{C}\)</span>.</li>
+</ol>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> Quantity(<span class="fl">0.35</span>, <span class="st">&#39;kg&#39;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> Quantity(<span class="fl">4.18</span>, <span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>T0 <span class="op">=</span> Quantity(<span class="dv">85</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>T_inf <span class="op">=</span> Quantity(<span class="dv">22</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>hA <span class="op">=</span> Quantity(<span class="fl">0.0032</span>, <span class="st">&#39;kW/K&#39;</span>)  <span class="co"># 3.2 W/K</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Thermal time constant tau = m*c / hA</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>tau_sec <span class="op">=</span> (m <span class="op">*</span> c <span class="op">/</span> hA).to(<span class="st">&#39;s&#39;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>tau_min <span class="op">=</span> tau_sec.to(<span class="st">&#39;min&#39;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Temperatures at t = 15 min and 30 min</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>t1 <span class="op">=</span> Quantity(<span class="dv">15</span>, <span class="st">&#39;min&#39;</span>).to(<span class="st">&#39;s&#39;</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>t2 <span class="op">=</span> Quantity(<span class="dv">30</span>, <span class="st">&#39;min&#39;</span>).to(<span class="st">&#39;s&#39;</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>theta_0 <span class="op">=</span> (T0.to(<span class="st">&#39;K&#39;</span>) <span class="op">-</span> T_inf.to(<span class="st">&#39;K&#39;</span>)).magnitude</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>T_15 <span class="op">=</span> T_inf.to(<span class="st">&#39;degC&#39;</span>).magnitude <span class="op">+</span> theta_0 <span class="op">*</span> math.exp(<span class="op">-</span>t1.magnitude <span class="op">/</span> tau_sec.magnitude)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>T_30 <span class="op">=</span> T_inf.to(<span class="st">&#39;degC&#39;</span>).magnitude <span class="op">+</span> theta_0 <span class="op">*</span> math.exp(<span class="op">-</span>t2.magnitude <span class="op">/</span> tau_sec.magnitude)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Time to reach 50 degC</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>T_target <span class="op">=</span> Quantity(<span class="dv">50</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>theta_target <span class="op">=</span> (T_target.to(<span class="st">&#39;K&#39;</span>) <span class="op">-</span> T_inf.to(<span class="st">&#39;K&#39;</span>)).magnitude</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>t_target_sec <span class="op">=</span> <span class="op">-</span>tau_sec.magnitude <span class="op">*</span> math.log(theta_target <span class="op">/</span> theta_0)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>t_target_min <span class="op">=</span> t_target_sec <span class="op">/</span> <span class="dv">60</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;--- COE 72 Tea Cooling Simulation ---&quot;</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Thermal Time Constant tau : </span><span class="sc">{</span>tau_min<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Temperature at t = 15 min : </span><span class="sc">{</span>T_15<span class="sc">:.2f}</span><span class="ss"> degC&quot;</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Temperature at t = 30 min : </span><span class="sc">{</span>T_30<span class="sc">:.2f}</span><span class="ss"> degC&quot;</span>)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Time to reach 50 degC     : </span><span class="sc">{</span>t_target_min<span class="sc">:.2f}</span><span class="ss"> min&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>--- COE 72 Tea Cooling Simulation ---
+Thermal Time Constant tau : 7.62 min
+Temperature at t = 15 min : 30.77 degC
+Temperature at t = 30 min : 23.23 degC
+Time to reach 50 degC     : 6.18 min</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-three-body-thermal-quenching-of-a-titanium-forging-in-an-oil-bath">Practice
+Problem 1 — Three-Body Thermal Quenching of a Titanium Forging in an Oil
+Bath</h3>
+<p>A <span class="math inline">\(4.5\text{ kg}\)</span> titanium
+aerospace bracket (<span class="math inline">\(c_{\text{Ti}} =
+0.522\text{ kJ}/(\text{kg}\cdot\text{K})\)</span>) leaving an annealing
+furnace at <span class="math inline">\(T_{\text{Ti},1} =
+680^\circ\text{C}\)</span> is dropped into an insulated quenching tank
+consisting of a <span class="math inline">\(6.0\text{ kg}\)</span>
+copper liner (<span class="math inline">\(c_{\text{Cu}} = 0.385\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) filled with <span
+class="math inline">\(35.0\text{ kg}\)</span> of mineral oil (<span
+class="math inline">\(c_{\text{oil}} = 2.05\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>), both initially at <span
+class="math inline">\(22.0^\circ\text{C}\)</span>. Assuming negligible
+external heat loss and zero oil vaporization, calculate the final
+equilibrium temperature <span class="math inline">\(T_f\)</span> and
+total thermal energy transferred out of the titanium bracket.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Closed Composite System Energy Balance (<span
+class="math inline">\(Q_{\text{ext}} = 0, W = 0 \implies \Delta
+U_{\text{tot}} = 0\)</span>):</strong> <span
+class="math display">\[m_{\text{Ti}} c_{\text{Ti}} (T_f -
+T_{\text{Ti},1}) + (m_{\text{oil}} c_{\text{oil}} + m_{\text{Cu}}
+c_{\text{Cu}})(T_f - 22.0) = 0\]</span></p></li>
+<li><p><strong>Compute Thermal Capacitances <span
+class="math inline">\(C_i = m_i c_i\)</span>:</strong> <span
+class="math display">\[C_{\text{Ti}} = (4.5)(0.522) = 2.349\text{ kJ/K},
+\quad C_{\text{oil}} + C_{\text{Cu}} = (35.0)(2.05) + (6.0)(0.385) =
+74.060\text{ kJ/K}\]</span></p></li>
+<li><p><strong>Solve for <span class="math inline">\(T_f\)</span> and
+Titanium Heat Release:</strong> <span class="math display">\[T_f =
+\frac{(2.349)(680.0) + (74.060)(22.0)}{76.409} =
+42.23^\circ\text{C}\]</span> <span
+class="math display">\[Q_{\text{Ti,out}} = C_{\text{Ti}}(T_{\text{Ti},1}
+- T_f) = 2.349(680.0 - 42.23) = 1498.1\text{ kJ}\]</span> Final Result:
+<strong><span class="math inline">\(T_f = 42.23^\circ\text{C}\)</span>,
+<span class="math inline">\(Q_{\text{released}} = 1498.1\text{
+kJ}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-thermal-vs.-pressure-contributions-to-incompressible-liquid-enthalpy-change">Practice
+Problem 2 — Thermal vs. Pressure Contributions to Incompressible Liquid
+Enthalpy Change</h3>
+<p>Liquid water (<span class="math inline">\(c = 4.184\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>, constant <span
+class="math inline">\(v = 0.001003\text{ m}^3/\text{kg}\)</span>) enters
+a high-pressure reverse-osmosis booster unit at <span
+class="math inline">\(P_1 = 100\text{ kPa}\)</span>, <span
+class="math inline">\(T_1 = 22^\circ\text{C}\)</span> and exits at <span
+class="math inline">\(P_2 = 8.5\text{ MPa}\)</span>, <span
+class="math inline">\(T_2 = 34^\circ\text{C}\)</span>. Compute <span
+class="math inline">\(\Delta u\)</span>, the thermal enthalpy
+contribution <span class="math inline">\(c\Delta T\)</span>, the
+pressure-head term <span class="math inline">\(v\Delta P\)</span>, and
+the total specific enthalpy change <span class="math inline">\(\Delta
+h\)</span> in <span class="math inline">\(\text{kJ/kg}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Incompressible Liquid Internal Energy:</strong> Depends
+only on temperature: <span class="math display">\[\Delta u = c(T_2 -
+T_1) = 4.184(34 - 22) = 50.21\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Evaluate the <span class="math inline">\(v\Delta
+P\)</span> Pressure Contribution:</strong> Notice how incompressible
+enthalpy includes mechanical flow-work rise: <span
+class="math display">\[v(P_2 - P_1) = (0.001003\text{
+m}^3/\text{kg})(8500 - 100\text{ kPa}) = 8.43\text{
+kJ/kg}\]</span></p></li>
+<li><p><strong>Total Specific Enthalpy Change:</strong> <span
+class="math display">\[\Delta h = \Delta u + v\Delta P = 50.21 + 8.43 =
+58.63\text{ kJ/kg}\]</span> Notice that at <span
+class="math inline">\(\Delta P = 8.4\text{ MPa}\)</span>, omitting <span
+class="math inline">\(v\Delta P\)</span> would miss <span
+class="math inline">\(14.4\%\)</span> of the true enthalpy rise! Final
+Result: <strong><span class="math inline">\(\Delta u = 50.21\text{
+kJ/kg}\)</span>, <span class="math inline">\(v\Delta P = 8.43\text{
+kJ/kg}\)</span>, <span class="math inline">\(\Delta h = 58.63\text{
+kJ/kg}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-lumped-capacitance-transient-cooling-of-a-heated-turbine-bearing">Practice
+Problem 3 — Lumped-Capacitance Transient Cooling of a Heated Turbine
+Bearing</h3>
+<p>A steel bearing race (<span class="math inline">\(m = 1.60\text{
+kg}\)</span>, <span class="math inline">\(c = 0.480\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>, surface area <span
+class="math inline">\(A = 0.055\text{ m}^2\)</span>) at uniform
+temperature <span class="math inline">\(T_i = 185^\circ\text{C}\)</span>
+is placed into a cooling tunnel with air at <span
+class="math inline">\(T_\infty = 25^\circ\text{C}\)</span> and
+convective coefficient <span class="math inline">\(h = 45\text{
+W}/(\text{m}^2\cdot\text{K})\)</span>. Using the transient
+lumped-capacitance energy balance <span class="math inline">\(T(t) =
+T_\infty + (T_i - T_\infty)e^{-t/\tau}\)</span>: (a) find the thermal
+time constant <span class="math inline">\(\tau = m c/(h A)\)</span>, (b)
+compute the bearing temperature after <span class="math inline">\(t =
+4.0\text{ min}\)</span>, and (c) find how many minutes are needed to
+cool safely to <span
+class="math inline">\(65^\circ\text{C}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Calculate Thermal Time Constant <span
+class="math inline">\(\tau\)</span>:</strong> Convert <span
+class="math inline">\(c = 480\text{
+J}/(\text{kg}\cdot\text{K})\)</span>: <span class="math display">\[\tau
+= \frac{m c}{h A} = \frac{(1.60)(480)}{(45)(0.055)} = 310.3\text{ s} \;
+(5.17\text{ min})\]</span></p></li>
+<li><p><strong>Temperature at <span class="math inline">\(t = 240\text{
+s}\)</span> (<span class="math inline">\(4.0\text{
+min}\)</span>):</strong> <span class="math display">\[T(240\text{ s}) =
+25 + (185 - 25)\exp\left(-\frac{240}{310.3}\right) =
+98.83^\circ\text{C}\]</span></p></li>
+<li><p><strong>Time to Cool to Safe Handling Temperature (<span
+class="math inline">\(65^\circ\text{C}\)</span>):</strong> <span
+class="math display">\[t = -\tau \ln\left(\frac{65 - 25}{185 -
+25}\right) = -310.3\ln(0.25) = 430.2\text{ s} = 7.17\text{ min}\]</span>
+Final Result: <strong><span class="math inline">\(\tau = 310.3\text{
+s}\)</span>, <span class="math inline">\(T(4\text{ min}) =
+98.83^\circ\text{C}\)</span>, <span
+class="math inline">\(t_{65^\circ\text{C}} = 7.17\text{
+min}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-immersion-heater-sizing-for-a-glycol-water-process-bath-with-thermal-losses">Practice
+Problem 4 — Immersion Heater Sizing for a Glycol-Water Process Bath with
+Thermal Losses</h3>
+<p>An <span class="math inline">\(18.0\text{-liter}\)</span> mixing tank
+holds ethylene-glycol coolant (<span class="math inline">\(\rho =
+1045\text{ kg/m}^3\)</span>, <span class="math inline">\(c = 3.65\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) initially at <span
+class="math inline">\(18^\circ\text{C}\)</span>. An immersed <span
+class="math inline">\(1.80\text{ kW}\)</span> electric heater warms the
+bath to <span class="math inline">\(72^\circ\text{C}\)</span> while
+ambient air steals heat at an average rate of <span
+class="math inline">\(\dot{Q}_{\text{loss}} = 0.22\text{ kW}\)</span>.
+Determine the glycol mass and the heating duration in minutes.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Coolant Mass and Internal Energy Rise:</strong> <span
+class="math display">\[m = \rho V = (1045\text{ kg/m}^3)(0.018\text{
+m}^3) = 18.81\text{ kg}\]</span> <span class="math display">\[\Delta U =
+m c (T_2 - T_1) = (18.81)(3.65)(72 - 18) = 3707.5\text{
+kJ}\]</span></p></li>
+<li><p><strong>First Law Rate Form (<span
+class="math inline">\(\dot{W}_{\text{elec}} &lt; 0 \implies
+|\dot{W}_{\text{elec}}| - \dot{Q}_{\text{loss}} = \Delta U / \Delta
+t\)</span>):</strong> <span class="math display">\[\Delta t =
+\frac{\Delta U}{|\dot{W}_{\text{elec}}| - \dot{Q}_{\text{loss}}} =
+\frac{3707.5\text{ kJ}}{1.80 - 0.22\text{ kW}} = 2346.5\text{ s} =
+39.11\text{ min}\]</span></p></li>
+<li><p><strong>Result:</strong> <strong><span class="math inline">\(m =
+18.81\text{ kg}\)</span>, <span class="math inline">\(\Delta t =
+39.11\text{ min}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>The incompressible substance model assumes constant specific volume:
+<span class="math inline">\(v = \text{const}\)</span>, so <span
+class="math inline">\(w_b = \int P dv = 0\)</span>.</li>
+<li>Because volume is fixed, constant-volume and constant-pressure
+specific heats are equal: <span class="math inline">\(c_p = c_v =
+c(T)\)</span>.</li>
+<li>Internal energy change depends only on temperature: <span
+class="math inline">\(\Delta u = c_{\text{avg}} \Delta T\)</span>.</li>
+<li>Enthalpy change has two contributions: <span
+class="math inline">\(\Delta h = c_{\text{avg}} \Delta T + v \Delta
+P\)</span>. The <span class="math inline">\(v\Delta P\)</span> term is
+crucial for high-pressure pumps.</li>
+<li>Transient lumped cooling follows an exponential decay: <span
+class="math inline">\(T(t) = T_\infty + (T_0 -
+T_\infty)e^{-t/\tau}\)</span> with time constant <span
+class="math inline">\(\tau = mc / (h_{\text{conv}} A)\)</span>.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li><strong>Moran &amp; Shapiro (8th ed.):</strong> Section 3.10
+(Incompressible Substance Model).</li>
+<li><strong>Wassgren Notes:</strong> Chapter 3, Section 3.5.5
+(Incompressible Substance Model).</li>
+<li><strong>Prof. Carl Wassgren YouTube Playlist
+(<code>@cw2306</code>):</strong>
+<ul>
+<li>Video 49: <em>Specific Heat and Incompressible Substance Model</em>
+(<code>v5rSw_eExpI</code>)</li>
+<li>Video 50: <em>Predicting the temperature of tea - COE 72</em>
+(<code>DV-4cGnWJRs</code>)</li>
+<li>Video 51: <em>Stovetop Heat Transfer Experiment</em>
+(<code>1LWXFfSBOyk</code>)</li>
+<li>Video 52: <em>COE 28 - Quenching of Metal in Water</em></li>
+<li>Video 53: <em>COE 39 - Thermal Equilibration</em></li>
+<li>Video 54: <em>COE 10 - Incompressible Fluid Flow Work</em></li>
+<li>Video 55: <em>COE 12 - Pump Work Comparison</em></li>
+</ul></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_11.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">11. Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_13.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">13. Conservation of Mass for Control Volumes (Open Systems)</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

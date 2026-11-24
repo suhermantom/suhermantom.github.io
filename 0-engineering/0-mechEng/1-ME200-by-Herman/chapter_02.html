@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 2: Specific Volume, Pressure, and Temperature – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_02_properties_pressure_temperature.ipynb" class="dl-btn" download title="Download Chapter 02 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_02_properties_pressure_temperature_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 02 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item active"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_02_properties_pressure_temperature.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_02_properties_pressure_temperature.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_02_properties_pressure_temperature_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1 id="specific-volume-pressure-and-temperature">2. Specific Volume,
+Pressure, and Temperature</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Define density, specific volume, molar specific volume, specific
+weight, and specific gravity.</li>
+<li>Derive the hydrostatic pressure differential equation and apply it
+to incompressible fluids.</li>
+<li>Distinguish between absolute, gauge, and vacuum pressures and solve
+multi-fluid manometer problems.</li>
+<li>State the Zeroth Law of Thermodynamics and convert between absolute
+and relative temperature scales.</li>
+</ol>
+<h2 id="density-specific-volume-and-specific-gravity">2.1 Density,
+Specific Volume, and Specific Gravity</h2>
+<p>In classical thermodynamics, fluid properties are evaluated at the
+continuum limit <span class="citation" data-cites="moran2014">(Moran et
+al. 2014)</span>, <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>.</p>
+<h3 id="continuum-definition-of-density">2.1.1 Continuum Definition of
+Density</h3>
+<p>Consider a mass <span class="math inline">\(\delta m\)</span>
+occupying a small volume <span class="math inline">\(\delta V\)</span>
+surrounding a point in space. The local <strong>density</strong> <span
+class="math inline">\(\rho\)</span> is defined as the mathematical limit
+as the volume shrinks to the smallest volume element <span
+class="math inline">\(\delta V&#39;\)</span> containing enough molecules
+for statistical macroscopic uniformity <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>:</p>
+<p><span class="math display">\[ \rho = \lim_{\delta V \to \delta
+V&#39;} \frac{\delta m}{\delta V} \tag{2.1} \]</span></p>
+<p>If <span class="math inline">\(\delta V\)</span> were reduced below
+<span class="math inline">\(\delta V&#39;\)</span>, density would
+fluctuate erratically due to individual molecular motions.</p>
+<h3 id="specific-volume-and-related-properties">2.1.2 Specific Volume
+and Related Properties</h3>
+<ul>
+<li><strong>Specific Volume (<span
+class="math inline">\(v\)</span>)</strong>: Volume per unit mass, the
+reciprocal of density:</li>
+</ul>
+<p><span class="math display">\[ v = \frac{1}{\rho} = \frac{V}{m}
+\tag{2.2} \]</span></p>
+<ul>
+<li><strong>Molar Specific Volume (<span
+class="math inline">\(\bar{v}\)</span>)</strong>: Volume per mole, where
+<span class="math inline">\(M\)</span> is the molar mass of the
+substance:</li>
+</ul>
+<p><span class="math display">\[ \bar{v} = M v = \frac{V}{n} \tag{2.3}
+\]</span></p>
+<ul>
+<li><strong>Specific Weight (<span
+class="math inline">\(\gamma\)</span>)</strong>: Gravitational force per
+unit volume of fluid:</li>
+</ul>
+<p><span class="math display">\[ \gamma = \rho g \tag{2.4} \]</span></p>
+<ul>
+<li><strong>Specific Gravity (<span
+class="math inline">\(\text{SG}\)</span>)</strong>: Dimensionless ratio
+of fluid density to the density of pure water at its maximum density
+reference state (<span class="math inline">\(4^\circ\text{C}\)</span>,
+<span class="math inline">\(\rho_{\text{H}_2\text{O}} = 1000\text{
+kg/m}^3\)</span>):</li>
+</ul>
+<p><span class="math display">\[ \text{SG} =
+\frac{\rho}{\rho_{\text{H}_2\text{O}@4^\circ\text{C}}} \tag{2.5}
+\]</span></p>
+<div class="callout callout-definition">
+<p><strong>Definition: Specific Properties</strong></p>
+<p>Normalizing extensive properties by mass transforms them into
+intensive properties (<span class="math inline">\(v = V/m\)</span>,
+<span class="math inline">\(u = U/m\)</span>). Specific gravity is
+dimensionless and remains identical regardless of unit system.</p>
+</div>
+<h2 id="pressure-and-the-hydrostatic-differential-equation">2.2 Pressure
+and the Hydrostatic Differential Equation</h2>
+<p><strong>Pressure</strong> (<span class="math inline">\(P\)</span>) is
+the normal compressive force exerted by a fluid per unit surface area
+<span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>:</p>
+<p><span class="math display">\[ P = \lim_{\delta A \to \delta A&#39;}
+\frac{\delta F_n}{\delta A} \tag{2.6} \]</span></p>
+<h3 id="derivation-of-the-hydrostatic-equation">2.2.1 Derivation of the
+Hydrostatic Equation</h3>
+<p>Consider an infinitesimal fluid element of height <span
+class="math inline">\(dz\)</span> and horizontal cross-sectional area
+<span class="math inline">\(dA\)</span> in static equilibrium. The
+coordinate <span class="math inline">\(z\)</span> points vertically
+upward opposite to gravity. A vertical force balance yields <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>:</p>
+<p><span class="math display">\[ \sum F_z = P\,dA - (P + dP)\,dA - \rho
+g\,dA\,dz = 0 \tag{2.7} \]</span></p>
+<p>Dividing through by <span class="math inline">\(dA\)</span>:</p>
+<p><span class="math display">\[ -dP - \rho g\,dz = 0 \implies
+\frac{dP}{dz} = -\rho g = -\gamma \tag{2.8} \]</span></p>
+<p>For an incompressible fluid (<span class="math inline">\(\rho =
+\text{const}\)</span>) with uniform gravitational acceleration <span
+class="math inline">\(g\)</span>:</p>
+<p><span class="math display">\[ \int_{P_1}^{P_2} dP = -\rho g
+\int_{z_1}^{z_2} dz \implies P_2 - P_1 = -\rho g (z_2 - z_1) \tag{2.9}
+\]</span></p>
+<p>Defining depth <span class="math inline">\(h = z_1 - z_2 &gt;
+0\)</span> below a reference free surface at pressure <span
+class="math inline">\(P_1 = P_0\)</span>:</p>
+<p><span class="math display">\[ P(h) = P_0 + \rho g h \tag{2.10}
+\]</span></p>
+<h3 id="absolute-gauge-and-vacuum-pressure">2.2.2 Absolute, Gauge, and
+Vacuum Pressure</h3>
+<p>Pressure measurements are referenced either to absolute zero
+(complete vacuum) or to local atmospheric pressure:</p>
+<p><span class="math display">\[ P_{\text{gage}} = P_{\text{abs}} -
+P_{\text{atm}} \quad (P_{\text{abs}} &gt; P_{\text{atm}}) \tag{2.11}
+\]</span></p>
+<p><span class="math display">\[ P_{\text{vac}} = P_{\text{atm}} -
+P_{\text{abs}} \quad (P_{\text{abs}} &lt; P_{\text{atm}}) \tag{2.12}
+\]</span></p>
+<div class="callout callout-caution">
+<p><strong>Caution: Absolute vs. Gauge Pressure in Thermodynamic
+Relations</strong></p>
+<p>All thermodynamic equations of state (such as the ideal gas law <span
+class="math inline">\(P v = R T\)</span>) and thermodynamic property
+tables require <strong>absolute pressure</strong> (<span
+class="math inline">\(P_{\text{abs}}\)</span>). Using gauge pressure in
+thermodynamic calculations is one of the most common student errors!</p>
+</div>
+<h2 id="manometry-and-pressure-measurement">2.3 Manometry and Pressure
+Measurement</h2>
+<p>A <strong>manometer</strong> determines pressure differences by
+balancing the hydrostatic head of one or more fluid columns <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</p>
+<h3 id="principles-of-manometry">2.3.1 Principles of Manometry</h3>
+<ol type="1">
+<li>Pressure along a continuous, connected body of static fluid at the
+same horizontal elevation is constant.</li>
+<li>Pressure increases moving downward through a fluid column (<span
+class="math inline">\(+ \rho g h\)</span>) and decreases moving upward
+(<span class="math inline">\(- \rho g h\)</span>).</li>
+</ol>
+<p>For a U-tube manometer connecting fluid reservoir 1 and ambient
+atmosphere:</p>
+<p><span class="math display">\[ P_1 + \rho_1 g h_1 - \rho_m g h_m =
+P_{\text{atm}} \tag{2.13} \]</span></p>
+<p>A <strong>mercury barometer</strong> measures atmospheric pressure
+using a column of mercury capped by a vapor vacuum (<span
+class="math inline">\(P_{\text{vapor}} \approx 0\)</span>):</p>
+<p><span class="math display">\[ P_{\text{atm}} = \rho_{\text{Hg}} g
+h_{\text{baro}} \tag{2.14} \]</span></p>
+<div class="callout callout-example">
+<p><strong>Example 2.1: Multi-Fluid Manometer</strong></p>
+<p>A closed tank contains pressurized gas. A U-tube manometer filled
+with oil (<span class="math inline">\(\text{SG}_{\text{oil}} =
+0.85\)</span>, <span class="math inline">\(\rho_{\text{oil}} = 850\text{
+kg/m}^3\)</span>) and mercury (<span
+class="math inline">\(\text{SG}_{\text{Hg}} = 13.6\)</span>, <span
+class="math inline">\(\rho_{\text{Hg}} = 13600\text{ kg/m}^3\)</span>)
+is connected. If <span class="math inline">\(h_{\text{oil}} = 0.40\text{
+m}\)</span>, <span class="math inline">\(h_{\text{Hg}} = 0.25\text{
+m}\)</span>, and <span class="math inline">\(P_{\text{atm}} =
+101.325\text{ kPa}\)</span>, find the absolute pressure in the tank.</p>
+<p><strong>Solution / Analysis</strong></p>
+<p>Starting from the tank and moving along the manometer to the open
+atmosphere: <span class="math inline">\(P_{\text{tank}} +
+\rho_{\text{oil}} g h_{\text{oil}} - \rho_{\text{Hg}} g h_{\text{Hg}} =
+P_{\text{atm}}\)</span>. Rearranging: <span
+class="math inline">\(P_{\text{tank}} = P_{\text{atm}} +
+\rho_{\text{Hg}} g h_{\text{Hg}} - \rho_{\text{oil}} g
+h_{\text{oil}}\)</span>. Substituting values with <span
+class="math inline">\(g = 9.807\text{ m/s}^2\)</span>: <span
+class="math inline">\(P_{\text{tank}} = 101325 + (13600)(9.807)(0.25) -
+(850)(9.807)(0.40) = 101325 + 33344 - 3334 = 131335\text{ Pa} =
+131.34\text{ kPa}\)</span>. <span class="math inline">\(P_{\text{gage}}
+= 131.34 - 101.33 = 30.01\text{ kPa}\)</span>.</p>
+</div>
+<h2 id="temperature-and-the-zeroth-law-of-thermodynamics">2.4
+Temperature and the Zeroth Law of Thermodynamics</h2>
+<p>While our physiological sensation senses “hotness” or “coldness”,
+thermodynamics demands an objective, repeatable scale <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="yan2020">(Yan 2022)</span>.</p>
+<div class="callout callout-definition">
+<p><strong>Definition: The Zeroth Law of Thermodynamics</strong></p>
+<p>If two bodies are in thermal equilibrium with a third body, they are
+in thermal equilibrium with each other.</p>
+</div>
+<p>This foundational law allows the third body to serve as a
+<strong>thermometer</strong>.</p>
+<h3 id="temperature-scales">2.4.1 Temperature Scales</h3>
+<p>Absolute temperature scales have a zero point at absolute zero (the
+complete cessation of classical thermal motion):</p>
+<ul>
+<li><strong>SI Units</strong>: Kelvin (<span
+class="math inline">\(\text{K}\)</span>) [Absolute], Celsius (<span
+class="math inline">\(^\circ\text{C}\)</span>) [Relative]</li>
+<li><strong>US Customary Units</strong>: Rankine (<span
+class="math inline">\(^\circ\text{R}\)</span>) [Absolute], Fahrenheit
+(<span class="math inline">\(^\circ\text{F}\)</span>) [Relative]</li>
+</ul>
+<p>The exact scale conversion formulas are:</p>
+<p><span class="math display">\[ T(\text{K}) = T(^\circ\text{C}) +
+273.15 \tag{2.15} \]</span></p>
+<p><span class="math display">\[ T(^\circ\text{R}) = T(^\circ\text{F}) +
+459.67 \tag{2.16} \]</span></p>
+<p><span class="math display">\[ T(^\circ\text{R}) = 1.8 \times
+T(\text{K}) \tag{2.17} \]</span></p>
+<p><span class="math display">\[ T(^\circ\text{F}) = 1.8 \times
+T(^\circ\text{C}) + 32 \tag{2.18} \]</span></p>
+<p>For temperature differences:</p>
+<p><span class="math display">\[ \Delta T(\text{K}) = \Delta
+T(^\circ\text{C}) \tag{2.19} \]</span></p>
+<p><span class="math display">\[ \Delta T(^\circ\text{R}) = \Delta
+T(^\circ\text{F}) = 1.8 \times \Delta T(\text{K}) \tag{2.20}
+\]</span></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Hydrostatic pressure variation in a water reservoir</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>T_water <span class="op">=</span> Quantity(<span class="fl">20.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>P_atm <span class="op">=</span> Quantity(<span class="fl">101.325</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> Quantity(<span class="fl">9.80665</span>, <span class="st">&#39;m/s^2&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>depth <span class="op">=</span> Quantity(<span class="fl">15.0</span>, <span class="st">&#39;m&#39;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Property evaluation</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>rho_water <span class="op">=</span> water.rho(p<span class="op">=</span>P_atm, T<span class="op">=</span>T_water)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>delta_P <span class="op">=</span> (rho_water <span class="op">*</span> g <span class="op">*</span> depth).to(<span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>P_bottom <span class="op">=</span> P_atm <span class="op">+</span> delta_P</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Water temperature: </span><span class="sc">{</span>T_water<span class="sc">:</span><span class="op">~</span><span class="fl">.1</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Water density: </span><span class="sc">{</span>rho_water<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Hydrostatic pressure increase: </span><span class="sc">{</span>delta_P<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Absolute pressure at </span><span class="sc">{</span>depth<span class="sc">:</span><span class="op">~</span><span class="fl">.1</span><span class="er">f</span><span class="sc">}</span><span class="ss"> depth: </span><span class="sc">{</span>P_bottom<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Gauge pressure at bottom: </span><span class="sc">{</span>delta_P<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Water temperature: 20.0 degC
+Water density: 998.21 kg / m ** 3
+Hydrostatic pressure increase: 146.84 kPa
+Absolute pressure at 15.0 m depth: 248.16 kPa
+Gauge pressure at bottom: 146.84 kPa</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Temperature scale conversions across SI and US Customary units</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>T_C <span class="op">=</span> Quantity(<span class="fl">25.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>T_K <span class="op">=</span> T_C.to(<span class="st">&#39;K&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>T_F <span class="op">=</span> T_C.to(<span class="st">&#39;degF&#39;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>T_R <span class="op">=</span> T_C.to(<span class="st">&#39;degR&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Reference Temperature:&quot;</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Celsius:    </span><span class="sc">{</span>T_C<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> degC&quot;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Kelvin:     </span><span class="sc">{</span>T_K<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> K&quot;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Fahrenheit: </span><span class="sc">{</span>T_F<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> degF&quot;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Rankine:    </span><span class="sc">{</span>T_R<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> degR&quot;</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Temperature difference equivalence</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>delta_T_C <span class="op">=</span> Quantity(<span class="fl">10.0</span>, <span class="st">&#39;delta_degC&#39;</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>delta_T_F <span class="op">=</span> delta_T_C.to(<span class="st">&#39;delta_degF&#39;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Temperature difference:&quot;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Delta T: </span><span class="sc">{</span>delta_T_C<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> degC = </span><span class="sc">{</span>delta_T_F<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> degF&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Reference Temperature:
+  Celsius:    25.00 degC
+  Kelvin:     298.15 K
+  Fahrenheit: 77.00 degF
+  Rankine:    536.67 degR
+Temperature difference:
+  Delta T: 10.0 degC = 18.0 degF</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-multi-fluid-manometer-pressure-balance-on-a-fuel-storage-header">Practice
+Problem 1 — Multi-Fluid Manometer Pressure Balance on a Fuel Storage
+Header</h3>
+<p>A pressurized biodiesel feed header is connected to a multi-fluid
+U-tube manometer open to local atmospheric pressure <span
+class="math inline">\(P_{\text{atm}} = 98.4\text{ kPa}\)</span> (<span
+class="math inline">\(g = 9.807\text{ m/s}^2\)</span>, <span
+class="math inline">\(\rho_{\text{water}} = 1000\text{
+kg/m}^3\)</span>). Starting from the gas-fuel interface at the top of
+the header leg, the downward fluid stack consists of <span
+class="math inline">\(h_{\text{oil}} = 0.42\text{ m}\)</span> of
+silicone barrier oil (<span class="math inline">\(\text{SG}_{\text{oil}}
+= 0.84\)</span>) sitting directly atop <span class="math inline">\(h_w =
+0.18\text{ m}\)</span> of water down to the mercury datum. In the right
+open leg, mercury (<span class="math inline">\(\text{SG}_{\text{Hg}} =
+13.55\)</span>) stands <span class="math inline">\(h_{\text{Hg}} =
+0.24\text{ m}\)</span> higher than the water-mercury interface. Find
+both the gauge pressure and absolute pressure of the gas inside the
+header in <span class="math inline">\(\text{kPa}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Hydrostatic Datum Equation:</strong> Applying <span
+class="math inline">\(\Delta P = \rho g h\)</span> along a continuous
+static path from the header gas (<span
+class="math inline">\(P_{\text{gas}}\)</span>) down through oil and
+water to the mercury datum, then jumping across at equal elevation to
+the open leg and rising through <span
+class="math inline">\(h_{\text{Hg}}\)</span>: <span
+class="math display">\[P_{\text{gas}} + \rho_{\text{oil}} g
+h_{\text{oil}} + \rho_w g h_w - \rho_{\text{Hg}} g h_{\text{Hg}} =
+P_{\text{atm}}\]</span></p></li>
+<li><p><strong>Evaluate Individual Hydrostatic Heads:</strong> <span
+class="math display">\[\Delta P_{\text{Hg}} =
+(13.55)(1000)(9.807)(0.24)/1000 = 31.892\text{ kPa}\]</span> <span
+class="math display">\[\Delta P_{\text{oil}} =
+(0.84)(1000)(9.807)(0.42)/1000 = 3.460\text{ kPa}\]</span> <span
+class="math display">\[\Delta P_w = (1000)(9.807)(0.18)/1000 =
+1.765\text{ kPa}\]</span></p></li>
+<li><p><strong>Gauge and Absolute Header Pressure:</strong> <span
+class="math display">\[P_{\text{gauge}} = P_{\text{gas}} -
+P_{\text{atm}} = 31.892 - 3.460 - 1.765 = 26.67\text{ kPa}\]</span>
+<span class="math display">\[P_{\text{gas}} = 98.4 + 26.67 =
+125.07\text{ kPa}\]</span> Final Result: <strong><span
+class="math inline">\(P_{\text{gauge}} = 26.67\text{ kPa}\)</span>,
+<span class="math inline">\(P_{\text{abs}} = 125.07\text{
+kPa}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-high-altitude-barometer-steam-condenser-vacuum-pressure">Practice
+Problem 2 — High-Altitude Barometer &amp; Steam Condenser Vacuum
+Pressure</h3>
+<p>A power-plant test loop sits on a high-altitude plateau where a
+mercury barometer (<span class="math inline">\(\rho_{\text{Hg}} =
+13,570\text{ kg/m}^3\)</span>, <span class="math inline">\(g =
+9.807\text{ m/s}^2\)</span>) reads <span
+class="math inline">\(h_{\text{bar}} = 685\text{ mm Hg}\)</span>. A
+Bourdon vacuum gauge mounted on the steam condenser reads <span
+class="math inline">\(P_{\text{vac}} = 56.2\text{ kPa}\)</span>.
+Determine (a) local atmospheric pressure in <span
+class="math inline">\(\text{kPa}\)</span>, and (b) the absolute
+condenser pressure in <span class="math inline">\(\text{kPa}\)</span>
+and <span class="math inline">\(\text{psia}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Local Barometric Pressure:</strong> Using <span
+class="math inline">\(P_{\text{atm}} = \rho_{\text{Hg}} g
+h_{\text{bar}}\)</span> with <span class="math inline">\(h_{\text{bar}}
+= 0.685\text{ m}\)</span>: <span class="math display">\[P_{\text{atm}} =
+\frac{(13,570)(9.807)(0.685)}{1000} = 91.16\text{ kPa}\]</span></p></li>
+<li><p><strong>Absolute Condenser Pressure:</strong> Vacuum pressure is
+the amount below local atmospheric pressure: <span
+class="math display">\[P_{\text{abs}} = P_{\text{atm}} - P_{\text{vac}}
+= 91.16 - 56.2 = 34.96\text{ kPa}\]</span></p></li>
+<li><p><strong>Convert to US Customary Units (<span
+class="math inline">\(1\text{ psi} = 6.89476\text{
+kPa}\)</span>):</strong> <span class="math display">\[P_{\text{abs}} =
+\frac{34.96}{6.89476} = 5.07\text{ psia}\]</span> Final Result:
+<strong><span class="math inline">\(P_{\text{atm}} = 91.16\text{
+kPa}\)</span>, <span class="math inline">\(P_{\text{cond}} = 34.96\text{
+kPa}\)</span> (<span class="math inline">\(\mathbf{5.07\text{
+psia}}\)</span>)</strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-static-force-equilibrium-of-a-spring-assisted-piston-cylinder">Practice
+Problem 3 — Static Force Equilibrium of a Spring-Assisted
+Piston-Cylinder</h3>
+<p>Helium gas is trapped beneath a frictionless vertical piston of
+diameter <span class="math inline">\(D = 14\text{ cm}\)</span> and mass
+<span class="math inline">\(m_p = 18.5\text{ kg}\)</span>. In addition
+to ambient air at <span class="math inline">\(P_{\text{atm}} =
+100.5\text{ kPa}\)</span> pushing downward on the top face, a linear
+helical spring (<span class="math inline">\(k_s = 2.4\text{
+kN/m}\)</span>) seated above the piston is compressed by <span
+class="math inline">\(\delta = 4.5\text{ cm}\)</span> (<span
+class="math inline">\(g = 9.807\text{ m/s}^2\)</span>). Determine the
+absolute gas pressure <span
+class="math inline">\(P_{\text{gas}}\)</span> inside the cylinder in
+<span class="math inline">\(\text{kPa}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Piston Area and Downward Forces:</strong> Compute piston
+cross-sectional area <span class="math inline">\(A_p = \pi D^2 /
+4\)</span>, piston weight <span class="math inline">\(W_p\)</span>, and
+spring force <span class="math inline">\(F_s\)</span>: <span
+class="math display">\[A_p = \frac{\pi (0.14)^2}{4} = 0.015394\text{
+m}^2\]</span> <span class="math display">\[W_p = m_p g = (18.5)(9.807) =
+181.43\text{ N}, \qquad F_s = k_s \delta = (2400)(0.045) = 108.0\text{
+N}\]</span></p></li>
+<li><p><strong>Vertical Force Balance on the Piston:</strong> At static
+equilibrium, upward gas force balances atmospheric force, piston weight,
+and spring compression: <span class="math display">\[P_{\text{gas}} A_p
+= P_{\text{atm}} A_p + W_p + F_s \implies P_{\text{gas}} =
+P_{\text{atm}} + \frac{W_p + F_s}{A_p}\]</span></p></li>
+<li><p><strong>Substitute Numerical Values:</strong> <span
+class="math display">\[P_{\text{gas}} = 100.5\text{ kPa} + \frac{181.43
++ 108.0}{1000(0.015394)} = 100.5 + 18.80 = 119.30\text{ kPa}\]</span>
+Final Answer: <strong><span class="math inline">\(P_{\text{gas}} =
+119.30\text{ kPa}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-absolute-temperatures-vs.-temperature-intervals-across-engineering-scales">Practice
+Problem 4 — Absolute Temperatures vs. Temperature Intervals Across
+Engineering Scales</h3>
+<p>In a rocket turbopump preburner, cryogenic nitrogen enters a
+regenerative cooling jacket at <span class="math inline">\(T_1 =
+-196^\circ\text{C}\)</span> and absorbs heat until reaching <span
+class="math inline">\(T_2 = 425^\circ\text{C}\)</span> prior to manifold
+injection. Compute: (a) the inlet temperature <span
+class="math inline">\(T_1\)</span> in <span
+class="math inline">\(\text{K}\)</span>, <span
+class="math inline">\(^\circ\text{F}\)</span>, and <span
+class="math inline">\(^\circ\text{R}\)</span>, (b) the outlet
+temperature <span class="math inline">\(T_2\)</span> in <span
+class="math inline">\(\text{K}\)</span> and <span
+class="math inline">\(^\circ\text{R}\)</span>, and (c) the temperature
+rise <span class="math inline">\(\Delta T = T_2 - T_1\)</span> in <span
+class="math inline">\(\text{K}\)</span>, <span
+class="math inline">\(^\circ\text{F}\)</span>, and <span
+class="math inline">\(^\circ\text{R}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Convert Inlet Temperature <span class="math inline">\(T_1
+= -196^\circ\text{C}\)</span>:</strong> <span
+class="math display">\[T_1(\text{K}) = -196 + 273.15 = 77.15\text{
+K}\]</span> <span class="math display">\[T_1(^\circ\text{F}) = 1.8(-196)
++ 32 = -320.8^\circ\text{F}, \qquad T_1(^\circ\text{R}) = -320.8 +
+459.67 = 138.87^\circ\text{R}\]</span></p></li>
+<li><p><strong>Convert Outlet Temperature <span
+class="math inline">\(T_2 = 425^\circ\text{C}\)</span>:</strong> <span
+class="math display">\[T_2(\text{K}) = 425 + 273.15 = 698.15\text{ K},
+\qquad T_2(^\circ\text{R}) = 1.8(698.15) =
+1256.67^\circ\text{R}\]</span></p></li>
+<li><p><strong>Compute Temperature Intervals (Offset Constants
+Cancel):</strong> <span class="math display">\[\Delta T(\text{K}) =
+\Delta T(^\circ\text{C}) = 425 - (-196) = 621.0\text{ K}\]</span> <span
+class="math display">\[\Delta T(^\circ\text{F}) = \Delta
+T(^\circ\text{R}) = 1.8 \times 621.0 = 1117.8^\circ\text{F} =
+1117.8^\circ\text{R}\]</span> Final Result: <strong><span
+class="math inline">\(T_1 = 77.15\text{ K}\)</span> (<span
+class="math inline">\(138.87^\circ\text{R}\)</span>), <span
+class="math inline">\(T_2 = 698.15\text{ K}\)</span> (<span
+class="math inline">\(1256.67^\circ\text{R}\)</span>), <span
+class="math inline">\(\Delta T = 621.0\text{ K}\)</span> (<span
+class="math inline">\(1117.8^\circ\text{F}\)</span>)</strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Density is defined at the continuum limit <span
+class="math inline">\(\delta V&#39;\)</span>; specific volume <span
+class="math inline">\(v = 1/\rho\)</span> is volume per unit mass.</li>
+<li>The hydrostatic equation <span class="math inline">\(dP/dz = -\rho
+g\)</span> governs pressure variation in static fluids; for
+incompressible fluids, <span class="math inline">\(P_2 - P_1 = -\rho
+g(z_2 - z_1)\)</span>.</li>
+<li>Absolute pressure must always be used in thermodynamic equations of
+state: <span class="math inline">\(P_{\text{abs}} = P_{\text{atm}} +
+P_{\text{gage}}\)</span>.</li>
+<li>Manometers determine pressure by balancing hydrostatic columns:
+<span class="math inline">\(P + \sum \rho g h =
+\text{const}\)</span>.</li>
+<li>The Zeroth Law provides the physical foundation for temperature
+measurement; absolute scales (Kelvin and Rankine) are mandatory in
+thermodynamic laws.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, Sections
+1.5–1.7.</li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>, Chapters 1.7.1–1.7.3, 2.1–2.2.</li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span>, Chapters
+1.3–1.4.</li>
+<li>YouTube Video Lecture: Prof. Carl Wassgren, <em>Specific Volume,
+Pressure, and Temperature</em> (<code>yD7wHZJyUvY</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span>.</li>
+<li>Worked Examples: <code>Properties 25 (eH_5fE7S260)</code>,
+<code>Properties 26 (sL9Y-z7y3b4)</code>,
+<code>Fluid Statics 15 (7C4F_xW9G9Q)</code>,
+<code>Properties 20 (W1m1c8V_1oU)</code> <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>.</li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_01.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">1. Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_03.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">3. Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

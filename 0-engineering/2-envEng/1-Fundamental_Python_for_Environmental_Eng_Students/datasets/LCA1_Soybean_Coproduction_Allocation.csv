@@ -1,0 +1,3 @@
+CoProduct_ID,CoProduct_Name,Output_Mass_kg,LHV_Energy_MJ_per_kg,Market_Price_USD_per_kg,Protein_Content_Mass_Frac,Avoided_Product_Name,Avoided_Ratio,Avoided_GHG_kgCO2eq_per_kg
+prod_soy_oil,Soybean Oil (crude),190.0,37.0,1.10,0.00,Feed Barley (not applicable for oil),0.0,0.0
+prod_soy_meal,Soybean Meal (high-protein feed),790.0,16.5,0.42,0.48,Feed Barley (displaced animal feed),1.05,0.48

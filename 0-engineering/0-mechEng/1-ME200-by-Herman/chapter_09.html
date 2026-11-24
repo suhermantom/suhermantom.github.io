@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 9: Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_09_interpolation_coolprop.ipynb" class="dl-btn" download title="Download Chapter 09 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_09_interpolation_coolprop_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 09 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item active"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_09_interpolation_coolprop.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_09_interpolation_coolprop.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_09_interpolation_coolprop_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="enthalpy-linear-interpolation-and-computer-aided-property-evaluation">9.
+Enthalpy, Linear Interpolation, and Computer-Aided Property
+Evaluation</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Define enthalpy <span class="math inline">\(H \equiv U + PV\)</span>
+and specific enthalpy <span class="math inline">\(h \equiv u +
+Pv\)</span>, explaining why it emerges naturally in constant-pressure
+closed systems and open-system flow work.</li>
+<li>Derive the closed-system energy balance for a quasi-equilibrium,
+constant-pressure process with boundary work, proving that <span
+class="math inline">\(Q_{\text{into}} = \Delta H\)</span>.</li>
+<li>Formulate specific enthalpy for two-phase liquid-vapor mixtures
+using vapor quality: <span class="math inline">\(h = h_f + x
+h_{fg}\)</span>.</li>
+<li>Perform single linear interpolation and bilinear (two-dimensional)
+interpolation on thermodynamic property tables.</li>
+<li>Automate thermodynamic property lookups using <code>kilojoule</code>
+(<code>realfluid</code>) and solve a constant-pressure piston-cylinder
+heating problem (COE 54).</li>
+</ol>
+<h2 id="motivation-and-definition-of-enthalpy">9.1 Motivation and
+Definition of Enthalpy</h2>
+<p>In thermodynamic analysis, the sum of internal energy and the product
+of pressure and volume frequently appears as a composite quantity. To
+simplify energy balances for open control volumes (where fluid enters
+and leaves carrying flow work) and constant-pressure closed systems, we
+define the extensive property <strong>enthalpy</strong> <span
+class="math inline">\(H\)</span> <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>:</p>
+<p><span class="math display">\[ H \equiv U + PV \tag{9.1} \]</span></p>
+<p>On an intensive (per unit mass) basis, the <strong>specific
+enthalpy</strong> <span class="math inline">\(h\)</span> is:</p>
+<p><span class="math display">\[ h \equiv u + Pv \tag{9.2} \]</span></p>
+<p>In SI units, <span class="math inline">\(H\)</span> is expressed in
+kilojoules (<span class="math inline">\(\text{kJ}\)</span>) and <span
+class="math inline">\(h\)</span> in <span
+class="math inline">\(\text{kJ/kg}\)</span>. In English engineering
+units, <span class="math inline">\(H\)</span> is in <span
+class="math inline">\(\text{Btu}\)</span> and <span
+class="math inline">\(h\)</span> in <span
+class="math inline">\(\text{Btu/lb}\)</span>.</p>
+<div class="callout callout-definition">
+<p><strong>Definition: Enthalpy (<span
+class="math inline">\(H\)</span>)</strong></p>
+<p>Enthalpy is a fundamental thermodynamic state function defined as
+<span class="math inline">\(H = U + PV\)</span>. Because <span
+class="math inline">\(U\)</span>, <span
+class="math inline">\(P\)</span>, and <span
+class="math inline">\(V\)</span> are all state properties, enthalpy
+<span class="math inline">\(H\)</span> is itself a property of the
+system, depending solely on the equilibrium state and not on the process
+path taken to reach that state.</p>
+</div>
+<h2 id="derivation-constant-pressure-quasi-equilibrium-process">9.2
+Derivation: Constant-Pressure Quasi-Equilibrium Process</h2>
+<p>To see why enthalpy is exceptionally useful for closed systems,
+consider a pure substance contained within a frictionless
+piston-cylinder assembly held at constant pressure <span
+class="math inline">\(P = P_0\)</span>. Heat is transferred into the
+system quasi-statically, causing the substance to expand from state 1 to
+state 2 <span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>, <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>.</p>
+<p>The First Law of Thermodynamics for a closed system with negligible
+kinetic and potential energy changes is:</p>
+<p><span class="math display">\[ \Delta U = U_2 - U_1 = Q_{\text{into}}
+- W_{\text{by}} \tag{9.3} \]</span></p>
+<p>For a quasi-equilibrium process, the expansion work done by the
+system against the constant boundary pressure <span
+class="math inline">\(P_0\)</span> is:</p>
+<p><span class="math display">\[ W_{\text{by}} = \int_1^2 P \, dV = P_0
+\int_1^2 dV = P_0 (V_2 - V_1) \tag{9.4} \]</span></p>
+<p>Substituting Eq. (9.4) into the First Law balance Eq. (9.3):</p>
+<p><span class="math display">\[ U_2 - U_1 = Q_{\text{into}} - P_0 (V_2
+- V_1) \]</span></p>
+<p>Rearranging terms to isolate heat transfer <span
+class="math inline">\(Q_{\text{into}}\)</span>:</p>
+<p><span class="math display">\[ Q_{\text{into}} = (U_2 + P_0 V_2) -
+(U_1 + P_0 V_1) \]</span></p>
+<p>Since <span class="math inline">\(P_1 = P_2 = P_0\)</span>, we can
+substitute <span class="math inline">\(H_1 = U_1 + P_1 V_1\)</span> and
+<span class="math inline">\(H_2 = U_2 + P_2 V_2\)</span>:</p>
+<p><span class="math display">\[ Q_{\text{into}} = H_2 - H_1 = \Delta H
+\quad (\text{closed system, constant } P, \text{quasi-equilibrium,
+boundary work only}) \tag{9.5} \]</span></p>
+<p>Dividing by the fixed mass <span class="math inline">\(m\)</span> of
+the system gives the specific heat transfer:</p>
+<p><span class="math display">\[ q_{\text{into}} = h_2 - h_1 = \Delta h
+\tag{9.6} \]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Physical Interpretation of <span
+class="math inline">\(\Delta H\)</span></strong></p>
+<p>For any closed, quasi-equilibrium process occurring at constant
+pressure with only <span class="math inline">\(PdV\)</span> boundary
+work, the heat transferred across the boundary equals the change in
+enthalpy of the system: <span class="math inline">\(Q_{\text{into}} =
+\Delta H\)</span>. Enthalpy accounts simultaneously for both the change
+in internal energy <span class="math inline">\(\Delta U\)</span> and the
+boundary work <span class="math inline">\(W_b = P\Delta V\)</span>
+performed during expansion.</p>
+</div>
+<h2 id="two-phase-liquid-vapor-enthalpy">9.3 Two-Phase Liquid-Vapor
+Enthalpy</h2>
+<p>Inside the saturation dome (<span class="math inline">\(P =
+P_{\text{sat}}\)</span> and <span class="math inline">\(T =
+T_{\text{sat}}\)</span>), specific enthalpy is evaluated using vapor
+quality <span class="math inline">\(x\)</span> in the same manner as
+specific volume <span class="math inline">\(v\)</span> and internal
+energy <span class="math inline">\(u\)</span> <span class="citation"
+data-cites="yan2020">(Yan 2022)</span>, <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>:</p>
+<p><span class="math display">\[ h = (1 - x) h_f + x h_g = h_f + x(h_g -
+h_f) \tag{9.7} \]</span></p>
+<p>The difference between saturated vapor enthalpy <span
+class="math inline">\(h_g\)</span> and saturated liquid enthalpy <span
+class="math inline">\(h_f\)</span> is termed the <strong>enthalpy of
+vaporization</strong> (or <strong>latent heat of vaporization</strong>),
+denoted <span class="math inline">\(h_{fg}\)</span>:</p>
+<p><span class="math display">\[ h_{fg} \equiv h_g - h_f \tag{9.8}
+\]</span></p>
+<p>Thus, Eq. (9.7) simplifies to:</p>
+<p><span class="math display">\[ h = h_f + x h_{fg} \tag{9.9}
+\]</span></p>
+<p>When quality is known, Eq. (9.9) yields <span
+class="math inline">\(h\)</span>. Conversely, when <span
+class="math inline">\(h\)</span> and pressure or temperature are known
+within the wet dome:</p>
+<p><span class="math display">\[ x = \frac{h - h_f}{h_{fg}} \tag{9.10}
+\]</span></p>
+<div class="callout callout-caution">
+<p><strong>Caution: Saturation States and Quality Limits</strong></p>
+<p>The quality <span class="math inline">\(x\)</span> is physically
+defined <em>only</em> inside the two-phase mixture region (<span
+class="math inline">\(0 \le x \le 1\)</span>). In the compressed liquid
+region, <span class="math inline">\(h &lt; h_f(T)\)</span>. In the
+superheated vapor region, <span class="math inline">\(h &gt;
+h_g(P)\)</span>. Never calculate quality outside the saturation
+dome.</p>
+</div>
+<h2 id="single-and-bilinear-interpolation-in-thermodynamic-tables">9.4
+Single and Bilinear Interpolation in Thermodynamic Tables</h2>
+<p>Thermodynamic property tables tabulate values at discrete grid points
+of temperature and pressure. When state coordinates fall between
+tabulated entries, linear interpolation is required <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</p>
+<h3 id="single-linear-interpolation">9.4.1 Single Linear
+Interpolation</h3>
+<p>Given known data points <span class="math inline">\((x_1,
+y_1)\)</span> and <span class="math inline">\((x_2, y_2)\)</span>, the
+interpolated value <span class="math inline">\(y\)</span> corresponding
+to a known intermediate coordinate <span
+class="math inline">\(x\)</span> is:</p>
+<p><span class="math display">\[ y(x) = y_1 + \left( \frac{x - x_1}{x_2
+- x_1} \right) (y_2 - y_1) \tag{9.11} \]</span></p>
+<h3 id="bilinear-interpolation">9.4.2 Bilinear Interpolation</h3>
+<p>In the superheated vapor regime, states are defined by two
+independent intensive coordinates, such as <span
+class="math inline">\((P, T)\)</span>. If the specified pressure <span
+class="math inline">\(P\)</span> falls between table pressures <span
+class="math inline">\(P_1\)</span> and <span
+class="math inline">\(P_2\)</span>, and the specified temperature <span
+class="math inline">\(T\)</span> falls between temperatures <span
+class="math inline">\(T_1\)</span> and <span
+class="math inline">\(T_2\)</span>, a two-step bilinear interpolation is
+required:</p>
+<ol type="1">
+<li>Interpolate with respect to temperature at pressure <span
+class="math inline">\(P_1\)</span> to find <span
+class="math inline">\(z(P_1, T)\)</span>.</li>
+<li>Interpolate with respect to temperature at pressure <span
+class="math inline">\(P_2\)</span> to find <span
+class="math inline">\(z(P_2, T)\)</span>.</li>
+<li>Interpolate between <span class="math inline">\(z(P_1, T)\)</span>
+and <span class="math inline">\(z(P_2, T)\)</span> across pressure:</li>
+</ol>
+<p><span class="math display">\[ z(P, T) = z(P_1, T) + \left( \frac{P -
+P_1}{P_2 - P_1} \right) [z(P_2, T) - z(P_1, T)] \tag{9.12} \]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Order Invariance of Bilinear
+Interpolation</strong></p>
+<p>Bilinear interpolation yields the exact same numerical result whether
+one interpolates along isotherms first and across isobars second, or
+along isobars first and isotherms second.</p>
+</div>
+<h2 id="computer-aided-property-evaluation-with-kilojoule">9.5
+Computer-Aided Property Evaluation with <code>kilojoule</code></h2>
+<p>Manual interpolation is tedious and prone to arithmetic mistakes.
+Modern engineering analysis uses equation-of-state libraries such as
+<code>CoolProp</code> <span class="citation"
+data-cites="bell2014coolprop">(Bell et al. 2014)</span> wrapped via the
+high-level Python library <code>kilojoule</code> <span class="citation"
+data-cites="maddox2021kilojoule">(Maddox 2021)</span>.</p>
+<p>Let us demonstrate how to look up properties of superheated steam at
+<span class="math inline">\(P = 1.2 \text{ MPa} = 12 \text{
+bar}\)</span> and <span class="math inline">\(T =
+320^\circ\text{C}\)</span> both manually via interpolation and
+automatically with <code>kilojoule.realfluid</code>.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialize water property model</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Target state: P = 1.2 MPa = 12 bar, T = 320 degC</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>P_target <span class="op">=</span> Quantity(<span class="fl">1.2</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>T_target <span class="op">=</span> Quantity(<span class="dv">320</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Manual linear interpolation from standard Steam Tables at 1.2 MPa:</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># At T1 = 300 degC: h1 = 3046.3 kJ/kg, v1 = 0.2138 m^3/kg</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># At T2 = 350 degC: h2 = 3154.2 kJ/kg, v2 = 0.2374 m^3/kg</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>T1, h1 <span class="op">=</span> <span class="fl">300.0</span>, <span class="fl">3046.3</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>T2, h2 <span class="op">=</span> <span class="fl">350.0</span>, <span class="fl">3154.2</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>h_interp <span class="op">=</span> h1 <span class="op">+</span> (<span class="fl">320.0</span> <span class="op">-</span> T1) <span class="op">/</span> (T2 <span class="op">-</span> T1) <span class="op">*</span> (h2 <span class="op">-</span> h1)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Automated lookup via kilojoule / CoolProp</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>v_lookup <span class="op">=</span> water.v(p<span class="op">=</span>P_target, T<span class="op">=</span>T_target).to(<span class="st">&#39;m^3/kg&#39;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>h_lookup <span class="op">=</span> water.h(p<span class="op">=</span>P_target, T<span class="op">=</span>T_target).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>u_lookup <span class="op">=</span> water.u(p<span class="op">=</span>P_target, T<span class="op">=</span>T_target).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>s_lookup <span class="op">=</span> water.s(p<span class="op">=</span>P_target, T<span class="op">=</span>T_target).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Target State: P = </span><span class="sc">{</span>P_target<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> MPa, T = </span><span class="sc">{</span>T_target<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> degC&quot;</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Manual Interpolation Enthalpy:  h = </span><span class="sc">{</span>h_interp<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;kilojoule / CoolProp Enthalpy:  h = </span><span class="sc">{</span>h_lookup<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Interpolation Discrepancy:      </span><span class="sc">{</span><span class="bu">abs</span>(h_interp <span class="op">-</span> h_lookup.magnitude)<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Specific Volume:                v = </span><span class="sc">{</span>v_lookup<span class="sc">.</span>magnitude<span class="sc">:.5f}</span><span class="ss"> m^3/kg&quot;</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Internal Energy:                u = </span><span class="sc">{</span>u_lookup<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Entropy:                        s = </span><span class="sc">{</span>s_lookup<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/(kg*K)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>--- Steam Property Evaluation at P = 1.2 MPa, T = 320 degC ---
+Manual Linear Interpolation h : 3089.46 kJ/kg
+kilojoule / CoolProp h        : 3089.87 kJ/kg
+kilojoule / CoolProp v        : 0.2233 m^3/kg
+kilojoule / CoolProp u        : 2821.91 kJ/kg
+Phase identification          : superheated_gas</code></pre>
+<h2 id="worked-example-constant-pressure-steam-cylinder-coe-54">9.6
+Worked Example: Constant-Pressure Steam Cylinder (COE 54)</h2>
+<div class="callout callout-example">
+<p><strong>Example 9.1: Constant-Pressure Heating of Wet Steam (COE
+54)</strong></p>
+<p>A frictionless vertical piston-cylinder device contains <span
+class="math inline">\(m = 0.8 \text{ kg}\)</span> of water at <span
+class="math inline">\(P_1 = 500 \text{ kPa}\)</span> with an initial
+quality of <span class="math inline">\(x_1 = 0.25\)</span>. Heat is
+transferred to the water until the temperature reaches <span
+class="math inline">\(T_2 = 300^\circ\text{C}\)</span>. Because the
+piston moves freely and the external atmospheric pressure and piston
+weight remain constant, the process occurs at constant pressure <span
+class="math inline">\(P = 500 \text{ kPa}\)</span>. Determine:</p>
+<ol type="1">
+<li>The initial temperature <span class="math inline">\(T_1\)</span> and
+initial volume <span class="math inline">\(V_1\)</span>.</li>
+<li>The final specific volume <span class="math inline">\(v_2\)</span>,
+final volume <span class="math inline">\(V_2\)</span>, and boundary work
+<span class="math inline">\(W_{\text{by}}\)</span>.</li>
+<li>The total heat transfer <span
+class="math inline">\(Q_{\text{into}}\)</span> using both <span
+class="math inline">\(\Delta U + W_{\text{by}}\)</span> and <span
+class="math inline">\(\Delta H\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<p><strong>State 1:</strong></p>
+<p>Two-phase mixture at <span class="math inline">\(P_1 = 500\text{
+kPa}\)</span>. The temperature is saturation temperature <span
+class="math inline">\(T_1 = T_{\text{sat}}(500\text{ kPa}) \approx
+151.83^\circ\text{C}\)</span>. Specific volume and enthalpy: <span
+class="math inline">\(v_1 = v_f + x_1 v_{fg}\)</span>, <span
+class="math inline">\(\quad h_1 = h_f + x_1 h_{fg}\)</span>, <span
+class="math inline">\(\quad u_1 = h_1 - P_1 v_1\)</span>.</p>
+<p><strong>State 2:</strong></p>
+<p>Superheated vapor at <span class="math inline">\(P_2 = 500\text{
+kPa}\)</span>, <span class="math inline">\(T_2 = 300^\circ\text{C} &gt;
+T_{\text{sat}}\)</span>. Specific volume <span
+class="math inline">\(v_2\)</span>, enthalpy <span
+class="math inline">\(h_2\)</span>, internal energy <span
+class="math inline">\(u_2\)</span>.</p>
+<p><strong>Boundary Work:</strong></p>
+<p><span class="math inline">\(W_{\text{by}} = P_0 (V_2 - V_1) = m P_0
+(v_2 - v_1)\)</span>.</p>
+<p><strong>Heat Transfer:</strong></p>
+<p>Since pressure is constant, <span
+class="math inline">\(Q_{\text{into}} = m(h_2 - h_1)\)</span>.
+Alternatively, <span class="math inline">\(Q_{\text{into}} = m(u_2 -
+u_1) + W_{\text{by}}\)</span>. Both must match identically.</p>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.templates.default <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Purdue COE 54: Constant-pressure heating in piston-cylinder</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>m_steam <span class="op">=</span> Quantity(<span class="fl">1.5</span>, <span class="st">&#39;kg&#39;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> Quantity(<span class="fl">500.0</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># State 1: Two-phase mixture at 500 kPa with x1 = 0.25</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>x1 <span class="op">=</span> <span class="fl">0.25</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>T_sat <span class="op">=</span> water.T(p<span class="op">=</span>P, x<span class="op">=</span>x1).to(<span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> water.h(p<span class="op">=</span>P, x<span class="op">=</span>x1).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>u1 <span class="op">=</span> water.u(p<span class="op">=</span>P, x<span class="op">=</span>x1).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> water.v(p<span class="op">=</span>P, x<span class="op">=</span>x1).to(<span class="st">&#39;m^3/kg&#39;</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>V1 <span class="op">=</span> (m_steam <span class="op">*</span> v1).to(<span class="st">&#39;m^3&#39;</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"># State 2: Superheated vapor at 500 kPa, 300 degC</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>T2 <span class="op">=</span> Quantity(<span class="fl">300.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>h2 <span class="op">=</span> water.h(p<span class="op">=</span>P, T<span class="op">=</span>T2).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>u2 <span class="op">=</span> water.u(p<span class="op">=</span>P, T<span class="op">=</span>T2).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>v2 <span class="op">=</span> water.v(p<span class="op">=</span>P, T<span class="op">=</span>T2).to(<span class="st">&#39;m^3/kg&#39;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>V2 <span class="op">=</span> (m_steam <span class="op">*</span> v2).to(<span class="st">&#39;m^3&#39;</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Constant-pressure boundary work and heat transfer</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>W_b <span class="op">=</span> (P <span class="op">*</span> (V2 <span class="op">-</span> V1)).to(<span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>Delta_H <span class="op">=</span> (m_steam <span class="op">*</span> (h2 <span class="op">-</span> h1)).to(<span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>Q_into <span class="op">=</span> Delta_H</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;--- COE 54 Steam Piston-Cylinder Results ---&quot;</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 1: T_sat = </span><span class="sc">{</span>T_sat<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> degC, h1 = </span><span class="sc">{</span>h1<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, v1 = </span><span class="sc">{</span>v1<span class="sc">.</span>magnitude<span class="sc">:.5f}</span><span class="ss"> m^3/kg&quot;</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 2: T2 = </span><span class="sc">{</span>T2<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> degC, h2 = </span><span class="sc">{</span>h2<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, v2 = </span><span class="sc">{</span>v2<span class="sc">.</span>magnitude<span class="sc">:.5f}</span><span class="ss"> m^3/kg&quot;</span>)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Volume Change Delta V:        </span><span class="sc">{</span>(V2 <span class="op">-</span> V1)<span class="sc">.</span>magnitude<span class="sc">:.5f}</span><span class="ss"> m^3&quot;</span>)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Boundary Work W_b:            </span><span class="sc">{</span>W_b<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ&quot;</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Enthalpy Change Delta H:      </span><span class="sc">{</span>Delta_H<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ&quot;</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat Transfer Q_into (= dH):  </span><span class="sc">{</span>Q_into<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ&quot;</span>)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize constant-pressure steam heating on T-s diagram</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">121</span>] <span class="op">=</span> Quantity(<span class="dv">500</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">121</span>] <span class="op">=</span> Quantity(<span class="fl">0.25</span>, <span class="st">&#39;&#39;</span>)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">121</span>, water)</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">122</span>] <span class="op">=</span> Quantity(<span class="dv">500</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>T[<span class="dv">122</span>] <span class="op">=</span> Quantity(<span class="dv">300</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">122</span>, water)</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>Ts <span class="op">=</span> water.Ts_diagram()</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> Ts.ax.lines[:<span class="dv">2</span>]:</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    l.set_color(<span class="st">&#39;#0055ff&#39;</span>)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    l.set_linewidth(<span class="fl">2.0</span>)</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>Ts.ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">&#39;both&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, color<span class="op">=</span><span class="st">&#39;gray&#39;</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>Ts.plot_isobar(Quantity(<span class="dv">500</span>, <span class="st">&#39;kPa&#39;</span>), label<span class="op">=</span><span class="st">&#39;500 kPa&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>Ts.plot_state(states[<span class="dv">121</span>], label<span class="op">=</span><span class="st">&#39;1 (x=0.25)&#39;</span>)</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>Ts.plot_state(states[<span class="dv">122</span>], label<span class="op">=</span><span class="st">&#39;2 (300 degC)&#39;</span>)</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>Ts.plot_process(states[<span class="dv">121</span>], states[<span class="dv">122</span>], path<span class="op">=</span><span class="st">&#39;isobaric&#39;</span>, label<span class="op">=</span><span class="st">&#39;P=500 kPa Heating&#39;</span>)</span></code></pre></div>
+<pre class="text"><code>--- Results for COE 54 Piston-Cylinder Heating ---
+State 1: T1 = 151.83 degC, v1 = 0.09457 m^3/kg, V1 = 0.07565 m^3
+State 2: T2 = 300.00 degC, v2 = 0.52261 m^3/kg, V2 = 0.41809 m^3
+Boundary Work W_by        : 171.22 kJ
+Internal Energy Change dU : 1335.79 kJ
+Heat Transfer Q (via dH)  : 1507.01 kJ
+Heat Transfer Q (dU + W)  : 1507.01 kJ
+Discrepancy               : 0.0000e+00 kJ</code></pre>
+<figure>
+<img src="images/lecture_09_steam_piston.png"
+alt="Steam T-s Diagram for Constant-Pressure Piston Heating (COE 54)" />
+<figcaption aria-hidden="true">Steam T-s Diagram for Constant-Pressure
+Piston Heating (COE 54)</figcaption>
+</figure>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-single-linear-interpolation-vs.-exact-coolprop-evaluation-for-steam">Practice
+Problem 1 — Single Linear Interpolation vs. Exact <code>CoolProp</code>
+Evaluation for Steam</h3>
+<p>A process boiler supplies superheated steam at <span
+class="math inline">\(P = 1.4\text{ MPa}\)</span> and <span
+class="math inline">\(T = 275^\circ\text{C}\)</span>. Tabulated steam
+table entries at <span class="math inline">\(P = 1.4\text{ MPa}\)</span>
+read:</p>
+<ul>
+<li>At <span class="math inline">\(T = 250^\circ\text{C}\)</span>: <span
+class="math inline">\(v = 0.16356\text{ m}^3/\text{kg}\)</span>, <span
+class="math inline">\(h = 2927.86\text{ kJ/kg}\)</span>.</li>
+<li>At <span class="math inline">\(T = 300^\circ\text{C}\)</span>: <span
+class="math inline">\(v = 0.18232\text{ m}^3/\text{kg}\)</span>, <span
+class="math inline">\(h = 3040.92\text{ kJ/kg}\)</span>.</li>
+</ul>
+<ol type="a">
+<li>Use single linear interpolation to estimate <span
+class="math inline">\(v\)</span> and <span
+class="math inline">\(h\)</span> at <span
+class="math inline">\(275^\circ\text{C}\)</span>. (b) Compare your
+interpolated enthalpy against the exact <code>CoolProp</code> value
+<span class="math inline">\(h_{\text{exact}} = 2985.16\text{
+kJ/kg}\)</span> and report the percentage error.</li>
+</ol>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Interpolation Weight Factor:</strong> <span
+class="math inline">\(\theta = \frac{275 - 250}{300 - 250} =
+0.50\)</span>.</p></li>
+<li><p><strong>Linearly Interpolate <span
+class="math inline">\(v\)</span> and <span
+class="math inline">\(h\)</span>:</strong> <span
+class="math display">\[v_{\text{lin}} = 0.16356 + 0.50(0.18232 -
+0.16356) = 0.17294\text{ m}^3/\text{kg}\]</span> <span
+class="math display">\[h_{\text{lin}} = 2927.86 + 0.50(3040.92 -
+2927.86) = 2984.39\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Compare Against Exact Nonlinear Equation of State
+(<code>CoolProp</code>):</strong> <span
+class="math display">\[\text{Percent Error} = \frac{|2984.39 -
+2985.16|}{2985.16} \times 100\% = 0.026\%\]</span> Final Result:
+<strong><span class="math inline">\(v_{\text{lin}} = 0.17294\text{
+m}^3/\text{kg}\)</span>, <span class="math inline">\(h_{\text{lin}} =
+2984.39\text{ kJ/kg}\)</span></strong> (error <strong><span
+class="math inline">\(0.026\%\)</span></strong>).</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-bilinear-interpolation-of-superheated-r-134a-enthalpy">Practice
+Problem 2 — Bilinear Interpolation of Superheated R-134a Enthalpy</h3>
+<p>Determine the specific enthalpy <span
+class="math inline">\(h\)</span> of superheated R-134a at <span
+class="math inline">\(P = 700\text{ kPa}\)</span> and <span
+class="math inline">\(T = 46^\circ\text{C}\)</span> by bilinear
+interpolation from the four surrounding table values:</p>
+<ul>
+<li>At <span class="math inline">\(600\text{ kPa}\)</span>: <span
+class="math inline">\(h(40^\circ\text{C}) = 428.73\text{
+kJ/kg}\)</span>, <span class="math inline">\(h(50^\circ\text{C}) =
+438.43\text{ kJ/kg}\)</span></li>
+<li>At <span class="math inline">\(800\text{ kPa}\)</span>: <span
+class="math inline">\(h(40^\circ\text{C}) = 424.59\text{
+kJ/kg}\)</span>, <span class="math inline">\(h(50^\circ\text{C}) =
+434.84\text{ kJ/kg}\)</span> Compare your result to
+<code>CoolProp</code>’s exact value <span
+class="math inline">\(h_{\text{CoolProp}} = 432.70\text{
+kJ/kg}\)</span>.</li>
+</ul>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Step 1 — Interpolate Along Temperature to <span
+class="math inline">\(T = 46^\circ\text{C}\)</span> (<span
+class="math inline">\(\theta_T = 0.60\)</span>):</strong> <span
+class="math display">\[h(600\text{ kPa}, 46^\circ\text{C}) = 428.73 +
+0.60(438.43 - 428.73) = 434.55\text{ kJ/kg}\]</span> <span
+class="math display">\[h(800\text{ kPa}, 46^\circ\text{C}) = 424.59 +
+0.60(434.84 - 424.59) = 430.74\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Step 2 — Interpolate Along Pressure to <span
+class="math inline">\(P = 700\text{ kPa}\)</span> (<span
+class="math inline">\(\theta_P = 0.50\)</span>):</strong> <span
+class="math display">\[h_{\text{bilin}} = 434.55 + 0.50(430.74 - 434.55)
+= 432.64\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Comparison:</strong> Exact <code>CoolProp</code> enthalpy
+is <span class="math inline">\(h = 432.70\text{ kJ/kg}\)</span>
+(difference of only <span class="math inline">\(0.06\text{
+kJ/kg}\)</span>). Final Result: <strong><span class="math inline">\(h =
+432.64\text{ kJ/kg}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-compressed-liquid-property-approximations-vs.-exact-coolprop-evaluation">Practice
+Problem 3 — Compressed Liquid Property Approximations vs. Exact
+<code>CoolProp</code> Evaluation</h3>
+<p>High-pressure feedwater flows at <span class="math inline">\(T =
+80^\circ\text{C}\)</span> and <span class="math inline">\(P = 15.0\text{
+MPa}\)</span> (well above <span
+class="math inline">\(P_{\text{sat}}(80^\circ\text{C}) = 47.41\text{
+kPa}\)</span>). Saturated liquid properties at <span
+class="math inline">\(80^\circ\text{C}\)</span> are <span
+class="math inline">\(v_f = 0.001029\text{ m}^3/\text{kg}\)</span>,
+<span class="math inline">\(u_f = 334.96\text{ kJ/kg}\)</span>, and
+<span class="math inline">\(h_f = 335.01\text{ kJ/kg}\)</span>. (a)
+Estimate <span class="math inline">\(u\)</span> and <span
+class="math inline">\(h\)</span> using both the crude approximation
+(<span class="math inline">\(h \approx h_f(T)\)</span>) and the
+pressure-corrected formula (<span class="math inline">\(h \approx h_f(T)
++ v_f(T)[P - P_{\text{sat}}(T)]\)</span>). (b) Compare against exact
+compressed-liquid <code>CoolProp</code> values (<span
+class="math inline">\(u = 331.59\text{ kJ/kg}\)</span>, <span
+class="math inline">\(h = 346.92\text{ kJ/kg}\)</span>).</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Internal Energy Approximation:</strong> <span
+class="math inline">\(u \approx u_f(80^\circ\text{C}) = 334.96\text{
+kJ/kg}\)</span>, differing from exact (<span class="math inline">\(u =
+331.59\text{ kJ/kg}\)</span>) by 3.38 kJ/kg.</p></li>
+<li><p><strong>Enthalpy Comparison (Crude
+vs. Pressure-Corrected):</strong> Neglecting the <span
+class="math inline">\(P\,v\)</span> term gives <span
+class="math inline">\(h_f = 335.01\text{ kJ/kg}\)</span> (an error of
+<span class="math inline">\(11.91\text{ kJ/kg}\)</span>). Adding <span
+class="math inline">\(v_f(P - P_{\text{sat}})\)</span>: <span
+class="math display">\[h \approx 335.01 + (0.001029)(15,000 - 47.41) =
+335.01 + 15.39 = 350.40\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Conclusion:</strong> Including <span
+class="math inline">\(v_f\Delta P\)</span> brings the estimate within
+<strong><span class="math inline">\(3.48\text{ kJ/kg}\)</span></strong>
+of the exact compressed-liquid table value (<strong><span
+class="math inline">\(h_{\text{exact}} = 346.92\text{
+kJ/kg}\)</span></strong>).</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-constant-pressure-supercritical-textco_2-heating-via-enthalpy">Practice
+Problem 4 — Constant-Pressure Supercritical <span
+class="math inline">\(\text{CO}_2\)</span> Heating via Enthalpy</h3>
+<p>A supercritical <span class="math inline">\(\text{CO}_2\)</span> test
+cylinder holds <span class="math inline">\(m = 2.2\text{ kg}\)</span> at
+constant pressure <span class="math inline">\(P = 9.0\text{
+MPa}\)</span> (above <span class="math inline">\(P_{\text{crit}} =
+7.38\text{ MPa}\)</span>). Fluid is heated slowly from <span
+class="math inline">\(T_1 = 25^\circ\text{C}\)</span> (<span
+class="math inline">\(v_1 = 0.001251\text{ m}^3/\text{kg}\)</span>,
+<span class="math inline">\(h_1 = 259.23\text{ kJ/kg}\)</span>) to <span
+class="math inline">\(T_2 = 110^\circ\text{C}\)</span> (<span
+class="math inline">\(v_2 = 0.00645\text{ m}^3/\text{kg}\)</span>, <span
+class="math inline">\(h_2 = 526.02\text{ kJ/kg}\)</span>). Without
+needing <span class="math inline">\(u_1\)</span> and <span
+class="math inline">\(u_2\)</span> explicitly, use enthalpy to compute
+the required heat addition <span class="math inline">\(Q\)</span> and
+determine the moving boundary work <span
+class="math inline">\(W_b\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Constant-Pressure Closed-System Identity:</strong> When
+pressure is constant and only <span class="math inline">\(P\,dV\)</span>
+boundary work occurs, <span class="math inline">\(Q - P\Delta V = \Delta
+U \implies Q = \Delta(U + PV) = \Delta H = m(h_2 -
+h_1)\)</span>.</p></li>
+<li><p><strong>Calculate Required Heat Input:</strong> <span
+class="math display">\[Q = m(h_2 - h_1) = 2.2(526.02 - 259.23) =
+586.9\text{ kJ}\]</span></p></li>
+<li><p><strong>Determine Expansion Work:</strong> <span
+class="math display">\[W_b = m P (v_2 - v_1) = 2.2(9000)(0.00645 -
+0.001251) = 103.0\text{ kJ}\]</span> Notice how <span
+class="math inline">\(\text{CO}_2\)</span>’s rapid near-critical density
+drop consumes <span class="math inline">\(W_b/Q = 17.6\%\)</span> of
+input heat as expansion work. Final Result: <strong><span
+class="math inline">\(Q = 586.9\text{ kJ}\)</span>, <span
+class="math inline">\(W_b = 103.0\text{ kJ}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Enthalpy is a defined thermodynamic state function, <span
+class="math inline">\(H = U + PV\)</span> (specific <span
+class="math inline">\(h = u + Pv\)</span>), measured in kJ or Btu.</li>
+<li>For a quasi-equilibrium, constant-pressure closed system process
+with boundary work only, heat transfer directly equals enthalpy change:
+<span class="math inline">\(Q_{\text{into}} = \Delta H\)</span>.</li>
+<li>Within the saturated liquid-vapor dome, specific enthalpy is
+determined from quality by <span class="math inline">\(h = h_f + x
+h_{fg}\)</span>, where <span class="math inline">\(h_{fg}\)</span> is
+the latent heat of vaporization.</li>
+<li>Single linear interpolation assumes a linear relationship between
+adjacent table rows; bilinear interpolation performs successive linear
+interpolations across both temperature and pressure grids.</li>
+<li>Modern computerized property packages (<code>kilojoule</code>,
+<code>CoolProp</code>) evaluate accurate multiparameter Helmholtz-energy
+equations of state, eliminating interpolation inaccuracies.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li><strong>Moran &amp; Shapiro (8th ed.):</strong> Sections 3.6–3.8
+(Enthalpy, Specific Heats, Property Tables).</li>
+<li><strong>Wassgren Notes:</strong> Chapter 3, Sections 3.5.1–3.5.3
+(Internal Energy, Enthalpy, Quality, Interpolation).</li>
+<li><strong>Claire Yu Yan:</strong> Chapter 2, Section 2.4 (Enthalpy
+&amp; Latent Heat) and Chapter 5, Section 5.1.</li>
+<li><strong>Prof. Carl Wassgren YouTube Playlist
+(<code>@cw2306</code>):</strong>
+<ul>
+<li>Video 46: <em>Thermodynamics I - Enthalpy</em>
+(<code>Z4qksL1pfnY</code>)</li>
+<li>Video 47: <em>Properties 24 - Double Linear Interpolation</em>
+(<code>gbUx2pNIJJg</code>)</li>
+<li>Video 48: <em>COE 54 - Piston-Cylinder Constant Pressure
+Heating</em> (<code>IURuD7IGLZo</code>)</li>
+</ul></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-bell2014coolprop" class="csl-entry" role="doc-biblioentry">
+Bell, Ian H., Jorrit Wronski, Sylvain Quoilin, and Vincent Lemort. 2014.
+<span>“Pure and Pseudo-Pure Fluid Thermophysical Property Evaluation and
+the Open-Source Thermophysical Property Library
+<span>CoolProp</span>.”</span> <em>Industrial &amp; Engineering
+Chemistry Research</em> 53 (6): 2498–508. <a
+href="https://doi.org/10.1021/ie4033999">https://doi.org/10.1021/ie4033999</a>.
+</div>
+<div id="ref-maddox2021kilojoule" class="csl-entry"
+role="doc-biblioentry">
+Maddox, John F. 2021. <em>Kilojoule: A Thermodynamic Calculations
+Library for Python</em>. GitHub. <a
+href="https://github.com/johnfmaddox/kilojoule">https://github.com/johnfmaddox/kilojoule</a>.
+</div>
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_08.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">8. Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_10.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">10. The Ideal Gas Model and Compressibility Factor</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

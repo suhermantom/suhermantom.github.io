@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 01: Welcome to Python — Automating the Boring Engineering Stuff – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item active"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>00-Introduction-Setup</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_00_introduction_setup_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/00-Introduction-Setup__01-Welcome.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          
+        </div>
+      </div>
+      <h1
+id="lesson-01-welcome-to-python-automating-the-boring-engineering-stuff">Lesson
+01: Welcome to Python — Automating the Boring Engineering Stuff</h1>
+<h2
+id="why-learn-python-when-you-already-have-a-calculator-and-excel">Why
+Learn Python When You Already Have a Calculator and Excel?</h2>
+<p>Imagine your Fluids professor asks you to calculate the Darcy
+friction factor <span class="math inline">\(f\)</span> and pressure drop
+<span class="math inline">\(\Delta P\)</span> for <strong>40 different
+pipe flow rates</strong>, or your Thermodynamics II team has to check
+turbine efficiency across <strong>120 operating hours</strong> from a
+power plant telemetry sheet. On a handheld calculator, typing the same
+equation 40 times guarantees at least three typo mistakes. In a giant
+spreadsheet, one dragged cell reference (<code>B4</code> turning into
+<code>B5</code> by accident) silently ruins the entire table—and finding
+that bug takes hours.</p>
+<p><strong>Python solves this.</strong> Instead of doing repetitive,
+error-prone arithmetic by hand, you write a tiny step-by-step recipe
+once, double-check the physics on one hand-verified test case, and let
+Python run it across 10, 1,000, or 1,000,000 cases in less than a
+second—with printed units, clean formatting, and zero copy-paste
+accidents.</p>
+<p>In this course, every Python idea you learn connects straight to your
+Mechanical Engineering courses on this portal:</p>
+<ul>
+<li><strong>Thermodynamics I &amp; II (<code>ME 200</code> /
+<code>ME 300</code>):</strong> Ideal gas properties, steam saturation
+tables, Carnot/Rankine/Brayton efficiency, and exergy accounting.</li>
+<li><strong>Fluid Mechanics:</strong> Hydrostatic pressure, Bernoulli
+throats, Reynolds transition, Colebrook–White pipe friction, and pump
+NPSH matching.</li>
+<li><strong>Heat &amp; Mass Transfer:</strong> Composite conduction
+resistance networks, cooling fins, transient quenching curves, and <span
+class="math inline">\(\varepsilon\)</span>-NTU heat exchangers.</li>
+<li><strong>Renewable Energy I (<code>Solar Thermal</code>):</strong>
+Hourly collector efficiency <span class="math inline">\(q_u = F_R A_c[S
+- U_L(T_{f,i}-T_a)]\)</span> and solar geometry.</li>
+<li><strong>Mechanics, Solids &amp; Vibrations (<code>Calculus I</code>
+&amp; Design):</strong> Beam bending stress, cantilever deflection,
+torque-speed power, and spring-mass oscillations.</li>
+</ul>
+<hr />
+<h2 id="how-python-thinks-the-mental-model">How Python Thinks: The
+Mental Model</h2>
+<p>Think of Python as an ultra-fast, completely literal junior lab
+assistant sitting inside a Jupyter Notebook cell:</p>
+<ol type="1">
+<li><strong>Top-to-Bottom Execution:</strong> Python reads one line at a
+time from top to bottom. It never skips ahead unless a control statement
+tells it to.</li>
+<li><strong>Memory Labels (Variables):</strong> When you write
+<code>mass_kg = 12.5</code>, Python creates the floating-point number
+<code>12.5</code> in memory and sticks a label named
+<code>mass_kg</code> onto it.</li>
+<li><strong>Expressions Reduce to One Value:</strong> When Python sees
+<code>101.325 + 2.5 * 9.81</code>, it simplifies the math right down to
+a single number (<code>125.85</code>) before storing or printing
+it.</li>
+<li><strong>Notebook Cells Remember State:</strong> Code cells in the
+same Jupyter notebook share the same memory! If you define
+<code>g = 9.80665</code> in Cell 1 and press <strong>Shift +
+Enter</strong>, Cell 2 already knows <code>g</code>.</li>
+</ol>
+<blockquote>
+<p><strong>Tip (<code>Markdown</code> + <code>Code</code>
+Cells):</strong> A great engineering notebook combines
+<strong>Markdown</strong> cells (explanations, assumptions, equations
+like <span class="math inline">\(P = \tau\omega\)</span>) with
+<strong>Code</strong> cells (live executable math). Your future self—and
+any design reviewer—can trace every number back to its assumption.</p>
+</blockquote>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (ME 200 Thermodynamics Intro): Compressed Air Tank Inventory</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Suppose a 0.25 m^3 workshop air receiver sits at P = 850 kPa (abs) and T = 27 degC.</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Never use Celsius in PV = mRT! Always convert to Kelvin first.</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>pressure_kpa <span class="op">=</span> <span class="fl">850.0</span>          <span class="co"># Absolute pressure [kPa]</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>volume_m3 <span class="op">=</span> <span class="fl">0.25</span>              <span class="co"># Tank internal volume [m^3]</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>temp_c <span class="op">=</span> <span class="fl">27.0</span>                 <span class="co"># Gas temperature [degC]</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>temp_k <span class="op">=</span> temp_c <span class="op">+</span> <span class="fl">273.15</span>      <span class="co"># Absolute temperature [K]</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>R_air <span class="op">=</span> <span class="fl">0.287</span>                 <span class="co"># Specific gas constant for air [kJ/(kg*K)]</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>mass_kg <span class="op">=</span> (pressure_kpa <span class="op">*</span> volume_m3) <span class="op">/</span> (R_air <span class="op">*</span> temp_k)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>density_kg_m3 <span class="op">=</span> mass_kg <span class="op">/</span> volume_m3</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Air Receiver Inventory Check (ME 200 Ideal Gas Law) ===&quot;</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Temperature   : </span><span class="sc">{</span>temp_c<span class="sc">:.1f}</span><span class="ss"> degC = </span><span class="sc">{</span>temp_k<span class="sc">:.2f}</span><span class="ss"> K&quot;</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Air Mass      : </span><span class="sc">{</span>mass_kg<span class="sc">:.4f}</span><span class="ss"> kg&quot;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Air Density   : </span><span class="sc">{</span>density_kg_m3<span class="sc">:.3f}</span><span class="ss"> kg/m^3&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Air Receiver Inventory Check (ME 200 Ideal Gas Law) ===
+Temperature   : 27.0 degC = 300.15 K
+Air Mass      : 2.4668 kg
+Air Density   : 9.867 kg/m^3</code></pre>
+<p>Notice three habits in those 12 lines that will save you hours
+later:</p>
+<ol type="1">
+<li><strong>Put units in variable names</strong>
+(<code>pressure_kpa</code>, <code>volume_m3</code>,
+<code>temp_k</code>). Mixing up <code>Pa</code> and <code>kPa</code> or
+<code>degC</code> and <code>K</code> is the #1 bug in engineering
+code—not syntax errors!</li>
+<li><strong>Use <code>#</code> comments</strong> to write short
+reminders of <em>why</em> a constant has a particular value (like
+<code>R_air = 0.287  # kJ/(kg*K)</code>).</li>
+<li><strong>Use <code>print(f"... {var:.4f} units")</code></strong>,
+called an <strong>f-string</strong>, so Python inserts variables cleanly
+inside readable text instead of dumping unlabelled numbers like
+<code>2.467113468905</code>.</li>
+</ol>
+<hr />
+<h2 id="watch-out-three-first-day-gotchas">Watch Out! Three First-Day
+Gotchas</h2>
+<ol type="1">
+<li><strong>Math Symbols Differ from Textbooks:</strong> Multiplication
+MUST use <code>*</code> (<code>m * g * h</code>, never <code>mgh</code>
+or <code>m(g)</code>). Exponentiation uses double-star <code>**</code>
+(<code>D**2</code>, NOT <code>D^2</code>—in Python <code>^</code> means
+bitwise XOR, which gives completely wrong answers on integers and
+crashes on floats!).</li>
+<li><strong>Case Sensitivity:</strong> <code>Temp_K</code> and
+<code>temp_k</code> are two completely separate variables in Python.
+Pick lowercase <code>snake_case</code> consistently.</li>
+<li><strong>Cell Execution Order Matters:</strong> If you edit Cell 1
+after running Cell 2, Cell 2 still holds the old result until you re-run
+Cell 1 and Cell 2 in order (<code>Run All</code>).</li>
+</ol>
+<p>Let’s run two more mini engineering workflows right away—one from
+<strong>Machine Design / Vibrations</strong> and one from <strong>Fluid
+Mechanics &amp; Solar Thermal</strong>—so you see how naturally Python
+bridges your courses.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Machine Design &amp; Dynamics): Gearbox Shaft Torque and Mechanical Power</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math  <span class="co"># Standard library module with pi, sin, cos, sqrt, etc.</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>rpm <span class="op">=</span> <span class="fl">1750.0</span>                  <span class="co"># Electric motor speed [rev/min]</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>power_kw <span class="op">=</span> <span class="fl">18.5</span>               <span class="co"># Rated shaft power [kW]</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>gear_ratio <span class="op">=</span> <span class="fl">4.2</span>              <span class="co"># Speed reduction ratio (omega_in / omega_out)</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>gear_efficiency <span class="op">=</span> <span class="fl">0.96</span>        <span class="co"># Helical gear mesh efficiency [-]</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>omega_in <span class="op">=</span> <span class="fl">2.0</span> <span class="op">*</span> math.pi <span class="op">*</span> rpm <span class="op">/</span> <span class="fl">60.0</span>       <span class="co"># Input angular speed [rad/s]</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>torque_in <span class="op">=</span> (power_kw <span class="op">*</span> <span class="fl">1000.0</span>) <span class="op">/</span> omega_in  <span class="co"># Torque T = P / omega [N*m]</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>omega_out <span class="op">=</span> omega_in <span class="op">/</span> gear_ratio</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>power_out_kw <span class="op">=</span> power_kw <span class="op">*</span> gear_efficiency</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>torque_out <span class="op">=</span> (power_out_kw <span class="op">*</span> <span class="fl">1000.0</span>) <span class="op">/</span> omega_out</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Gearbox Sizing Summary ===&quot;</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Input Speed   : </span><span class="sc">{</span>omega_in<span class="sc">:7.2f}</span><span class="ss"> rad/s | Input Torque  : </span><span class="sc">{</span>torque_in<span class="sc">:7.2f}</span><span class="ss"> N*m&quot;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Output Speed  : </span><span class="sc">{</span>omega_out<span class="sc">:7.2f}</span><span class="ss"> rad/s | Output Torque : </span><span class="sc">{</span>torque_out<span class="sc">:7.2f}</span><span class="ss"> N*m&quot;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat Rejected : </span><span class="sc">{</span>(power_kw <span class="op">-</span> power_out_kw)<span class="op">*</span><span class="dv">1000</span><span class="sc">:.1f}</span><span class="ss"> W&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Gearbox Sizing Summary ===
+Input Speed   :  183.26 rad/s | Input Torque  :  100.95 N*m
+Output Speed  :   43.63 rad/s | Output Torque :  407.03 N*m
+Heat Rejected : 740.0 W</code></pre>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 3 (Fluid Mechanics + Solar Thermal): Quick Peak Cooling-Loop Flow Estimate</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># A rooftop solar thermal array rejects Q_dot = 12.0 kW to water (cp = 4.184 kJ/(kg*K))</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># with a collector temperature rise delta_T = 8.0 K inside a D = 25 mm copper tube.</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>q_dot_kw <span class="op">=</span> <span class="fl">12.0</span>               <span class="co"># Thermal heat rate [kW]</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>cp_water <span class="op">=</span> <span class="fl">4.184</span>              <span class="co"># Specific heat [kJ/(kg*K)]</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>delta_T_k <span class="op">=</span> <span class="fl">8.0</span>               <span class="co"># Water temperature rise [K]</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>rho_water <span class="op">=</span> <span class="fl">997.0</span>             <span class="co"># Water density [kg/m^3]</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>diameter_m <span class="op">=</span> <span class="fl">0.025</span>            <span class="co"># Inner tube diameter [m]</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>m_dot_kg_s <span class="op">=</span> q_dot_kw <span class="op">/</span> (cp_water <span class="op">*</span> delta_T_k)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>vol_flow_m3_s <span class="op">=</span> m_dot_kg_s <span class="op">/</span> rho_water</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>area_m2 <span class="op">=</span> math.pi <span class="op">*</span> (diameter_m <span class="op">**</span> <span class="dv">2</span>) <span class="op">/</span> <span class="fl">4.0</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>velocity_m_s <span class="op">=</span> vol_flow_m3_s <span class="op">/</span> area_m2</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Solar Collector Piping Quick-Check ===&quot;</span>)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Mass Flow Rate : </span><span class="sc">{</span>m_dot_kg_s<span class="sc">:.4f}</span><span class="ss"> kg/s (</span><span class="sc">{</span>vol_flow_m3_s <span class="op">*</span> <span class="dv">1000</span><span class="sc">:.3f}</span><span class="ss"> L/s)&quot;</span>)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Bulk Velocity  : </span><span class="sc">{</span>velocity_m_s<span class="sc">:.3f}</span><span class="ss"> m/s (target &lt; 2.0 m/s avoids erosion)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Solar Collector Piping Quick-Check ===
+Mass Flow Rate : 0.3585 kg/s (0.360 L/s)
+Bulk Velocity  : 0.733 m/s (target &lt; 2.0 m/s avoids erosion)</code></pre>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>Why does writing <code>5**2</code> give <code>25</code>, whereas
+<code>5^2</code> gives <code>7</code> in Python?</li>
+<li>What happens if you forget to import <code>math</code> before
+writing <code>math.pi</code>?</li>
+<li>Why is <code>temperature_c = 25.0</code> followed by
+<code>temperature_k = temperature_c + 273.15</code> safer than
+overwriting <code>t = t + 273.15</code>?</li>
+<li>Suppose you run Cell 2 <em>before</em> running Cell 1 after
+restarting your Jupyter kernel. What error does Python raise?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-cantilever-beam-tip-check">Guided
+Practice Problem 1 (Worked Self-Check): Cantilever Beam Tip Check</h2>
+<p>A <span class="math inline">\(2.0\text{-m}\)</span> aluminum
+cantilever beam (<span class="math inline">\(E = 69\text{ GPa}\)</span>,
+width <span class="math inline">\(b = 40\text{ mm}\)</span>, height
+<span class="math inline">\(h = 60\text{ mm}\)</span>) carries an end
+tip load <span class="math inline">\(F = 850\text{ N}\)</span>
+(cross-referencing <em>Pre-Calculus &amp; Calculus I Week 5: Cantilever
+Beam Deflection</em>). Write a script that calculates:</p>
+<ul>
+<li>Second moment of area <span class="math inline">\(I = \frac{b
+h^3}{12}\)</span> in <span
+class="math inline">\(\text{m}^4\)</span>,</li>
+<li>Maximum tip deflection <span class="math inline">\(\delta_{\max} =
+\frac{F L^3}{3 E I}\)</span> in <span
+class="math inline">\(\text{mm}\)</span>,</li>
+<li>Maximum bending stress at the wall <span
+class="math inline">\(\sigma_{\max} = \frac{F L (h/2)}{I}\)</span> in
+<span class="math inline">\(\text{MPa}\)</span>.</li>
+</ul>
+<details>
+<summary>
+Hint: Watch Unit Consistency (Convert mm to m Right Away!)
+</summary>
+<p>Convert <code>b = 0.040</code>, <code>h = 0.060</code>, and
+<code>E = 69e9</code> so every formula operates cleanly in base SI units
+(<code>N</code>, <code>m</code>, <code>Pa</code>). Multiply <span
+class="math inline">\(\delta_{\max}\)</span> by <code>1000</code> at the
+end for <code>mm</code>, and divide <span
+class="math inline">\(\sigma_{\max}\)</span> by <code>1e6</code> for
+<code>MPa</code>.</p>
+</details>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Cantilever Beam Static Check</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>F_N <span class="op">=</span> <span class="fl">850.0</span>          <span class="co"># Tip point load [N]</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>L_m <span class="op">=</span> <span class="fl">2.0</span>            <span class="co"># Beam span [m]</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>E_Pa <span class="op">=</span> <span class="fl">69e9</span>          <span class="co"># Al 6061 Young&#39;s modulus [Pa]</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>b_m <span class="op">=</span> <span class="fl">0.040</span>          <span class="co"># Width [m]</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>h_m <span class="op">=</span> <span class="fl">0.060</span>          <span class="co"># Height [m]</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>I_m4 <span class="op">=</span> (b_m <span class="op">*</span> (h_m <span class="op">**</span> <span class="dv">3</span>)) <span class="op">/</span> <span class="fl">12.0</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>delta_m <span class="op">=</span> (F_N <span class="op">*</span> (L_m <span class="op">**</span> <span class="dv">3</span>)) <span class="op">/</span> (<span class="fl">3.0</span> <span class="op">*</span> E_Pa <span class="op">*</span> I_m4)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>sigma_pa <span class="op">=</span> (F_N <span class="op">*</span> L_m <span class="op">*</span> (h_m <span class="op">/</span> <span class="fl">2.0</span>)) <span class="op">/</span> I_m4</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Moment of Inertia I : </span><span class="sc">{</span>I_m4<span class="sc">:.4e}</span><span class="ss"> m^4&quot;</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Tip Deflection      : </span><span class="sc">{</span>delta_m <span class="op">*</span> <span class="fl">1000.0</span><span class="sc">:.3f}</span><span class="ss"> mm&quot;</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Root Bending Stress : </span><span class="sc">{</span>sigma_pa <span class="op">/</span> <span class="fl">1e6</span><span class="sc">:.2f}</span><span class="ss"> MPa (Al 6061 Sy = 275 MPa)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Moment of Inertia I : 7.2000e-07 m^4
+Tip Deflection      : 45.625 mm
+Root Bending Stress : 70.83 MPa (Al 6061 Sy = 275 MPa)</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Carnot Upper Limit (<code>ME 200</code>):</strong> A
+geothermal steam turbine operates between a brine source at <span
+class="math inline">\(T_H = 195^\circ\text{C}\)</span> and a cooling
+tower at <span class="math inline">\(T_C = 28^\circ\text{C}\)</span>.
+Compute the Carnot maximum efficiency <span
+class="math inline">\(\eta_{\text{Carnot}} = 1 - T_C/T_H\)</span> (in
+Kelvin!) and the minimum heat input rate <span
+class="math inline">\(\dot{Q}_H\)</span> needed for <span
+class="math inline">\(\dot{W}_{\text{net}} = 4.5\text{
+MW}\)</span>.</li>
+<li><strong>Venturi Throat Velocity
+(<code>Fluid Mechanics</code>):</strong> Air (<span
+class="math inline">\(\rho = 1.20\text{ kg/m}^3\)</span>) enters a
+Venturi duct at <span class="math inline">\(D_1 = 120\text{
+mm}\)</span>, <span class="math inline">\(V_1 = 8.5\text{ m/s}\)</span>,
+and narrows to <span class="math inline">\(D_2 = 60\text{ mm}\)</span>.
+Using continuity <span class="math inline">\(A_1 V_1 = A_2 V_2\)</span>
+and Bernoulli <span class="math inline">\(\Delta P =
+\frac{1}{2}\rho(V_2^2 - V_1^2)\)</span>, find <span
+class="math inline">\(V_2\)</span> and <span
+class="math inline">\(\Delta P\)</span> in <span
+class="math inline">\(\text{Pa}\)</span>.</li>
+<li><strong>Composite Furnace Wall Heat Flux
+(<code>Heat &amp; Mass Transfer</code>):</strong> A furnace wall
+consists of <span class="math inline">\(15\text{ cm}\)</span> firebrick
+(<span class="math inline">\(k_1 = 0.90\text{
+W/(m}\cdot\text{K)}\)</span>) and <span class="math inline">\(10\text{
+cm}\)</span> mineral wool (<span class="math inline">\(k_2 = 0.045\text{
+W/(m}\cdot\text{K)}\)</span>) with inner temperature <span
+class="math inline">\(850^\circ\text{C}\)</span> and outer temperature
+<span class="math inline">\(45^\circ\text{C}\)</span>. Compute thermal
+resistance per unit area <span
+class="math inline">\(R&#39;&#39;_{\text{tot}} = L_1/k_1 +
+L_2/k_2\)</span> and steady heat flux <span
+class="math inline">\(q&#39;&#39; = \Delta T /
+R&#39;&#39;_{\text{tot}}\)</span>.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Calculator Vs Python Workflow</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_01_CalculatorVsPythonWorkflowScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="index.html" class="nav-card prev"><span class="nav-card-label">← Course Hub</span><span class="nav-card-title">Syllabus &amp; All Modules</span></a>
+<a href="lesson_02.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">02. Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

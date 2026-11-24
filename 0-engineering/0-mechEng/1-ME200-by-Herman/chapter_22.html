@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 22: Reversible and Irreversible Processes & the Carnot Corollaries – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_22_reversibility.ipynb" class="dl-btn" download title="Download Chapter 22 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_22_reversibility_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 22 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item active"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_22_reversibility.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_22_reversibility.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_22_reversibility_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="reversible-and-irreversible-processes-the-carnot-corollaries">22.
+Reversible and Irreversible Processes &amp; the Carnot Corollaries</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Define reversible and irreversible processes and analyze their
+thermodynamic implications.</li>
+<li>Identify and classify the seven primary sources of physical
+irreversibility in engineering systems.</li>
+<li>Distinguish between internally, externally, and totally reversible
+processes.</li>
+<li>Formulate and rigorously prove Carnot Corollary 1 and Carnot
+Corollary 2 via composite cycle analysis.</li>
+</ol>
+<h2 id="reversible-and-irreversible-processes">22.1 Reversible and
+Irreversible Processes</h2>
+<p>In thermodynamics, the concept of a <strong>reversible
+process</strong> serves as the ultimate theoretical standard of
+efficiency against which all actual physical devices are judged <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</p>
+<p><img src="images/fig0ReversibleProcessWork_web.png"
+alt="Reversible Work vs Frictional Hysteresis" /> <em>Figure 22.1:
+Comparison between an ideal reversible process path and an actual
+irreversible process undergoing frictional hysteresis on the <span
+class="math inline">\(P\)</span>-<span class="math inline">\(V\)</span>
+plane (<span class="math inline">\(\oint \delta W_{\text{loss}} &gt;
+0\)</span>).</em></p>
+<h3 id="the-thermodynamic-definition-of-reversibility">22.1.1 The
+Thermodynamic Definition of Reversibility</h3>
+<div class="callout callout-definition">
+<p><strong>Definition: Reversible Process</strong></p>
+<p>A process is <strong>reversible</strong> if both the system and all
+elements of its surroundings can be restored to their exact initial
+states after the process has taken place, leaving no net trace or change
+whatsoever in the universe.</p>
+</div>
+<p>If a process cannot be returned along its exact path without altering
+the surroundings (for example, by requiring work to restore the system
+that dissipates extra heat into the environment), it is
+<strong>irreversible</strong>. All natural and industrial processes are
+irreversible to varying degrees.</p>
+<h3 id="the-seven-physical-irreversibilities">22.1.2 The Seven Physical
+Irreversibilities</h3>
+<p>Irreversibility arises from specific dissipative physical phenomena
+<span class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>, <span class="citation" data-cites="yan2020">(Yan
+2022)</span>:</p>
+<ol type="1">
+<li><strong>Mechanical Friction:</strong> Dry Coulomb sliding friction
+between solid surfaces or viscous shear stresses within flowing fluids
+dissipates mechanical work into unrecoverable internal thermal
+energy.</li>
+<li><strong>Unrestrained / Free Expansion:</strong> When a pressurized
+gas expands into an evacuated chamber against zero resisting pressure
+(<span class="math inline">\(P_{\text{ext}} = 0\)</span>), the expansion
+work is identically zero (<span class="math inline">\(W = 0\)</span>).
+To recompress the gas to its initial volume, work must be supplied from
+the surroundings, creating irreversible entropy.</li>
+<li><strong>Heat Transfer Across a Finite Temperature
+Difference:</strong> Whenever heat flows through a finite temperature
+difference (<span class="math inline">\(\Delta T = T_{\text{hot}} -
+T_{\text{cold}} &gt; 0\)</span>), work-producing potential is
+permanently destroyed. Heat transfer becomes reversible only in the
+idealized limit of infinitesimal temperature gradient (<span
+class="math inline">\(\Delta T \to dT \approx 0\)</span>).</li>
+<li><strong>Spontaneous Mixing:</strong> The spontaneous mixing of two
+different gases or fluids at different concentrations or states cannot
+be separated without external work input.</li>
+<li><strong>Electrical Resistance:</strong> Current flowing through an
+electrical resistor generates dissipative Joule heating (<span
+class="math inline">\(I^2 R\)</span>), which cannot spontaneously induce
+an electric current in reverse.</li>
+<li><strong>Inelastic (Plastic) Deformation:</strong> Deforming a solid
+beyond its yield limit irreversibly dissipates work into lattice
+distortions and heat.</li>
+<li><strong>Spontaneous Chemical Reactions:</strong> Combustion,
+oxidation, and explosion proceed spontaneously in one direction toward
+thermodynamic chemical equilibrium.</li>
+</ol>
+<h2 id="internal-external-and-total-reversibility">22.2 Internal,
+External, and Total Reversibility</h2>
+<p>To analyze engineering devices systematically, we categorize where
+the irreversibility occurs relative to the system boundary <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>:</p>
+<ol type="1">
+<li><strong>Internally Reversible Process:</strong> No irreversibilities
+occur <em>inside</em> the system boundary. The substance passes through
+a continuous series of quasi-equilibrium equilibrium states.</li>
+<li><strong>Externally Reversible Process:</strong> No irreversibilities
+occur in the <em>surroundings</em> outside the system boundary. For
+example, heat transfer between the system boundary and the external
+reservoir occurs across an infinitesimal temperature difference (<span
+class="math inline">\(T_{\text{boundary}} \approx
+T_{\text{reservoir}}\)</span>).</li>
+<li><strong>Totally Reversible Process:</strong> A process that is both
+internally reversible and externally reversible. Both the system and
+surroundings can be returned to their initial states.</li>
+</ol>
+<div class="callout callout-caution">
+<p><strong>Caution: Quasi-Equilibrium vs. Reversibility</strong></p>
+<p>A quasi-equilibrium process is performed sufficiently slowly that the
+system remains uniformly close to thermodynamic equilibrium at all
+times. While internal reversibility requires quasi-equilibrium, the
+absence of dissipative friction is also necessary! A slow expansion with
+friction is quasi-static but irreversible!</p>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Free Expansion vs. Reversible Isothermal Expansion using kilojoule</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.idealgas <span class="im">as</span> idealgas</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>air <span class="op">=</span> idealgas.Properties(<span class="st">&#39;Air&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Initial state of 0.1 kg of air at 300 K in initial volume V1 = 0.05 m^3</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> Quantity(<span class="fl">0.1</span>, <span class="st">&#39;kg&#39;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> Quantity(<span class="fl">300.0</span>, <span class="st">&#39;K&#39;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>V1 <span class="op">=</span> Quantity(<span class="fl">0.05</span>, <span class="st">&#39;m^3&#39;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>V2 <span class="op">=</span> Quantity(<span class="fl">0.10</span>, <span class="st">&#39;m^3&#39;</span>)      <span class="co"># Doubles in volume (V2 / V1 = 2)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Case A: Free (Unrestrained) Expansion into an evacuated second chamber</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Boundary is rigid and insulated; W_free = 0, Q_free = 0, Delta_U = 0 -&gt; T2 = T1 = 300 K</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>W_free <span class="op">=</span> Quantity(<span class="fl">0.0</span>, <span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Irreversible entropy generation: Delta_S_gen = m * R * ln(V2 / V1)</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>R_air <span class="op">=</span> air.R</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>S_gen_free <span class="op">=</span> (m <span class="op">*</span> R_air <span class="op">*</span> np.log((V2 <span class="op">/</span> V1).magnitude)).to(<span class="st">&#39;J/K&#39;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Case B: Reversible Isothermal Expansion (slow quasi-static expansion against a piston)</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>W_rev <span class="op">=</span> (m <span class="op">*</span> R_air <span class="op">*</span> T <span class="op">*</span> np.log((V2 <span class="op">/</span> V1).magnitude)).to(<span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>Q_rev <span class="op">=</span> W_rev</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>S_gen_rev <span class="op">=</span> Quantity(<span class="fl">0.0</span>, <span class="st">&#39;J/K&#39;</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Work Potential Lost (Gouy-Stodola theorem: W_lost = T0 * S_gen)</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>W_lost <span class="op">=</span> (T <span class="op">*</span> S_gen_free).to(<span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;--- Comparison: Free Expansion vs. Reversible Expansion ---&quot;</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Case A (Free Expansion):       Work W = </span><span class="sc">{</span>W_free<span class="sc">.</span>to(<span class="st">&#39;kJ&#39;</span>)<span class="sc">:.2f}</span><span class="ss">, S_gen = </span><span class="sc">{</span>S_gen_free<span class="sc">.</span>to(<span class="st">&#39;J/K&#39;</span>)<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Case B (Reversible Expansion): Work W = </span><span class="sc">{</span>W_rev<span class="sc">.</span>to(<span class="st">&#39;kJ&#39;</span>)<span class="sc">:.2f}</span><span class="ss">, S_gen = </span><span class="sc">{</span>S_gen_rev<span class="sc">.</span>to(<span class="st">&#39;J/K&#39;</span>)<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Lost Work Potential (W_lost):  </span><span class="sc">{</span>W_lost<span class="sc">.</span>to(<span class="st">&#39;kJ&#39;</span>)<span class="sc">:.2f}</span><span class="ss"> (Completely squandered in free expansion!)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>--- Comparison: Free Expansion vs. Reversible Expansion ---
+Case A (Free Expansion):       Work W = 0.00 kJ, S_gen = 19.90 J/K
+Case B (Reversible Expansion): Work W = 5.97 kJ, S_gen = 0.00 J/K
+Lost Work Potential (W_lost):  5.97 kJ (Completely squandered in free expansion!)</code></pre>
+<h2 id="the-carnot-corollaries-carnot-principles">22.3 The Carnot
+Corollaries (Carnot Principles)</h2>
+<p>In 1824, French engineer Nicolas Léonard Sadi Carnot established two
+profound principles that govern the maximum theoretical performance of
+any heat engine operating between two thermal reservoirs <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>:</p>
+<h3 id="statement-of-the-carnot-corollaries">22.3.1 Statement of the
+Carnot Corollaries</h3>
+<div class="callout callout-note">
+<p><strong>Carnot Corollary 1:</strong></p>
+<p><em>The thermal efficiency of an irreversible heat engine is always
+less than the thermal efficiency of a reversible heat engine operating
+between the same two thermal reservoirs.</em> <span
+class="math inline">\(\displaystyle \eta_{\text{th,irrev}} &lt;
+\eta_{\text{th,rev}}\)</span></p>
+<p><strong>Carnot Corollary 2:</strong></p>
+<p><em>The thermal efficiencies of all reversible heat engines operating
+between the same two thermal energy reservoirs are identical, regardless
+of the working fluid or cycle execution details.</em> <span
+class="math inline">\(\displaystyle \eta_{\text{th,rev1}} =
+\eta_{\text{th,rev2}} = \eta_{\max}(T_H, T_L)\)</span></p>
+</div>
+<h3 id="proof-of-carnot-corollary-1">22.3.2 Proof of Carnot Corollary
+1</h3>
+<p>We prove Corollary 1 by contradiction using a composite cycle:</p>
+<ol type="1">
+<li>Assume the converse: Suppose an irreversible engine <span
+class="math inline">\(E_{\text{irrev}}\)</span> has an efficiency
+<strong>greater</strong> than a reversible engine <span
+class="math inline">\(R_{\text{rev}}\)</span>:</li>
+</ol>
+<p><span class="math display">\[ \eta_{\text{irrev}} &gt;
+\eta_{\text{rev}} \]</span></p>
+<ol start="2" type="1">
+<li>Let both engines receive the same heat input <span
+class="math inline">\(Q_H\)</span> from the high-temperature reservoir
+at <span class="math inline">\(T_H\)</span>.
+<ul>
+<li>The irreversible engine produces work: <span
+class="math inline">\(W_{\text{irrev}} = \eta_{\text{irrev}}
+Q_H\)</span>.</li>
+<li>The reversible engine produces work: <span
+class="math inline">\(W_{\text{rev}} = \eta_{\text{rev}}
+Q_H\)</span>.</li>
+<li>Under our assumption, <span class="math inline">\(W_{\text{irrev}}
+&gt; W_{\text{rev}}\)</span>.</li>
+</ul></li>
+<li>Because <span class="math inline">\(R_{\text{rev}}\)</span> is
+completely reversible, we can run it in reverse as a <strong>heat
+pump</strong> driven by work input <span
+class="math inline">\(W_{\text{rev}}\)</span>, which extracts heat <span
+class="math inline">\(Q_L = Q_H - W_{\text{rev}}\)</span> from the
+low-temperature reservoir and delivers <span
+class="math inline">\(Q_H\)</span> to the high-temperature
+reservoir.</li>
+<li>Couple the two devices: Use a portion of the work produced by <span
+class="math inline">\(E_{\text{irrev}}\)</span> to drive the reversed
+engine <span class="math inline">\(R_{\text{rev}}\)</span>.</li>
+<li>The combined composite machine exchanges <strong>zero net
+heat</strong> with the high-temperature reservoir (<span
+class="math inline">\(Q_H - Q_H = 0\)</span>), while delivering a net
+positive work output to the surroundings:</li>
+</ol>
+<p><span class="math display">\[ W_{\text{net}} = W_{\text{irrev}} -
+W_{\text{rev}} &gt; 0 \]</span></p>
+<p>To satisfy the First Law, this work must come from extracting an
+equal quantity of heat from the single low-temperature reservoir <span
+class="math inline">\(T_L\)</span>:</p>
+<p><span class="math display">\[ Q_{L,\text{net}} = Q_{L,\text{rev}} -
+Q_{L,\text{irrev}} = W_{\text{net}} &gt; 0 \]</span></p>
+<ol start="6" type="1">
+<li>The composite machine extracts heat from a single thermal reservoir
+and converts it entirely into net work—directly violating the
+<strong>Kelvin-Planck statement</strong> of the Second Law!</li>
+<li>Therefore, our initial assumption <span
+class="math inline">\(\eta_{\text{irrev}} &gt;
+\eta_{\text{rev}}\)</span> is physically impossible, proving that:</li>
+</ol>
+<p><span class="math display">\[ \eta_{\text{th,irrev}} \le
+\eta_{\text{th,rev}} \tag{22.3} \]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Universality of Carnot Corollary 2</strong></p>
+<p>If two reversible engines operate between the same reservoirs,
+neither can be more efficient than the other. Thus, <strong>all
+reversible engines operating between the same two temperatures have the
+exact same efficiency</strong>, depending solely on the reservoir
+temperatures <span class="math inline">\(T_H\)</span> and <span
+class="math inline">\(T_L\)</span>, and completely independent of
+whether the fluid is steam, air, helium, or a reacting gas!</p>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Systematic Evaluation of Heat Engine Claims via Carnot Principles</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> evaluate_carnot_claim(T_H_K, T_L_K, eta_claimed):</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&#39;&#39;&#39;Classify a claimed heat engine efficiency using Carnot Corollaries.&#39;&#39;&#39;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Carnot maximum efficiency: eta_carnot = 1 - T_L / T_H</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    eta_carnot <span class="op">=</span> <span class="fl">1.0</span> <span class="op">-</span> (T_L_K <span class="op">/</span> T_H_K)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Reservoirs: T_H = </span><span class="sc">{</span>T_H_K<span class="sc">:.1f}</span><span class="ss"> K, T_L = </span><span class="sc">{</span>T_L_K<span class="sc">:.1f}</span><span class="ss"> K | Maximum Limit eta_Carnot = </span><span class="sc">{</span>eta_carnot<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%&quot;</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Claimed Efficiency: eta = </span><span class="sc">{</span>eta_claimed<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%&quot;</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> eta_claimed <span class="op">&gt;</span> eta_carnot:</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot; -&gt; IMPOSSIBLE: Violates Carnot Corollary 1 and Kelvin-Planck Statement (eta &gt; eta_Carnot)!</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> <span class="bu">abs</span>(eta_claimed <span class="op">-</span> eta_carnot) <span class="op">&lt;</span> <span class="fl">1e-4</span>:</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot; -&gt; THEORETICAL MAXIMUM: Completely Reversible Cycle (Carnot Engine).</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot; -&gt; PHYSICALLY FEASIBLE: Realistic Irreversible Heat Engine (eta &lt; eta_Carnot).</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Evaluate three candidate commercial proposals</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;--- Evaluating Commercial Heat Engine Proposals ---&quot;</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>evaluate_carnot_claim(T_H_K<span class="op">=</span><span class="fl">1000.0</span>, T_L_K<span class="op">=</span><span class="fl">300.0</span>, eta_claimed<span class="op">=</span><span class="fl">0.55</span>)  <span class="co"># Feasible irreversible</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>evaluate_carnot_claim(T_H_K<span class="op">=</span><span class="fl">1000.0</span>, T_L_K<span class="op">=</span><span class="fl">300.0</span>, eta_claimed<span class="op">=</span><span class="fl">0.70</span>)  <span class="co"># Reversible limit</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>evaluate_carnot_claim(T_H_K<span class="op">=</span><span class="fl">1000.0</span>, T_L_K<span class="op">=</span><span class="fl">300.0</span>, eta_claimed<span class="op">=</span><span class="fl">0.78</span>)  <span class="co"># Impossible PMM2</span></span></code></pre></div>
+<pre class="text"><code>--- Evaluating Commercial Heat Engine Proposals ---
+Reservoirs: T_H = 1000.0 K, T_L = 300.0 K | Maximum Limit eta_Carnot = 70.00%
+Claimed Efficiency: eta = 55.00%
+ -&gt; PHYSICALLY FEASIBLE: Realistic Irreversible Heat Engine (eta &lt; eta_Carnot).
+
+Reservoirs: T_H = 1000.0 K, T_L = 300.0 K | Maximum Limit eta_Carnot = 70.00%
+Claimed Efficiency: eta = 70.00%
+ -&gt; THEORETICAL MAXIMUM: Completely Reversible Cycle (Carnot Engine).
+
+Reservoirs: T_H = 1000.0 K, T_L = 300.0 K | Maximum Limit eta_Carnot = 70.00%
+Claimed Efficiency: eta = 78.00%
+ -&gt; IMPOSSIBLE: Violates Carnot Corollary 1 and Kelvin-Planck Statement (eta &gt; eta_Carnot)!</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-work-potential-destruction-from-finite-delta-t-heat-transfer-irreversibility">Practice
+Problem 1 — Work-Potential Destruction from Finite-<span
+class="math inline">\(\Delta T\)</span> Heat Transfer
+Irreversibility</h3>
+<p>A combustion furnace acts as a thermal reservoir at <span
+class="math inline">\(T_H = 900\text{ K}\)</span> and transfers <span
+class="math inline">\(Q = 500\text{ kJ}\)</span> of heat irreversibly
+across a finite temperature gap directly into boiler tubes held at <span
+class="math inline">\(T_b = 600\text{ K}\)</span>. That <span
+class="math inline">\(600\text{ K}\)</span> steam then feeds an
+otherwise reversible heat engine rejecting waste heat to ambient at
+<span class="math inline">\(T_0 = 300\text{ K}\)</span>. (a) Identify
+why the external heat-transfer step is irreversible even if the engine
+itself is internally reversible, and (b) compute the lost work <span
+class="math inline">\(W_{\text{lost}}\)</span> relative to operating a
+reversible engine directly across the full <span
+class="math inline">\(900\text{ K} \to 300\text{ K}\)</span> temperature
+span.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Physical Source of Irreversibility:</strong> Heat
+conduction down a finite <span class="math inline">\(300\text{
+K}\)</span> gradient (<span class="math inline">\(900\text{ K} \to
+600\text{ K}\)</span>) cannot spontaneously reverse without external
+work input (Clausius statement), making the external boundary heat
+transfer irreversible.</p></li>
+<li><p><strong>Compare Maximum Reversible Work With vs. Without
+Temperature Degradation:</strong> <span
+class="math display">\[W_{\text{max,900}} = Q\left(1 -
+\frac{T_0}{T_H}\right) = 500\left(1 - \frac{300}{900}\right) =
+333.33\text{ kJ}\]</span> <span
+class="math display">\[W_{\text{max,600}} = Q\left(1 -
+\frac{T_0}{T_b}\right) = 500\left(1 - \frac{300}{600}\right) =
+250.00\text{ kJ}\]</span></p></li>
+<li><p><strong>Quantify Destroyed Work Potential:</strong> <span
+class="math display">\[W_{\text{lost}} = 333.33 - 250.00 = 83.33\text{
+kJ}\]</span> Notice <span class="math inline">\(33.3\%\)</span> of the
+<span class="math inline">\(900\text{ K}\)</span> engine’s work
+potential vanished simply across that <span
+class="math inline">\(300\text{ K}\)</span> heat-exchanger gap! Final
+Answer: <strong><span class="math inline">\(W_{\text{max,600}} =
+250.0\text{ kJ}\)</span>, <span class="math inline">\(W_{\text{lost}} =
+83.33\text{ kJ}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-reversible-isothermal-work-vs.-unrestrained-free-expansion-of-nitrogen">Practice
+Problem 2 — Reversible Isothermal Work vs. Unrestrained Free Expansion
+of Nitrogen</h3>
+<p>Nitrogen gas (<span class="math inline">\(m = 0.25\text{
+kg}\)</span>, <span class="math inline">\(R = 0.2968\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) starts at <span
+class="math inline">\(T_1 = 350\text{ K}\)</span> in volume <span
+class="math inline">\(V_1 = 0.040\text{ m}^3\)</span> and
+doubles/quadruples to <span class="math inline">\(V_2 = 0.160\text{
+m}^3\)</span> at final temperature <span class="math inline">\(T_2 =
+350\text{ K}\)</span> via two distinct routes:</p>
+<ul>
+<li><strong>Process A:</strong> Quasi-equilibrium isothermal expansion
+behind a frictionless piston inside a <span
+class="math inline">\(350\text{ K}\)</span> constant-temperature
+bath.</li>
+<li><strong>Process B:</strong> Unrestrained adiabatic free expansion
+into an adjacent rigid evacuated chamber (<span
+class="math inline">\(V_{\text{tot}} = 0.160\text{ m}^3\)</span>).
+Compute <span class="math inline">\((W, Q)\)</span> for both routes and
+explain why Process B is internally irreversible despite arriving at the
+exact same final state <span class="math inline">\((T_2,
+V_2)\)</span>.</li>
+</ul>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Process A (Reversible Isothermal, <span
+class="math inline">\(\Delta U = 0\)</span>):</strong> <span
+class="math display">\[W_A = Q_A = m R T \ln\left(\frac{V_2}{V_1}\right)
+= (0.25)(0.2968)(350)\ln\left(\frac{0.160}{0.040}\right) = +36.00\text{
+kJ}\]</span></p></li>
+<li><p><strong>Process B (Unrestrained Free Expansion):</strong> The
+boundary is rigid and insulated, so <span class="math inline">\(W_B =
+0\)</span> and <span class="math inline">\(Q_B = 0\)</span> (hence <span
+class="math inline">\(\Delta U = 0 \implies T_2 = T_1 = 350\text{
+K}\)</span> for an ideal gas).</p></li>
+<li><p><strong>Irreversibility Diagnosis:</strong> Process B produces
+zero useful work and leaves the expanded gas unable to spontaneously
+compress itself back into <span class="math inline">\(0.040\text{
+m}^3\)</span> without external work and heat rejection—wasting
+<strong><span class="math inline">\(36.00\text{ kJ}\)</span> of
+reversible expansion work potential</strong>. Final Result:
+<strong>Process A: <span class="math inline">\(W = Q = +36.00\text{
+kJ}\)</span>; Process B: <span class="math inline">\(W = Q = 0\text{
+kJ}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-carnot-corollary-benchmark-of-three-competing-power-cycles">Practice
+Problem 3 — Carnot Corollary Benchmark of Three Competing Power
+Cycles</h3>
+<p>Three cyclic heat engines operate between the exact same reservoirs
+at <span class="math inline">\(T_H = 850\text{ K}\)</span> and <span
+class="math inline">\(T_L = 340\text{ K}\)</span>, each drawing <span
+class="math inline">\(Q_H = 1000\text{ kJ}\)</span>:</p>
+<ul>
+<li><strong>Engine X:</strong> Claims <span
+class="math inline">\(W_{\text{net}} = 620\text{ kJ}\)</span>, <span
+class="math inline">\(Q_L = 380\text{ kJ}\)</span>.</li>
+<li><strong>Engine Y:</strong> Delivers <span
+class="math inline">\(W_{\text{net}} = 600\text{ kJ}\)</span>, <span
+class="math inline">\(Q_L = 400\text{ kJ}\)</span> using helium
+gas.</li>
+<li><strong>Engine Z:</strong> Delivers <span
+class="math inline">\(W_{\text{net}} = 480\text{ kJ}\)</span>, <span
+class="math inline">\(Q_L = 520\text{ kJ}\)</span> using supercritical
+<span class="math inline">\(\text{CO}_2\)</span>. Determine the
+reversible Carnot ceiling <span
+class="math inline">\(\eta_{\text{rev}}\)</span> and classify each
+engine (reversible, irreversible, or impossible) using Carnot
+Corollaries 1 and 2.</li>
+</ul>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Carnot Ceiling Between <span
+class="math inline">\(850\text{ K}\)</span> and <span
+class="math inline">\(340\text{ K}\)</span> (Corollary 2 — Independent
+of Fluid):</strong> <span class="math display">\[\eta_{\text{rev}} = 1 -
+\frac{T_L}{T_H} = 1 - \frac{340}{850} = 0.600 \; (60.0\%), \qquad
+W_{\text{rev}} = 600\text{ kJ}\]</span></p></li>
+<li><p><strong>Apply Carnot Corollary 1 (<span
+class="math inline">\(\eta_{\text{irrev}} &lt;
+\eta_{\text{rev}}\)</span>):</strong></p></li>
+</ol>
+<ul>
+<li><strong>Engine X (<span class="math inline">\(\eta_X = 62.0\% &gt;
+60.0\%\)</span>):</strong> Violates Carnot Corollary 1 <span
+class="math inline">\(\implies\)</span>
+<strong>Impossible</strong>.</li>
+<li><strong>Engine Y (<span class="math inline">\(\eta_Y = 60.0\% =
+\eta_{\text{rev}}\)</span>):</strong> Operates at the theoretical
+<strong>Reversible</strong> limit.</li>
+<li><strong>Engine Z (<span class="math inline">\(\eta_Z = 48.0\% &lt;
+60.0\%\)</span>):</strong> Real <strong>Irreversible</strong> engine
+(<span class="math inline">\(W_{\text{lost}} = 600 - 480 = 120\text{
+kJ}\)</span>).</li>
+</ul>
+<ol start="3" type="1">
+<li><strong>Key Takeaway:</strong> By Carnot Corollary 2, switching
+working fluid from helium to <span
+class="math inline">\(\text{CO}_2\)</span> does <strong>not</strong>
+raise <span class="math inline">\(\eta_{\text{rev}}\)</span>; only
+reducing irreversibilities or widening <span
+class="math inline">\(T_H/T_L\)</span> increases efficiency.</li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-internal-vs.-external-mechanical-friction-penalty-during-gas-compression">Practice
+Problem 4 — Internal vs. External Mechanical Friction Penalty During Gas
+Compression</h3>
+<p>An air compressor piston requires <span
+class="math inline">\(W_{\text{gas}} = -180\text{ kJ}\)</span> of
+quasi-equilibrium <span class="math inline">\(P\,dV\)</span> compression
+work to take air from State 1 to State 2. However, sliding seal ring
+friction between the piston and cylinder wall generates <span
+class="math inline">\(35\text{ kJ}\)</span> of frictional heat that
+leaves through the cooled barrel. If the piston itself undergoes zero
+net kinetic/internal energy change, compute the actual external
+shaft/rod work <span class="math inline">\(|W_{\text{actual}}|\)</span>
+required and identify why friction makes the compression process
+irreversible.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Separate Gas vs. Piston Force/Work Balance:</strong> To
+compress the gas by <span class="math inline">\(180\text{ kJ}\)</span>
+while overcoming <span class="math inline">\(35\text{ kJ}\)</span> of
+sliding friction at the wall interface, the external drive rod must
+supply both: <span class="math display">\[|W_{\text{actual}}| =
+|W_{\text{gas}}| + W_{\text{fric}} = 180 + 35 = 215\text{
+kJ}\]</span></p></li>
+<li><p><strong>Reversibility Check:</strong> If the motion is reversed
+back to State 1, piston friction opposes the return stroke too—absorbing
+<em>another</em> <span class="math inline">\(35\text{ kJ}\)</span>
+instead of returning the lost <span class="math inline">\(35\text{
+kJ}\)</span> as mechanical shaft work.</p></li>
+<li><p><strong>Result:</strong> External drive must supply <strong><span
+class="math inline">\(W_{\text{actual}} = -215\text{
+kJ}\)</span></strong> (<strong><span class="math inline">\(215\text{
+kJ}\)</span> input</strong>, an <strong><span
+class="math inline">\(19.4\%\)</span></strong> work penalty over the
+reversible limit).</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>A reversible process allows both the system and surroundings to
+return completely to their original states; all actual physical
+processes are irreversible.</li>
+<li>The seven major causes of irreversibility are mechanical friction,
+unrestrained expansion, finite-<span class="math inline">\(\Delta
+T\)</span> heat transfer, spontaneous mixing, electrical resistance,
+inelastic deformation, and chemical reactions.</li>
+<li>A process is internally reversible if no irreversibility occurs
+within the system boundary, and totally reversible if externally
+reversible as well.</li>
+<li>Carnot Corollary 1 proves that no irreversible heat engine can
+exceed the thermal efficiency of a reversible heat engine between the
+same reservoirs (<span class="math inline">\(\eta_{\text{irrev}} &lt;
+\eta_{\text{rev}}\)</span>).</li>
+<li>Carnot Corollary 2 proves that all reversible engines operating
+between the same two thermal reservoirs share the exact same thermal
+efficiency <span class="math inline">\(\eta_{\max}\)</span>, regardless
+of working fluid.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li><strong>Moran &amp; Shapiro (8th Ed.):</strong> Chapter 5, Sections
+5.3–5.6 (Reversible Processes, Irreversibilities, Carnot Corollaries)
+<span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span></li>
+<li><strong>Wassgren Notes:</strong> Chapter 3.6.3 (Reversibility and
+the Carnot Principles) <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li><strong>Claire Yu Yan:</strong> Chapter 6.3 (Reversible and
+Irreversible Processes); Chapter 6.4 (The Carnot Cycle and Principles)
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li><strong>MIT Unified Thermodynamics:</strong> Sections 4.1–4.3
+(Reversible and Irreversible Processes, Reversibility Conditions) <span
+class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span></li>
+<li><strong>YouTube Video Lectures (<code>@cw2306</code>):</strong>
+<ul>
+<li>Video 94: <em>Introduction to the Second Law and
+Irreversibilities</em> (<code>v6epElJdoGs</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Video 95: <em>Thermodynamic Cycles and the Second Law</em>
+(<code>mwDCLNzQCeg</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+</ul></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_21.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">21. Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_23.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">23. The Carnot Power and Refrigeration Cycles</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

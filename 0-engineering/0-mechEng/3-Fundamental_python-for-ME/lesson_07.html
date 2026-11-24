@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 07: Defining Functions (`def`) — Build Your Own Engineering Toolbox – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item active"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>03-Functions-Modules</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_03_functions_modules_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/03-Functions-Modules__01-Defining-Functions.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          
+        </div>
+      </div>
+      <h1
+id="lesson-07-defining-functions-def-build-your-own-engineering-toolbox">Lesson
+07: Defining Functions (<code>def</code>) — Build Your Own Engineering
+Toolbox</h1>
+<h2
+id="the-boring-stuff-problem-copy-pasting-the-same-10-line-equation-everywhere">The
+“Boring Stuff” Problem: Copy-Pasting the Same 10-Line Equation
+Everywhere</h2>
+<p>Suppose you are analyzing a shell-and-tube heat exchanger (<em>Heat
+&amp; Mass Transfer Module 5</em>) at <strong>six</strong> operating
+points, and each operating point has <strong>two</strong> fluid streams
+whose Reynolds numbers, Darcy friction factors, and Log-Mean Temperature
+Differences (LMTD) must be computed cleanly. If you copy-paste those
+equations 12 times and later catch a unit mistake in one term, you have
+to hunt down all 12 copies!</p>
+<p><strong>Functions solve this once and for all.</strong> Think of a
+Python function (<code>def</code>) like a calibrated <strong>black-box
+bench instrument</strong>:</p>
+<ol type="1">
+<li>You feed raw measurements into its <strong>input ports
+(parameters)</strong>,</li>
+<li>The internal wiring runs cleanly inside a <strong>sealed local
+workspace (scope)</strong>,</li>
+<li>And it hands back exact, reusable outputs via
+<strong><code>return</code></strong> (NOT <code>print</code>!).</li>
+</ol>
+<hr />
+<h2
+id="print-vs.-return-the-single-most-important-distinction"><code>print()</code>
+vs. <code>return</code>: The Single Most Important Distinction</h2>
+<p>Beginners often write <code>print(result)</code> inside a function
+instead of <code>return result</code>. Here is why that breaks
+engineering workflows:</p>
+<ul>
+<li><code>print(result)</code> displays text on screen for <em>human
+eyes</em>, and Python discards the value (<code>None</code> is
+returned!). You <strong>cannot</strong> feed a printed value into the
+next equation (<code>W_pump = rho * g * Q * head_loss</code>).</li>
+<li><code>return result</code> hands the numerical <code>float</code> or
+<code>tuple</code> back to your main script so it can power loops,
+solvers, plots, and tests.</li>
+</ul>
+<h3 id="watch-out-local-vs.-global-scope-trap">Watch Out! Local
+vs. Global Scope Trap</h3>
+<p>Variables created <strong>inside</strong> a function are
+<strong>local</strong>—they live inside that function and vanish when
+<code>return</code> finishes. Never rely on hidden global variables
+inside a calculation function (e.g., assuming <code>g = 9.81</code> sits
+outside unless it is passed as a parameter or clearly defined as a
+<code>CONSTANT</code>).</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Fluid Mechanics Module 5): Reusable Pipe Flow Analyzer Returning Multiple Values</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> solve_colebrook(Re_D: <span class="bu">float</span>, eps_D: <span class="bu">float</span>, tol: <span class="bu">float</span> <span class="op">=</span> <span class="fl">1e-10</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">&#39;&#39;&#39;Return Darcy friction factor f for laminar or turbulent circular pipe flow.&#39;&#39;&#39;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> Re_D <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;Reynolds number Re_D must be positive.&quot;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> Re_D <span class="op">&lt;</span> <span class="fl">2300.0</span>:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">64.0</span> <span class="op">/</span> Re_D</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> (<span class="op">-</span><span class="fl">1.8</span> <span class="op">*</span> math.log10((eps_D <span class="op">/</span> <span class="fl">3.7</span>) <span class="op">**</span> <span class="fl">1.11</span> <span class="op">+</span> <span class="fl">6.9</span> <span class="op">/</span> Re_D)) <span class="op">**</span> <span class="op">-</span><span class="dv">2</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">40</span>):</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        f_new <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (<span class="op">-</span><span class="fl">2.0</span> <span class="op">*</span> math.log10(eps_D <span class="op">/</span> <span class="fl">3.7</span> <span class="op">+</span> <span class="fl">2.51</span> <span class="op">/</span> (Re_D <span class="op">*</span> math.sqrt(f)))) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">abs</span>(f_new <span class="op">-</span> f) <span class="op">&lt;</span> tol:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> f_new</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        f <span class="op">=</span> f_new</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> f</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pipe_head_and_power(Q_m3s, D_m, L_m, eps_m<span class="op">=</span><span class="fl">4.5e-5</span>, rho<span class="op">=</span><span class="fl">998.0</span>, mu<span class="op">=</span><span class="fl">1.002e-3</span>, eta_pump<span class="op">=</span><span class="fl">0.78</span>):</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">&#39;&#39;&#39;Return (velocity_m_s, Re_D, f_darcy, h_f_m, shaft_power_kW) for a pipe run.&#39;&#39;&#39;</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    area <span class="op">=</span> math.pi <span class="op">*</span> (D_m <span class="op">**</span> <span class="dv">2</span>) <span class="op">/</span> <span class="fl">4.0</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    V <span class="op">=</span> Q_m3s <span class="op">/</span> area</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    Re_D <span class="op">=</span> rho <span class="op">*</span> V <span class="op">*</span> D_m <span class="op">/</span> mu</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> solve_colebrook(Re_D, eps_m <span class="op">/</span> D_m)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    h_f <span class="op">=</span> f <span class="op">*</span> (L_m <span class="op">/</span> D_m) <span class="op">*</span> (V <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> (<span class="fl">2.0</span> <span class="op">*</span> <span class="fl">9.80665</span>))</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    shaft_kw <span class="op">=</span> (rho <span class="op">*</span> <span class="fl">9.80665</span> <span class="op">*</span> Q_m3s <span class="op">*</span> h_f <span class="op">/</span> eta_pump) <span class="op">/</span> <span class="fl">1000.0</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> V, Re_D, f, h_f, shaft_kw   <span class="co"># Returning a tuple lets callers unpack cleanly!</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Call our toolbox cleanly on 3 pipe flows in 4 lines!</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Flow [L/s] | V [m/s] |   Re_D    |   f    | h_f [m] | Pump [kW]&quot;</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">64</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> Q_L_s <span class="kw">in</span> [<span class="fl">8.0</span>, <span class="fl">15.0</span>, <span class="fl">24.0</span>]:</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    V, Re, f, hf, kw <span class="op">=</span> pipe_head_and_power(Q_L_s <span class="op">/</span> <span class="fl">1000.0</span>, D_m<span class="op">=</span><span class="fl">0.10</span>, L_m<span class="op">=</span><span class="fl">180.0</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>Q_L_s<span class="sc">:10.1f}</span><span class="ss"> | </span><span class="sc">{</span>V<span class="sc">:7.2f}</span><span class="ss"> | </span><span class="sc">{</span>Re<span class="sc">:</span><span class="dv">9</span><span class="sc">,</span><span class="fl">.0</span><span class="er">f</span><span class="sc">}</span><span class="ss"> | </span><span class="sc">{</span>f<span class="sc">:6.4f}</span><span class="ss"> | </span><span class="sc">{</span>hf<span class="sc">:7.2f}</span><span class="ss"> | </span><span class="sc">{</span>kw<span class="sc">:9.3f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Flow [L/s] | V [m/s] |   Re_D    |   f    | h_f [m] | Pump [kW]
+----------------------------------------------------------------
+       8.0 |    1.02 |   101,453 | 0.0201 |    1.91 |     0.192
+      15.0 |    1.91 |   190,224 | 0.0187 |    6.24 |     1.175
+      24.0 |    3.06 |   304,358 | 0.0179 |   15.34 |     4.620</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Heat &amp; Mass Transfer Module 5): Counterflow vs Parallel-Flow LMTD Helper</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calc_lmtd(T_h_in, T_h_out, T_c_in, T_c_out, mode<span class="op">=</span><span class="st">&quot;counterflow&quot;</span>):</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">&#39;&#39;&#39;Compute Log-Mean Temperature Difference [K or degC] with Pinch Guard.&#39;&#39;&#39;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> mode <span class="op">==</span> <span class="st">&quot;counterflow&quot;</span>:</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        dT1 <span class="op">=</span> T_h_in <span class="op">-</span> T_c_out</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        dT2 <span class="op">=</span> T_h_out <span class="op">-</span> T_c_in</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> mode <span class="op">==</span> <span class="st">&quot;parallel&quot;</span>:</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        dT1 <span class="op">=</span> T_h_in <span class="op">-</span> T_c_in</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        dT2 <span class="op">=</span> T_h_out <span class="op">-</span> T_c_out</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f&quot;Unknown flow mode: </span><span class="sc">{</span>mode<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> dT1 <span class="op">&lt;=</span> <span class="dv">0</span> <span class="kw">or</span> dT2 <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;Second-Law temperature cross! Terminal dT &lt;= 0.&quot;</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">abs</span>(dT1 <span class="op">-</span> dT2) <span class="op">&lt;</span> <span class="fl">1e-6</span>:   <span class="co"># Exact equal-dT limit prevents 0 / ln(1) ZeroDivisionError!</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> dT1</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (dT1 <span class="op">-</span> dT2) <span class="op">/</span> math.log(dT1 <span class="op">/</span> dT2)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> flow_type <span class="kw">in</span> [<span class="st">&quot;counterflow&quot;</span>, <span class="st">&quot;parallel&quot;</span>]:</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    lmtd <span class="op">=</span> calc_lmtd(T_h_in<span class="op">=</span><span class="fl">140.0</span>, T_h_out<span class="op">=</span><span class="fl">75.0</span>, T_c_in<span class="op">=</span><span class="fl">25.0</span>, T_c_out<span class="op">=</span><span class="fl">60.0</span>, mode<span class="op">=</span>flow_type)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>flow_type<span class="sc">.</span>capitalize()<span class="sc">:12s}</span><span class="ss"> LMTD = </span><span class="sc">{</span>lmtd<span class="sc">:.2f}</span><span class="ss"> K&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Counterflow  LMTD = 63.83 K
+Parallel     LMTD = 49.09 K</code></pre>
+<p>Notice that subtle engineering touch inside <code>calc_lmtd</code>:
+<strong>when <code>dT1 == dT2</code>,
+<code>(dT1 - dT2) / ln(dT1 / dT2)</code> divides
+<code>0.0 / 0.0</code>!</strong> Good engineering functions check those
+edge cases (<code>abs(dT1 - dT2) &lt; 1e-6</code>) explicitly using
+L’Hopital’s limit <code>return dT1</code>.</p>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>What does a function return by default if you reach the bottom of
+its code block without a <code>return</code> statement?</li>
+<li>Why did <code>calc_lmtd</code> handle
+<code>abs(dT1 - dT2) &lt; 1e-6</code> with an early
+<code>return dT1</code>?</li>
+<li>How do you unpack two values returned by
+<code>return stress_mpa, fos</code>?</li>
+<li>True or False: Putting a <code>'''Docstring'''</code> right under
+<code>def func():</code> lets <code>help(func)</code> display usage
+instructions automatically.</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-non-ideal-turbine-stage-function-me-200-me-300">Guided
+Practice Problem 1 (Worked Self-Check): Non-Ideal Turbine Stage Function
+(<code>ME 200</code> &amp; <code>ME 300</code>)</h2>
+<p>Write a clean function
+<code>turbine_expansion(T3_k, P3_bar, P4_bar, eta_turb=0.88, k=1.4, cp=1.005)</code>
+that computes and returns
+<code>(T4_actual_k, T4_isen_k, w_actual_kj_kg)</code> for air expanding
+through a gas turbine stage using <span class="math inline">\(T_{4s} =
+T_3 (P_4/P_3)^{(k-1)/k}\)</span> and <span class="math inline">\(T_4 =
+T_3 - \eta_t (T_3 - T_{4s})\)</span>. Test it on
+<code>T3 = 1480 K</code>, <code>P3 = 16 bar</code>,
+<code>P4 = 1.05 bar</code>.</p>
+<details>
+<summary>
+Hint: Isentropic efficiency reduces work extracted, so T4_actual &gt;
+T4_isen
+</summary>
+<p>Check your physics: actual exhaust temperature <span
+class="math inline">\(T_4\)</span> MUST be hotter than <span
+class="math inline">\(T_{4s}\)</span> because irreversibility keeps
+enthalpy in the exhaust!</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Turbine Expansion Function</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> turbine_expansion(T3_k, P3_bar, P4_bar, eta_turb<span class="op">=</span><span class="fl">0.88</span>, k<span class="op">=</span><span class="fl">1.4</span>, cp<span class="op">=</span><span class="fl">1.005</span>):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">&#39;&#39;&#39;Return (T4_actual_K, T4_isen_K, w_actual_kJ_kg) for gas turbine expansion.&#39;&#39;&#39;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    T4s <span class="op">=</span> T3_k <span class="op">*</span> (P4_bar <span class="op">/</span> P3_bar) <span class="op">**</span> ((k <span class="op">-</span> <span class="fl">1.0</span>) <span class="op">/</span> k)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    T4 <span class="op">=</span> T3_k <span class="op">-</span> eta_turb <span class="op">*</span> (T3_k <span class="op">-</span> T4s)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    w_actual <span class="op">=</span> cp <span class="op">*</span> (T3_k <span class="op">-</span> T4)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> T4, T4s, w_actual</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>t4, t4s, w_t <span class="op">=</span> turbine_expansion(<span class="fl">1480.0</span>, <span class="fl">16.0</span>, <span class="fl">1.05</span>, eta_turb<span class="op">=</span><span class="fl">0.88</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;T4s = </span><span class="sc">{</span>t4s<span class="sc">:.1f}</span><span class="ss"> K | T4_actual = </span><span class="sc">{</span>t4<span class="sc">:.1f}</span><span class="ss"> K | Turbine Work = </span><span class="sc">{</span>w_t<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>T4s = 679.6 K | T4_actual = 775.7 K | Turbine Work = 707.83 kJ/kg</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Rectangular Beam Section Calculator
+(<code>Solids &amp; Calc I</code>):</strong> Write
+<code>rect_beam_props(b_m, h_m)</code> returning
+<code>(area_m2, I_xx_m4, section_modulus_Z_m3)</code> where <span
+class="math inline">\(Z = I_{xx} / (h/2)\)</span>. Use it to size which
+beam (<code>40x80 mm</code>, <code>50x100 mm</code>,
+<code>60x120 mm</code>) keeps bending stress under <code>120 MPa</code>
+for moment <code>M = 4.5 kN*m</code>.</li>
+<li><strong>External Cylinder Cross-Flow Nusselt Number
+(<code>Heat Transfer</code>):</strong> Write a function implementing
+Churchill–Bernstein correlation for a cylinder in air crossflow
+(<code>Re_D</code>, <code>Pr=0.71</code>), returning <code>Nu_D</code>
+and heat transfer coefficient <code>h = Nu_D * k / D</code>.</li>
+<li><strong>Temperature Converter Utility with Validation:</strong>
+Write <code>to_kelvin(val, unit="C")</code> accepting <code>"C"</code>,
+<code>"F"</code>, or <code>"K"</code> (case-insensitive!) and raising a
+clear <code>ValueError</code> if an unphysical temperature below
+absolute zero (<code>&lt; 0 K</code>) is entered.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Function Black Box Scope</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_07_FunctionBlackBoxScopeScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_06.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">06. `while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<a href="lesson_08.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">08. Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

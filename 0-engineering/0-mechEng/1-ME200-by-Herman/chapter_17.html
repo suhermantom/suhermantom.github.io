@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 17: Throttling Devices, Heat Exchangers, and Multi-Component System Integration – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_17_throttling_hex.ipynb" class="dl-btn" download title="Download Chapter 17 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_17_throttling_hex_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 17 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item active"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_17_throttling_hex.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_17_throttling_hex.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_17_throttling_hex_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="throttling-devices-heat-exchangers-and-multi-component-system-integration">17.
+Throttling Devices, Heat Exchangers, and Multi-Component System
+Integration</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Model throttling valves, capillary tubes, and porous plugs using the
+steady-flow energy equation and establish the isenthalpic
+condition.</li>
+<li>Define and evaluate the Joule-Thomson coefficient <span
+class="math inline">\(\mu_{\text{JT}} = (\partial T/\partial
+P)_h\)</span> and analyze cooling, heating, and inversion curves.</li>
+<li>Formulate mass and energy rate balances for open direct-contact
+mixing chambers and closed shell-and-tube heat exchangers.</li>
+<li>Apply multi-component system integration principles to choose
+optimal control volume boundaries across interconnected thermal
+systems.</li>
+</ol>
+<h2 id="throttling-devices-and-isenthalpic-expansion">17.1 Throttling
+Devices and Isenthalpic Expansion</h2>
+<p>A <strong>throttling device</strong> is any flow restriction that
+induces a significant pressure drop without involving shaft work or
+significant heat transfer. Common physical examples include partially
+opened globe or needle valves, capillary tubes in domestic
+refrigerators, porous plugs, and adjustable expansion orifices.</p>
+<p><img src="images/fig0AdiabaticFlowThroughThrottle_web.png"
+alt="Adiabatic Throttling Valve" /> <em>Figure 17.1: Steady-flow
+adiabatic throttling valve demonstrating severe pressure drop (<span
+class="math inline">\(\Delta P &lt; 0\)</span>) across a flow
+constriction under constant enthalpy conditions (<span
+class="math inline">\(h_1 = h_2\)</span>).</em></p>
+<h3 id="the-steady-flow-energy-equation-for-a-throttle">17.1.1 The
+Steady-Flow Energy Equation for a Throttle</h3>
+<p>Consider a steady-flow control volume enclosing the throttling device
+<span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>, <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>. The general steady-flow energy equation (SFEE) with a
+single inlet (<span class="math inline">\(1\)</span>) and single exit
+(<span class="math inline">\(2\)</span>) is:</p>
+<p><span class="math display">\[ 0 = \dot{Q}_{\text{cv}} -
+\dot{W}_{\text{cv}} + \dot{m} \left[ \left(h_1 - h_2\right) +
+\frac{V_1^2 - V_2^2}{2} + g(z_1 - z_2) \right] \tag{17.1} \]</span></p>
+<p>We apply the standard engineering idealizations:</p>
+<ol type="1">
+<li><strong>Adiabatic boundary:</strong> The physical dimensions of
+valves and orifices are very small, and fluid residence time is
+fractions of a millisecond, so external heat transfer is negligible
+(<span class="math inline">\(\dot{Q}_{\text{cv}} \approx
+0\)</span>).</li>
+<li><strong>No shaft work:</strong> There are no rotating shafts or
+moving boundaries (<span class="math inline">\(\dot{W}_{\text{cv}} =
+0\)</span>).</li>
+<li><strong>Negligible potential energy change:</strong> Inlet and exit
+elevations are virtually identical (<span class="math inline">\(g \Delta
+z \approx 0\)</span>).</li>
+<li><strong>Negligible kinetic energy difference:</strong> Although the
+local fluid velocity spikes dramatically at the narrow constriction (the
+<em>vena contracta</em>), turbulent viscous dissipation downstream
+converts that kinetic energy back into internal thermal energy. Unless
+upstream and downstream pipe diameters differ radically, <span
+class="math inline">\((V_1^2 - V_2^2)/2 \approx 0\)</span>.</li>
+</ol>
+<p>Under these assumptions, the energy balance reduces directly to:</p>
+<p><span class="math display">\[ h_1 = h_2 \tag{17.2} \]</span></p>
+<div class="callout callout-definition">
+<p><strong>Definition: Isenthalpic Process</strong></p>
+<p>A process in which the initial and final specific enthalpies are
+strictly equal (<span class="math inline">\(h_1 = h_2\)</span>) is an
+<em>isenthalpic process</em>. While throttling is isenthalpic between
+the inlet and outlet stations, it is <strong>not</strong> an isentropic
+process (<span class="math inline">\(s_2 &gt; s_1\)</span>) because
+fluid friction and unrestrained expansion generate substantial
+irreversibility.</p>
+</div>
+<h3 id="the-joule-thomson-coefficient-and-inversion-curve">17.1.2 The
+Joule-Thomson Coefficient and Inversion Curve</h3>
+<p>Although enthalpy is conserved across a throttle, the downstream
+temperature <span class="math inline">\(T_2\)</span> may be lower than,
+equal to, or higher than the inlet temperature <span
+class="math inline">\(T_1\)</span>, depending on the substance and state
+<span class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>, <span class="citation" data-cites="yan2020">(Yan
+2022)</span>.</p>
+<p>The rate of temperature change with respect to pressure at constant
+enthalpy is defined as the <strong>Joule-Thomson coefficient</strong>
+<span class="math inline">\(\mu_{\text{JT}}\)</span>:</p>
+<p><span class="math display">\[ \mu_{\text{JT}} \equiv \left(
+\frac{\partial T}{\partial P} \right)_h \tag{17.3} \]</span></p>
+<p>Since throttling always involves a pressure drop (<span
+class="math inline">\(dP &lt; 0\)</span>):</p>
+<ul>
+<li>If <span class="math inline">\(\mu_{\text{JT}} &gt; 0\)</span>:
+<span class="math inline">\(dT &lt; 0\)</span>, meaning the fluid
+<strong>cools</strong> upon throttling (the desired effect in
+vapor-compression refrigeration and gas liquefaction).</li>
+<li>If <span class="math inline">\(\mu_{\text{JT}} &lt; 0\)</span>:
+<span class="math inline">\(dT &gt; 0\)</span>, meaning the fluid
+<strong>heats up</strong> upon throttling (common for hydrogen and
+helium at room temperature).</li>
+<li>If <span class="math inline">\(\mu_{\text{JT}} = 0\)</span>: <span
+class="math inline">\(dT = 0\)</span>, representing an <strong>inversion
+state</strong>. The locus of all states where <span
+class="math inline">\(\mu_{\text{JT}} = 0\)</span> on a <span
+class="math inline">\(T\)</span>-<span class="math inline">\(P\)</span>
+diagram forms the <em>inversion curve</em>.</li>
+</ul>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Ideal Gas Throttling</strong></p>
+<p>For any ideal gas, enthalpy is a function of temperature alone: <span
+class="math inline">\(h = h(T)\)</span>. Because <span
+class="math inline">\(h_1 = h_2\)</span>, it follows immediately that
+<span class="math inline">\(T_1 = T_2\)</span>. Consequently, <span
+class="math inline">\(\mu_{\text{JT},\text{ideal gas}} = 0\)</span>
+under all pressures and temperatures. Throttling an ideal gas produces
+zero temperature change!</p>
+</div>
+<div class="callout callout-caution">
+<p><strong>Caution: Throttling Liquids and Two-Phase
+Mixtures</strong></p>
+<p>When a saturated or subcooled liquid passes through a throttling
+valve into a region of pressure below its saturation pressure (<span
+class="math inline">\(P_2 &lt; P_{\text{sat}}(T_1)\)</span>), a portion
+of the liquid abruptly vaporizes. This phenomenon, known as
+<strong>flash evaporation</strong>, extracts latent heat of vaporization
+from the remaining liquid, causing a dramatic temperature drop down to
+<span class="math inline">\(T_2 = T_{\text{sat}}(P_2)\)</span>. The exit
+quality is determined from: <span class="math inline">\(x_2 = (h_1 -
+h_{f,2}) / h_{fg,2}\)</span>.</p>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Throttling of Refrigerant R-134a through an Expansion Valve</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>r134a <span class="op">=</span> realfluid.Properties(<span class="st">&#39;R134a&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Upstream state: Saturated liquid entering valve at high condensing pressure</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>P1 <span class="op">=</span> Quantity(<span class="fl">0.8</span>, <span class="st">&#39;MPa&#39;</span>)       <span class="co"># 800 kPa (~8 bar)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>x1 <span class="op">=</span> Quantity(<span class="fl">0.0</span>, <span class="st">&#39;&#39;</span>)          <span class="co"># Saturated liquid</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Downstream state: Low evaporator pressure</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>P2 <span class="op">=</span> Quantity(<span class="fl">0.14</span>, <span class="st">&#39;MPa&#39;</span>)      <span class="co"># 140 kPa (~1.4 bar)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Evaluate inlet specific enthalpy</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> r134a.h(p<span class="op">=</span>P1, x<span class="op">=</span>x1)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> r134a.T(p<span class="op">=</span>P1, x<span class="op">=</span>x1)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Isenthalpic throttling: h2 = h1</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>h2 <span class="op">=</span> h1</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>T2 <span class="op">=</span> r134a.T(p<span class="op">=</span>P2, h<span class="op">=</span>h2)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>x2 <span class="op">=</span> r134a.x(p<span class="op">=</span>P2, h<span class="op">=</span>h2)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> r134a.s(p<span class="op">=</span>P1, x<span class="op">=</span>x1)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> r134a.s(p<span class="op">=</span>P2, h<span class="op">=</span>h2)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Inlet State 1:  P1 = </span><span class="sc">{</span>P1<span class="sc">.</span>to(<span class="st">&#39;kPa&#39;</span>)<span class="sc">:.1f}</span><span class="ss">, T1 = </span><span class="sc">{</span>T1<span class="sc">.</span>to(<span class="st">&#39;degC&#39;</span>)<span class="sc">:.2f}</span><span class="ss">, h1 = </span><span class="sc">{</span>h1<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Exit State 2:   P2 = </span><span class="sc">{</span>P2<span class="sc">.</span>to(<span class="st">&#39;kPa&#39;</span>)<span class="sc">:.1f}</span><span class="ss">, T2 = </span><span class="sc">{</span>T2<span class="sc">.</span>to(<span class="st">&#39;degC&#39;</span>)<span class="sc">:.2f}</span><span class="ss">, h2 = </span><span class="sc">{</span>h2<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Vapor Quality:  x2 = </span><span class="sc">{</span>x2<span class="sc">.</span>magnitude<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">% vapor generated by flash evaporation&quot;</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Entropy Change: Delta_s = </span><span class="sc">{</span>(s2 <span class="op">-</span> s1)<span class="sc">.</span>to(<span class="st">&#39;kJ/kg/K&#39;</span>)<span class="sc">:.4f}</span><span class="ss"> &gt; 0 (Highly Irreversible!)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Inlet State 1:  P1 = 800.0 kPa, T1 = 31.31 °C, h1 = 243.68 kJ/kg
+Exit State 2:   P2 = 140.0 kPa, T2 = -18.77 °C, h2 = 243.68 kJ/kg
+Vapor Quality:  x2 = 25.12% vapor generated by flash evaporation
+Entropy Change: Delta_s = 0.0573 kJ/kg/K &gt; 0 (Highly Irreversible!)</code></pre>
+<h2 id="heat-exchangers-direct-contact-vs.-closed-shell-and-tube">17.2
+Heat Exchangers: Direct-Contact vs. Closed Shell-and-Tube</h2>
+<p>A <strong>heat exchanger</strong> is a steady-flow device designed to
+transfer thermal energy between two or more fluid streams at different
+temperatures. Engineering heat exchangers fall into two major
+architectural classes:</p>
+<h3 id="direct-contact-open-heat-exchangers">17.2.1 Direct-Contact
+(Open) Heat Exchangers</h3>
+<p>In direct-contact exchangers (such as open feedwater heaters,
+deaerators, and cooling towers), fluid streams mix physically within the
+control volume.</p>
+<p>For a mixing chamber with two inlets (<span class="math inline">\(1,
+2\)</span>) and one outlet (<span class="math inline">\(3\)</span>):</p>
+<p><span class="math display">\[ \dot{m}_3 = \dot{m}_1 + \dot{m}_2
+\tag{17.4} \]</span></p>
+<p>Neglecting heat loss to the ambient surroundings (<span
+class="math inline">\(\dot{Q}_{\text{cv}} \approx 0\)</span>), shaft
+work (<span class="math inline">\(\dot{W}_{\text{cv}} = 0\)</span>), and
+kinetic/potential energy changes:</p>
+<p><span class="math display">\[ 0 = \dot{m}_1 h_1 + \dot{m}_2 h_2 -
+\dot{m}_3 h_3 \implies \dot{m}_1 h_1 + \dot{m}_2 h_2 = (\dot{m}_1 +
+\dot{m}_2) h_3 \tag{17.5} \]</span></p>
+<p><span class="math display">\[ h_3 = \frac{\dot{m}_1 h_1 + \dot{m}_2
+h_2}{\dot{m}_1 + \dot{m}_2} \tag{17.6} \]</span></p>
+<h3 id="indirect-closed-heat-exchangers">17.2.2 Indirect (Closed) Heat
+Exchangers</h3>
+<p>In closed heat exchangers (such as shell-and-tube, cross-flow car
+radiators, and plate-fin recuperators), the hot and cold fluids remain
+separated by a solid conducting tube wall or plate:</p>
+<p><span class="math display">\[ \dot{m}_{\text{hot,in}} =
+\dot{m}_{\text{hot,out}} = \dot{m}_h, \quad \dot{m}_{\text{cold,in}} =
+\dot{m}_{\text{cold,out}} = \dot{m}_c \tag{17.7} \]</span></p>
+<p>When the control volume boundary encloses the <strong>entire heat
+exchanger shell</strong>, the external shell is insulated from the
+ambient surroundings (<span class="math inline">\(\dot{Q}_{\text{cv}}
+\approx 0\)</span>) and no shaft work crosses the boundary (<span
+class="math inline">\(\dot{W}_{\text{cv}} = 0\)</span>):</p>
+<p><span class="math display">\[ \dot{m}_h (h_{h,1} - h_{h,2}) =
+\dot{m}_c (h_{c,2} - h_{c,1}) \tag{17.8} \]</span></p>
+<p><span class="math display">\[ \dot{Q}_{\text{internal}} = \dot{m}_h
+(h_{h,1} - h_{h,2}) = \dot{m}_c (h_{c,2} - h_{c,1}) \tag{17.9}
+\]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: System Integration and Boundary
+Selection</strong></p>
+<p>As emphasized by Prof. Wassgren in Video 82 and Examples
+<code>COE cv24</code>, <code>COE cv25</code>, and <code>COE cv36</code>
+<span class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span>, the choice of control volume boundary determines which
+terms appear in the energy balance:</p>
+<ul>
+<li><strong>Overall Boundary:</strong> If the CV encloses both fluid
+streams and the outer insulated jacket, <span
+class="math inline">\(\dot{Q}_{\text{cv}} = 0\)</span>, and the internal
+heat exchange between streams cancels out internally.</li>
+<li><strong>Single-Fluid Boundary:</strong> If the CV encloses
+<em>only</em> the hot fluid pipe, the heat transferred across the tube
+surface into the cold fluid leaves the boundary as an explicit heat
+transfer rate <span class="math inline">\(\dot{Q}_{\text{out}} =
+\dot{m}_h(h_{h,1} - h_{h,2})\)</span>.</li>
+</ul>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.templates.default <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Hot stream: Steam condensing at low turbine exhaust pressure</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>m_dot_steam <span class="op">=</span> Quantity(<span class="fl">15.0</span>, <span class="st">&#39;kg/s&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>P_steam <span class="op">=</span> Quantity(<span class="fl">20.0</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>x_in <span class="op">=</span> Quantity(<span class="fl">0.92</span>, <span class="st">&#39;&#39;</span>)       <span class="co"># Steam enters with 92% quality</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>x_out <span class="op">=</span> Quantity(<span class="fl">0.0</span>, <span class="st">&#39;&#39;</span>)       <span class="co"># Leaves as saturated liquid</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Cold stream: Cooling river water entering at 18 C and leaving at 28 C</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>T_c_in <span class="op">=</span> Quantity(<span class="fl">18.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>T_c_out <span class="op">=</span> Quantity(<span class="fl">28.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>P_c <span class="op">=</span> Quantity(<span class="fl">200.0</span>, <span class="st">&#39;kPa&#39;</span>)    <span class="co"># Liquid water pressure</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Hot stream specific enthalpies</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>h_h_in <span class="op">=</span> water.h(p<span class="op">=</span>P_steam, x<span class="op">=</span>x_in)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>h_h_out <span class="op">=</span> water.h(p<span class="op">=</span>P_steam, x<span class="op">=</span>x_out)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>delta_h_steam <span class="op">=</span> h_h_in <span class="op">-</span> h_h_out</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Total rate of heat transfer from steam to cooling water</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>Q_dot_transfer <span class="op">=</span> m_dot_steam <span class="op">*</span> delta_h_steam</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Cold stream specific enthalpies</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>h_c_in <span class="op">=</span> water.h(p<span class="op">=</span>P_c, T<span class="op">=</span>T_c_in)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>h_c_out <span class="op">=</span> water.h(p<span class="op">=</span>P_c, T<span class="op">=</span>T_c_out)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>delta_h_water <span class="op">=</span> h_c_out <span class="op">-</span> h_c_in</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Energy balance: m_dot_cold * delta_h_water = Q_dot_transfer</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>m_dot_cooling <span class="op">=</span> Q_dot_transfer <span class="op">/</span> delta_h_water</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Steam Inlet Enthalpy:  h_h,in  = </span><span class="sc">{</span>h_h_in<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Steam Exit Enthalpy:   h_h,out = </span><span class="sc">{</span>h_h_out<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat Duty to Water:    Q_dot   = </span><span class="sc">{</span>Q_dot_transfer<span class="sc">.</span>to(<span class="st">&#39;MW&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> MW&quot;</span>)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Cooling Water Demand:  m_dot_c = </span><span class="sc">{</span>m_dot_cooling<span class="sc">.</span>to(<span class="st">&#39;kg/s&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kg/s&quot;</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize isenthalpic throttling expansion on P-h diagram</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>r134a <span class="op">=</span> realfluid.Properties(<span class="st">&#39;R134a&#39;</span>)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">151</span>] <span class="op">=</span> Quantity(<span class="dv">800</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">151</span>] <span class="op">=</span> Quantity(<span class="dv">0</span>, <span class="st">&#39;&#39;</span>)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">151</span>, r134a)</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">152</span>] <span class="op">=</span> Quantity(<span class="dv">140</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>h[<span class="dv">152</span>] <span class="op">=</span> h[<span class="dv">151</span>]</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">152</span>, r134a)</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>ph17 <span class="op">=</span> r134a.ph_diagram()</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> ph17.ax.lines[:<span class="dv">2</span>]:</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>    l.set_color(<span class="st">&#39;#0055ff&#39;</span>)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>    l.set_linewidth(<span class="fl">2.0</span>)</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>ph17.ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">&#39;both&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, color<span class="op">=</span><span class="st">&#39;gray&#39;</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>ph17.ax.axhline(<span class="dv">800</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.2</span>, alpha<span class="op">=</span><span class="fl">0.85</span>)</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>ph17.ax.axhline(<span class="dv">140</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.2</span>, alpha<span class="op">=</span><span class="fl">0.85</span>)</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>ph17.plot_state(states[<span class="dv">151</span>], label<span class="op">=</span><span class="st">&#39;1 (Sat Liq, 800 kPa)&#39;</span>)</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>ph17.plot_state(states[<span class="dv">152</span>], label<span class="op">=</span><span class="st">&#39;2 (Throttled, 140 kPa)&#39;</span>)</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>ph17.plot_process(states[<span class="dv">151</span>], states[<span class="dv">152</span>], path<span class="op">=</span><span class="st">&#39;isenthalpic&#39;</span>, label<span class="op">=</span><span class="st">&#39;h1 = h2&#39;</span>, color<span class="op">=</span><span class="st">&#39;red&#39;</span>)</span></code></pre></div>
+<pre class="text"><code>Steam Inlet Enthalpy:  h_h,in  = 2408.82 kJ/kg
+Steam Exit Enthalpy:   h_h,out = 251.38 kJ/kg
+Heat Duty to Water:    Q_dot   = 32.36 MW
+Cooling Water Demand:  m_dot_c = 772.48 kg/s (46348.8 kg/min)</code></pre>
+<figure>
+<img src="images/lecture_17_r134a_throttle_ph.png"
+alt="R-134a P-h Diagram for Isenthalpic Throttling Expansion" />
+<figcaption aria-hidden="true">R-134a P-h Diagram for Isenthalpic
+Throttling Expansion</figcaption>
+</figure>
+<h2 id="multi-component-system-integration">17.3 Multi-Component System
+Integration</h2>
+<p>Industrial thermodynamic installations—such as combined-cycle gas
+turbine plants, Rankine power stations, and industrial multi-stage
+chillers—link dozens of open-system components into closed loop or
+cascade networks <span class="citation" data-cites="moran2014">(Moran et
+al. 2014)</span>, <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>.</p>
+<h3 id="systematic-boundary-selection-strategy">17.3.1 Systematic
+Boundary Selection Strategy</h3>
+<p>When solving complex multi-component problems:</p>
+<ol type="1">
+<li><strong>Define Subsystem Boundaries:</strong> Draw individual
+control volumes around single components (e.g., turbine, boiler,
+condenser, pump, throttle valve). State properties at the exit of
+component <span class="math inline">\(k\)</span> serve as inlet
+properties for component <span class="math inline">\(k+1\)</span>.</li>
+<li><strong>Define an Overall Boundary:</strong> Enclose the entire
+plant or an interconnected sub-loop. Mass flows crossing internal
+connections do not appear in the overall mass balance, and internal heat
+transfers do not appear in the overall energy equation.</li>
+<li><strong>Degrees of Freedom &amp; Redundant Checks:</strong> Solving
+energy equations for <span class="math inline">\(N-1\)</span> components
+plus the overall plant provides an independent mathematical verification
+of calculations.</li>
+</ol>
+<div class="callout callout-example">
+<p><strong>Example 17.1: Superheated Steam Deaerator (COE
+cv36)</strong></p>
+<p>Superheated steam at <span class="math inline">\(P_1 = 1.0\text{
+MPa}, T_1 = 250^\circ\text{C}\)</span> mixes in a direct-contact open
+feedwater heater with subcooled compressed liquid at <span
+class="math inline">\(P_2 = 1.0\text{ MPa}, T_2 =
+40^\circ\text{C}\)</span>. The mixture exits as saturated liquid at
+<span class="math inline">\(P_3 = 1.0\text{ MPa}\)</span>. If the total
+boiler feedwater supply rate is <span class="math inline">\(\dot{m}_3 =
+20\text{ kg/s}\)</span>, determine the required bleed steam flow <span
+class="math inline">\(\dot{m}_1\)</span>.</p>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<ol type="1">
+<li><p>Formulate mass balance: <span class="math inline">\(\dot{m}_3 =
+\dot{m}_1 + \dot{m}_2 \implies \dot{m}_2 = \dot{m}_3 -
+\dot{m}_1\)</span>.</p></li>
+<li><p>Formulate energy balance: <span class="math inline">\(\dot{m}_1
+h_1 + (\dot{m}_3 - \dot{m}_1) h_2 = \dot{m}_3 h_3\)</span>.</p></li>
+<li><p>Solve for bleed fraction <span class="math inline">\(y \equiv
+\dot{m}_1 / \dot{m}_3\)</span>: <span
+class="math inline">\(\displaystyle y = \frac{h_3 - h_2}{h_1 -
+h_2}\)</span></p></li>
+<li><p>Evaluate steam table enthalpies: <span class="math inline">\(h_1
+= 2942.6\text{ kJ/kg}\)</span>, <span class="math inline">\(h_2 \approx
+h_f(40^\circ\text{C}) = 167.5\text{ kJ/kg}\)</span>, <span
+class="math inline">\(h_3 = h_f(1.0\text{ MPa}) = 762.8\text{
+kJ/kg}\)</span>.</p></li>
+<li><p>Compute flow rates: <span class="math inline">\(y = (762.8 -
+167.5) / (2942.6 - 167.5) = 595.3 / 2775.1 = 0.2145\)</span> (21.45% of
+total flow). <span class="math inline">\(\dot{m}_1 = 0.2145 \times
+20\text{ kg/s} = 4.29\text{ kg/s}\)</span>, and <span
+class="math inline">\(\dot{m}_2 = 15.71\text{ kg/s}\)</span>.</p></li>
+</ol>
+</div>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-isenthalpic-flash-evaporation-in-an-r-134a-expansion-valve">Practice
+Problem 1 — Isenthalpic Flash Evaporation in an R-134a Expansion
+Valve</h3>
+<p>Subcooled liquid R-134a enters an insulated thermostatic expansion
+valve (TXV) at <span class="math inline">\(P_1 = 1.20\text{
+MPa}\)</span> and <span class="math inline">\(T_1 =
+40^\circ\text{C}\)</span> (<span class="math inline">\(h_1 =
+256.37\text{ kJ/kg}\)</span>), and throttles down to evaporator pressure
+<span class="math inline">\(P_2 = 180\text{ kPa}\)</span> (<span
+class="math inline">\(T_{\text{sat}} = -12.71^\circ\text{C}\)</span>,
+<span class="math inline">\(h_f = 183.13\text{ kJ/kg}\)</span>, <span
+class="math inline">\(h_g = 391.02\text{ kJ/kg}\)</span>). Determine the
+exit temperature <span class="math inline">\(T_2\)</span> and the vapor
+flash quality <span class="math inline">\(x_2\)</span> exiting the
+valve.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Isenthalpic Throttling Model (<span
+class="math inline">\(\dot{Q} \approx 0, \dot{W} = 0, \Delta ke \approx
+0 \implies h_2 = h_1\)</span>):</strong> <span
+class="math display">\[h_2 = h_1 = 256.37\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Phase Check at <span class="math inline">\(P_2 =
+180\text{ kPa}\)</span>:</strong> Since <span class="math inline">\(h_f
+= 183.13 &lt; h_2 &lt; h_g = 391.02\text{ kJ/kg}\)</span>, the
+refrigerant exits as a two-phase wet mixture at saturation temperature
+<strong><span class="math inline">\(T_2 =
+-12.71^\circ\text{C}\)</span></strong> (notice the steep <span
+class="math inline">\(52.7\text{ K}\)</span> cooling across the
+valve!).</p></li>
+<li><p><strong>Compute Flash Vapor Quality <span
+class="math inline">\(x_2\)</span>:</strong> <span
+class="math display">\[x_2 = \frac{h_2 - h_f}{h_g - h_f} = \frac{256.37
+- 183.13}{391.02 - 183.13} = 0.3523 \; (35.23\%\text{ vapor by
+mass})\]</span> Final Result: <strong><span class="math inline">\(T_2 =
+-12.71^\circ\text{C}\)</span>, <span class="math inline">\(x_2 =
+0.3523\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-mass-flow-split-in-an-open-feedwater-heater-mixing-chamber">Practice
+Problem 2 — Mass-Flow Split in an Open Feedwater Heater (Mixing
+Chamber)</h3>
+<p>An adiabatic open feedwater heater operates at <span
+class="math inline">\(P = 600\text{ kPa}\)</span> (<span
+class="math inline">\(T_{\text{sat}} = 158.83^\circ\text{C}\)</span>)
+and discharges <span class="math inline">\(\dot{m}_3 = 18.0\text{
+kg/s}\)</span> of saturated liquid feedwater (<span
+class="math inline">\(h_3 = h_f = 670.38\text{ kJ/kg}\)</span>). It
+blends superheated turbine extraction steam at <span
+class="math inline">\(P_1 = 600\text{ kPa}\)</span>, <span
+class="math inline">\(T_1 = 240^\circ\text{C}\)</span> (<span
+class="math inline">\(h_1 = 2936.5\text{ kJ/kg}\)</span>) with subcooled
+condensate water at <span class="math inline">\(P_2 = 600\text{
+kPa}\)</span>, <span class="math inline">\(T_2 =
+45^\circ\text{C}\)</span> (<span class="math inline">\(h_2 =
+188.95\text{ kJ/kg}\)</span>). Compute the required extraction steam
+flow rate <span class="math inline">\(\dot{m}_1\)</span> and subcooled
+condensate rate <span class="math inline">\(\dot{m}_2\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Coupled Steady Mass &amp; Energy Balances (<span
+class="math inline">\(\dot{Q} = 0, \dot{W} = 0\)</span>):</strong> <span
+class="math display">\[\dot{m}_1 + \dot{m}_2 = \dot{m}_3 = 18.0\text{
+kg/s}, \qquad \dot{m}_1 h_1 + \dot{m}_2 h_2 = \dot{m}_3
+h_3\]</span></p></li>
+<li><p><strong>Substitute <span class="math inline">\(\dot{m}_2 =
+\dot{m}_3 - \dot{m}_1\)</span> and Solve for Extraction Fraction <span
+class="math inline">\(y = \dot{m}_1/\dot{m}_3\)</span>:</strong> <span
+class="math display">\[y = \frac{h_3 - h_2}{h_1 - h_2} = \frac{670.38 -
+188.95}{2936.5 - 188.95} = 0.1752\]</span></p></li>
+<li><p><strong>Evaluate Individual Stream Mass Flow Rates:</strong>
+<span class="math display">\[\dot{m}_1 = y \dot{m}_3 = (0.1752)(18.0) =
+3.15\text{ kg/s}, \qquad \dot{m}_2 = 18.0 - 3.15 = 14.85\text{
+kg/s}\]</span> Final Result: <strong><span
+class="math inline">\(\dot{m}_{\text{steam}} = 3.15\text{
+kg/s}\)</span>, <span class="math inline">\(\dot{m}_{\text{water}} =
+14.85\text{ kg/s}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-heat-exchanger-sizing-water-cooled-r-134a-condenser">Practice
+Problem 3 — Heat Exchanger Sizing: Water-Cooled R-134a Condenser</h3>
+<p>Refrigerant R-134a enters a well-insulated shell-and-tube condenser
+at <span class="math inline">\(\dot{m}_r = 1.25\text{ kg/s}\)</span>,
+<span class="math inline">\(P_1 = 900\text{ kPa}\)</span>, <span
+class="math inline">\(T_1 = 65^\circ\text{C}\)</span> (<span
+class="math inline">\(h_1 = 448.41\text{ kJ/kg}\)</span>) and exits as
+saturated liquid at <span class="math inline">\(P_2 = 900\text{
+kPa}\)</span> (<span class="math inline">\(h_2 = h_f = 249.78\text{
+kJ/kg}\)</span>). Cooling water (<span class="math inline">\(c_w =
+4.184\text{ kJ}/(\text{kg}\cdot\text{K})\)</span>) enters the tubes at
+<span class="math inline">\(T_3 = 18^\circ\text{C}\)</span> and exits at
+<span class="math inline">\(T_4 = 27^\circ\text{C}\)</span>. Compute the
+internal heat transfer rate <span
+class="math inline">\(\dot{Q}_{\text{HX}}\)</span> between streams and
+the required cooling water mass flow rate <span
+class="math inline">\(\dot{m}_w\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Overall Adiabatic Heat Exchanger Balance (<span
+class="math inline">\(\dot{Q}_{\text{ext}} = 0\)</span>):</strong>
+Energy given up by refrigerant equals energy absorbed by cooling water:
+<span class="math display">\[\dot{Q}_{\text{HX}} = \dot{m}_r (h_1 - h_2)
+= \dot{m}_w c_w (T_4 - T_3)\]</span></p></li>
+<li><p><strong>Rate of Heat Rejection from Refrigerant:</strong> <span
+class="math display">\[\dot{Q}_{\text{HX}} = 1.25(448.41 - 249.78) =
+248.29\text{ kW}\]</span></p></li>
+<li><p><strong>Required Cooling Water Mass Flow Rate:</strong> <span
+class="math display">\[\dot{m}_w = \frac{\dot{Q}_{\text{HX}}}{c_w(T_4 -
+T_3)} = \frac{248.29}{(4.184)(27 - 18)} = 6.59\text{ kg/s}\]</span>
+Final Result: <strong><span class="math inline">\(\dot{Q}_{\text{HX}} =
+248.29\text{ kW}\)</span>, <span class="math inline">\(\dot{m}_w =
+6.59\text{ kg/s}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-integrated-txv-evaporator-cooling-balance-with-r-410a">Practice
+Problem 4 — Integrated TXV + Evaporator Cooling Balance with R-410A</h3>
+<p>An industrial chiller circulates <span
+class="math inline">\(\dot{m}_r = 0.48\text{ kg/s}\)</span> of R-410A.
+High-pressure subcooled liquid at <span class="math inline">\(P_1 =
+2.20\text{ MPa}\)</span>, <span class="math inline">\(T_1 =
+32^\circ\text{C}\)</span> (<span class="math inline">\(h_1 =
+251.71\text{ kJ/kg}\)</span>) is throttled adiabatically to evaporator
+pressure <span class="math inline">\(P_2 = 600\text{ kPa}\)</span>
+(<span class="math inline">\(T_{\text{sat}} =
+-8.74^\circ\text{C}\)</span>, <span class="math inline">\(h_f =
+186.90\text{ kJ/kg}\)</span>, <span class="math inline">\(h_g =
+418.53\text{ kJ/kg}\)</span>), then flows through the evaporator coils
+to exit superheated by <span
+class="math inline">\(5^\circ\text{C}\)</span> at <span
+class="math inline">\(P_3 = 600\text{ kPa}\)</span>, <span
+class="math inline">\(T_3 = -3.74^\circ\text{C}\)</span> (<span
+class="math inline">\(h_3 = 423.61\text{ kJ/kg}\)</span>). If the
+evaporator cools <span class="math inline">\(\dot{m}_b = 1.65\text{
+kg/s}\)</span> of chilled brine (<span class="math inline">\(c_b =
+3.55\text{ kJ}/(\text{kg}\cdot\text{K})\)</span>) entering at <span
+class="math inline">\(8.0^\circ\text{C}\)</span>, determine: (a) quality
+<span class="math inline">\(x_2\)</span> exiting the valve, (b) cooling
+capacity <span class="math inline">\(\dot{Q}_{\text{evap}}\)</span>, and
+(c) brine exit temperature <span
+class="math inline">\(T_{b,\text{out}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>TXV Flash Quality (<span class="math inline">\(h_2 = h_1
+= 251.71\text{ kJ/kg}\)</span>):</strong> <span
+class="math display">\[x_2 = \frac{251.71 - 186.90}{418.53 - 186.90} =
+0.2798\]</span></p></li>
+<li><p><strong>Evaporator Cooling Capacity:</strong> <span
+class="math display">\[\dot{Q}_{\text{evap}} = \dot{m}_r (h_3 - h_2) =
+0.48(423.61 - 251.71) = 82.51\text{ kW}\]</span></p></li>
+<li><p><strong>Brine Outlet Temperature:</strong> <span
+class="math display">\[\Delta T_b =
+\frac{\dot{Q}_{\text{evap}}}{\dot{m}_b c_b} = \frac{82.51}{(1.65)(3.55)}
+= 14.09^\circ\text{C} \implies T_{b,\text{out}} = 8.0 - 14.09 =
+-6.09^\circ\text{C}\]</span> Final Result: <strong><span
+class="math inline">\(x_2 = 0.2798\)</span>, <span
+class="math inline">\(\dot{Q}_{\text{evap}} = 82.51\text{ kW}\)</span>,
+<span class="math inline">\(T_{b,\text{out}} =
+-6.09^\circ\text{C}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Throttling valves and porous plugs operate under steady adiabatic
+conditions with zero shaft work, yielding an isenthalpic process: <span
+class="math inline">\(h_1 = h_2\)</span>.</li>
+<li>Throttling is highly irreversible due to unrestrained expansion and
+viscous friction (<span class="math inline">\(s_2 &gt;
+s_1\)</span>).</li>
+<li>The Joule-Thomson coefficient <span
+class="math inline">\(\mu_{\text{JT}} = (\partial T/\partial
+P)_h\)</span> governs temperature response: ideal gases exhibit zero
+temperature change (<span class="math inline">\(\mu_{\text{JT}} =
+0\)</span>), while real fluids cool if <span
+class="math inline">\(\mu_{\text{JT}} &gt; 0\)</span> and warm if <span
+class="math inline">\(\mu_{\text{JT}} &lt; 0\)</span>.</li>
+<li>Direct-contact heat exchangers mix streams intimately, whereas
+closed shell-and-tube exchangers keep fluid streams completely
+separate.</li>
+<li>Strategic control volume boundary selection simplifies
+multi-component plant analysis: overall boundaries eliminate internal
+heat transfers, while component-level boundaries reveal specific power
+and heat duties.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li><strong>Moran &amp; Shapiro (8th Ed.):</strong> Chapter 4, Sections
+4.9 (Throttling Devices), 4.10 (Heat Exchangers), 4.11 (System
+Integration) <span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span></li>
+<li><strong>Wassgren Notes:</strong> Chapter 4.6 (Open Control Volume
+Energy Balances: Throttles and Heat Exchangers) <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li><strong>Claire Yu Yan:</strong> Chapter 5.3 (Steady-Flow Engineering
+Devices) <span class="citation" data-cites="yan2020">(Yan
+2022)</span></li>
+<li><strong>MIT Unified Thermodynamics:</strong> Section 2.3.1 (Steady
+Flow Devices: Throttling and Heat Exchangers) <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span></li>
+<li><strong>YouTube Video Lectures (<code>@cw2306</code>):</strong>
+<ul>
+<li>Video 74: <em>First Law with Mass Flow</em>
+(<code>QAwfHgRQu9U</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Video 81: <em>Worked Example: Heat Exchanger Balance</em>
+(<code>COE cv36</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Video 82: <em>System Integration and Control Volume Selection</em>
+(<code>6LYpDHRfcI8</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Video 83: <em>Multi-Component System Integration Example 1</em>
+(<code>COE cv25</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Video 84: <em>Multi-Component System Integration Example 2</em>
+(<code>COE cv24</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+</ul></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_16.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">16. Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_18.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">18. Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

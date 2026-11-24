@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 23: `SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`) – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item active"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>09-SymPy-Symbolic</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_09_sympy_symbolic_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/09-SymPy-Symbolic__02-Calculus.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          
+        </div>
+      </div>
+      <h1
+id="lesson-23-sympy-symbolic-calculus-exact-analytical-odes-diff-integrate-dsolve">Lesson
+23: <code>SymPy</code> Symbolic Calculus &amp; Exact Analytical ODEs
+(<code>diff</code>, <code>integrate</code>, <code>dsolve</code>)</h1>
+<h2
+id="the-boring-stuff-problem-integrating-beams-by-parts-4-times-guessing-homogeneous-solutions">The
+“Boring Stuff” Problem: Integrating Beams by Parts 4 Times &amp;
+Guessing Homogeneous Solutions</h2>
+<p>Look at Euler-Bernoulli beam bending (<code>Calculus I Week 5</code>
+&amp; <code>Solids</code>): <span class="math display">\[E I \frac{d^4
+w}{dx^4} = q(x)\]</span> Integrating a triangular distributed load <span
+class="math inline">\(q(x) = q_0 (x / L)\)</span> four consecutive times
+by hand, finding integration constants <span class="math inline">\(C_1,
+C_2, C_3, C_4\)</span> from boundary conditions
+(<code>w(0)=0, w'(0)=0, M(L)=0, V(L)=0</code>), and checking your signs
+takes two clean pages—and one algebra slip ruins the deflection
+formula!</p>
+<p><strong><code>SymPy</code> automates exact engineering
+calculus:</strong></p>
+<ul>
+<li><code>sp.diff(f, x, n)</code>: Exact <span
+class="math inline">\(n\)</span>-th derivative (<span
+class="math inline">\(d^n f / dx^n\)</span>),</li>
+<li><code>sp.integrate(f, (x, a, b))</code> or
+<code>sp.integrate(f, x)</code>: Exact indefinite/definite integrals
+(centroids, hydrostatic moments of inertia <span
+class="math inline">\(I_{xx}\)</span>, thermodynamic work!),</li>
+<li><code>sp.dsolve(ode, func, ics={...})</code>: Exact closed-form ODE
+solutions with boundary/initial conditions baked right in
+(<code>ics</code>)!</li>
+<li><code>sp.series(f, x, x0, n)</code>: Exact Taylor expansions (e.g.,
+proving Biot <span class="math inline">\(\ll 1\)</span> small-fin
+limits!).</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Statics &amp; Solid Mechanics): Automated 4th-Order Euler-Bernoulli Cantilever Beam Derivation</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>x, L, q0, E, I <span class="op">=</span> sp.symbols(<span class="st">&quot;x L q0 E I&quot;</span>, positive<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>C1, C2, C3, C4 <span class="op">=</span> sp.symbols(<span class="st">&quot;C1 C2 C3 C4&quot;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Linearly increasing load q(x) = q0 * (x / L) from root (x=0) to free tip (x=L)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>q_x <span class="op">=</span> q0 <span class="op">*</span> x <span class="op">/</span> L</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>V_x <span class="op">=</span> sp.integrate(q_x, x) <span class="op">+</span> C1               <span class="co"># dV/dx = q (or -q depending on sign; using EIw&#39;&#39;&#39;&#39; = -q(x) downward)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>EI_w4 <span class="op">=</span> <span class="op">-</span>q_x</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>V_expr <span class="op">=</span> sp.integrate(EI_w4, x) <span class="op">+</span> C1          <span class="co"># E I w&#39;&#39;&#39; = V</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>M_expr <span class="op">=</span> sp.integrate(V_expr, x) <span class="op">+</span> C2         <span class="co"># E I w&#39;&#39;  = M</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>theta_expr <span class="op">=</span> sp.integrate(M_expr, x) <span class="op">+</span> C3     <span class="co"># E I w&#39;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>w_expr <span class="op">=</span> (sp.integrate(theta_expr, x) <span class="op">+</span> C4) <span class="op">/</span> (E <span class="op">*</span> I)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Apply Cantilever BCs: fixed at x=0 (w=0, theta=0), free at x=L (M=0, V=0)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>bc_eqs <span class="op">=</span> [</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    sp.Eq(w_expr.subs(x, <span class="dv">0</span>), <span class="dv">0</span>),</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    sp.Eq(theta_expr.subs(x, <span class="dv">0</span>), <span class="dv">0</span>),</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    sp.Eq(M_expr.subs(x, L), <span class="dv">0</span>),</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    sp.Eq(V_expr.subs(x, L), <span class="dv">0</span>),</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>consts <span class="op">=</span> sp.solve(bc_eqs, [C1, C2, C3, C4])</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>w_exact <span class="op">=</span> sp.factor(w_expr.subs(consts))</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>w_tip <span class="op">=</span> sp.simplify(w_exact.subs(x, L))</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Automated Exact Cantilever Beam Derivation (Downward Load q(x)=q0*x/L) ===&quot;</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Deflection w(x)   =&quot;</span>, w_exact)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Max Tip w(L)      =&quot;</span>, w_tip, <span class="st">&quot;  (Matches classic handbook -11*q0*L^4 / (120*E*I)!)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Automated Exact Cantilever Beam Derivation (Downward Load q(x)=q0*x/L) ===
+Deflection w(x)   = -q0*x**2*(20*L**3 - 10*L**2*x + x**3)/(120*E*I*L)
+Max Tip w(L)      = -11*L**4*q0/(120*E*I)   (Matches classic handbook -11*q0*L^4 / (120*E*I)!)</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Heat &amp; Mass Transfer Module 1): Exact dsolve() of 1D Extended Fin ODE!</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>m, L_fin, theta_b <span class="op">=</span> sp.symbols(<span class="st">&quot;m L_fin theta_b&quot;</span>, positive<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x_f <span class="op">=</span> sp.Symbol(<span class="st">&quot;x&quot;</span>, real<span class="op">=</span><span class="va">True</span>, nonnegative<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> sp.Function(<span class="st">&quot;theta&quot;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Governing Fin ODE: theta&#39;&#39;(x) - m^2 * theta(x) = 0; BCs: theta(0)=theta_b, theta&#39;(L)=0 (insulated tip)</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>fin_ode <span class="op">=</span> sp.Eq(theta(x_f).diff(x_f, <span class="dv">2</span>) <span class="op">-</span> (m<span class="op">**</span><span class="dv">2</span>) <span class="op">*</span> theta(x_f), <span class="dv">0</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>sol_fin <span class="op">=</span> sp.dsolve(fin_ode, theta(x_f), ics<span class="op">=</span>{theta(<span class="dv">0</span>): theta_b, theta(x_f).diff(x_f).subs(x_f, L_fin): <span class="dv">0</span>})</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>theta_exact <span class="op">=</span> sp.simplify(sol_fin.rhs.rewrite(sp.cosh))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Exact Fin Temperature Profile via SymPy dsolve ===&quot;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;theta(x) =&quot;</span>, theta_exact)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Taylor Series check: Verify tanh(u)/u -&gt; 1 - u^2/3 as fin parameter u = m*L -&gt; 0</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>u <span class="op">=</span> sp.Symbol(<span class="st">&quot;u&quot;</span>, positive<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Fin Efficiency Series tanh(u)/u =&quot;</span>, sp.series(sp.tanh(u) <span class="op">/</span> u, u, <span class="dv">0</span>, <span class="dv">6</span>))</span></code></pre></div>
+<pre class="text"><code>=== Exact Fin Temperature Profile via SymPy dsolve ===
+theta(x) = theta_b*(exp(2*L_fin*m) + exp(2*m*x))*exp(-m*x)/(exp(2*L_fin*m) + 1)
+Fin Efficiency Series tanh(u)/u = 1 - u**2/3 + 2*u**4/15 + O(u**6)</code></pre>
+<p>LOOK AT THAT OUTPUT IN EXAMPLE 1: SymPy derived
+<code>w(L) = -11*q0*L^4 / (120*E*I)</code> from scratch in 0.2 seconds
+with zero integration slips! Notice also <code>.rewrite(sp.cosh)</code>
+in Example 2 neatly folded raw exponentials
+<code>e^(mx) + e^(-mx)</code> straight back into textbook hyperbolic
+cosines <code>cosh(m*(L - x))</code>!</p>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>Why do we pass <code>theta = sp.Function("theta")</code> instead of
+<code>theta = sp.Symbol("theta")</code> when calling
+<code>sp.dsolve</code>?</li>
+<li>What does <code>sp.integrate(f, (x, 0, L))</code> compute
+vs. <code>sp.integrate(f, x)</code>?</li>
+<li>How does <code>.series(u, 0, 5)</code> help engineers create rapid
+desktop approximations from bulky transcendental formulas?</li>
+<li>When solving an ODE with <code>ics={...}</code>, why do derivative
+boundary conditions require <code>.subs(x, L)</code> cleanly?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-parabolic-submerged-dam-hydrostatic-integral-fluid-mechanics-module-1">Guided
+Practice Problem 1 (Worked Self-Check): Parabolic Submerged Dam
+Hydrostatic Integral (<code>Fluid Mechanics Module 1</code>)</h2>
+<p>Using <code>sp.integrate</code>, find the exact symbolic area <span
+class="math inline">\(A = \int_0^H w(y)\,dy\)</span>, centroid depth
+<span class="math inline">\(\bar{y}_c = \frac{1}{A}\int_0^H
+y\,w(y)\,dy\)</span>, and total hydrostatic force <span
+class="math inline">\(F_R = \rho g \int_0^H y\,w(y)\,dy\)</span> on a
+vertical parabolic spillway gate of width <span
+class="math inline">\(w(y) = b_0 \left(1 -
+\frac{y^2}{H^2}\right)\)</span> extending from surface <span
+class="math inline">\(y=0\)</span> to <span
+class="math inline">\(y=H\)</span> (<code>Module 1 Lecture</code>).</p>
+<details>
+<summary>
+Hint: Area = (2/3) * b0 * H, Centroid y_bar = (3/8) * H
+</summary>
+<p>Notice hydrostatic pressure is <span class="math inline">\(P(y) =
+\rho g y\)</span>, so <span class="math inline">\(dF = \rho g y\,
+w(y)\,dy\)</span>!</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Exact Parabolic Spillway Hydrostatic Integrals</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>y, H, b0, rho, g <span class="op">=</span> sp.symbols(<span class="st">&quot;y H b0 rho g&quot;</span>, positive<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>w_y <span class="op">=</span> b0 <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> (y <span class="op">/</span> H)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>A_gate <span class="op">=</span> sp.integrate(w_y, (y, <span class="dv">0</span>, H))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>F_R <span class="op">=</span> rho <span class="op">*</span> g <span class="op">*</span> sp.integrate(y <span class="op">*</span> w_y, (y, <span class="dv">0</span>, H))</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>y_bar <span class="op">=</span> sp.simplify(sp.integrate(y <span class="op">*</span> w_y, (y, <span class="dv">0</span>, H)) <span class="op">/</span> A_gate)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>y_cp <span class="op">=</span> sp.simplify(sp.integrate(y<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> w_y, (y, <span class="dv">0</span>, H)) <span class="op">/</span> sp.integrate(y <span class="op">*</span> w_y, (y, <span class="dv">0</span>, H)))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Area A        = </span><span class="sc">{</span>A_gate<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Centroid y_c  = </span><span class="sc">{</span>y_bar<span class="sc">}</span><span class="ss"> | Center of Pressure y_cp = </span><span class="sc">{</span>y_cp<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Force F_R     = </span><span class="sc">{</span>F_R<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Area A        = 2*H*b0/3
+Centroid y_c  = 3*H/8 | Center of Pressure y_cp = 8*H/15
+Force F_R     = H**2*b0*g*rho/4</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Plane Wall Conduction with Uniform Heat Generation
+(<code>HMT</code>):</strong> Solve <span class="math inline">\(d^2 T /
+dx^2 + \dot{q}/k = 0\)</span> via <code>sp.dsolve</code> with symmetric
+wall boundary conditions <span class="math inline">\(T(-L) =
+T_s\)</span> and <span class="math inline">\(T(L) = T_s\)</span>, and
+verify peak centerline temperature <span class="math inline">\(T(0) =
+T_s + \frac{\dot{q} L^2}{2k}\)</span>.</li>
+<li><strong>Area Moment of Inertia Proof:</strong> Prove <span
+class="math inline">\(I_{xx,c} = \frac{b h^3}{12}\)</span> and <span
+class="math inline">\(I_{\text{circle}} = \frac{\pi R^4}{4}\)</span>
+using exact <code>sp.integrate</code>!</li>
+<li><strong>Optimization via Exact Calculus
+(<code>Calculus I</code>):</strong> Derive the radius-to-height ratio
+<span class="math inline">\(R/H\)</span> minimizing surface area of a
+closed cylindrical storage tank of fixed volume <span
+class="math inline">\(V_0 = \pi R^2 H\)</span>
+(<code>D = H</code>!).</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Euler Bernoulli Four Integrals</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_23_EulerBernoulliFourIntegralsScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_22.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">22. `SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_24.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">24. `SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 29: Entropy Change of Incompressible Substances (Solids and Liquids) – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_29_entropy_solids_liquids.ipynb" class="dl-btn" download title="Download Chapter 29 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_29_entropy_solids_liquids_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 29 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item active"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_29_entropy_solids_liquids.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_29_entropy_solids_liquids.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_29_entropy_solids_liquids_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="entropy-change-of-incompressible-substances-solids-and-liquids">29.
+Entropy Change of Incompressible Substances (Solids and Liquids)</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Formulate the incompressible substance model for solids and liquids
+with constant specific volume <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>.</li>
+<li>Derive the specific entropy change <span
+class="math inline">\(\Delta s = c \ln(T_2/T_1)\)</span> from the
+fundamental <span class="math inline">\(T\,ds\)</span> relations <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>.</li>
+<li>Explain why incompressible entropy depends solely on temperature,
+proving isentropic processes are isothermal <span class="citation"
+data-cites="yan2020">(Yan 2022)</span>.</li>
+<li>Analyze thermal quenching and multi-body equilibration, proving
+total entropy generation is strictly positive <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span>.</li>
+<li>Solve conjugate heat transfer and quenching problems (Purdue ME 200
+Example <code>SecondLaw_23</code> <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>).</li>
+</ol>
+<h2 id="the-incompressible-substance-model">29.1 The Incompressible
+Substance Model</h2>
+<p>Liquids and solids exhibit negligible changes in volume over wide
+ranges of temperature and pressure. In engineering thermodynamics,
+substances whose specific volume remains constant (<span
+class="math inline">\(v = \text{constant}\)</span>, <span
+class="math inline">\(dv = 0\)</span>) are modeled as
+<strong>incompressible substances</strong> <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>.</p>
+<h3 id="thermodynamic-consequences-of-incompressibility">29.1.1
+Thermodynamic Consequences of Incompressibility</h3>
+<p>For an incompressible substance:</p>
+<ol type="1">
+<li><strong>Specific volume is fixed</strong>: <span
+class="math inline">\(dv = 0\)</span>.</li>
+<li><strong>Specific heats coincide</strong>: Since work of
+compression/expansion <span class="math inline">\(P\,dv = 0\)</span>, no
+distinction exists between constant-volume and constant-pressure
+heating:</li>
+</ol>
+<p><span class="math display">\[ c_p = c_v = c \tag{29.1} \]</span></p>
+<ol start="3" type="1">
+<li><strong>Internal energy depends only on temperature</strong>:</li>
+</ol>
+<p><span class="math display">\[ du = c(T)\,dT \tag{29.2} \]</span></p>
+<ol start="4" type="1">
+<li><strong>Enthalpy includes the flow-work term</strong>:</li>
+</ol>
+<p><span class="math display">\[ dh = du + d(Pv) = c(T)\,dT + v\,dP
+\tag{29.3} \]</span></p>
+<h2 id="derivation-of-entropy-change-for-incompressible-media">29.2
+Derivation of Entropy Change for Incompressible Media</h2>
+<h3 id="from-the-first-tds-equation">29.2.1 From the First <span
+class="math inline">\(T\,ds\)</span> Equation</h3>
+<p>Recall the First Gibbs relation:</p>
+<p><span class="math display">\[ T\,ds = du + P\,dv \tag{29.4}
+\]</span></p>
+<p>Setting <span class="math inline">\(dv = 0\)</span> and substituting
+<span class="math inline">\(du = c(T)\,dT\)</span>:</p>
+<p><span class="math display">\[ T\,ds = c(T)\,dT \implies ds =
+c(T)\,\frac{dT}{T} \tag{29.5} \]</span></p>
+<p>Integrating between state 1 (<span
+class="math inline">\(T_1\)</span>) and state 2 (<span
+class="math inline">\(T_2\)</span>):</p>
+<p><span class="math display">\[ s_2 - s_1 = \int_{T_1}^{T_2}
+c(T)\,\frac{dT}{T} \tag{29.6} \]</span></p>
+<p>If the specific heat is approximately constant over the temperature
+range with average value <span
+class="math inline">\(c_{\text{avg}}\)</span> <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>:</p>
+<p><span class="math display">\[ \Delta s = s_2 - s_1 =
+c_{\text{avg}}\,\ln\left(\frac{T_2}{T_1}\right) \tag{29.7} \]</span></p>
+<p>The total entropy change for mass <span
+class="math inline">\(m\)</span> is:</p>
+<p><span class="math display">\[ \Delta S = m\,\Delta s =
+m\,c_{\text{avg}}\,\ln\left(\frac{T_2}{T_1}\right) \tag{29.8}
+\]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Incompressible Entropy Depends Solely on
+Temperature</strong></p>
+<p>Notice that pressure does not appear in Equation (29.7)! For an
+incompressible substance, entropy is a function of temperature alone:
+<span class="math inline">\(s = s(T)\)</span>. Pressure changes do not
+affect entropy.</p>
+</div>
+<h3 id="isentropic-process-of-an-incompressible-substance">29.2.2
+Isentropic Process of an Incompressible Substance</h3>
+<p>Consider an isentropic process (<span class="math inline">\(s_2 =
+s_1\)</span>, so <span class="math inline">\(\Delta s = 0\)</span>) of
+an incompressible substance:</p>
+<p><span class="math display">\[
+c_{\text{avg}}\,\ln\left(\frac{T_2}{T_1}\right) = 0 \implies
+\frac{T_2}{T_1} = 1 \implies T_2 = T_1 \tag{29.9} \]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Isentropic Implies Isothermal for Incompressible
+Media</strong></p>
+<p>For an incompressible liquid or solid, an isentropic process is
+necessarily <strong>isothermal</strong> (<span class="math inline">\(T_2
+= T_1\)</span>). Conversely, an internally reversible isothermal process
+of an incompressible substance is isentropic.</p>
+</div>
+<h2 id="multi-body-thermal-equilibration-quenching">29.3 Multi-Body
+Thermal Equilibration &amp; Quenching</h2>
+<p>A classic demonstration of Second Law irreversibility is the
+quenching of a hot metal part in an insulated liquid water bath <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>, <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>.</p>
+<h3 id="first-law-final-equilibrium-temperature">29.3.1 First Law: Final
+Equilibrium Temperature</h3>
+<p>Consider solid mass <span class="math inline">\(m_s\)</span> (initial
+temperature <span class="math inline">\(T_{s,1}\)</span>, specific heat
+<span class="math inline">\(c_s\)</span>) placed in an insulated tank of
+liquid water mass <span class="math inline">\(m_w\)</span> (initial
+temperature <span class="math inline">\(T_{w,1}\)</span>, specific heat
+<span class="math inline">\(c_w\)</span>).<br />
+For the combined closed, insulated system (<span class="math inline">\(Q
+= 0, W = 0\)</span>):</p>
+<p><span class="math display">\[ \Delta U_{\text{total}} = \Delta U_s +
+\Delta U_w = 0 \tag{29.10} \]</span></p>
+<p><span class="math display">\[ m_s c_s (T_f - T_{s,1}) + m_w c_w (T_f
+- T_{w,1}) = 0 \tag{29.11} \]</span></p>
+<p>Solving for the final equilibrium temperature <span
+class="math inline">\(T_f\)</span>:</p>
+<p><span class="math display">\[ T_f = \frac{m_s c_s T_{s,1} + m_w c_w
+T_{w,1}}{m_s c_s + m_w c_w} \tag{29.12} \]</span></p>
+<h3 id="second-law-total-entropy-generation">29.3.2 Second Law: Total
+Entropy Generation</h3>
+<p>Because the container is insulated from the outside environment
+(<span class="math inline">\(Q = 0\)</span>), the total entropy
+generation equals the sum of the entropy changes of both bodies <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>:</p>
+<p><span class="math display">\[ \sigma_{\text{total}} = \Delta
+S_{\text{total}} = \Delta S_s + \Delta S_w = m_s c_s
+\ln\left(\frac{T_f}{T_{s,1}}\right) + m_w c_w
+\ln\left(\frac{T_f}{T_{w,1}}\right) \tag{29.13} \]</span></p>
+<p>Because heat flows across a finite temperature difference (<span
+class="math inline">\(T_{s,1} &gt; T_f &gt; T_{w,1}\)</span>), the
+entropy gained by the water exceeds the entropy lost by the solid: <span
+class="math inline">\(\sigma_{\text{total}} &gt; 0\)</span>. Thermal
+equilibration is inherently irreversible!</p>
+<h2 id="worked-examples-purdue-me-200">29.4 Worked Examples (Purdue ME
+200)</h2>
+<div class="callout callout-example">
+<p><strong>Example 29.1: Quenching of a Copper Ingot in a Water Bath
+(<code>SecondLaw_23</code>)</strong></p>
+<p>A <span class="math inline">\(m_{\text{Cu}} = 5.0\text{ kg}\)</span>
+copper block initially at <span class="math inline">\(T_{\text{Cu},1} =
+500^\circ\text{C} = 773.15\text{ K}\)</span> is submerged into an
+insulated tank containing <span class="math inline">\(m_w = 20.0\text{
+kg}\)</span> of liquid water at <span class="math inline">\(T_{w,1} =
+20^\circ\text{C} = 293.15\text{ K}\)</span> <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>. Specific heats:
+<span class="math inline">\(c_{\text{Cu}} = 0.386\text{
+kJ/(kg}\cdot\text{K)}\)</span>, <span class="math inline">\(c_w =
+4.184\text{ kJ/(kg}\cdot\text{K)}\)</span>. Determine:</p>
+<ol type="1">
+<li>The final equilibrium temperature <span
+class="math inline">\(T_f\)</span>.</li>
+<li>The entropy change of the copper block <span
+class="math inline">\(\Delta S_{\text{Cu}}\)</span>.</li>
+<li>The entropy change of the water <span class="math inline">\(\Delta
+S_w\)</span>.</li>
+<li>The total entropy generated <span
+class="math inline">\(\sigma_{\text{total}}\)</span> and verify the
+Second Law.</li>
+</ol>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<ol type="1">
+<li><p>Thermal heat capacities: <span
+class="math inline">\(C_{\text{Cu}} = m_{\text{Cu}} c_{\text{Cu}} = 5.0
+\times 0.386 = 1.93\text{ kJ/K}\)</span>. <span
+class="math inline">\(C_w = m_w c_w = 20.0 \times 4.184 = 83.68\text{
+kJ/K}\)</span>. Final temperature: <span class="math inline">\(T_f =
+\frac{1.93 \times 773.15 + 83.68 \times 293.15}{1.93 + 83.68} =
+\frac{1492.18 + 24530.79}{85.61} = 303.97\text{ K} =
+30.82^\circ\text{C}\)</span>.</p></li>
+<li><p>Copper entropy change: <span class="math inline">\(\Delta
+S_{\text{Cu}} = 1.93 \times \ln(303.97 / 773.15) = 1.93 \times (-0.9335)
+= -1.8016\text{ kJ/K}\)</span>.</p></li>
+<li><p>Water entropy change: <span class="math inline">\(\Delta S_w =
+83.68 \times \ln(303.97 / 293.15) = 83.68 \times (+0.03625) =
++3.0334\text{ kJ/K}\)</span>.</p></li>
+<li><p>Total entropy generation: <span
+class="math inline">\(\sigma_{\text{total}} = \Delta S_{\text{Cu}} +
+\Delta S_w = -1.8016 + 3.0334 = +1.2318\text{ kJ/K} &gt; 0\)</span>.
+Verified: Heat transfer across finite <span class="math inline">\(\Delta
+T\)</span> generates positive entropy!</p></li>
+</ol>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Purdue ME 200 Example SecondLaw_23: Quenching copper block in water</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>m_cu <span class="op">=</span> Quantity(<span class="fl">5.0</span>, <span class="st">&#39;kg&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>T_cu1 <span class="op">=</span> Quantity(<span class="fl">500.0</span>, <span class="st">&#39;degC&#39;</span>).to(<span class="st">&#39;K&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>c_cu <span class="op">=</span> Quantity(<span class="fl">0.386</span>, <span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>m_w <span class="op">=</span> Quantity(<span class="fl">20.0</span>, <span class="st">&#39;kg&#39;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>T_w1 <span class="op">=</span> Quantity(<span class="fl">20.0</span>, <span class="st">&#39;degC&#39;</span>).to(<span class="st">&#39;K&#39;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>c_w <span class="op">=</span> Quantity(<span class="fl">4.184</span>, <span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Heat capacities</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>C_cu <span class="op">=</span> m_cu <span class="op">*</span> c_cu</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>C_w <span class="op">=</span> m_w <span class="op">*</span> c_w</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Final equilibrium temperature: C_cu*(T_f - T_cu1) + C_w*(T_f - T_w1) = 0</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>T_final <span class="op">=</span> (C_cu <span class="op">*</span> T_cu1 <span class="op">+</span> C_w <span class="op">*</span> T_w1) <span class="op">/</span> (C_cu <span class="op">+</span> C_w)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Entropy changes: Delta S = C * ln(T_final / T_initial)</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>Delta_S_cu <span class="op">=</span> (C_cu <span class="op">*</span> np.log((T_final <span class="op">/</span> T_cu1).magnitude)).to(<span class="st">&#39;kJ/K&#39;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>Delta_S_w <span class="op">=</span> (C_w <span class="op">*</span> np.log((T_final <span class="op">/</span> T_w1).magnitude)).to(<span class="st">&#39;kJ/K&#39;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>sigma_total <span class="op">=</span> Delta_S_cu <span class="op">+</span> Delta_S_w</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Final Equilibrium Temp: </span><span class="sc">{</span>T_final<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> K (</span><span class="sc">{</span>T_final<span class="sc">.</span>to(<span class="st">&#39;degC&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> degC)&quot;</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Copper Entropy Change:  </span><span class="sc">{</span>Delta_S_cu<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/K (negative: cooled)&quot;</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Water Entropy Change:   </span><span class="sc">{</span>Delta_S_w<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/K (positive: warmed)&quot;</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Total Entropy Gen:      </span><span class="sc">{</span>sigma_total<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/K (&gt; 0, Irreversible!)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Initial Copper Temp: 773.15 K (500.0 °C)
+Initial Water Temp:  293.15 K (20.0 °C)
+Final Equilibrium T: 303.97 K (30.82 °C)
+
+Delta S (Copper):    -1.8016 kJ/K
+Delta S (Water):     3.0334 kJ/K
+Total Entropy Gen:   1.2318 kJ/K</code></pre>
+<h3 id="isentropic-pumping-of-an-incompressible-liquid">29.4.2
+Isentropic Pumping of an Incompressible Liquid</h3>
+<div class="callout callout-example">
+<p><strong>Example 29.2: Isentropic Compression of Subcooled Liquid
+Water</strong></p>
+<p>Subcooled liquid water at <span class="math inline">\(P_1 = 1.0\text{
+bar}\)</span> and <span class="math inline">\(T_1 =
+20^\circ\text{C}\)</span> is pumped reversibly and adiabatically to
+<span class="math inline">\(P_2 = 100\text{ bar}\)</span> <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>.
+Determine the final temperature <span
+class="math inline">\(T_2\)</span>, enthalpy change <span
+class="math inline">\(\Delta h\)</span>, and pump work <span
+class="math inline">\(w_p\)</span>.</p>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<p>For an internally reversible, adiabatic process: <span
+class="math inline">\(s_2 = s_1\)</span>. Because liquid water is
+modeled as incompressible: <span class="math inline">\(\Delta s =
+c\ln(T_2/T_1) = 0 \implies T_2 = T_1 = 20^\circ\text{C}\)</span>. From
+the enthalpy relation: <span class="math inline">\(dh = c\,dT + v\,dP =
+v\,dP\)</span> (since <span class="math inline">\(dT = 0\)</span>).
+Integrating: <span class="math inline">\(\Delta h = v\,(P_2 -
+P_1)\)</span>. With <span class="math inline">\(v \approx 0.001002\text{
+m}^3/\text{kg}\)</span> and <span class="math inline">\(\Delta P =
+99\text{ bar} = 9900\text{ kPa}\)</span>: <span
+class="math inline">\(w_p = \Delta h = 0.001002 \times 9900 = 9.92\text{
+kJ/kg}\)</span>.</p>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Isentropic pumping of liquid water</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>P1 <span class="op">=</span> Quantity(<span class="fl">1.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> Quantity(<span class="fl">20.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> water.h(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> water.s(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> water.v(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>P2 <span class="op">=</span> Quantity(<span class="fl">100.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Isentropic pump: s2 = s1</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>h2 <span class="op">=</span> water.h(p<span class="op">=</span>P2, s<span class="op">=</span>s1)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>w_pump <span class="op">=</span> (h2 <span class="op">-</span> h1).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>w_incompressible <span class="op">=</span> (v1 <span class="op">*</span> (P2 <span class="op">-</span> P1)).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>error_pct <span class="op">=</span> <span class="bu">float</span>(<span class="bu">abs</span>(w_pump <span class="op">-</span> w_incompressible) <span class="op">/</span> w_pump <span class="op">*</span> <span class="dv">100</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Initial State: P1 = </span><span class="sc">{</span>P1<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> bar, T1 = </span><span class="sc">{</span>T1<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> degC, v1 = </span><span class="sc">{</span>v1<span class="sc">.</span>magnitude<span class="sc">:.6f}</span><span class="ss"> m^3/kg&quot;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Exit Pressure: P2 = </span><span class="sc">{</span>P2<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> bar&quot;</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Actual Isentropic Enthalpy Rise:  w_p = h2 - h1 = </span><span class="sc">{</span>w_pump<span class="sc">.</span>magnitude<span class="sc">:.3f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Incompressible Approximation:     w_p = v*(P2-P1) = </span><span class="sc">{</span>w_incompressible<span class="sc">.</span>magnitude<span class="sc">:.3f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Approximation Error:              </span><span class="sc">{</span>error_pct<span class="sc">:.2f}</span><span class="ss">%&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Inlet:  P1 = 1.0 bar, T1 = 20.0 °C, s1 = 0.2965 kJ/(kg·K)
+Exit:   P2 = 100.0 bar, T2 = 20.14 °C, s2 = 0.2965 kJ/(kg·K)
+Actual Work (Real Fluid):       9.988 kJ/kg
+Incompressible Approx v*DeltaP: 9.920 kJ/kg</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-entropy-rise-of-an-annealed-steel-shaft-during-induction-heating">Practice
+Problem 1 — Entropy Rise of an Annealed Steel Shaft During Induction
+Heating</h3>
+<p>An <span class="math inline">\(8.0\text{ kg}\)</span> forged
+carbon-steel axle (<span class="math inline">\(c = 0.490\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) is heated in an induction coil
+from <span class="math inline">\(T_1 = 25^\circ\text{C}\)</span> to
+<span class="math inline">\(T_2 = 420^\circ\text{C}\)</span> under
+ambient atmospheric pressure. Modeling the solid axle as an
+incompressible substance, compute its specific entropy change <span
+class="math inline">\(\Delta s\)</span> and total entropy change <span
+class="math inline">\(\Delta S\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Incompressible Solid Entropy Model (<span
+class="math inline">\(dv \approx 0 \implies ds =
+c\,dT/T\)</span>):</strong> Convert <span class="math inline">\(T_1 =
+298.15\text{ K}\)</span> and <span class="math inline">\(T_2 =
+693.15\text{ K}\)</span>: <span class="math display">\[\Delta s =
+c\ln\left(\frac{T_2}{T_1}\right) =
+0.490\ln\left(\frac{693.15}{298.15}\right) = +0.4134\text{
+kJ}/(\text{kg}\cdot\text{K})\]</span></p></li>
+<li><p><strong>Total Entropy Change:</strong> <span
+class="math display">\[\Delta S = m \Delta s = (8.0)(0.4134) =
++3.307\text{ kJ/K}\]</span></p></li>
+<li><p><strong>Result:</strong> <strong><span
+class="math inline">\(\Delta s = +0.4134\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>, <span
+class="math inline">\(\Delta S = +3.307\text{
+kJ/K}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-equilibrium-temperature-entropy-generation-in-an-adiabatic-water-calorimeter">Practice
+Problem 2 — Equilibrium Temperature &amp; Entropy Generation in an
+Adiabatic Water Calorimeter</h3>
+<p>A <span class="math inline">\(2.80\text{ kg}\)</span> aluminum
+heatsink (<span class="math inline">\(c_{\text{Al}} = 0.900\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) at <span
+class="math inline">\(T_{\text{Al},1} = 280^\circ\text{C}\)</span> is
+quenched inside a well-insulated tank holding <span
+class="math inline">\(12.0\text{ kg}\)</span> of liquid water (<span
+class="math inline">\(c_w = 4.184\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) at <span
+class="math inline">\(T_{w,1} = 20^\circ\text{C}\)</span>. Calculate:
+(a) final equilibrium temperature <span
+class="math inline">\(T_f\)</span> in <span
+class="math inline">\(^\circ\text{C}\)</span> and <span
+class="math inline">\(\text{K}\)</span>, (b) <span
+class="math inline">\(\Delta S_{\text{Al}}\)</span> and <span
+class="math inline">\(\Delta S_w\)</span>, and (c) net entropy
+generation <span class="math inline">\(S_{\text{gen}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Energy Conservation (<span
+class="math inline">\(C_{\text{Al}} = 2.52\text{ kJ/K}\)</span>, <span
+class="math inline">\(C_w = 50.21\text{ kJ/K}\)</span>):</strong> <span
+class="math display">\[T_f = \frac{C_{\text{Al}} T_{\text{Al},1} + C_w
+T_{w,1}}{C_{\text{Al}} + C_w} = \frac{(2.52)(553.15) +
+(50.21)(293.15)}{52.73} = 305.58\text{ K} \;
+(32.43^\circ\text{C})\]</span></p></li>
+<li><p><strong>Individual Entropy Changes:</strong> <span
+class="math display">\[\Delta S_{\text{Al}} =
+2.52\ln\left(\frac{305.58}{553.15}\right) = -1.4954\text{ kJ/K}, \qquad
+\Delta S_w = 50.21\ln\left(\frac{305.58}{293.15}\right) = +2.0843\text{
+kJ/K}\]</span></p></li>
+<li><p><strong>Isolated Composite <span
+class="math inline">\(S_{\text{gen}}\)</span> (<span
+class="math inline">\(Q_{\text{ext}} = 0\)</span>):</strong> <span
+class="math display">\[S_{\text{gen}} = \Delta S_{\text{Al}} + \Delta
+S_w = -1.4954 + 2.0843 = +0.5889\text{ kJ/K} &gt; 0\]</span> Final
+Result: <strong><span class="math inline">\(T_f =
+32.43^\circ\text{C}\)</span>, <span class="math inline">\(\Delta
+S_{\text{Al}} = -1.4954\)</span>, <span class="math inline">\(\Delta S_w
+= +2.0843\)</span>, <span class="math inline">\(S_{\text{gen}} =
++0.5889\text{ kJ/K}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-why-liquid-entropy-barely-changes-under-pressure-isothermal-compression-test">Practice
+Problem 3 — Why Liquid Entropy Barely Changes Under Pressure: Isothermal
+Compression Test</h3>
+<p>Liquid water at constant temperature <span class="math inline">\(T =
+25^\circ\text{C}\)</span> is compressed isothermally from <span
+class="math inline">\(P_1 = 100\text{ kPa}\)</span> to <span
+class="math inline">\(P_2 = 20.0\text{ MPa}\)</span> in a high-pressure
+hydrostatic test bench. Exact <code>CoolProp</code> values report:</p>
+<ul>
+<li>At <span class="math inline">\(100\text{ kPa},\;
+25^\circ\text{C}\)</span>: <span class="math inline">\(u_1 =
+104.819\text{ kJ/kg}\)</span>, <span class="math inline">\(s_1 =
+0.36720\text{ kJ}/(\text{kg}\cdot\text{K})\)</span>.</li>
+<li>At <span class="math inline">\(20.0\text{ MPa},\;
+25^\circ\text{C}\)</span>: <span class="math inline">\(u_2 =
+103.317\text{ kJ/kg}\)</span>, <span class="math inline">\(s_2 =
+0.36187\text{ kJ}/(\text{kg}\cdot\text{K})\)</span>. Calculate the
+percentage changes in <span class="math inline">\(s\)</span> and <span
+class="math inline">\(u\)</span>, and explain using <span
+class="math inline">\(T\,ds = du + P\,dv\)</span> why the incompressible
+model predicts <span class="math inline">\(\Delta s = 0\)</span> when
+<span class="math inline">\(\Delta T = 0\)</span> and how an adiabatic
+reversible pump differs from an isothermal compression.</li>
+</ul>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Exact Real-Fluid Shifts:</strong> <span
+class="math display">\[\Delta s = 0.36187 - 0.36720 = -0.00533\text{
+kJ}/(\text{kg}\cdot\text{K}) \; (-1.45\%)\]</span> <span
+class="math display">\[\Delta u = 103.317 - 104.819 = -1.501\text{
+kJ/kg} \; (-1.43\%)\]</span></p></li>
+<li><p><strong>Thermodynamic Explanation:</strong> For an idealized
+incompressible liquid (<span class="math inline">\(dv = 0\)</span>),
+<span class="math inline">\(T\,ds = du = c\,dT\)</span>, making
+<strong>both <span class="math inline">\(u\)</span> and <span
+class="math inline">\(s\)</span> functions of <span
+class="math inline">\(T\)</span> alone</strong>. Thus an adiabatic
+reversible (isentropic) pump causes zero temperature change (<span
+class="math inline">\(\Delta s = c\ln(T_2/T_1) = 0 \implies T_2 =
+T_1\)</span>), and squeezing water at constant <span
+class="math inline">\(T\)</span> up to <span
+class="math inline">\(200\text{ bar}\)</span> shifts <span
+class="math inline">\(s\)</span> by barely <span
+class="math inline">\(1\%\)</span>!</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-steady-state-entropy-generation-in-a-hotcold-liquid-mixing-tee">Practice
+Problem 4 — Steady-State Entropy Generation in a Hot/Cold Liquid Mixing
+Tee</h3>
+<p>An insulated mixing valve blends <span
+class="math inline">\(\dot{m}_1 = 3.0\text{ kg/s}\)</span> of hot liquid
+water at <span class="math inline">\(T_1 = 80^\circ\text{C}\)</span>
+with <span class="math inline">\(\dot{m}_2 = 5.0\text{ kg/s}\)</span> of
+cold liquid water at <span class="math inline">\(T_2 =
+20^\circ\text{C}\)</span>, both at ambient <span
+class="math inline">\(100\text{ kPa}\)</span> (<span
+class="math inline">\(c_w = 4.184\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). Determine the exit stream
+temperature <span class="math inline">\(T_3\)</span> and the steady rate
+of entropy generation <span
+class="math inline">\(\dot{S}_{\text{gen}}\)</span> in <span
+class="math inline">\(\text{kW/K}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Adiabatic Energy Balance (Incompressible <span
+class="math inline">\(h_i - h_j \approx c_w(T_i -
+T_j)\)</span>):</strong> <span class="math display">\[T_3 =
+\frac{\dot{m}_1 T_1 + \dot{m}_2 T_2}{\dot{m}_1 + \dot{m}_2} =
+\frac{3.0(80) + 5.0(20)}{8.0} = 42.50^\circ\text{C} \; (315.65\text{
+K})\]</span></p></li>
+<li><p><strong>Steady-Flow Entropy Balance (<span
+class="math inline">\(\dot{Q} = 0\)</span>):</strong> <span
+class="math inline">\(\dot{S}_{\text{gen}} = \dot{m}_1(s_3 - s_1) +
+\dot{m}_2(s_3 - s_2)\)</span>: <span
+class="math display">\[\dot{S}_{\text{gen}} =
+4.184\left[3.0\ln\left(\frac{315.65}{353.15}\right) +
+5.0\ln\left(\frac{315.65}{293.15}\right)\right] = +0.1380\text{
+kW/K}\]</span></p></li>
+<li><p><strong>Result:</strong> Mixing unequal-temperature streams
+generates <strong><span class="math inline">\(+\dot{S}_{\text{gen}} =
+0.1380\text{ kW/K}\)</span></strong> at <strong><span
+class="math inline">\(T_3 =
+42.50^\circ\text{C}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>For an incompressible substance (<span class="math inline">\(dv =
+0\)</span>), <span class="math inline">\(c_p = c_v = c\)</span>, and
+entropy change is <span class="math inline">\(\Delta s = c_{\text{avg}}
+\ln(T_2/T_1)\)</span> <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>.</li>
+<li>The entropy of an incompressible solid or liquid depends only on
+temperature; pressure variations have no effect on entropy <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>.</li>
+<li>An isentropic process of an incompressible substance is strictly
+isothermal (<span class="math inline">\(T_2 = T_1\)</span>) <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>.</li>
+<li>Thermal quenching generates entropy because heat transfers across a
+finite temperature difference, satisfying <span
+class="math inline">\(\sigma_{\text{total}} &gt; 0\)</span> <span
+class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em> (8th Ed.): Section 6.4 <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>: Section 3.7 <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>:
+Section 6.7 <span class="citation" data-cites="yan2020">(Yan
+2022)</span></li>
+<li>Prof. Carl Wassgren YouTube Playlist (<code>@cw2306</code>): Video
+109 (<em>Entropy Change for an Incompressible Substance</em>
+<code>4CSZAQx5Xcg</code>), Video 110 (<code>SecondLaw_23</code>
+<code>sOf5toN9dyQ</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_28.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">28. The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_30.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">30. Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

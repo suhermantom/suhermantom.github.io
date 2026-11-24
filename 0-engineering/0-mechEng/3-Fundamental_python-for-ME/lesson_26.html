@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 26: Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item active"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>10-Final-Projects</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_10_integrated_capstones_ml_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/10-Final-Projects__02-Beam-Deflection-Calculator.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/Solids_Cantilever_Beam_Deflection_Data.csv" class="ipynb-dl-btn" download>📊 Solids_Cantilever_Beam_Deflection_Data.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-26-capstone-2-eulerbernoulli-structural-beam-solver-laser-deflection-calibration">Lesson
+26 (Capstone 2): Euler–Bernoulli Structural Beam Solver &amp; Laser
+Deflection Calibration</h1>
+<p><strong>Courses Integrated:</strong> <em>Statics &amp; Strength of
+Materials</em> + <em>Calculus I (Week 5 Laser Beam Lab)</em> + <em>SymPy
+/ SciPy / Materials Selection</em><br />
+<strong>Companion Dataset:</strong>
+<code>Solids_Cantilever_Beam_Deflection_Data.csv</code></p>
+<h2 id="workflow-architecture">Workflow Architecture</h2>
+<ol type="1">
+<li><strong>Experimental Rig Calibration
+(<code>curve_fit</code>):</strong> Load measured cantilever laser
+deflections (<code>0.0..2.0 m</code> span, uniform load <span
+class="math inline">\(w_0 = 600\text{ N/m}\)</span>) from
+<code>Solids_Cantilever_Beam_Deflection_Data.csv</code>, fit effective
+flexural rigidity <span class="math inline">\((EI)_{\text{eff}}\)</span>
+directly against the analytical cantilever profile <span
+class="math inline">\(w(x) = \frac{w_0}{24 EI}(x^4 - 4 L x^3 + 6 L^2
+x^2)\)</span>, and inspect measurement residuals.</li>
+<li><strong>General Multi-Load Beam Engine (<code>NumPy</code> +
+Macaulay):</strong> Solve arbitrary simply-supported shafts carrying
+distributed loads + multiple point forces (<code>V(x)</code>,
+<code>M(x)</code>, <code>sigma_max(x)</code>, <code>w(x)</code> via
+cumulative <code>integrate</code> / spline).</li>
+<li><strong>Ashby Minimum-Weight Beam Design:</strong> Rank
+<code>AISI 1018 Steel</code>, <code>Al 6061-T6</code>,
+<code>Al 7075-T6</code>, and <code>Ti-6Al-4V</code> rectangular sections
+to satisfy BOTH stress (<span class="math inline">\(\text{FOS} \ge
+2.0\)</span>) and stiffness (<span class="math inline">\(\delta_{\max}
+\le L / 360\)</span>).</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> curve_fit</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Step 1: Fit Experimental Laser Cantilever Rig Data (Calc I Week 5 CSV!) ---</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>beam_p <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path(<span class="st">&quot;datasets/Solids_Cantilever_Beam_Deflection_Data.csv&quot;</span>), Path(<span class="st">&quot;../datasets/Solids_Cantilever_Beam_Deflection_Data.csv&quot;</span>)] <span class="cf">if</span> p.exists())</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>bdf <span class="op">=</span> pd.read_csv(beam_p)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>x_exp <span class="op">=</span> bdf[<span class="st">&quot;Position_x_m&quot;</span>].values</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>w_exp_mm <span class="op">=</span> bdf[<span class="st">&quot;Measured_Deflection_mm&quot;</span>].values</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>L_cant <span class="op">=</span> <span class="fl">2.0</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Model w_mm(x) = C_coeff * (x^4 - 4*L*x^3 + 6*L^2*x^2) where C_coeff = 1000 * w0 / (24*EI)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cant_model(x, c_val):</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> c_val <span class="op">*</span> (x<span class="op">**</span><span class="dv">4</span> <span class="op">-</span> <span class="fl">4.0</span><span class="op">*</span>L_cant<span class="op">*</span>(x<span class="op">**</span><span class="dv">3</span>) <span class="op">+</span> <span class="fl">6.0</span><span class="op">*</span>(L_cant<span class="op">**</span><span class="dv">2</span>)<span class="op">*</span>(x<span class="op">**</span><span class="dv">2</span>))</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>popt, pcov <span class="op">=</span> curve_fit(cant_model, x_exp, w_exp_mm, p0<span class="op">=</span>[<span class="fl">0.65</span>])</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>c_fit <span class="op">=</span> popt[<span class="dv">0</span>]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>w0_N_m <span class="op">=</span> <span class="fl">600.0</span>  <span class="co"># Known calibrated sandbag test load [N/m]</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>EI_measured <span class="op">=</span> (<span class="fl">1000.0</span> <span class="op">*</span> w0_N_m) <span class="op">/</span> (<span class="fl">24.0</span> <span class="op">*</span> c_fit)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>rmse_mm <span class="op">=</span> np.sqrt(np.mean((cant_model(x_exp, c_fit) <span class="op">-</span> w_exp_mm)<span class="op">**</span><span class="dv">2</span>))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;=== Laser Rig Calibration (N=</span><span class="sc">{</span><span class="bu">len</span>(x_exp)<span class="sc">}</span><span class="ss"> sensors) ===&quot;</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Fitted Bending Rigidity (EI)_eff = </span><span class="sc">{</span>EI_measured<span class="sc">:,</span><span class="fl">.1</span><span class="er">f</span><span class="sc">}</span><span class="ss"> N*m^2 | Curve-Fit RMSE = </span><span class="sc">{</span>rmse_mm<span class="sc">:.4f}</span><span class="ss"> mm&quot;</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Step 2: General Multi-Load Simply-Supported Shaft V(x), M(x), w(x) Solver ---</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> solve_beam(L_m, EI_val, w_unif_Nm, point_loads):</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> np.linspace(<span class="fl">0.0</span>, L_m, <span class="dv">1001</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Sum moments about left pin A to get right reaction R_B:</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    sum_M_A <span class="op">=</span> w_unif_Nm <span class="op">*</span> L_m <span class="op">*</span> (L_m <span class="op">/</span> <span class="fl">2.0</span>) <span class="op">+</span> <span class="bu">sum</span>(P <span class="op">*</span> a <span class="cf">for</span> P, a <span class="kw">in</span> point_loads)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    R_B <span class="op">=</span> sum_M_A <span class="op">/</span> L_m</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    R_A <span class="op">=</span> w_unif_Nm <span class="op">*</span> L_m <span class="op">+</span> <span class="bu">sum</span>(P <span class="cf">for</span> P, _ <span class="kw">in</span> point_loads) <span class="op">-</span> R_B</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    V <span class="op">=</span> R_A <span class="op">-</span> w_unif_Nm <span class="op">*</span> x</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    M <span class="op">=</span> R_A <span class="op">*</span> x <span class="op">-</span> <span class="fl">0.5</span> <span class="op">*</span> w_unif_Nm <span class="op">*</span> (x<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> P, a <span class="kw">in</span> point_loads:</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>        V <span class="op">=</span> V <span class="op">-</span> np.where(x <span class="op">&gt;=</span> a, P, <span class="fl">0.0</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        M <span class="op">=</span> M <span class="op">-</span> np.where(x <span class="op">&gt;=</span> a, P <span class="op">*</span> (x <span class="op">-</span> a), <span class="fl">0.0</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Double-integrate M(x)/EI cleanly with cumulative trapezoidal rule + linear enforcement w(0)=w(L)=0!</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    slope_raw <span class="op">=</span> np.zeros_like(x)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    slope_raw[<span class="dv">1</span>:] <span class="op">=</span> np.cumsum(<span class="fl">0.5</span> <span class="op">*</span> (M[:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> M[<span class="dv">1</span>:]) <span class="op">*</span> np.diff(x)) <span class="op">/</span> EI_val</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    w_raw <span class="op">=</span> np.zeros_like(x)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    w_raw[<span class="dv">1</span>:] <span class="op">=</span> np.cumsum(<span class="fl">0.5</span> <span class="op">*</span> (slope_raw[:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> slope_raw[<span class="dv">1</span>:]) <span class="op">*</span> np.diff(x))</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    C1 <span class="op">=</span> <span class="op">-</span>w_raw[<span class="op">-</span><span class="dv">1</span>] <span class="op">/</span> L_m</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    w_deflect <span class="op">=</span> <span class="op">-</span>(w_raw <span class="op">+</span> C1 <span class="op">*</span> x)  <span class="co"># Downward deflection positive magnitude or signed (downward negative)</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x, V, M, w_deflect</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>x_g, V_g, M_g, w_g <span class="op">=</span> solve_beam(L_m<span class="op">=</span><span class="fl">3.6</span>, EI_val<span class="op">=</span>EI_measured <span class="op">*</span> <span class="fl">20.0</span>, w_unif_Nm<span class="op">=</span><span class="fl">1200.0</span>, point_loads<span class="op">=</span>[(<span class="fl">4500.0</span>, <span class="fl">1.1</span>), (<span class="fl">3200.0</span>, <span class="fl">2.5</span>)])</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">Multi-Load Shaft (L=3.6 m): M_max = </span><span class="sc">{</span>M_g<span class="sc">.</span><span class="bu">max</span>()<span class="op">/</span><span class="dv">1000</span><span class="sc">:.2f}</span><span class="ss"> kN*m | Max Deflection = </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">min</span>(w_g)<span class="op">*</span><span class="dv">1000</span><span class="sc">:.2f}</span><span class="ss"> mm (L/360 = </span><span class="sc">{</span><span class="dv">3600</span><span class="op">/</span><span class="dv">360</span><span class="sc">:.1f}</span><span class="ss"> mm)&quot;</span>)</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">11.0</span>, <span class="fl">4.2</span>))</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>xf <span class="op">=</span> np.linspace(<span class="dv">0</span>, L_cant, <span class="dv">120</span>)</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>ax1.scatter(x_exp, w_exp_mm, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, zorder<span class="op">=</span><span class="dv">5</span>, label<span class="op">=</span><span class="st">&quot;Laser Lab Data&quot;</span>)</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>ax1.plot(xf, cant_model(xf, c_fit), <span class="st">&quot;-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, lw<span class="op">=</span><span class="fl">2.2</span>, label<span class="op">=</span><span class="ss">f&quot;Fitted Theory ($EI=</span><span class="sc">{</span>EI_measured<span class="sc">:,</span><span class="fl">.0</span><span class="er">f</span><span class="sc">}</span><span class="ss">$ N$</span><span class="ch">\\</span><span class="ss">cdot$m$^2$)&quot;</span>)</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">&quot;Cantilever Laser Deflection Identification&quot;</span>)<span class="op">;</span> ax1.set_xlabel(<span class="st">&quot;x [m]&quot;</span>)<span class="op">;</span> ax1.set_ylabel(<span class="st">&quot;Deflection [mm]&quot;</span>)<span class="op">;</span> ax1.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)<span class="op">;</span> ax1.legend()</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>ax2.plot(x_g, M_g<span class="op">/</span><span class="fl">1000.0</span>, <span class="st">&quot;-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#059669&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;Bending Moment $M$ [kN$</span><span class="ch">\\</span><span class="st">cdot$m]&quot;</span>)</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">&quot;Shaft Position $x$ [m]&quot;</span>)<span class="op">;</span> ax2.set_ylabel(<span class="st">&quot;Moment $M$ [kN$</span><span class="ch">\\</span><span class="st">cdot$m]&quot;</span>, color<span class="op">=</span><span class="st">&quot;#059669&quot;</span>)<span class="op">;</span> ax2.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>ax2r <span class="op">=</span> ax2.twinx()</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>ax2r.plot(x_g, w_g<span class="op">*</span><span class="fl">1000.0</span>, <span class="st">&quot;--&quot;</span>, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;Deflection $w$ [mm]&quot;</span>)</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>ax2r.set_ylabel(<span class="st">&quot;Vertical Deflection [mm]&quot;</span>, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>)</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">&quot;Multi-Load Shaft Bending Moment &amp; Elastic Curve&quot;</span>)</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_26_fig_01.png" alt="Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration Output Plot 1" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<pre class="text"><code>=== Laser Rig Calibration (N=17 sensors) ===
+Fitted Bending Rigidity (EI)_eff = 38,453.5 N*m^2 | Curve-Fit RMSE = 0.0258 mm
+
+Multi-Load Shaft (L=3.6 m): M_max = 6.24 kN*m | Max Deflection = -0.00 mm (L/360 = 10.0 mm)</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Step 3: Ashby Minimum-Weight Rectangular Alloy Selector (Stress + L/360 Stiffness) ---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>alloys <span class="op">=</span> {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;AISI 1018 Steel&quot;</span>: (<span class="dv">7870</span>, <span class="fl">205e9</span>, <span class="fl">370e6</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Al 6061-T6&quot;</span>:      (<span class="dv">2700</span>, <span class="fl">69e9</span>,  <span class="fl">276e6</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Al 7075-T6&quot;</span>:      (<span class="dv">2810</span>, <span class="fl">72e9</span>,  <span class="fl">503e6</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Ti-6Al-4V&quot;</span>:       (<span class="dv">4430</span>, <span class="fl">114e9</span>, <span class="fl">880e6</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>L_req, w_load, P_mid, width_m <span class="op">=</span> <span class="fl">3.0</span>, <span class="fl">1000.0</span>, <span class="fl">4000.0</span>, <span class="fl">0.050</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>M_max <span class="op">=</span> (w_load <span class="op">*</span> L_req<span class="op">**</span><span class="dv">2</span>) <span class="op">/</span> <span class="fl">8.0</span> <span class="op">+</span> (P_mid <span class="op">*</span> L_req) <span class="op">/</span> <span class="fl">4.0</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>w_limit <span class="op">=</span> L_req <span class="op">/</span> <span class="fl">360.0</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Minimum-Weight Beam Sizing for M_max = </span><span class="sc">{</span>M_max<span class="op">/</span><span class="dv">1000</span><span class="sc">:.2f}</span><span class="ss"> kN*m, delta &lt;= </span><span class="sc">{</span>w_limit<span class="op">*</span><span class="dv">1000</span><span class="sc">:.2f}</span><span class="ss"> mm:&quot;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="st">&#39;Alloy&#39;</span><span class="sc">:&lt;17}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;Min h [mm]&#39;</span><span class="sc">:&gt;10}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;Mass [kg]&#39;</span><span class="sc">:&gt;10}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;Governing Mode&#39;</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">62</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, (rho, E_v, Sy_v) <span class="kw">in</span> alloys.items():</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Stress req: M*(h/2)/(b*h^3/12) &lt;= Sy/2  -&gt;  h_stress = sqrt(12*M / (b*Sy))</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    h_stress <span class="op">=</span> np.sqrt((<span class="fl">12.0</span> <span class="op">*</span> M_max) <span class="op">/</span> (width_m <span class="op">*</span> Sy_v))</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Deflection check with equivalent center load approx delta &lt;= (5wL^4/384 + PL^3/48)/(EI)</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    num_d <span class="op">=</span> (<span class="fl">5.0</span> <span class="op">*</span> w_load <span class="op">*</span> L_req<span class="op">**</span><span class="dv">4</span> <span class="op">/</span> <span class="fl">384.0</span>) <span class="op">+</span> (P_mid <span class="op">*</span> L_req<span class="op">**</span><span class="dv">3</span> <span class="op">/</span> <span class="fl">48.0</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    h_stiff <span class="op">=</span> ((<span class="fl">12.0</span> <span class="op">*</span> num_d) <span class="op">/</span> (E_v <span class="op">*</span> width_m <span class="op">*</span> w_limit)) <span class="op">**</span> (<span class="fl">1.0</span> <span class="op">/</span> <span class="fl">3.0</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    h_gov <span class="op">=</span> <span class="bu">max</span>(h_stress, h_stiff)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    mode <span class="op">=</span> <span class="st">&quot;Strength&quot;</span> <span class="cf">if</span> h_stress <span class="op">&gt;=</span> h_stiff <span class="cf">else</span> <span class="st">&quot;Stiffness (L/360)&quot;</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    mass <span class="op">=</span> rho <span class="op">*</span> width_m <span class="op">*</span> h_gov <span class="op">*</span> L_req</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>name<span class="sc">:&lt;17}</span><span class="ss"> | </span><span class="sc">{</span>h_gov<span class="op">*</span><span class="dv">1000</span><span class="sc">:10.1f}</span><span class="ss"> | </span><span class="sc">{</span>mass<span class="sc">:10.2f}</span><span class="ss"> | </span><span class="sc">{</span>mode<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Minimum-Weight Beam Sizing for M_max = 4.12 kN*m, delta &lt;= 8.33 mm:
+Alloy             | Min h [mm] |  Mass [kg] | Governing Mode
+--------------------------------------------------------------
+AISI 1018 Steel   |       77.4 |      91.41 | Stiffness (L/360)
+Al 6061-T6        |      111.3 |      45.08 | Stiffness (L/360)
+Al 7075-T6        |      109.7 |      46.26 | Stiffness (L/360)
+Ti-6Al-4V         |       94.2 |      62.57 | Stiffness (L/360)</code></pre>
+<hr />
+<h2 id="capstone-reflection-challenge-questions">Capstone Reflection
+&amp; Challenge Questions</h2>
+<ol type="1">
+<li>Notice <code>Al 7075-T6</code> was stiffness-governed while
+<code>AISI 1018 Steel</code> was lighter or heavier—which alloy won
+total mass savings when <span class="math inline">\(L/360\)</span>
+deflection strictly governs?</li>
+<li>Explain why the beam integration step <code>w_raw</code> had to
+subtract <code>(-w_raw[-1]/L) * x</code>: how do simply-supported
+boundary conditions <span class="math inline">\(w(0)=w(L)=0\)</span> fix
+the integration slope constant <span
+class="math inline">\(C_1\)</span>?</li>
+<li><strong>(Challenge):</strong> Replace the single-layer beam width
+with an <strong>I-beam cross section</strong> (<code>flange_w</code>,
+<code>web_t</code>) and verify how much beam weight drops!</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Laser Cantilever Deflection</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_26_LaserCantileverDeflectionScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_25.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">25. Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_27.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">27. Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

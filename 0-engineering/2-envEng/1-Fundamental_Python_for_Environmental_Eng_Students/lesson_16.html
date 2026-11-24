@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 16: NumPy Vectorized Arrays, Boolean Masks & Real 43,824-Hour Airshed Analytics – Fundamental Python for Environmental Engineers &amp; Scientists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Environmental Engineers &amp; Scientists</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-1-python-env.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to EnvEng Python Course Hub</a></div>
+        <div class="book-badge">Env Eng • Course #1 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Environmental Engineers &amp; Scientists</h1>
+        <div class="book-subtitle">Automate the Boring Environmental Engineering Stuff</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Environmental Python — Automating the Boring Engineering Stuff</span></a>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Conda Environments, Scientific Libraries & Real UCI Environmental Datasets</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Jupyter Workflows, Markdown Engineering Reports & Mass-Balance Thinking</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Numbers, Arithmetic Operators, Modulo Batching & Scientific Notation</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>Strings, Cleaning Dirty Field Telemetry & f-String Compliance Tables</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>Mastering Environmental Units — Air (ppmv ↔ ug/m^3), Water (pH, meq/L), Flows & LCA Scaling</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Conditionals (if-elif-else) — Automating EPA Compliance & Hydraulic Safety Gates</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>for Loops, Accumulators & Parametric Environmental Sweeps</span></a>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>while Loops, Bisection Solvers & Iterative Environmental Equilibrium</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>Defining Engineering Functions (def) — print vs. return & Isolated Scope</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>Default Arguments, Keyword Calls & Guarding Against Classic Python Argument Bugs</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Standard Library Toolkits (csv, statistics, math) & Auditing Real UCI/LCA CSVs cleanly</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>Lists, Slicing, Comprehensions & The List-Copying Trap (copy())</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Immutable Coordinate Tuples & Pollutant Sets (union, intersection, difference)</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Dictionaries (dict) & Registry Lookups — EPA MCLs, Henry Constants & LCA Footprints</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_16.html" class="nav-item active"><span class="chapter-num">16</span><span>NumPy Vectorized Arrays, Boolean Masks & Real 43,824-Hour Airshed Analytics</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Broadcasting, np.meshgrid 2D Plume Fields & Solar Decarbonization Arrays</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Matrix Linear Algebra (np.linalg.solve) — LCA (s = A⁻¹f), MFA (x = Ax + y) & Coupled Lakes</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>Matplotlib Object-Oriented Plotting (fig, ax) — River DO Sag & Pump Curves</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>Multi-Panel Subplots, Storm Hydrographs (twinx) & Gas Turbine Emissions</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>Spatial Contaminant Contours, Ecotoxicity Maps & Low-Carbon Concrete Visualization</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>File I/O & Parsing Dirty Field Probe .txt Logs (with open, -999.0, ERR_PROBE, ND)</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>Reading Messy Real CSV Dialects & Exporting Clean Audited Reports (Pandas + csv)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>Automated Sensor QA/QC Pipelines — Gap Filling, Anomaly Detection & Audit Figures</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>SciPy Optimization (brentq, root, minimize) — Treatment Costs & Carbon Concrete</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Solving Coupled Environmental ODEs (scipy.integrate.solve_ivp) — BOD-DO & Monod Growth</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Curve Fitting (curve_fit) & Interpolation — Adsorption Isotherms & Solar Models</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>SymPy Symbolic Algebra & Aqueous Carbonate Chemistry Speciation</span></a>
+<a href="lesson_29.html" class="nav-item"><span class="chapter-num">29</span><span>SymPy Differentiation, Integration & Deriving Critical River Oxygen Sag (t_c)</span></a>
+<a href="lesson_30.html" class="nav-item"><span class="chapter-num">30</span><span>Solving Environmental ODEs Symbolically (sp.dsolve) — Reactors, Decay & Radon/Lake Transients</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Pandas DataAnalysis</div>
+<a href="lesson_31.html" class="nav-item"><span class="chapter-num">31</span><span>Pandas DataFrames — Vectorized Table Engineering Over Slow iterrows() Loops</span></a>
+<a href="lesson_32.html" class="nav-item"><span class="chapter-num">32</span><span>Complex Filtering, groupby().agg() & Multi-Site / Ecotoxicity Tier Audits</span></a>
+<a href="lesson_33.html" class="nav-item"><span class="chapter-num">33</span><span>Environmental Time Series — DatetimeIndex, EPA 24h/8h Rolling Attainment & Water Years (YS-OCT)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">11 Environmental Applications</div>
+<a href="lesson_34.html" class="nav-item"><span class="chapter-num">34</span><span>Water Quality Assessment — Composite WQI, Cation–Anion Balance (%CBE) & LSI Corrosion Index</span></a>
+<a href="lesson_35.html" class="nav-item"><span class="chapter-num">35</span><span>Multi-Stack Wind-Rotated Gaussian Plume Superposition (UCI_Gas_Turbine_2015_Emissions.csv)</span></a>
+<a href="lesson_36.html" class="nav-item"><span class="chapter-num">36</span><span>Spatial Geostatistics — Inverse Distance Weighting (IDW) & Experimental Semivariograms gamma(h)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">12 Final Projects</div>
+<a href="lesson_37.html" class="nav-item"><span class="chapter-num">37</span><span>Drinking Water Treatment Plant Sizing & Real UCI Wastewater Audit</span></a>
+<a href="lesson_38.html" class="nav-item"><span class="chapter-num">38</span><span>Urban Airshed PM2.5 Forecasting & Leak-Free Temporal Machine Learning</span></a>
+<a href="lesson_39.html" class="nav-item"><span class="chapter-num">39</span><span>Subsurface Remediation — Ogata–Banks erfc Plume Breakthrough & Aquifer Retardation</span></a>
+<a href="lesson_40.html" class="nav-item"><span class="chapter-num">40</span><span>Decarbonization, Monte Carlo LCA & Low-Carbon Energy Integration</span></a>
+<a href="lesson_41.html" class="nav-item"><span class="chapter-num">41</span><span>Activated Sludge Optimization & Leak-Free QSAR Aquatic Ecotoxicity ML</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Undergraduate Course • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>05-NumPy-Numerical</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/EnvPy_Module_05_numpy_numerical_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/05-NumPy-Numerical__01-NumPy-Basics.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/UCI_Beijing_PM25_Meteorology.csv" class="ipynb-dl-btn" download>📊 UCI_Beijing_PM25_Meteorology.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-16-numpy-vectorized-arrays-boolean-masks-real-43824-hour-airshed-analytics">Lesson
+16: <code>NumPy</code> Vectorized Arrays, Boolean Masks &amp; Real
+43,824-Hour Airshed Analytics</h1>
+<h2
+id="the-boring-stuff-problem-waiting-on-python-for-loops-over-millions-of-grid-cells">The
+“Boring Stuff” Problem: Waiting on Python <code>for</code> Loops Over
+Millions of Grid Cells</h2>
+<p>Python lists are flexible (they can mix strings, floats, and tuples),
+which forces Python to check data types one item at a time inside a
+loop. A <strong><code>NumPy</code> <code>ndarray</code></strong> packs
+pure contiguous <code>float64</code> C arrays in memory so
+<code>C = Q / (np.pi * u * sy * sz)</code> computes <strong>50,000
+points simultaneously in a single compiled CPU instruction!</strong></p>
+<h3 id="three-superpowers-you-use-every-day">Three Superpowers You Use
+Every Day</h3>
+<ol type="1">
+<li><strong>Elementwise Vectorization:</strong>
+<code>T_K = T_C + 273.15</code> converts an entire weather archive with
+NO <code>for</code> loop.</li>
+<li><strong>Boolean Masking:</strong>
+<code>valid = pm25[np.isfinite(pm25) &amp; (pm25 &gt;= 0)]</code>
+filters missing values cleanly in one expression!</li>
+<li><strong>Instant Environmental Percentiles:</strong> Regulatory
+air/water standards often target the 98th or 99th percentile
+(<code>np.percentile(valid, 98)</code>).</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> data_file(name):</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Locate a dataset file whether running from SRC_DIR, module folder, HOMEWORK, or EXAMS.&quot;&quot;&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> p <span class="kw">in</span> [</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../../datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    ]:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> p.exists():</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> p</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="ss">f&quot;Missing dataset </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> in datasets/&quot;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Real 43,824-hr Beijing PM2.5 + Wind Speed Archive via NumPy!)</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Columns: 0=No,1=yr,2=mo,3=day,4=hr,5=pm2.5,6=DEWP,7=TEMP,8=PRES,9=cbwd,10=Iws,11=Is,12=Ir</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>raw_pm <span class="op">=</span> np.genfromtxt(data_file(<span class="st">&quot;UCI_Beijing_PM25_Meteorology.csv&quot;</span>), delimiter<span class="op">=</span><span class="st">&quot;,&quot;</span>, skip_header<span class="op">=</span><span class="dv">1</span>, usecols<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">10</span>), missing_values<span class="op">=</span><span class="st">&quot;NA&quot;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>pm, temp_c, pres_hpa, wind_ms <span class="op">=</span> raw_pm.T</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>valid_mask <span class="op">=</span> np.isfinite(pm)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>pm_clean <span class="op">=</span> pm[valid_mask]</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>temp_clean <span class="op">=</span> temp_c[valid_mask]</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>wind_clean <span class="op">=</span> wind_ms[valid_mask]</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== NumPy Bulk Audit on 43,824 Beijing Hourly Records ===&quot;</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Valid PM2.5 Hours : </span><span class="sc">{</span><span class="bu">len</span>(pm_clean)<span class="sc">:,}</span><span class="ss"> / </span><span class="sc">{</span><span class="bu">len</span>(pm)<span class="sc">:,}</span><span class="ss"> (</span><span class="sc">{</span><span class="bu">len</span>(pm_clean)<span class="op">/</span><span class="bu">len</span>(pm)<span class="sc">:.1%}</span><span class="ss">)&quot;</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Mean / Median     : </span><span class="sc">{</span>pm_clean<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss"> / </span><span class="sc">{</span>np<span class="sc">.</span>median(pm_clean)<span class="sc">:.1f}</span><span class="ss"> ug/m^3&quot;</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;90th / 98th / Max : </span><span class="sc">{</span>np<span class="sc">.</span>percentile(pm_clean, <span class="dv">90</span>)<span class="sc">:.1f}</span><span class="ss"> / </span><span class="sc">{</span>np<span class="sc">.</span>percentile(pm_clean, <span class="dv">98</span>)<span class="sc">:.1f}</span><span class="ss"> / </span><span class="sc">{</span>pm_clean<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.1f}</span><span class="ss"> ug/m^3&quot;</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Mean PM2.5 Stagnant (W&lt;=5) : </span><span class="sc">{</span>pm_clean[wind_clean <span class="op">&lt;=</span> <span class="fl">5.0</span>]<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss"> vs Windy (W&gt;20) : </span><span class="sc">{</span>pm_clean[wind_clean <span class="op">&gt;</span> <span class="fl">20.0</span>]<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss"> ug/m^3&quot;</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">7.6</span>, <span class="fl">4.0</span>))</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>ax.hist(np.clip(pm_clean, <span class="dv">0</span>, <span class="dv">500</span>), bins<span class="op">=</span><span class="dv">45</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, alpha<span class="op">=</span><span class="fl">0.82</span>, edgecolor<span class="op">=</span><span class="st">&quot;white&quot;</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="fl">35.0</span>, color<span class="op">=</span><span class="st">&quot;#059669&quot;</span>, ls<span class="op">=</span><span class="st">&quot;--&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;WHO/EPA 24-h Ref (35 ug/m^3)&quot;</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>ax.axvline(np.percentile(pm_clean, <span class="dv">98</span>), color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, ls<span class="op">=</span><span class="st">&quot;:&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f&quot;98th Pct (</span><span class="sc">{</span>np<span class="sc">.</span>percentile(pm_clean,<span class="dv">98</span>)<span class="sc">:.0f}</span><span class="ss"> ug/m^3)&quot;</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">&quot;Beijing 5-Year Hourly PM2.5 Distribution (UCI Real Sensor Network)&quot;</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">&quot;PM2.5 Concentration [ug/m^3] (clipped at 500)&quot;</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">&quot;Hourly Count&quot;</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_16_fig_01.png" alt="NumPy Vectorized Arrays, Boolean Masks & Real 43,824-Hour Airshed Analytics Output Plot 1" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<pre class="text"><code>=== NumPy Bulk Audit on 43,824 Beijing Hourly Records ===
+Valid PM2.5 Hours : 41,757 / 43,824 (95.3%)
+Mean / Median     : 98.6 / 72.0 ug/m^3
+90th / 98th / Max : 221.0 / 366.0 / 994.0 ug/m^3
+Mean PM2.5 Stagnant (W&lt;=5) : 120.9 vs Windy (W&gt;20) : 60.2 ug/m^3</code></pre>
+<hr />
+<h2 id="concept-check-questions">Concept Check Questions</h2>
+<ol type="1">
+<li>Why did <code>np.genfromtxt(..., missing_values="NA")</code>
+automatically allow <code>np.isfinite(pm)</code> to isolate valid
+hours?</li>
+<li>Notice how high wind speeds (<code>W &gt; 20</code>) cut mean <span
+class="math inline">\(\text{PM}_{2.5}\)</span> sharply compared to
+stagnant air (<code>W &lt;= 5</code>): explain the physical
+advection-dispersion mechanism (<code>C ~ Q / u</code>).</li>
+<li>Why does <code>np.median</code> stay much lower than
+<code>pm_clean.mean()</code> on right-skewed pollution histograms?</li>
+</ol>
+<h2
+id="guided-practice-problem-1-cold-vs-warm-air-pollution-inversion-vector-check">Guided
+Practice Problem 1: Cold-vs-Warm Air Pollution Inversion Vector
+Check</h2>
+<p>Using <code>pm_clean</code> and <code>temp_clean</code> above,
+compute the mean, median, and <code>&gt;150 ug/m^3</code> exceedance
+fraction separately for freezing inversion conditions
+(<code>temp_clean &lt; 0.0</code>) versus warm convective days
+(<code>temp_clean &gt; 22.0</code>).</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Guided Practice 1 Starter</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>cold <span class="op">=</span> pm_clean[temp_clean <span class="op">&lt;</span> <span class="fl">0.0</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>warm <span class="op">=</span> pm_clean[temp_clean <span class="op">&gt;</span> <span class="fl">22.0</span>]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Sub-zero (&lt;0C)  : mean=</span><span class="sc">{</span>cold<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">, median=</span><span class="sc">{</span>np<span class="sc">.</span>median(cold)<span class="sc">:.1f}</span><span class="ss">, &gt;150=</span><span class="sc">{</span>(cold<span class="op">&gt;</span><span class="dv">150</span>)<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Warm (&gt;22C)     : mean=</span><span class="sc">{</span>warm<span class="sc">.</span>mean()<span class="sc">:.1f}</span><span class="ss">, median=</span><span class="sc">{</span>np<span class="sc">.</span>median(warm)<span class="sc">:.1f}</span><span class="ss">, &gt;150=</span><span class="sc">{</span>(warm<span class="op">&gt;</span><span class="dv">150</span>)<span class="sc">.</span>mean()<span class="sc">:.1%}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Sub-zero (&lt;0C)  : mean=111.3, median=73.0, &gt;150=26.9%
+Warm (&gt;22C)     : mean=90.5, median=77.0, &gt;150=17.1%</code></pre>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_15.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">15. Dictionaries (dict) & Registry Lookups — EPA MCLs, Henry Constants & LCA Footprints</span></a>
+<a href="lesson_17.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">17. Broadcasting, np.meshgrid 2D Plume Fields & Solar Decarbonization Arrays</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

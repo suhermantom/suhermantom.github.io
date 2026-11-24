@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 24: `SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item active"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>09-SymPy-Symbolic</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_09_sympy_symbolic_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/09-SymPy-Symbolic__03-Engineering-Equations.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          
+        </div>
+      </div>
+      <h1
+id="lesson-24-sympy-systems-measurement-uncertainty-jacobians-lambdify-speedups">Lesson
+24: <code>SymPy</code> Systems, Measurement Uncertainty Jacobians &amp;
+<code>lambdify</code> Speedups</h1>
+<h2
+id="the-boring-stuff-problem-symbolic-math-is-exactuntil-you-run-it-10000-times">The
+“Boring Stuff” Problem: Symbolic Math Is Exact—Until You Run It 10,000
+Times</h2>
+<p>Calling <code>expr.subs(x, val).evalf()</code> inside a
+<code>for</code> loop of <code>10,000</code> crank angles or
+<code>5,000</code> fluid grid points is <strong>painfully slow</strong>
+(taking seconds instead of milliseconds) because SymPy re-parses the
+symbolic tree at every single point!</p>
+<p><strong><code>sp.lambdify((args...), expr, modules="numpy")</code></strong>
+compiles any symbolic derivative, kinematic equation, or CFD analytical
+formula directly into a <strong>blazingly fast vectorized NumPy Python
+function</strong>! You get BOTH worlds:</p>
+<ol type="1">
+<li>Exact calculus derivatives with <strong>zero algebra typos</strong>
+(<code>sp.diff</code>, <code>Matrix.jacobian</code>), AND</li>
+<li>Microsecond array evaluation across thousands of points
+(<code>func(theta_array)</code>)!</li>
+</ol>
+<p>Also in Mechanical Engineering Labs
+(<code>ME Instrumentation &amp; Fluid Lab</code>), sensor propagation of
+uncertainty requires partial derivatives <span
+class="math inline">\(\frac{\partial f}{\partial x_i}\)</span>: <span
+class="math display">\[u_f = \sqrt{\sum_{i=1}^n \left(\frac{\partial
+f}{\partial x_i} u_{x_i}\right)^2}\]</span> With
+<strong><code>sp.Matrix([f]).jacobian([x1, x2, ...])</code></strong>,
+SymPy computes every sensitivity derivative automatically!</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Calculus I Week 7 + Dynamics): Exact Slider-Crank Kinematics via diff + lambdify!</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>theta, r_crank, l_rod, omega <span class="op">=</span> sp.symbols(<span class="st">&quot;theta r_crank l_rod omega&quot;</span>, positive<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Piston displacement x_p from TDC: x_p(theta) = r*cos(theta) + sqrt(l^2 - (r*sin(theta))^2)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>x_p_sym <span class="op">=</span> r_crank <span class="op">*</span> sp.cos(theta) <span class="op">+</span> sp.sqrt(l_rod<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> (r_crank <span class="op">*</span> sp.sin(theta))<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Velocity v = dx/dtheta * omega ; Acceleration a = dv/dtheta * omega (chain rule at constant omega!)</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>v_sym <span class="op">=</span> sp.diff(x_p_sym, theta) <span class="op">*</span> omega</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>a_sym <span class="op">=</span> sp.diff(v_sym, theta) <span class="op">*</span> omega</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Compile into vectorized NumPy functions cleanly with lambdify!</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>params <span class="op">=</span> {r_crank: <span class="fl">0.045</span>, l_rod: <span class="fl">0.160</span>, omega: <span class="fl">3000.0</span> <span class="op">*</span> <span class="fl">2.0</span> <span class="op">*</span> np.pi <span class="op">/</span> <span class="fl">60.0</span>}  <span class="co"># 45mm crank, 160mm rod, 3000 RPM</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>v_fn <span class="op">=</span> sp.lambdify(theta, v_sym.subs(params), modules<span class="op">=</span><span class="st">&quot;numpy&quot;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>a_fn <span class="op">=</span> sp.lambdify(theta, a_sym.subs(params), modules<span class="op">=</span><span class="st">&quot;numpy&quot;</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>deg <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">360</span>, <span class="dv">361</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>rad <span class="op">=</span> np.radians(deg)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>v_ms <span class="op">=</span> v_fn(rad)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>a_g <span class="op">=</span> a_fn(rad) <span class="op">/</span> <span class="fl">9.81</span>   <span class="co"># Acceleration in g&#39;s!</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Peak Piston Speed @ 3000 RPM : </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">max</span>(np.<span class="bu">abs</span>(v_ms))<span class="sc">:.2f}</span><span class="ss"> m/s&quot;</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Peak Piston TDC Accel        : </span><span class="sc">{</span>a_g[<span class="dv">0</span>]<span class="sc">:,</span><span class="fl">.0</span><span class="er">f</span><span class="sc">}</span><span class="ss"> g&#39;s (Critical Inertial Conrod Load!)&quot;</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">4.8</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>ax1.plot(deg, v_ms, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">&quot;Piston Speed $v$ [m/s]&quot;</span>)<span class="op">;</span> ax1.set_title(<span class="st">&quot;IC Engine Slider-Crank Exact Kinematics (3000 RPM via SymPy `lambdify`)&quot;</span>)<span class="op">;</span> ax1.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>ax2.plot(deg, a_g, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">&quot;Crank Angle $</span><span class="ch">\\</span><span class="st">theta$ [deg]&quot;</span>)<span class="op">;</span> ax2.set_ylabel(<span class="st">&quot;Acceleration [g]&quot;</span>)<span class="op">;</span> ax2.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_24_fig_01.png" alt="`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups Output Plot 1" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<pre class="text"><code>Peak Piston Speed @ 3000 RPM : 14.69 m/s
+Peak Piston TDC Accel        : -580 g&#39;s (Critical Inertial Conrod Load!)</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Engineering Uncertainty Propagation via SymPy Jacobian): Pitot-Static Airspeed Lab Uncertainty</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>dP, rho, u_dP, u_rho <span class="op">=</span> sp.symbols(<span class="st">&quot;Delta_P rho u_dP u_rho&quot;</span>, positive<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>V_pitot <span class="op">=</span> sp.sqrt(<span class="dv">2</span> <span class="op">*</span> dP <span class="op">/</span> rho)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute symbolic sensitivity matrix [dV/d(Delta_P), dV/d(rho)] automatically!</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>J <span class="op">=</span> sp.Matrix([V_pitot]).jacobian([dP, rho])</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>u_V_sym <span class="op">=</span> sp.sqrt((J[<span class="dv">0</span>, <span class="dv">0</span>] <span class="op">*</span> u_dP)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (J[<span class="dv">0</span>, <span class="dv">1</span>] <span class="op">*</span> u_rho)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>rel_u_V <span class="op">=</span> sp.simplify(u_V_sym <span class="op">/</span> V_pitot)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Symbolic Experimental Uncertainty Propagation ===&quot;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Sensitivities dV/dP, dV/drho :&quot;</span>, J[<span class="dv">0</span>, <span class="dv">0</span>], <span class="st">&quot; | &quot;</span>, J[<span class="dv">0</span>, <span class="dv">1</span>])</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Clean Relative Uncertainty u_V/V =&quot;</span>, rel_u_V)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Plug in real wind-tunnel readings: Delta_P = 420 +/- 5 Pa, rho = 1.20 +/- 0.015 kg/m^3</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>subs_lab <span class="op">=</span> {dP: <span class="fl">420.0</span>, u_dP: <span class="fl">5.0</span>, rho: <span class="fl">1.20</span>, u_rho: <span class="fl">0.015</span>}</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Measured Airspeed V = </span><span class="sc">{</span><span class="bu">float</span>(V_pitot.subs(subs_lab))<span class="sc">:.2f}</span><span class="ss"> +/- </span><span class="sc">{</span><span class="bu">float</span>(u_V_sym.subs(subs_lab))<span class="sc">:.3f}</span><span class="ss"> m/s (</span><span class="sc">{</span><span class="bu">float</span>(rel_u_V.subs(subs_lab))<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">% uncertainty)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Symbolic Experimental Uncertainty Propagation ===
+Sensitivities dV/dP, dV/drho : sqrt(2)/(2*sqrt(Delta_P)*sqrt(rho))  |  -sqrt(2)*sqrt(Delta_P)/(2*rho**(3/2))
+Clean Relative Uncertainty u_V/V = sqrt(Delta_P**2*u_rho**2 + rho**2*u_dP**2)/(2*Delta_P*rho)
+Measured Airspeed V = 26.46 +/- 0.228 m/s (0.86% uncertainty)</code></pre>
+<p>Look at <code>rel_u_V</code> that SymPy discovered automatically:
+<span class="math inline">\(\frac{u_V}{V} = \frac{1}{2}\sqrt{(u_{\Delta
+P}/\Delta P)^2 + (u_\rho/\rho)^2}\)</span>!</p>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>Why is <code>sp.lambdify(x, expr, "numpy")</code> orders of
+magnitude faster on 1,000 points than looping
+<code>expr.subs(x, xi).evalf()</code>?</li>
+<li>Look at <code>v_sym = sp.diff(x_p_sym, theta) * omega</code>: why
+did we multiply by <code>omega</code> (<span
+class="math inline">\(d\theta/dt\)</span>) after differentiating with
+respect to <code>theta</code>?</li>
+<li>How does <code>sp.Matrix([f1, f2]).jacobian([x, y])</code> help both
+experimental uncertainty analysis AND Newton–Raphson nonlinear
+solvers?</li>
+<li>What does <code>modules="numpy"</code> tell <code>lambdify</code> to
+substitute for <code>sp.sin</code>, <code>sp.cos</code>, and
+<code>sp.sqrt</code>?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-compressible-choked-nozzle-critical-pressure-lambdify-sweep-fluids-mod-7">Guided
+Practice Problem 1 (Worked Self-Check): Compressible Choked Nozzle
+Critical Pressure &amp; <code>lambdify</code> Sweep
+(<code>Fluids Mod 7</code>)</h2>
+<p>Define symbolic isentropic stagnation pressure ratio <span
+class="math inline">\(P/P_0 = \left(1 + \frac{\gamma-1}{2}
+Ma^2\right)^{-\frac{\gamma}{\gamma-1}}\)</span>, evaluate critical sonic
+ratio <span class="math inline">\(P^*/P_0\)</span> at <span
+class="math inline">\(Ma = 1\)</span> symbolically for <span
+class="math inline">\(\gamma = 7/5\)</span>, take the sensitivity <span
+class="math inline">\(d(P/P_0)/dMa\)</span>, and <code>lambdify</code>
+both over <span class="math inline">\(Ma \in [0, 3]\)</span>!</p>
+<details>
+<summary>
+Hint: Use sp.Rational(7, 5) so SymPy keeps exact fractions before
+.evalf()
+</summary>
+<p>At <span class="math inline">\(\gamma = 1.4, Ma = 1\)</span>, <span
+class="math inline">\(P^*/P_0 = (5/6)^{7/2} \approx
+0.52828\)</span>!</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Compressible Pressure Ratio &amp; lambdify Sweep</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>Ma, gamma <span class="op">=</span> sp.symbols(<span class="st">&quot;Ma gamma&quot;</span>, positive<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>P_P0 <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> ((gamma <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> <span class="dv">2</span>) <span class="op">*</span> Ma<span class="op">**</span><span class="dv">2</span>) <span class="op">**</span> (<span class="op">-</span>gamma <span class="op">/</span> (gamma <span class="op">-</span> <span class="dv">1</span>))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>P_star_exact <span class="op">=</span> P_P0.subs({Ma: <span class="dv">1</span>, gamma: sp.Rational(<span class="dv">7</span>, <span class="dv">5</span>)})</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Exact Sonic Ratio P*/P0 = </span><span class="sc">{</span>P_star_exact<span class="sc">}</span><span class="ss"> = </span><span class="sc">{</span><span class="bu">float</span>(P_star_exact.evalf())<span class="sc">:.5f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>dP_dMa <span class="op">=</span> sp.simplify(sp.diff(P_P0, Ma))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>f_P <span class="op">=</span> sp.lambdify(Ma, P_P0.subs(gamma, <span class="fl">1.4</span>), <span class="st">&quot;numpy&quot;</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>ma_vals <span class="op">=</span> np.array([<span class="fl">0.3</span>, <span class="fl">0.8</span>, <span class="fl">1.0</span>, <span class="fl">1.5</span>, <span class="fl">2.5</span>])</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Fast lambdify P/P0 across Ma =&quot;</span>, ma_vals, <span class="st">&quot;-&gt;&quot;</span>, np.<span class="bu">round</span>(f_P(ma_vals), <span class="dv">4</span>))</span></code></pre></div>
+<pre class="text"><code>Exact Sonic Ratio P*/P0 = 125*sqrt(30)/1296 = 0.52828
+Fast lambdify P/P0 across Ma = [0.3 0.8 1.  1.5 2.5] -&gt; [0.9395 0.656  0.5283 0.2724 0.0585]</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Thermodynamic Entropy Uncertainty
+(<code>ME 200</code>):</strong> Propagate sensor error in Ideal Gas
+entropy change <span class="math inline">\(\Delta s = c_p \ln(T_2/T_1) -
+R\ln(P_2/P_1)\)</span> when thermocouples have <span
+class="math inline">\(\pm 1.5\text{ K}\)</span> and pressure transducers
+have <span class="math inline">\(\pm 2.0\text{ kPa}\)</span> uncertainty
+using SymPy’s <code>jacobian</code>.</li>
+<li><strong>Rankine–Reynolds Sensitivity <code>lambdify</code>:</strong>
+Derive <span class="math inline">\(\frac{\partial h_f}{\partial
+D}\)</span> and <span class="math inline">\(\frac{\partial h_f}{\partial
+Q}\)</span> for Darcy head loss <span class="math inline">\(h_f =
+\frac{8 f L Q^2}{\pi^2 g D^5}\)</span>, <code>lambdify</code>, and
+verify why doubling flow increases head loss <span
+class="math inline">\(4\times\)</span> while halving diameter increases
+head loss <span class="math inline">\(32\times\)</span>!</li>
+<li><strong>Coupled Nonlinear System <code>sp.solve</code>:</strong>
+Find intersection coordinates of pump head <span class="math inline">\(H
+= H_0 - a Q^2\)</span> and system curve <span class="math inline">\(H =
+H_s + b Q^2\)</span> symbolically in <code>SymPy</code>.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Slider Crank Lambdify</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_24_SliderCrankLambdifyScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_23.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">23. `SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_25.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">25. Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

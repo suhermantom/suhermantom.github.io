@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 11: `NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`) – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item active"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>05-NumPy-Numerical</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_05_numpy_numerical_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/05-NumPy-Numerical__02-Linear-Algebra.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          
+        </div>
+      </div>
+      <h1
+id="lesson-11-numpy-linear-algebra-trusses-thermal-networks-eigenvalues-ku-f">Lesson
+11: <code>NumPy</code> Linear Algebra — Trusses, Thermal Networks &amp;
+Eigenvalues (<code>Ku = f</code>)</h1>
+<h2
+id="the-boring-stuff-problem-solving-6-equation-equilibrium-heat-networks-by-hand">The
+“Boring Stuff” Problem: Solving 6-Equation Equilibrium &amp; Heat
+Networks by Hand</h2>
+<p>In Statics, Finite Element Analysis (FEA), Heat Conduction Nodal
+Networks, and Vibrations, problems rarely produce just <em>one</em>
+equation with <em>one</em> unknown. A 4-node 2D truss produces a <span
+class="math inline">\(4 \times 4\)</span> (or <span
+class="math inline">\(1000 \times 1000\)</span>) stiffness matrix <span
+class="math inline">\(\mathbf{K}\mathbf{u} = \mathbf{f}\)</span>.
+Eliminating variables on paper takes 40 minutes and one sign slip wrecks
+the whole answer.</p>
+<p>In <code>NumPy</code>, once you write the coefficient matrix <span
+class="math inline">\(\mathbf{A}\)</span> and right-hand side vector
+<span class="math inline">\(\mathbf{b}\)</span>,
+<strong><code>np.linalg.solve(A, b)</code> solves the system in
+microseconds</strong> with full IEEE-64 precision.</p>
+<hr />
+<h2 id="core-np.linalg-matrix-operations">Core <code>np.linalg</code>
+Matrix Operations</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Engineering Task</th>
+<th style="text-align: left;">Math Expression</th>
+<th style="text-align: left;"><code>NumPy</code> Code</th>
+<th style="text-align: left;">Watch Out!</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Matrix multiplication</td>
+<td style="text-align: left;"><span
+class="math inline">\(\mathbf{A}\mathbf{x}\)</span></td>
+<td style="text-align: left;"><code>A @ x</code></td>
+<td style="text-align: left;"><strong>Never</strong> write
+<code>A * x</code> (that multiplies element-by-element!)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Linear system solve</td>
+<td style="text-align: left;"><span
+class="math inline">\(\mathbf{A}\mathbf{x} = \mathbf{b}\)</span></td>
+<td
+style="text-align: left;"><code>x = np.linalg.solve(A, b)</code></td>
+<td style="text-align: left;">Never invert manually
+(<code>inv(A) @ b</code> is slower &amp; less accurate)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Matrix determinant</td>
+<td style="text-align: left;"><span
+class="math inline">\(\det(\mathbf{A}) = 0\)</span> check</td>
+<td style="text-align: left;"><code>np.linalg.det(A)</code></td>
+<td style="text-align: left;">Near-zero determinant means mechanism /
+rigid-body instability</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Principal stresses / modes</td>
+<td style="text-align: left;"><span
+class="math inline">\(\mathbf{A}\mathbf{v} =
+\lambda\mathbf{v}\)</span></td>
+<td
+style="text-align: left;"><code>vals, vecs = np.linalg.eig(A)</code></td>
+<td style="text-align: left;">Or <code>np.linalg.eigh(A)</code> for
+symmetric tensors/stiffness!</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Statics / Finite Element Direct Stiffness Method): 3-Spring Serial Assembly Ku = f</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Node 0 is fixed wall (u0 = 0). Springs connect 0-1 (k1=120 N/mm), 1-2 (k2=80 N/mm), 2-3 (k3=60 N/mm).</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># External forces applied: F1 = 400 N, F2 = 0 N, F3 = 900 N.</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>k1, k2, k3 <span class="op">=</span> <span class="fl">120.0</span>, <span class="fl">80.0</span>, <span class="fl">60.0</span>  <span class="co"># [N/mm]</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> np.array([</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    [k1 <span class="op">+</span> k2, <span class="op">-</span>k2,     <span class="fl">0.0</span>],</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    [<span class="op">-</span>k2,     k2 <span class="op">+</span> k3, <span class="op">-</span>k3],</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">0.0</span>,     <span class="op">-</span>k3,     k3 ],</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>f_ext <span class="op">=</span> np.array([<span class="fl">400.0</span>, <span class="fl">0.0</span>, <span class="fl">900.0</span>])  <span class="co"># [N]</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>u_mm <span class="op">=</span> np.linalg.solve(K, f_ext)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>residual <span class="op">=</span> np.linalg.norm(K <span class="op">@</span> u_mm <span class="op">-</span> f_ext)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== 3-DOF Stiffness Solve (Ku = f) ===&quot;</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, val <span class="kw">in</span> <span class="bu">enumerate</span>(u_mm, <span class="dv">1</span>):</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;  Node </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss"> displacement u_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss"> = </span><span class="sc">{</span>val<span class="sc">:8.4f}</span><span class="ss"> mm&quot;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Wall reaction R_wall = -k1*u1 = </span><span class="sc">{</span><span class="op">-</span>k1 <span class="op">*</span> u_mm[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss"> N (Sum of F_ext = </span><span class="sc">{</span>f_ext<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.1f}</span><span class="ss"> N)&quot;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Matrix Residual ||Ku - f||    = </span><span class="sc">{</span>residual<span class="sc">:.2e}</span><span class="ss"> N&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== 3-DOF Stiffness Solve (Ku = f) ===
+  Node 1 displacement u_1 =  10.8333 mm
+  Node 2 displacement u_2 =  22.0833 mm
+  Node 3 displacement u_3 =  37.0833 mm
+Wall reaction R_wall = -k1*u1 = -1300.0 N (Sum of F_ext = 1300.0 N)
+Matrix Residual ||Ku - f||    = 0.00e+00 N</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Heat Transfer Module 2): Steady 3-Node 1D Insulated Fin Finite-Difference System</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Interior nodes T1, T2, T3 along an aluminum fin; base T0 = 120 C, adiabatic tip at node 3.</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Discretized balance: -(1 + m^2 dx^2 / 2) or standard tridiagonal -(2 + beta) T_i + T_{i-1} + T_{i+1} = -beta T_inf</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>T0 <span class="op">=</span> <span class="fl">120.0</span>     <span class="co"># Base [C]</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>T_inf <span class="op">=</span> <span class="fl">25.0</span>   <span class="co"># Ambient air [C]</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>beta <span class="op">=</span> <span class="fl">0.08</span>    <span class="co"># Dimensionless convection parameter (h*P*dx^2)/(k*Ac)</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    [<span class="op">-</span>(<span class="fl">2.0</span> <span class="op">+</span> beta), <span class="fl">1.0</span>,           <span class="fl">0.0</span>],</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">1.0</span>,           <span class="op">-</span>(<span class="fl">2.0</span> <span class="op">+</span> beta), <span class="fl">1.0</span>],</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">0.0</span>,           <span class="fl">1.0</span>,           <span class="op">-</span>(<span class="fl">1.0</span> <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> beta)],  <span class="co"># Insulated tip half-node balance!</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">-</span>T0 <span class="op">-</span> beta <span class="op">*</span> T_inf,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">-</span>beta <span class="op">*</span> T_inf,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">-</span><span class="fl">0.5</span> <span class="op">*</span> beta <span class="op">*</span> T_inf,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>T_nodes <span class="op">=</span> np.linalg.solve(A, b)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Steady Fin Nodal Temperatures [degC] ===&quot;</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;  T0 (Base):&quot;</span>, T0, <span class="st">&quot;| T1, T2, T3:&quot;</span>, np.<span class="bu">round</span>(T_nodes, <span class="dv">2</span>))</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 3 (Solid Mechanics &amp; Vibrations Eigenvalues): Principal Stresses &amp; 2-DOF Modes</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>stress_tensor <span class="op">=</span> np.array([</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">110.0</span>, <span class="fl">45.0</span>,  <span class="fl">0.0</span>],</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">45.0</span>,  <span class="op">-</span><span class="fl">30.0</span>, <span class="fl">0.0</span>],</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">0.0</span>,   <span class="fl">0.0</span>,  <span class="fl">20.0</span>],</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>])  <span class="co"># Symmetric Cauchy stress tensor [MPa]</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="co"># eigh() exploits symmetry and sorts eigenvalues ascending automatically!</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>sig_principals, dirs <span class="op">=</span> np.linalg.eigh(stress_tensor)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>sig1, sig2, sig3 <span class="op">=</span> sig_principals[::<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>sig_vm <span class="op">=</span> np.sqrt(<span class="fl">0.5</span> <span class="op">*</span> ((sig1 <span class="op">-</span> sig2)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (sig2 <span class="op">-</span> sig3)<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (sig3 <span class="op">-</span> sig1)<span class="op">**</span><span class="dv">2</span>))</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">=== 3D Principal Cauchy Stresses ===&quot;</span>)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  sigma_1, sigma_2, sigma_3 = </span><span class="sc">{</span>sig1<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>sig2<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>sig3<span class="sc">:.2f}</span><span class="ss"> MPa&quot;</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  von Mises Equiv. Stress   = </span><span class="sc">{</span>sig_vm<span class="sc">:.2f}</span><span class="ss"> MPa&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Steady Fin Nodal Temperatures [degC] ===
+  T0 (Base): 120.0 | T1, T2, T3: [105.11  96.62  93.87]
+
+=== 3D Principal Cauchy Stresses ===
+  sigma_1, sigma_2, sigma_3 = 123.22, 20.00, -43.22 MPa
+  von Mises Equiv. Stress   = 145.52 MPa</code></pre>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>Why does <code>A * B</code> fail to perform matrix multiplication in
+NumPy, and what operator MUST you use instead?</li>
+<li>Why is <code>np.linalg.solve(A, b)</code> strongly preferred over
+<code>np.linalg.inv(A) @ b</code> in finite-element and CFD
+solvers?</li>
+<li>What exception does <code>np.linalg.solve</code> raise if a truss is
+statically unstable (zero-determinant / singular <span
+class="math inline">\(\mathbf{K}\)</span>)?</li>
+<li>Why is <code>np.linalg.eigh()</code> better than
+<code>np.linalg.eig()</code> for real symmetric stress tensors and
+stiffness/mass matrices?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-2-dof-car-suspension-natural-frequencies-vibrations">Guided
+Practice Problem 1 (Worked Self-Check): 2-DOF Car Suspension Natural
+Frequencies (<code>Vibrations</code>)</h2>
+<p>Consider a 2-DOF quarter-car suspension (<code>m1 = 350 kg</code>
+sprung body, <code>m2 = 45 kg</code> wheel unsprung mass,
+<code>k1 = 22,000 N/m</code> suspension spring,
+<code>k2 = 180,000 N/m</code> tire stiffness). Assemble the symmetric
+stiffness matrix <span class="math inline">\(\mathbf{K}\)</span> and
+diagonal mass matrix <span class="math inline">\(\mathbf{M}\)</span>,
+solve the generalized eigenvalue problem <span
+class="math inline">\(\mathbf{M}^{-1}\mathbf{K}\mathbf{v} = \omega^2
+\mathbf{v}\)</span>, and print both natural frequencies in <strong>Hertz
+(<span class="math inline">\(f = \omega / (2\pi)\)</span>)</strong>.</p>
+<details>
+<summary>
+Hint: Standard Form M^{-1} K
+</summary>
+<p><span class="math display">\[K = \begin{bmatrix} k_1 &amp; -k_1 \\
+-k_1 &amp; k_1 + k_2 \end{bmatrix}, \qquad M = \begin{bmatrix} m_1 &amp;
+0 \\ 0 &amp; m_2 \end{bmatrix}\]</span> Eigenvalues <span
+class="math inline">\(\lambda\)</span> of
+<code>np.linalg.solve(M, K)</code> equal <span
+class="math inline">\(\omega^2\)</span>, so
+<code>f_hz = np.sqrt(np.real(vals)) / (2 * np.pi)</code>!</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Quarter-Car 2-DOF Modal Frequencies</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>m1, m2 <span class="op">=</span> <span class="fl">350.0</span>, <span class="fl">45.0</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>k1, k2 <span class="op">=</span> <span class="fl">22_000.0</span>, <span class="fl">180_000.0</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> np.diag([m1, m2])</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>K <span class="op">=</span> np.array([[k1, <span class="op">-</span>k1], [<span class="op">-</span>k1, k1 <span class="op">+</span> k2]])</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>omega_sq, modes <span class="op">=</span> np.linalg.eig(np.linalg.solve(M, K))</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>freqs_hz <span class="op">=</span> np.sort(np.sqrt(np.real(omega_sq)) <span class="op">/</span> (<span class="fl">2.0</span> <span class="op">*</span> np.pi))</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Body Bounce Mode 1 : </span><span class="sc">{</span>freqs_hz[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss"> Hz (typical ride comfort target 1.0-1.5 Hz)&quot;</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Wheel Hop Mode 2   : </span><span class="sc">{</span>freqs_hz[<span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss"> Hz (typical tire hop 10-12 Hz)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Body Bounce Mode 1 : 1.19 Hz (typical ride comfort target 1.0-1.5 Hz)
+Wheel Hop Mode 2   : 10.67 Hz (typical tire hop 10-12 Hz)</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Statically Determinate Planar Truss Member Forces:</strong>
+Solve <span class="math inline">\(\mathbf{A}\mathbf{F} =
+\mathbf{P}\)</span> for three reaction/member forces <span
+class="math inline">\([R_{Ax}, R_{Ay}, F_{BC}]\)</span> supporting a
+crane boom holding <span class="math inline">\(P_y = -12\text{
+kN}\)</span>.</li>
+<li><strong>2D 4-Node Square Plate Conduction Solver
+(<code>Heat Transfer</code>):</strong> Assemble and solve the <span
+class="math inline">\(4 \times 4\)</span> interior nodal temperature
+equations for a square slab with Top=<span
+class="math inline">\(100^\circ\text{C}\)</span>, Left=<span
+class="math inline">\(75^\circ\text{C}\)</span>, Bottom=<span
+class="math inline">\(25^\circ\text{C}\)</span>, Right=<span
+class="math inline">\(25^\circ\text{C}\)</span> (<span
+class="math inline">\(4T_{i,j} - T_{i-1,j} - T_{i+1,j} - T_{i,j-1} -
+T_{i,j+1} = 0\)</span>).</li>
+<li><strong>Mass Conservation Stoichiometry Matrix
+(<code>ME 300 Combustion</code>):</strong> Balance <span
+class="math inline">\(\text{C}_3\text{H}_8 + a(\text{O}_2 +
+3.76\text{N}_2) \to b\text{CO}_2 + c\text{H}_2\text{O} +
+d\text{N}_2\)</span> by putting the atomic balances
+(<code>C, H, O, N</code>) into a <span class="math inline">\(4 \times
+4\)</span> NumPy matrix!</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Direct Stiffness Matrix Solve</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_11_DirectStiffnessMatrixSolveScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_10.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">10. `NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_12.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">12. Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

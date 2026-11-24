@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 15: Steady-Flow Engineering Devices: Nozzles and Diffusers – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_15_nozzles_diffusers.ipynb" class="dl-btn" download title="Download Chapter 15 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_15_nozzles_diffusers_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 15 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item active"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_15_nozzles_diffusers.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_15_nozzles_diffusers.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_15_nozzles_diffusers_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1 id="steady-flow-engineering-devices-nozzles-and-diffusers">15.
+Steady-Flow Engineering Devices: Nozzles and Diffusers</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>, <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Contrast the thermodynamic functions and geometry of nozzles
+(velocity increase, pressure drop) and diffusers (velocity decrease,
+pressure rise).</li>
+<li>Formulate standard engineering modeling assumptions for high-speed
+flow devices (steady state, adiabatic, no shaft work, negligible
+potential energy).</li>
+<li>Couple the mass conservation rate equation <span
+class="math inline">\(\dot{m} = A\mathcal{V}/v\)</span> with the Steady
+Flow Energy Equation (SFEE) to solve for exit states.</li>
+<li>Define stagnation enthalpy <span class="math inline">\(h_0 = h +
+\frac{1}{2}\mathcal{V}^2\)</span> and stagnation temperature <span
+class="math inline">\(T_0 = T + \frac{\mathcal{V}^2}{2 c_p}\)</span> for
+ideal gases.</li>
+<li>Model real-fluid steam nozzles and ideal-gas air diffusers using
+<code>kilojoule</code> (COE cv05, COE cv07, COE cv20).</li>
+</ol>
+<h2
+id="thermodynamic-purpose-and-geometry-of-nozzles-and-diffusers">15.1
+Thermodynamic Purpose and Geometry of Nozzles and Diffusers</h2>
+<p>A <strong>nozzle</strong> is a flow passage of varying
+cross-sectional area that accelerates a fluid to a higher velocity at
+the expense of its pressure and enthalpy <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>.
+Conversely, a <strong>diffuser</strong> decelerates a high-velocity
+fluid to convert kinetic energy into a pressure rise <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>, <span
+class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>.</p>
+<p><img src="images/fig5Rocket_web.png"
+alt="Supersonic Rocket Nozzle" /> <em>Figure 15.1: Control volume
+representation of a supersonic converging-diverging de Laval rocket
+nozzle converting high-enthalpy combustion gases into high-velocity
+kinetic thrust.</em></p>
+<h3 id="subsonic-vs.-supersonic-area-profiles">15.1.1 Subsonic
+vs. Supersonic Area Profiles</h3>
+<p>From fluid mechanics, the differential area relation is governed by
+the Mach number <span class="math inline">\(\text{Ma} =
+\mathcal{V}/c_{\text{sound}}\)</span>:</p>
+<p><span class="math display">\[ \frac{dA}{A} = (\text{Ma}^2 - 1)
+\frac{d\mathcal{V}}{\mathcal{V}} \tag{15.1} \]</span></p>
+<ul>
+<li><strong>Subsonic Flow (<span class="math inline">\(\text{Ma} &lt;
+1\)</span>):</strong> A nozzle must be <em>converging</em> (<span
+class="math inline">\(dA &lt; 0\)</span>) to increase velocity (<span
+class="math inline">\(d\mathcal{V} &gt; 0\)</span>). A diffuser must be
+<em>diverging</em> (<span class="math inline">\(dA &gt; 0\)</span>) to
+decelerate the flow (<span class="math inline">\(d\mathcal{V} &lt;
+0\)</span>).</li>
+<li><strong>Supersonic Flow (<span class="math inline">\(\text{Ma} &gt;
+1\)</span>):</strong> A nozzle must be <em>diverging</em> (<span
+class="math inline">\(dA &gt; 0\)</span>) to accelerate to higher
+supersonic speeds (as in rocket nozzles). A diffuser must be
+<em>converging</em> (<span class="math inline">\(dA &lt;
+0\)</span>).</li>
+</ul>
+<div class="callout callout-definition">
+<p><strong>Definition: Nozzles and Diffusers</strong></p>
+<ul>
+<li><strong>Nozzle:</strong> A steady-flow device designed to accelerate
+fluid (<span class="math inline">\(\mathcal{V}_2 &gt;
+\mathcal{V}_1\)</span>) while decreasing pressure (<span
+class="math inline">\(P_2 &lt; P_1\)</span>).</li>
+<li><strong>Diffuser:</strong> A steady-flow device designed to
+decelerate fluid (<span class="math inline">\(\mathcal{V}_2 &lt;
+\mathcal{V}_1\)</span>) while recovering pressure (<span
+class="math inline">\(P_2 &gt; P_1\)</span>).</li>
+</ul>
+</div>
+<h2 id="governing-equations-and-modeling-assumptions">15.2 Governing
+Equations and Modeling Assumptions</h2>
+<p>For a steady, single-inlet, single-outlet nozzle or diffuser <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>:</p>
+<ol type="1">
+<li><strong>Steady state:</strong> <span
+class="math inline">\(\frac{dm_{\text{CV}}}{dt} = 0\)</span>, <span
+class="math inline">\(\frac{dE_{\text{CV}}}{dt} = 0\)</span>.</li>
+<li><strong>Conservation of Mass:</strong></li>
+</ol>
+<p><span class="math display">\[ \dot{m} = \frac{A_1 \mathcal{V}_1}{v_1}
+= \frac{A_2 \mathcal{V}_2}{v_2} \tag{15.2} \]</span></p>
+<ol start="3" type="1">
+<li><strong>No Shaft Work:</strong> There are no rotating shafts,
+electrical connections, or moving walls: <span
+class="math inline">\(\dot{W}_{\text{CV}} = 0\)</span>.</li>
+<li><strong>Negligible Potential Energy:</strong> Elevation changes
+across the device are negligible: <span class="math inline">\(g(z_2 -
+z_1) \approx 0\)</span>.</li>
+<li><strong>Adiabatic Approximation:</strong> Fluid passes through the
+device at very high speed, providing negligible residence time for heat
+transfer: <span class="math inline">\(\dot{Q}_{\text{CV}} \approx
+0\)</span>. (If small heat loss occurs, it is denoted <span
+class="math inline">\(q_{\text{loss}}\)</span>).</li>
+</ol>
+<p>Applying these assumptions to the Steady Flow Energy Equation
+yields:</p>
+<p><span class="math display">\[ h_1 + \frac{1}{2} \mathcal{V}_1^2 = h_2
++ \frac{1}{2} \mathcal{V}_2^2 + q_{\text{loss}} \tag{15.3} \]</span></p>
+<p>For an adiabatic device (<span class="math inline">\(q_{\text{loss}}
+= 0\)</span>), the stagnation enthalpy is conserved <span
+class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>:</p>
+<p><span class="math display">\[ h_{0,1} = h_{0,2} \quad \iff \quad h_1
++ \frac{1}{2}\mathcal{V}_1^2 = h_2 + \frac{1}{2}\mathcal{V}_2^2
+\tag{15.4} \]</span></p>
+<p>Solving for the exit velocity of an adiabatic nozzle:</p>
+<p><span class="math display">\[ \mathcal{V}_2 = \sqrt{\mathcal{V}_1^2 +
+2(h_1 - h_2)} \tag{15.5} \]</span></p>
+<div class="callout callout-caution">
+<p><strong>Caution: Unit Conversion Factor for Kinetic
+Energy</strong></p>
+<p>In SI units, enthalpy <span class="math inline">\(h\)</span> is
+tabulated in <span class="math inline">\(\text{kJ/kg}\)</span>, whereas
+velocity <span class="math inline">\(\mathcal{V}\)</span> is in <span
+class="math inline">\(\text{m/s}\)</span>. Since <span
+class="math inline">\(1 \text{ kJ/kg} = 1000 \text{ J/kg} = 1000 \text{
+m}^2/\text{s}^2\)</span>, always convert enthalpy to <span
+class="math inline">\(\text{J/kg}\)</span> (multiply by 1000) before
+adding or subtracting <span
+class="math inline">\(\frac{1}{2}\mathcal{V}^2\)</span>!</p>
+</div>
+<h2 id="stagnation-temperature-for-ideal-gases">15.3 Stagnation
+Temperature for Ideal Gases</h2>
+<p>When an ideal gas with constant specific heat <span
+class="math inline">\(c_p\)</span> flows through an adiabatic nozzle or
+diffuser, substituting <span class="math inline">\(h_2 - h_1 = c_p (T_2
+- T_1)\)</span> into Eq. (15.4) gives <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span>:</p>
+<p><span class="math display">\[ c_p T_1 + \frac{1}{2} \mathcal{V}_1^2 =
+c_p T_2 + \frac{1}{2} \mathcal{V}_2^2 = c_p T_0 \tag{15.6} \]</span></p>
+<p>Dividing by <span class="math inline">\(c_p\)</span> defines the
+<strong>stagnation temperature</strong> <span
+class="math inline">\(T_0\)</span>:</p>
+<p><span class="math display">\[ T_0 = T + \frac{\mathcal{V}^2}{2 c_p}
+\tag{15.7} \]</span></p>
+<p>In a diffuser, as fluid decelerates towards stagnation (<span
+class="math inline">\(\mathcal{V}_2 \to 0\)</span>), static temperature
+climbs toward <span class="math inline">\(T_0\)</span>.</p>
+<h2 id="worked-example-steam-nozzle-expansion-coe-cv05">15.4 Worked
+Example: Steam Nozzle Expansion (COE cv05)</h2>
+<div class="callout callout-example">
+<p><strong>Example 15.1: Superheated Steam Expansion Through a Nozzle
+(COE cv05)</strong></p>
+<p>Steam enters a converging-diverging nozzle at <span
+class="math inline">\(P_1 = 3.0 \text{ MPa}\)</span>, <span
+class="math inline">\(T_1 = 400^\circ\text{C}\)</span> with an inlet
+velocity of <span class="math inline">\(\mathcal{V}_1 = 40 \text{
+m/s}\)</span> and an inlet area <span class="math inline">\(A_1 = 0.02
+\text{ m}^2\)</span>. At the exit, the pressure has dropped to <span
+class="math inline">\(P_2 = 1.0 \text{ MPa}\)</span>, and the exit
+velocity is measured as <span class="math inline">\(\mathcal{V}_2 = 700
+\text{ m/s}\)</span>. The nozzle experiences a small heat loss of <span
+class="math inline">\(\dot{Q}_{\text{loss}} = 50 \text{ kW}\)</span>.
+Determine:</p>
+<ol type="1">
+<li>The mass flow rate <span class="math inline">\(\dot{m}\)</span> of
+steam.</li>
+<li>The exit specific enthalpy <span class="math inline">\(h_2\)</span>
+and exit temperature <span class="math inline">\(T_2\)</span>.</li>
+<li>The required exit area <span class="math inline">\(A_2\)</span> of
+the nozzle.</li>
+</ol>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Inlet State 1</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>P1 <span class="op">=</span> Quantity(<span class="fl">3.0</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> Quantity(<span class="dv">400</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>V1 <span class="op">=</span> Quantity(<span class="fl">40.0</span>, <span class="st">&#39;m/s&#39;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>A1 <span class="op">=</span> Quantity(<span class="fl">0.02</span>, <span class="st">&#39;m^2&#39;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>Q_loss_dot <span class="op">=</span> Quantity(<span class="fl">50.0</span>, <span class="st">&#39;kW&#39;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>V2 <span class="op">=</span> Quantity(<span class="fl">700.0</span>, <span class="st">&#39;m/s&#39;</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>P2 <span class="op">=</span> Quantity(<span class="fl">1.0</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> water.v(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> water.h(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Mass flow rate: m_dot = A1 * V1 / v1</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>m_dot <span class="op">=</span> (A1 <span class="op">*</span> V1 <span class="op">/</span> v1).to(<span class="st">&#39;kg/s&#39;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>q_loss <span class="op">=</span> (Q_loss_dot <span class="op">/</span> m_dot).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># SFEE: h1 + 1/2 V1^2 = h2 + 1/2 V2^2 + q_loss</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>ke1 <span class="op">=</span> (<span class="fl">0.5</span> <span class="op">*</span> V1<span class="op">**</span><span class="dv">2</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>ke2 <span class="op">=</span> (<span class="fl">0.5</span> <span class="op">*</span> V2<span class="op">**</span><span class="dv">2</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>h2 <span class="op">=</span> (h1 <span class="op">+</span> ke1 <span class="op">-</span> ke2 <span class="op">-</span> q_loss).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># State 2</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>T2 <span class="op">=</span> water.T(p<span class="op">=</span>P2, h<span class="op">=</span>h2).to(<span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>v2 <span class="op">=</span> water.v(p<span class="op">=</span>P2, h<span class="op">=</span>h2)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Exit area: A2 = m_dot * v2 / V2</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>A2 <span class="op">=</span> (m_dot <span class="op">*</span> v2 <span class="op">/</span> V2).to(<span class="st">&#39;m^2&#39;</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;--- COE cv05 Steam Nozzle Results ---&quot;</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Mass Flow Rate m_dot      : </span><span class="sc">{</span>m_dot<span class="sc">.</span>magnitude<span class="sc">:.3f}</span><span class="ss"> kg/s&quot;</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Specific Heat Loss q_loss : </span><span class="sc">{</span>q_loss<span class="sc">.</span>magnitude<span class="sc">:.3f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Exit Enthalpy h2          : </span><span class="sc">{</span>h2<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Exit Temperature T2       : </span><span class="sc">{</span>T2<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> degC&quot;</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Exit Specific Volume v2   : </span><span class="sc">{</span>v2<span class="sc">.</span>to(<span class="st">&#39;m^3/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.5f}</span><span class="ss"> m^3/kg&quot;</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Exit Area A2              : </span><span class="sc">{</span>A2<span class="sc">.</span>to(<span class="st">&#39;m^2&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.5f}</span><span class="ss"> m^2 (</span><span class="sc">{</span>(A2<span class="op">/</span>A1)<span class="sc">.</span>magnitude<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% of inlet)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>--- COE cv05 Steam Nozzle Results ---
+Mass Flow Rate m_dot      : 8.050 kg / s
+Specific Heat Loss q_loss : 6.211 kJ / kg
+Exit Enthalpy h2          : 2977.72 kJ / kg
+Exit Temperature T2       : 260.67 degC
+Exit Specific Volume v2   : 0.24580 m^3 / kg
+Exit Area A2              : 0.00283 m^2 (14.1% of inlet)</code></pre>
+<h2 id="worked-example-subsonic-air-diffuser-coe-cv07">15.5 Worked
+Example: Subsonic Air Diffuser (COE cv07)</h2>
+<div class="callout callout-example">
+<p><strong>Example 15.2: Deceleration of Air in a Subsonic Diffuser (COE
+cv07)</strong></p>
+<p>Air enters an adiabatic diffuser at <span class="math inline">\(P_1 =
+80 \text{ kPa}\)</span>, <span class="math inline">\(T_1 =
+10^\circ\text{C}\)</span> with high velocity <span
+class="math inline">\(\mathcal{V}_1 = 220 \text{ m/s}\)</span> through
+an inlet area <span class="math inline">\(A_1 = 0.1 \text{
+m}^2\)</span>. The air decelerates to <span
+class="math inline">\(\mathcal{V}_2 = 30 \text{ m/s}\)</span> at the
+diffuser exit, where the pressure rises to <span
+class="math inline">\(P_2 = 110 \text{ kPa}\)</span>. Treating air as an
+ideal gas with variable specific heats:</p>
+<ol type="1">
+<li>Determine the mass flow rate <span
+class="math inline">\(\dot{m}\)</span>.</li>
+<li>Determine the exit temperature <span
+class="math inline">\(T_2\)</span> and stagnation temperature <span
+class="math inline">\(T_0\)</span>.</li>
+<li>Calculate the exit area <span
+class="math inline">\(A_2\)</span>.</li>
+</ol>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.templates.default <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.idealgas <span class="im">as</span> idealgas</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>air <span class="op">=</span> idealgas.Properties(<span class="st">&#39;Air&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>P1 <span class="op">=</span> Quantity(<span class="dv">80</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>V1 <span class="op">=</span> Quantity(<span class="dv">220</span>, <span class="st">&#39;m/s&#39;</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>A1 <span class="op">=</span> Quantity(<span class="fl">0.1</span>, <span class="st">&#39;m^2&#39;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>P2 <span class="op">=</span> Quantity(<span class="dv">110</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>V2 <span class="op">=</span> Quantity(<span class="dv">30</span>, <span class="st">&#39;m/s&#39;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"># State 1</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> air.v(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> air.h(T<span class="op">=</span>T1)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>m_dot <span class="op">=</span> (A1 <span class="op">*</span> V1 <span class="op">/</span> v1).to(<span class="st">&#39;kg/s&#39;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Adiabatic SFEE: h2 = h1 + 1/2*(V1^2 - V2^2)</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>ke1 <span class="op">=</span> (<span class="fl">0.5</span> <span class="op">*</span> V1<span class="op">**</span><span class="dv">2</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>ke2 <span class="op">=</span> (<span class="fl">0.5</span> <span class="op">*</span> V2<span class="op">**</span><span class="dv">2</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>Delta_ke <span class="op">=</span> ke1 <span class="op">-</span> ke2</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>h2 <span class="op">=</span> h1 <span class="op">+</span> Delta_ke</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="co"># State 2</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>T2 <span class="op">=</span> air.T(h<span class="op">=</span>h2).to(<span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>v2 <span class="op">=</span> air.v(p<span class="op">=</span>P2, T<span class="op">=</span>T2)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Stagnation temperature T0</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>T0 <span class="op">=</span> air.T(h<span class="op">=</span>h1 <span class="op">+</span> ke1).to(<span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Exit area</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>A2 <span class="op">=</span> (m_dot <span class="op">*</span> v2 <span class="op">/</span> V2).to(<span class="st">&#39;m^2&#39;</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;--- COE cv07 Air Diffuser Results ---&quot;</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Mass Flow Rate m_dot       : </span><span class="sc">{</span>m_dot<span class="sc">.</span>magnitude<span class="sc">:.3f}</span><span class="ss"> kg/s&quot;</span>)</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Kinetic Energy Converted   : </span><span class="sc">{</span>Delta_ke<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Exit Temperature T2        : </span><span class="sc">{</span>T2<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> degC&quot;</span>)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Stagnation Temperature T0  : </span><span class="sc">{</span>T0<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> degC&quot;</span>)</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Exit Area A2               : </span><span class="sc">{</span>A2<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> m^2&quot;</span>)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Area Ratio A2 / A1         : </span><span class="sc">{</span>(A2<span class="op">/</span>A1)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize steam nozzle expansion on T-s diagram</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">141</span>] <span class="op">=</span> Quantity(<span class="fl">3.0</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>T[<span class="dv">141</span>] <span class="op">=</span> Quantity(<span class="dv">400</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">141</span>, water)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">142</span>] <span class="op">=</span> Quantity(<span class="fl">1.0</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">142</span>] <span class="op">=</span> s[<span class="dv">141</span>]</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">142</span>, water)</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>p[<span class="st">&#39;142a&#39;</span>] <span class="op">=</span> Quantity(<span class="fl">1.0</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>h[<span class="st">&#39;142a&#39;</span>] <span class="op">=</span> Quantity(<span class="dv">2950</span>, <span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="st">&#39;142a&#39;</span>, water)</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>Ts15 <span class="op">=</span> water.Ts_diagram()</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> Ts15.ax.lines[:<span class="dv">2</span>]:</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>    l.set_color(<span class="st">&#39;#0055ff&#39;</span>)</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>    l.set_linewidth(<span class="fl">2.0</span>)</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>Ts15.ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">&#39;both&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, color<span class="op">=</span><span class="st">&#39;gray&#39;</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>Ts15.plot_isobar(Quantity(<span class="fl">3.0</span>, <span class="st">&#39;MPa&#39;</span>), label<span class="op">=</span><span class="st">&#39;3.0 MPa&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>Ts15.plot_isobar(Quantity(<span class="fl">1.0</span>, <span class="st">&#39;MPa&#39;</span>), label<span class="op">=</span><span class="st">&#39;1.0 MPa&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>Ts15.plot_state(states[<span class="dv">141</span>], label<span class="op">=</span><span class="st">&#39;1 (Inlet)&#39;</span>)</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>Ts15.plot_state(states[<span class="dv">142</span>], label<span class="op">=</span><span class="st">&#39;2s (Ideal)&#39;</span>)</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>Ts15.plot_state(states[<span class="st">&#39;142a&#39;</span>], label<span class="op">=</span><span class="st">&#39;2 (Actual)&#39;</span>)</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>Ts15.plot_process(states[<span class="dv">141</span>], states[<span class="dv">142</span>], path<span class="op">=</span><span class="st">&#39;isentropic&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>)</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>Ts15.plot_process(states[<span class="dv">141</span>], states[<span class="st">&#39;142a&#39;</span>], path<span class="op">=</span><span class="st">&#39;nonideal&#39;</span>, color<span class="op">=</span><span class="st">&#39;red&#39;</span>)</span></code></pre></div>
+<pre class="text"><code>--- COE cv07 Air Diffuser Results ---
+Mass Flow Rate m_dot       : 22.348 kg / s
+Kinetic Energy Converted   : 23.75 kJ / kg
+Exit Temperature T2        : 33.60 degC
+Stagnation Temperature T0  : 34.05 degC
+Exit Area A2               : 0.5964 m^2
+Area Ratio A2 / A1         : 5.96</code></pre>
+<figure>
+<img src="images/lecture_15_steam_nozzle_ts.png"
+alt="Steam Nozzle Expansion on T-s Diagram: Ideal vs. Actual (COE cv05)" />
+<figcaption aria-hidden="true">Steam Nozzle Expansion on T-s Diagram:
+Ideal vs. Actual (COE cv05)</figcaption>
+</figure>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-adiabatic-steam-turbine-nozzle-acceleration-exit-diameter-sizing">Practice
+Problem 1 — Adiabatic Steam Turbine Nozzle Acceleration &amp; Exit
+Diameter Sizing</h3>
+<p>Steam enters an adiabatic converging-diverging nozzle at <span
+class="math inline">\(P_1 = 3.2\text{ MPa}\)</span>, <span
+class="math inline">\(T_1 = 420^\circ\text{C}\)</span> (<span
+class="math inline">\(v_1 = 0.09614\text{ m}^3/\text{kg}\)</span>, <span
+class="math inline">\(h_1 = 3274.0\text{ kJ/kg}\)</span>) with velocity
+<span class="math inline">\(\mathcal{V}_1 = 45\text{ m/s}\)</span> and
+mass flow rate <span class="math inline">\(\dot{m} = 4.20\text{
+kg/s}\)</span>. At the nozzle exit plane, pressure is <span
+class="math inline">\(P_2 = 600\text{ kPa}\)</span> and temperature is
+<span class="math inline">\(T_2 = 220^\circ\text{C}\)</span> (<span
+class="math inline">\(v_2 = 0.3691\text{ m}^3/\text{kg}\)</span>, <span
+class="math inline">\(h_2 = 2893.9\text{ kJ/kg}\)</span>). Determine the
+exit velocity <span class="math inline">\(\mathcal{V}_2\)</span> in
+<span class="math inline">\(\text{m/s}\)</span>, inlet area <span
+class="math inline">\(A_1\)</span>, and required circular exit diameter
+<span class="math inline">\(D_2\)</span> in <span
+class="math inline">\(\text{cm}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Steady-Flow Nozzle Energy Balance (<span
+class="math inline">\(\dot{Q} = 0, \dot{W} = 0, \Delta pe =
+0\)</span>):</strong> Note the factor of <span
+class="math inline">\(1000\text{ J/kJ}\)</span>: <span
+class="math display">\[\mathcal{V}_2 = \sqrt{\mathcal{V}_1^2 + 2000(h_1
+- h_2)} = \sqrt{45^2 + 2000(3274.0 - 2893.9)} = 873.1\text{
+m/s}\]</span></p></li>
+<li><p><strong>Continuity Sizing of Inlet Area <span
+class="math inline">\(A_1\)</span> and Exit Area <span
+class="math inline">\(A_2\)</span>:</strong> <span
+class="math display">\[A_1 = \frac{\dot{m} v_1}{\mathcal{V}_1} =
+\frac{(4.20)(0.09614)}{45} = 89.73\text{ cm}^2\]</span> <span
+class="math display">\[A_2 = \frac{\dot{m} v_2}{\mathcal{V}_2} =
+\frac{(4.20)(0.3691)}{873.1} = 17.75\text{ cm}^2\]</span></p></li>
+<li><p><strong>Exit Diameter <span
+class="math inline">\(D_2\)</span>:</strong> <span
+class="math display">\[D_2 = \sqrt{\frac{4 A_2}{\pi}} = 4.75\text{
+cm}\]</span> Final Result: <strong><span
+class="math inline">\(\mathcal{V}_2 = 873.1\text{ m/s}\)</span>, <span
+class="math inline">\(A_1 = 89.73\text{ cm}^2\)</span>, <span
+class="math inline">\(D_2 = 4.75\text{ cm}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-aircraft-turbofan-subsonic-diffuser-deceleration-pressure-recovery">Practice
+Problem 2 — Aircraft Turbofan Subsonic Diffuser Deceleration &amp;
+Pressure Recovery</h3>
+<p>Air (<span class="math inline">\(R = 0.287\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>, <span class="math inline">\(c_p =
+1.005\text{ kJ}/(\text{kg}\cdot\text{K})\)</span>) enters the adiabatic
+intake diffuser of a regional jet engine at <span
+class="math inline">\(P_1 = 62.0\text{ kPa}\)</span>, <span
+class="math inline">\(T_1 = 260\text{ K}\)</span>, and <span
+class="math inline">\(\mathcal{V}_1 = 240\text{ m/s}\)</span> through an
+inlet capture area <span class="math inline">\(A_1 = 0.420\text{
+m}^2\)</span>. The diffuser decelerates the air to <span
+class="math inline">\(\mathcal{V}_2 = 52.0\text{ m/s}\)</span> while
+recovering static pressure to <span class="math inline">\(P_2 =
+82.0\text{ kPa}\)</span>. Calculate the inlet mass flow rate <span
+class="math inline">\(\dot{m}\)</span>, exit static temperature <span
+class="math inline">\(T_2\)</span>, and required diffuser exit area
+<span class="math inline">\(A_2\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Mass Flow Rate at Diffuser Inlet:</strong> <span
+class="math display">\[v_1 = \frac{R T_1}{P_1} =
+\frac{(0.287)(260)}{62.0} = 1.2035\text{ m}^3/\text{kg} \implies \dot{m}
+= \frac{A_1 \mathcal{V}_1}{v_1} = \frac{(0.420)(240)}{1.2035} =
+83.75\text{ kg/s}\]</span></p></li>
+<li><p><strong>Exit Temperature from Adiabatic Diffuser Energy
+Equation:</strong> Kinetic energy lost becomes enthalpy rise: <span
+class="math display">\[T_2 = T_1 + \frac{\mathcal{V}_1^2 -
+\mathcal{V}_2^2}{2000\,c_p} = 260 + \frac{240^2 - 52.0^2}{2000(1.005)} =
+287.31\text{ K}\]</span></p></li>
+<li><p><strong>Exit Specific Volume &amp; Cross-Sectional Area:</strong>
+<span class="math display">\[v_2 = \frac{(0.287)(287.31)}{82.0} =
+1.0056\text{ m}^3/\text{kg} \implies A_2 = \frac{\dot{m}
+v_2}{\mathcal{V}_2} = \frac{(83.75)(1.0056)}{52.0} = 1.620\text{
+m}^2\]</span> Final Result: <strong><span class="math inline">\(\dot{m}
+= 83.75\text{ kg/s}\)</span>, <span class="math inline">\(T_2 =
+287.31\text{ K}\)</span>, <span class="math inline">\(A_2 = 1.620\text{
+m}^2\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-heat-loss-penalty-in-a-non-adiabatic-hot-gas-thruster-nozzle">Practice
+Problem 3 — Heat-Loss Penalty in a Non-Adiabatic Hot-Gas Thruster
+Nozzle</h3>
+<p>Hot air (<span class="math inline">\(c_p = 1.005\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) enters a cooled test nozzle at
+<span class="math inline">\(\dot{m} = 1.50\text{ kg/s}\)</span>, <span
+class="math inline">\(T_1 = 520\text{ K}\)</span>, and <span
+class="math inline">\(\mathcal{V}_1 = 35\text{ m/s}\)</span>, exiting at
+<span class="math inline">\(T_2 = 365\text{ K}\)</span>. During testing,
+thermal radiation and conduction remove <span
+class="math inline">\(\dot{Q}_{\text{loss}} = 28.5\text{ kW}\)</span>
+from the nozzle wall. Compute the actual exit velocity <span
+class="math inline">\(\mathcal{V}_2\)</span>, and compare it with the
+value that would result for the same temperature drop if the wall heat
+loss were ignored (<span class="math inline">\(\dot{Q} =
+0\)</span>).</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Apply Non-Adiabatic Nozzle SFEE (<span
+class="math inline">\(\dot{W} = 0\)</span>, <span
+class="math inline">\(\dot{Q} = -28.5\text{ kW}\)</span>):</strong>
+<span class="math display">\[q = \frac{-28.5}{1.50} = -19.00\text{
+kJ/kg}, \qquad h_1 - h_2 = c_p(T_1 - T_2) = 1.005(520 - 365) =
+155.77\text{ kJ/kg}\]</span> <span
+class="math display">\[\frac{\mathcal{V}_2^2 - \mathcal{V}_1^2}{2000} =
+(h_1 - h_2) + q\]</span></p></li>
+<li><p><strong>Actual Exit Velocity:</strong> <span
+class="math display">\[\mathcal{V}_2 = \sqrt{35^2 + 2000(155.77 -
+19.00)} = 524.2\text{ m/s}\]</span></p></li>
+<li><p><strong>Comparison Without Heat Loss (<span
+class="math inline">\(q = 0\)</span>):</strong> <span
+class="math inline">\(\mathcal{V}_{2,\text{ad}} = \sqrt{35^2 +
+2000(155.77)} = 559.3\text{ m/s}\)</span> (wall heat loss reduces exit
+speed by <strong><span class="math inline">\(35.1\text{
+m/s}\)</span></strong>). Final Result: <strong><span
+class="math inline">\(\mathcal{V}_2 = 524.2\text{ m/s}\)</span></strong>
+(vs. <span class="math inline">\(559.3\text{ m/s}\)</span>
+adiabatic).</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-coupled-continuity-sfee-analysis-of-an-r-134a-ejector-motive-nozzle">Practice
+Problem 4 — Coupled Continuity &amp; SFEE Analysis of an R-134a Ejector
+Motive Nozzle</h3>
+<p>In a solar-driven ejector cooling system, R-134a vapor enters the
+motive nozzle at <span class="math inline">\(\dot{m} = 0.65\text{
+kg/s}\)</span>, <span class="math inline">\(P_1 = 1.40\text{
+MPa}\)</span>, <span class="math inline">\(T_1 =
+75^\circ\text{C}\)</span> (<span class="math inline">\(v_1 =
+0.01655\text{ m}^3/\text{kg}\)</span>, <span class="math inline">\(h_1 =
+450.90\text{ kJ/kg}\)</span>), and <span
+class="math inline">\(\mathcal{V}_1 = 12.0\text{ m/s}\)</span>. It
+expands adiabatically to <span class="math inline">\(P_2 = 300\text{
+kPa}\)</span>, <span class="math inline">\(T_2 =
+40^\circ\text{C}\)</span> (<span class="math inline">\(v_2 =
+0.08063\text{ m}^3/\text{kg}\)</span>, <span class="math inline">\(h_2 =
+434.19\text{ kJ/kg}\)</span>). Compute the exit jet speed <span
+class="math inline">\(\mathcal{V}_2\)</span> and the exit-to-inlet flow
+area ratio <span class="math inline">\(A_2/A_1\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Nozzle Exit Jet Velocity (<span class="math inline">\(q =
+0, w = 0\)</span>):</strong> <span class="math display">\[\mathcal{V}_2
+= \sqrt{\mathcal{V}_1^2 + 2000(h_1 - h_2)} = \sqrt{12.0^2 + 2000(450.90
+- 434.19)} = 183.2\text{ m/s}\]</span></p></li>
+<li><p><strong>Cross-Sectional Areas via Mass Continuity (<span
+class="math inline">\(A = \dot{m} v / \mathcal{V}\)</span>):</strong>
+<span class="math display">\[A_1 = \frac{(0.65)(0.01655)}{12.0} =
+8.965\text{ cm}^2, \qquad A_2 = \frac{(0.65)(0.08063)}{183.2} =
+2.861\text{ cm}^2\]</span></p></li>
+<li><p><strong>Area Ratio:</strong> <span
+class="math display">\[\frac{A_2}{A_1} =
+\frac{2.860535e-04}{8.964824e-04} = 0.319\]</span> Final Result:
+<strong><span class="math inline">\(\mathcal{V}_2 = 183.2\text{
+m/s}\)</span>, <span class="math inline">\(A_2/A_1 =
+0.319\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Nozzles accelerate fluid to increase kinetic energy while reducing
+pressure; diffusers decelerate fluid to convert kinetic energy into
+pressure rise.</li>
+<li>Standard assumptions: steady state, no shaft work (<span
+class="math inline">\(\dot{W}_{\text{CV}} = 0\)</span>), negligible
+elevation change (<span class="math inline">\(\Delta pe \approx
+0\)</span>), and adiabatic (<span
+class="math inline">\(\dot{Q}_{\text{CV}} \approx 0\)</span>).</li>
+<li>The adiabatic SFEE reduces to conservation of stagnation enthalpy:
+<span class="math inline">\(h_1 + \frac{1}{2}\mathcal{V}_1^2 = h_2 +
+\frac{1}{2}\mathcal{V}_2^2 = h_0\)</span>.</li>
+<li>Always convert between <span
+class="math inline">\(\text{m}^2/\text{s}^2\)</span> and <span
+class="math inline">\(\text{kJ/kg}\)</span> using <span
+class="math inline">\(1000 \text{ m}^2/\text{s}^2 = 1 \text{
+kJ/kg}\)</span>.</li>
+<li>Continuity <span class="math inline">\(\dot{m} =
+A\mathcal{V}/v\)</span> couples thermodynamic specific volume with
+geometric cross-sectional area.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li><strong>Moran &amp; Shapiro (8th ed.):</strong> Section 4.6 (Nozzles
+and Diffusers).</li>
+<li><strong>Wassgren Notes:</strong> Chapter 4, Section 4.6 (Steady Flow
+Engineering Devices).</li>
+<li><strong>Claire Yu Yan:</strong> Chapter 5, Section 5.3 (Nozzles and
+Diffusers).</li>
+<li><strong>MIT Unified Thermodynamics:</strong> Waitz &amp; Spakovszky,
+Chapter 2.5.3 (Nozzles and Diffusers).</li>
+<li><strong>Prof. Carl Wassgren YouTube Playlist
+(<code>@cw2306</code>):</strong>
+<ul>
+<li>Video 74: <em>First Law with Mass Flow</em>
+(<code>QAwfHgRQu9U</code>)</li>
+<li>Video 79: <em>COE cv05 - Steam Nozzle Expansion</em>
+(<code>K9p2L4m8x1E</code>)</li>
+<li>Video 80: <em>COE cv07 - Subsonic Air Diffuser</em>
+(<code>R3t7N1w5z9A</code>)</li>
+<li>Video 81: <em>COE cv20 - Nozzle Area and Continuity</em>
+(<code>b9P4x2M7k1Q</code>)</li>
+</ul></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_14.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">14. Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_16.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">16. Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

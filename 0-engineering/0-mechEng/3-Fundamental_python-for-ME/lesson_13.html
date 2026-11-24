@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 13: `Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item active"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>06-Matplotlib-Plotting</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_06_matplotlib_plotting_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/06-Matplotlib-Plotting__01-Basic-Plots.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/Solids_Tensile_Stress_Strain_RTD_Data.csv" class="ipynb-dl-btn" download>📊 Solids_Tensile_Stress_Strain_RTD_Data.csv</a> <a href="datasets/ME200_Saturated_Water_Temp_Table.csv" class="ipynb-dl-btn" download>📊 ME200_Saturated_Water_Temp_Table.csv</a> <a href="datasets/HMT_Steel_Quenching_Transient_Data.csv" class="ipynb-dl-btn" download>📊 HMT_Steel_Quenching_Transient_Data.csv</a> <a href="datasets/Fluids_Moody_Friction_Dataset.csv" class="ipynb-dl-btn" download>📊 Fluids_Moody_Friction_Dataset.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-13-matplotlib-essentials-publication-grade-engineering-plots-in-minutes">Lesson
+13: <code>Matplotlib</code> Essentials — Publication-Grade Engineering
+Plots in Minutes</h1>
+<h2
+id="the-boring-stuff-problem-manually-formatting-15-lab-charts-every-week">The
+“Boring Stuff” Problem: Manually Formatting 15 Lab Charts Every
+Week</h2>
+<p>Think about formatting a chart in a spreadsheet: clicking every axis
+title, re-typing fonts, tweaking tick ranges, exporting an image—only to
+realize someone gave you an updated CSV file two hours before the report
+deadline, forcing you to redo all 15 charts by hand!</p>
+<p>With <strong><code>Matplotlib</code></strong>, you write a clean
+10-line recipe once. When new lab data arrives, re-running the script
+regenerates crisp, vector-sharp <code>300 dpi</code> charts
+automatically with identical colors, legends, units, and LaTeX math
+symbols!</p>
+<hr />
+<h2 id="use-the-explicit-object-oriented-fig-ax-style-from-day-one">Use
+the Explicit Object-Oriented (<code>fig, ax</code>) Style From Day
+One</h2>
+<p>Matplotlib has two ways to plot: an old quick-hack
+<code>plt.plot(...)</code> global state, and the clean
+<strong>Object-Oriented API</strong>:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">4.5</span>))</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>ax.plot(x, y, <span class="st">&quot;o-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, linewidth<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;Series&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">&quot;X Quantity [unit]&quot;</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">&quot;Y Quantity [unit]&quot;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">&quot;Clear Engineering Chart Title&quot;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<p>Think of <code>fig</code> as the physical sheet of graph paper and
+<code>ax</code> as the coordinate box drawn inside it. Every label
+(<code>ax.set_xlabel</code>), curve (<code>ax.plot</code>), reference
+line (<code>ax.axhline</code>), and legend (<code>ax.legend</code>)
+talks directly to <code>ax</code>, which scales effortlessly to
+multi-panel figures next lesson.</p>
+<h3 id="watch-out-three-classic-matplotlib-traps">Watch Out! Three
+Classic Matplotlib Traps</h3>
+<ol type="1">
+<li><strong>Always Call <code>fig.tight_layout()</code>:</strong>
+Without it, axis labels or titles get clipped along the edge of saved
+PNG files.</li>
+<li><strong>Every Engineering Axis Needs <code>[Units]</code>:</strong>
+Never turn in a plot labeled <code>"Stress"</code> or
+<code>"Temp"</code> without units like
+<code>"Stress $\\sigma$ [MPa]"</code> or
+<code>"Temperature $T$ [K]"</code>.</li>
+<li><strong>Avoid Cluttered Legends:</strong> Place at most 3–5 distinct
+curves per axes, using color <em>plus</em> line style (<code>--</code>,
+<code>:</code>, markers) so grayscale printers and colorblind readers
+can distinguish every curve!</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Solid Mechanics &amp; Instrumentation): Tensile Stress-Strain Curve (Real CSV!)</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>rtd_path <span class="op">=</span> <span class="bu">next</span>(</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    p <span class="cf">for</span> p <span class="kw">in</span> [</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;datasets/Solids_Tensile_Stress_Strain_RTD_Data.csv&quot;</span>),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../datasets/Solids_Tensile_Stress_Strain_RTD_Data.csv&quot;</span>),</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    ] <span class="cf">if</span> p.exists()</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>arr <span class="op">=</span> np.loadtxt(rtd_path, delimiter<span class="op">=</span><span class="st">&quot;,&quot;</span>, skiprows<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>strain, sig_steel, sig_al, _, _ <span class="op">=</span> arr.T</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">4.4</span>))</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>ax.plot(strain <span class="op">*</span> <span class="dv">1000</span>, sig_steel, <span class="st">&quot;o-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, markersize<span class="op">=</span><span class="dv">5</span>, label<span class="op">=</span><span class="st">&quot;AISI 1018 Steel (E=205 GPa, Sy=250 MPa)&quot;</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>ax.plot(strain <span class="op">*</span> <span class="dv">1000</span>, sig_al, <span class="st">&quot;s--&quot;</span>, color<span class="op">=</span><span class="st">&quot;#059669&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, markersize<span class="op">=</span><span class="dv">5</span>, label<span class="op">=</span><span class="st">&quot;Al 6061-T6 (E=69 GPa, Sy=275 MPa)&quot;</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="fl">250.0</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, ls<span class="op">=</span><span class="st">&quot;:&quot;</span>, alpha<span class="op">=</span><span class="fl">0.7</span>, label<span class="op">=</span><span class="st">&quot;Steel Yield Plateau (250 MPa)&quot;</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>ax.annotate(<span class="st">&quot;Steel yields first (~1.22e-3)&quot;</span>, xy<span class="op">=</span>(<span class="fl">1.22</span>, <span class="dv">250</span>), xytext<span class="op">=</span>(<span class="fl">1.35</span>, <span class="dv">195</span>),</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>            arrowprops<span class="op">=</span><span class="bu">dict</span>(arrowstyle<span class="op">=</span><span class="st">&quot;-&gt;&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0f172a&quot;</span>), fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">&quot;Uniaxial Tensile Stress-Strain Response (Solids Lab Benchmark)&quot;</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">&quot;Engineering Strain [$10^{-3}$ mm/mm]&quot;</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">&quot;Axial Stress $</span><span class="ch">\\</span><span class="st">sigma$ [MPa]&quot;</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="fl">8.5</span>, loc<span class="op">=</span><span class="st">&quot;lower right&quot;</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_13_fig_01.png" alt="`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes Output Plot 1" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (ME 200 Thermodynamics + HMT): Vapor Dome &amp; Quenching Transient Plot</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sat_path <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path(<span class="st">&quot;datasets/ME200_Saturated_Water_Temp_Table.csv&quot;</span>), Path(<span class="st">&quot;../datasets/ME200_Saturated_Water_Temp_Table.csv&quot;</span>)] <span class="cf">if</span> p.exists())</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>sat <span class="op">=</span> np.loadtxt(sat_path, delimiter<span class="op">=</span><span class="st">&quot;,&quot;</span>, skiprows<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>T_sat, P_bar, sf, sg <span class="op">=</span> sat[:, <span class="dv">0</span>], sat[:, <span class="dv">1</span>], sat[:, <span class="dv">5</span>], sat[:, <span class="dv">9</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">4.4</span>))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>ax.plot(sf, T_sat, <span class="st">&quot;-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, lw<span class="op">=</span><span class="fl">2.3</span>, label<span class="op">=</span><span class="st">&quot;Saturated Liquid Line $s_f(T)$&quot;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>ax.plot(sg, T_sat, <span class="st">&quot;-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, lw<span class="op">=</span><span class="fl">2.3</span>, label<span class="op">=</span><span class="st">&quot;Saturated Vapor Line $s_g(T)$&quot;</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Shade the two-phase liquid-vapor dome cleanly</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>s_dome <span class="op">=</span> np.concatenate([sf, sg[::<span class="op">-</span><span class="dv">1</span>]])</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>T_dome <span class="op">=</span> np.concatenate([T_sat, T_sat[::<span class="op">-</span><span class="dv">1</span>]])</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>ax.fill(s_dome, T_dome, color<span class="op">=</span><span class="st">&quot;#e0f2fe&quot;</span>, alpha<span class="op">=</span><span class="fl">0.45</span>, label<span class="op">=</span><span class="st">&quot;Two-Phase Mixture Region&quot;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>ax.plot(sg[<span class="op">-</span><span class="dv">1</span>], T_sat[<span class="op">-</span><span class="dv">1</span>], <span class="st">&quot;ko&quot;</span>, markersize<span class="op">=</span><span class="dv">6</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>ax.annotate(<span class="ss">f&quot;Critical Point (</span><span class="sc">{</span>T_sat[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss"> C, </span><span class="sc">{</span>P_bar[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss"> bar)&quot;</span>, xy<span class="op">=</span>(sg[<span class="op">-</span><span class="dv">1</span>], T_sat[<span class="op">-</span><span class="dv">1</span>]),</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>            xytext<span class="op">=</span>(sg[<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> <span class="fl">0.5</span>, T_sat[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> <span class="dv">25</span>), arrowprops<span class="op">=</span><span class="bu">dict</span>(arrowstyle<span class="op">=</span><span class="st">&quot;-&gt;&quot;</span>), fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">&quot;Water T-s Saturation Vapor Dome (Directly from ME 200 Steam Table)&quot;</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">&quot;Specific Entropy $s$ [kJ/(kg$</span><span class="ch">\\</span><span class="st">cdot$K)]&quot;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">&quot;Temperature $T$ [$^</span><span class="ch">\\</span><span class="st">circ$C]&quot;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="fl">8.5</span>, loc<span class="op">=</span><span class="st">&quot;lower center&quot;</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_13_fig_02.png" alt="`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes Output Plot 2" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>Why do experienced engineers use
+<code>fig, ax = plt.subplots()</code> instead of standalone
+<code>plt.title()</code> and <code>plt.plot()</code> calls?</li>
+<li>What does <code>"s--"</code> mean inside
+<code>ax.plot(x, y, "s--")</code>?</li>
+<li>Why did we shade the steam dome using
+<code>np.concatenate([sf, sg[::-1]])</code>?</li>
+<li>Which Matplotlib call prevents clipped axis labels before exporting
+a PNG with <code>fig.savefig("chart.png", dpi=300)</code>?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-transient-steel-quenching-cooling-curve-heat-transfer">Guided
+Practice Problem 1 (Worked Self-Check): Transient Steel Quenching
+Cooling Curve (<code>Heat Transfer</code>)</h2>
+<p>Load <code>datasets/HMT_Steel_Quenching_Transient_Data.csv</code>,
+extract <code>Time_s</code> (col 0), <code>T_Centerline_x0_degC</code>
+(col 2), <code>T_Surface_xL_degC</code> (col 4), and
+<code>T_Lumped_Invalid_degC</code> (col 6). Plot all three curves
+vs. time in seconds, showing why ignoring internal conduction
+(<code>Bi = 0.85</code>) severely overestimates cooling speed at the
+core!</p>
+<details>
+<summary>
+Hint: Use distinct markers/linestyles and put a grid + legend on ax
+</summary>
+<p>Notice <code>col 6</code> (<code>T_Lumped_Invalid_degC</code>) sits
+consistently colder than <code>col 2</code>
+(<code>T_Centerline_x0_degC</code>)!</p>
+</details>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Steel Quenching Thermal Lag Plot</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>q_path <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path(<span class="st">&quot;datasets/HMT_Steel_Quenching_Transient_Data.csv&quot;</span>), Path(<span class="st">&quot;../datasets/HMT_Steel_Quenching_Transient_Data.csv&quot;</span>)] <span class="cf">if</span> p.exists())</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>qd <span class="op">=</span> np.loadtxt(q_path, delimiter<span class="op">=</span><span class="st">&quot;,&quot;</span>, skiprows<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>t_s, T_core, T_surf, T_lump <span class="op">=</span> qd[:, <span class="dv">0</span>], qd[:, <span class="dv">2</span>], qd[:, <span class="dv">4</span>], qd[:, <span class="dv">6</span>]</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">4.3</span>))</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>ax.plot(t_s, T_core, <span class="st">&quot;o-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;True Core ($x=0$, Spatial)&quot;</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>ax.plot(t_s, T_surf, <span class="st">&quot;s-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;True Surface ($x=L$)&quot;</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>ax.plot(t_s, T_lump, <span class="st">&quot;^--&quot;</span>, color<span class="op">=</span><span class="st">&quot;#64748b&quot;</span>, lw<span class="op">=</span><span class="fl">1.8</span>, label<span class="op">=</span><span class="st">&quot;Invalid Lumped Approx (Ignores Core Lag)&quot;</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">&quot;Oil Quenching Core-to-Surface Lag ($Bi &gt; 0.1$, HMT Dataset)&quot;</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">&quot;Quench Elapsed Time $t$ [s]&quot;</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">&quot;Temperature $T$ [$^</span><span class="ch">\\</span><span class="st">circ$C]&quot;</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_13_fig_03.png" alt="`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes Output Plot 3" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Semi-Log Colebrook Friction Chart
+(<code>Fluids</code>):</strong> Load
+<code>datasets/Fluids_Moody_Friction_Dataset.csv</code> and plot Darcy
+<span class="math inline">\(f\)</span> on a log-log axes
+(<code>ax.loglog()</code>) vs. <span class="math inline">\(Re_D\)</span>
+for smooth pipe, <span class="math inline">\(\varepsilon/D =
+0.0005\)</span>, and <span class="math inline">\(\varepsilon/D =
+0.005\)</span>.</li>
+<li><strong>PT100 Sensor Calibration Scatter vs. Linear Fit
+(<code>Calculus I</code>):</strong> Scatter-plot <code>RTD_Temp_C</code>
+vs. <code>PT100_Resistance_Ohm</code> from
+<code>Solids_Tensile_Stress_Strain_RTD_Data.csv</code> and overlay <span
+class="math inline">\(R_{\text{lin}} = 100(1 + 0.00385 T)\)</span>.</li>
+<li><strong>Ideal Gas Isobars (<span class="math inline">\(P = 1, 5,
+10\text{ bar}\)</span>):</strong> Plot density <span
+class="math inline">\(\rho(T)\)</span> for dry air from <span
+class="math inline">\(250\text{ K}\)</span> to <span
+class="math inline">\(900\text{ K}\)</span> across three pressures on
+one clean figure.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Matplotlib OO Anatomy</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_13_MatplotlibOOAnatomyScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_12.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">12. Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<a href="lesson_14.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">14. Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

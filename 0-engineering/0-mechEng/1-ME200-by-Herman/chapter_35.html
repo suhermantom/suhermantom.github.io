@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 35: Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_35_rankine_reheat.ipynb" class="dl-btn" download title="Download Chapter 35 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_35_rankine_reheat_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 35 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item active"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_35_rankine_reheat.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_35_rankine_reheat.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_35_rankine_reheat_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="rankine-cycle-enhancements-superheat-supercritical-and-reheat-cycles">35.
+Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat
+Cycles</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Explain the thermodynamic and mechanical advantages of superheating
+steam prior to turbine expansion.</li>
+<li>Analyze supercritical Rankine cycles operating above water’s
+critical pressure (<span class="math inline">\(P_c = 22.06\text{
+MPa}\)</span>).</li>
+<li>Formulate mass, energy, and entropy rate balances for the Ideal
+Reheat Rankine Cycle with HP and LP turbines.</li>
+<li>Apply the rule of thumb for optimal reheat pressure selection (<span
+class="math inline">\(P_{\text{reheat}} \approx
+0.20\text{--}0.25\,P_{\text{boiler}}\)</span>).</li>
+<li>Evaluate the impact of reheat on turbine exhaust moisture quality
+and overall thermal efficiency.</li>
+</ol>
+<h2 id="thermodynamic-motivations-for-enhancements">35.1 Thermodynamic
+Motivations for Enhancements</h2>
+<p>To maximize the thermal efficiency of a Rankine power cycle, the
+Carnot equivalence principle mandates:</p>
+<ol type="1">
+<li><strong>Elevating the mean temperature of heat addition (<span
+class="math inline">\(\bar{T}_{\text{in}}\)</span>)</strong> in the
+steam generator.</li>
+<li><strong>Depressing the temperature of heat rejection (<span
+class="math inline">\(T_C\)</span>)</strong> in the condenser.</li>
+</ol>
+<p>However, elevating boiler pressure alone causes the isentropic
+expansion line (<span class="math inline">\(s = \text{const}\)</span>)
+to shift progressively leftward on the <span
+class="math inline">\(T\)</span>-<span class="math inline">\(s\)</span>
+diagram, leading to unacceptable turbine exit moisture:</p>
+<p><span class="math display">\[ x_{\text{exit}} &lt; 0.90 \implies
+\text{Severe droplet erosion of LP turbine blades} \]</span></p>
+<p>Modern thermal power stations implement three coordinated
+enhancements to raise efficiency while safeguarding mechanical
+integrity:</p>
+<ul>
+<li><strong>Superheating:</strong> Heating steam well above the
+saturation temperature at boiler pressure.</li>
+<li><strong>Supercritical Operation:</strong> Operating the steam
+generator above the critical pressure of water (<span
+class="math inline">\(P &gt; 22.06\text{ MPa}\)</span>).</li>
+<li><strong>Reheating:</strong> Expanding steam through a high-pressure
+(HP) turbine, returning it to the boiler to reheat back to peak
+temperature, and expanding it through a low-pressure (LP) turbine.</li>
+</ul>
+<h2 id="supercritical-rankine-cycles">35.2 Supercritical Rankine
+Cycles</h2>
+<p>The critical point of pure water occurs at:</p>
+<p><span class="math display">\[ P_c = 22.064\text{ MPa} \quad
+(220.64\text{ bar}), \qquad T_c = 374.14^\circ\text{C} \quad
+(647.29\text{ K}) \]</span></p>
+<div class="callout callout-definition">
+<p><strong>Definition: Supercritical Fluid State</strong></p>
+<p>A state of matter where pressure and temperature exceed their
+thermodynamic critical values. Above <span
+class="math inline">\(P_c\)</span>, there is no liquid-vapor phase
+change, no latent heat of vaporization, and no boiling interface.</p>
+</div>
+<p>In a supercritical (and ultra-supercritical, <span
+class="math inline">\(P &gt; 30\text{ MPa}\)</span>, <span
+class="math inline">\(T &gt; 600^\circ\text{C}\)</span>) steam
+generator:</p>
+<ul>
+<li>Water enters as a high-pressure compressed liquid (<span
+class="math inline">\(P \approx 25 - 35\text{ MPa}\)</span>).</li>
+<li>As it flows continuously through once-through boiler tubes, its
+density decreases smoothly from liquid-like (<span
+class="math inline">\(\sim 1000\text{ kg/m}^3\)</span>) to gas-like
+(<span class="math inline">\(\sim 100\text{ kg/m}^3\)</span>) without
+vapor bubble formation.</li>
+<li>Mean heat addition temperature <span
+class="math inline">\(\bar{T}_{\text{in}}\)</span> is dramatically
+elevated, yielding thermal efficiencies exceeding <span
+class="math inline">\(45 - 48\%\)</span>.</li>
+</ul>
+<h2 id="the-ideal-reheat-rankine-cycle">35.3 The Ideal Reheat Rankine
+Cycle</h2>
+<p>In the Reheat cycle, steam expansion is divided into two distinct
+turbine stages:</p>
+<ul>
+<li><strong>High-Pressure (HP) Turbine (<span class="math inline">\(3
+\to 4\)</span>):</strong> Superheated steam expands from boiler pressure
+<span class="math inline">\(P_3 = P_{\text{boiler}}\)</span> down to an
+intermediate reheat pressure <span
+class="math inline">\(P_{\text{reheat}}\)</span>.</li>
+<li><strong>Reheater in Steam Generator (<span class="math inline">\(4
+\to 5\)</span>):</strong> Exhaust steam from the HP turbine is routed
+back through reheater coils in the boiler, reheating at constant
+pressure <span class="math inline">\(P_4 = P_5 =
+P_{\text{reheat}}\)</span> back to peak temperature (<span
+class="math inline">\(T_5 \approx T_3\)</span>).</li>
+<li><strong>Low-Pressure (LP) Turbine (<span class="math inline">\(5 \to
+6\)</span>):</strong> Reheated steam expands isentropically to condenser
+pressure <span class="math inline">\(P_6 =
+P_{\text{cond}}\)</span>.</li>
+</ul>
+<p><strong>Component Balances for the Reheat Cycle:</strong></p>
+<p><span class="math display">\[ w_{t,\text{HP}} = h_3 - h_4, \qquad
+w_{t,\text{LP}} = h_5 - h_6 \tag{35.1} \]</span></p>
+<p><span class="math display">\[ w_t = w_{t,\text{HP}} + w_{t,\text{LP}}
+= (h_3 - h_4) + (h_5 - h_6) \tag{35.2} \]</span></p>
+<p><span class="math display">\[ q_{\text{in}} = q_{\text{primary}} +
+q_{\text{reheat}} = (h_3 - h_2) + (h_5 - h_4) \tag{35.3} \]</span></p>
+<p><span class="math display">\[ w_p \approx v_1 (P_2 - P_1) \tag{35.4}
+\]</span></p>
+<p><span class="math display">\[ \eta_{\text{th}} =
+\frac{w_{\text{net}}}{q_{\text{in}}} = \frac{(h_3 - h_4) + (h_5 - h_6) -
+w_p}{(h_3 - h_2) + (h_5 - h_4)} \tag{35.5} \]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Optimal Reheat Pressure</strong></p>
+<p>Thermodynamic analysis shows that plant thermal efficiency peaks when
+intermediate reheat pressure is roughly one-fifth to one-fourth of
+primary boiler pressure: <span class="math inline">\(P_{\text{reheat}}
+\approx (0.20 - 0.25) \, P_{\text{boiler}}\)</span>.</p>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example Cycles 12: Ideal Reheat Rankine Cycle using kilojoule</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>P_boiler <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>T3 <span class="op">=</span> Quantity(<span class="dv">500</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>P_reheat <span class="op">=</span> Quantity(<span class="dv">2</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>T5 <span class="op">=</span> Quantity(<span class="dv">500</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>P_cond <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># State 1 &amp; 2: Condenser exit and pump exit</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> water.h(p<span class="op">=</span>P_cond, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> water.v(p<span class="op">=</span>P_cond, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;m^3/kg&#39;</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>w_p <span class="op">=</span> (v1 <span class="op">*</span> (P_boiler <span class="op">-</span> P_cond)).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>h2 <span class="op">=</span> h1 <span class="op">+</span> w_p</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># State 3 &amp; 4s: HP Turbine inlet and isentropic exit</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>h3 <span class="op">=</span> water.h(p<span class="op">=</span>P_boiler, T<span class="op">=</span>T3).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>s3 <span class="op">=</span> water.s(p<span class="op">=</span>P_boiler, T<span class="op">=</span>T3).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>h4s <span class="op">=</span> water.h(p<span class="op">=</span>P_reheat, s<span class="op">=</span>s3).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>T4s <span class="op">=</span> water.T(p<span class="op">=</span>P_reheat, s<span class="op">=</span>s3).to(<span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># State 5 &amp; 6s: LP Turbine inlet and isentropic exit</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>h5 <span class="op">=</span> water.h(p<span class="op">=</span>P_reheat, T<span class="op">=</span>T5).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>s5 <span class="op">=</span> water.s(p<span class="op">=</span>P_reheat, T<span class="op">=</span>T5).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>h6s <span class="op">=</span> water.h(p<span class="op">=</span>P_cond, s<span class="op">=</span>s5).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>x6s <span class="op">=</span> <span class="bu">float</span>(water.x(p<span class="op">=</span>P_cond, s<span class="op">=</span>s5))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>w_HP <span class="op">=</span> h3 <span class="op">-</span> h4s</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>w_LP <span class="op">=</span> h5 <span class="op">-</span> h6s</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>w_turb_total <span class="op">=</span> w_HP <span class="op">+</span> w_LP</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>w_net <span class="op">=</span> w_turb_total <span class="op">-</span> w_p</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>q_boiler <span class="op">=</span> h3 <span class="op">-</span> h2</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>q_reheat <span class="op">=</span> h5 <span class="op">-</span> h4s</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>q_in <span class="op">=</span> q_boiler <span class="op">+</span> q_reheat</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>eta_th <span class="op">=</span> <span class="bu">float</span>(w_net <span class="op">/</span> q_in)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;=== Ideal Reheat Rankine Cycle (Cycles 12) ===&quot;</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;HP Turbine Exit:   h4s = </span><span class="sc">{</span>h4s<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, T4 = </span><span class="sc">{</span>T4s<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> degC&quot;</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;LP Turbine Exit:   h6s = </span><span class="sc">{</span>h6s<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, Quality x6 = </span><span class="sc">{</span>x6s<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;HP Work:           </span><span class="sc">{</span>w_HP<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;LP Work:           </span><span class="sc">{</span>w_LP<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Total Turbine:     </span><span class="sc">{</span>w_turb_total<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Pump Work:         </span><span class="sc">{</span>w_p<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Primary Heat (q1): </span><span class="sc">{</span>q_boiler<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Reheat Heat (q2):  </span><span class="sc">{</span>q_reheat<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Total Heat Input:  </span><span class="sc">{</span>q_in<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Thermal Efficiency:</span><span class="sc">{</span>eta_th<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Ideal Reheat Rankine Cycle (Cycles 12) ===
+HP Turbine Exit:   h4s = 2930.73 kJ/kg, T4 = 260.9 degC
+LP Turbine Exit:   h6s = 2355.77 kJ/kg, Quality x6 = 0.9046
+HP Work:           444.40 kJ/kg
+LP Work:           1112.47 kJ/kg
+Total Turbine:     1556.87 kJ/kg
+Pump Work:         10.09 kJ/kg
+Primary Heat (q1): 3173.23 kJ/kg
+Reheat Heat (q2):  537.51 kJ/kg
+Total Heat Input:  3710.74 kJ/kg
+Thermal Efficiency:41.68%</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparison: Non-Reheat Cycle vs. Actual Reheat Cycle using kilojoule</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.templates.default <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>x_no_reheat <span class="op">=</span> <span class="bu">float</span>(water.x(p<span class="op">=</span>P_cond, s<span class="op">=</span>s3))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>eta_HP <span class="op">=</span> <span class="fl">0.88</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>eta_LP <span class="op">=</span> <span class="fl">0.88</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>eta_p <span class="op">=</span> <span class="fl">0.80</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>w_HP_act <span class="op">=</span> eta_HP <span class="op">*</span> w_HP</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>h4_act <span class="op">=</span> h3 <span class="op">-</span> w_HP_act</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>w_LP_act <span class="op">=</span> eta_LP <span class="op">*</span> w_LP</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>h6_act <span class="op">=</span> h5 <span class="op">-</span> w_LP_act</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>x6_act <span class="op">=</span> <span class="bu">float</span>(water.x(p<span class="op">=</span>P_cond, h<span class="op">=</span>h6_act))</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>w_p_act <span class="op">=</span> w_p <span class="op">/</span> eta_p</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>h2_act <span class="op">=</span> h1 <span class="op">+</span> w_p_act</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>q_in_act <span class="op">=</span> (h3 <span class="op">-</span> h2_act) <span class="op">+</span> (h5 <span class="op">-</span> h4_act)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>w_net_act <span class="op">=</span> (w_HP_act <span class="op">+</span> w_LP_act) <span class="op">-</span> w_p_act</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>eta_th_act <span class="op">=</span> <span class="bu">float</span>(w_net_act <span class="op">/</span> q_in_act)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Moisture &amp; Performance Comparison ===&quot;</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;WITHOUT Reheat exit quality: x_exit = </span><span class="sc">{</span>x_no_reheat<span class="sc">:.4f}</span><span class="ss"> (&lt; 0.90, severe erosion!)&quot;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;WITH Ideal Reheat quality:   x_exit = </span><span class="sc">{</span>x6s<span class="sc">:.4f}</span><span class="ss"> (&gt; 0.90, safe!)&quot;</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;WITH Actual Reheat quality:  x_exit = </span><span class="sc">{</span>x6_act<span class="sc">:.4f}</span><span class="ss"> (safe)&quot;</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Actual Turbine Work:         </span><span class="sc">{</span>(w_HP_act <span class="op">+</span> w_LP_act)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Actual Net Work:             </span><span class="sc">{</span>w_net_act<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Actual Thermal Efficiency:   </span><span class="sc">{</span>eta_th_act<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%&quot;</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize reheat Rankine cycle on T-s diagram</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">211</span>] <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">211</span>] <span class="op">=</span> Quantity(<span class="fl">0.0</span>, <span class="st">&#39;&#39;</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">211</span>, water)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">212</span>] <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">212</span>] <span class="op">=</span> s[<span class="dv">211</span>]</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">212</span>, water)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">213</span>] <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>T[<span class="dv">213</span>] <span class="op">=</span> Quantity(<span class="dv">500</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">213</span>, water)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">214</span>] <span class="op">=</span> Quantity(<span class="fl">2.0</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">214</span>] <span class="op">=</span> s[<span class="dv">213</span>]</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">214</span>, water)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">215</span>] <span class="op">=</span> Quantity(<span class="fl">2.0</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>T[<span class="dv">215</span>] <span class="op">=</span> Quantity(<span class="dv">500</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">215</span>, water)</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">216</span>] <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">216</span>] <span class="op">=</span> s[<span class="dv">215</span>]</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">216</span>, water)</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>Ts35 <span class="op">=</span> water.Ts_diagram()</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> Ts35.ax.lines[:<span class="dv">2</span>]:</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>    l.set_color(<span class="st">&#39;#0055ff&#39;</span>)</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>    l.set_linewidth(<span class="fl">2.0</span>)</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>Ts35.ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">&#39;both&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, color<span class="op">=</span><span class="st">&#39;gray&#39;</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>Ts35.plot_isobar(Quantity(<span class="dv">10</span>, <span class="st">&#39;MPa&#39;</span>), label<span class="op">=</span><span class="st">&#39;10 MPa&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>Ts35.plot_isobar(Quantity(<span class="dv">2</span>, <span class="st">&#39;MPa&#39;</span>), label<span class="op">=</span><span class="st">&#39;2 MPa&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>Ts35.plot_isobar(Quantity(<span class="dv">10</span>, <span class="st">&#39;kPa&#39;</span>), label<span class="op">=</span><span class="st">&#39;10 kPa&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> st <span class="kw">in</span> [<span class="dv">211</span>, <span class="dv">212</span>, <span class="dv">213</span>, <span class="dv">214</span>, <span class="dv">215</span>, <span class="dv">216</span>]:</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>    Ts35.plot_state(states[st], label<span class="op">=</span><span class="bu">str</span>(st<span class="op">-</span><span class="dv">210</span>))</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>Ts35.plot_process(states[<span class="dv">211</span>], states[<span class="dv">212</span>], path<span class="op">=</span><span class="st">&#39;isentropic&#39;</span>, arrow<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>Ts35.plot_process(states[<span class="dv">212</span>], states[<span class="dv">213</span>], path<span class="op">=</span><span class="st">&#39;isobaric&#39;</span>, label<span class="op">=</span><span class="st">&#39;Boiler&#39;</span>)</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>Ts35.plot_process(states[<span class="dv">213</span>], states[<span class="dv">214</span>], path<span class="op">=</span><span class="st">&#39;isentropic&#39;</span>, label<span class="op">=</span><span class="st">&#39;HP Turb&#39;</span>)</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>Ts35.plot_process(states[<span class="dv">214</span>], states[<span class="dv">215</span>], path<span class="op">=</span><span class="st">&#39;isobaric&#39;</span>, label<span class="op">=</span><span class="st">&#39;Reheater&#39;</span>)</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>Ts35.plot_process(states[<span class="dv">215</span>], states[<span class="dv">216</span>], path<span class="op">=</span><span class="st">&#39;isentropic&#39;</span>, label<span class="op">=</span><span class="st">&#39;LP Turb&#39;</span>)</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>Ts35.plot_process(states[<span class="dv">216</span>], states[<span class="dv">211</span>], path<span class="op">=</span><span class="st">&#39;isobaric&#39;</span>, label<span class="op">=</span><span class="st">&#39;Condenser&#39;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Moisture &amp; Performance Comparison ===
+WITHOUT Reheat exit quality: x_exit = 0.7958 (&lt; 0.90, severe erosion!)
+WITH Ideal Reheat quality:   x_exit = 0.9046 (&gt; 0.90, safe!)
+WITH Actual Reheat quality:  x_exit = 0.9837 (superheated/dry, completely safe)
+Actual Turbine Work:         1370.04 kJ/kg
+Actual Net Work:             1357.43 kJ/kg
+Actual Thermal Efficiency:   37.38%</code></pre>
+<figure>
+<img src="images/lecture_35_reheat_rankine_ts.png"
+alt="Reheat Rankine Vapor Power Cycle on T-s Diagram (Cycles 12)" />
+<figcaption aria-hidden="true">Reheat Rankine Vapor Power Cycle on T-s
+Diagram (Cycles 12)</figcaption>
+</figure>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-ideal-reheat-rankine-cycle-efficiency-gain-exhaust-quality-improvement">Practice
+Problem 1 — Ideal Reheat Rankine Cycle: Efficiency Gain &amp; Exhaust
+Quality Improvement</h3>
+<p>An ideal reheat Rankine cycle operates between boiler pressure <span
+class="math inline">\(P_3 = 10.0\text{ MPa}\)</span> and condenser
+pressure <span class="math inline">\(P_6 = 10\text{ kPa}\)</span> (<span
+class="math inline">\(v_1 = 0.001010\text{ m}^3/\text{kg}\)</span>,
+<span class="math inline">\(h_1 = 191.81\text{ kJ/kg}\)</span>). Steam
+leaves the superheater at <span class="math inline">\(T_3 =
+500^\circ\text{C}\)</span> (<span class="math inline">\(h_3 =
+3375.1\text{ kJ/kg}\)</span>, <span class="math inline">\(s_3 =
+6.5995\)</span>), expands isentropically in the HP turbine to <span
+class="math inline">\(P_4 = 1.20\text{ MPa}\)</span> (<span
+class="math inline">\(h_4 = 2820.1\text{ kJ/kg}\)</span>), is reheated
+at <span class="math inline">\(1.20\text{ MPa}\)</span> back to <span
+class="math inline">\(T_5 = 500^\circ\text{C}\)</span> (<span
+class="math inline">\(h_5 = 3476.9\text{ kJ/kg}\)</span>, <span
+class="math inline">\(s_5 = 7.6779\)</span>), and expands isentropically
+in the LP turbine to <span class="math inline">\(10\text{ kPa}\)</span>
+(<span class="math inline">\(h_6 = 2433.7\text{ kJ/kg}\)</span>, <span
+class="math inline">\(x_6 = 0.9372\)</span>). Determine total turbine
+work <span class="math inline">\(w_t\)</span>, total boiler/reheater
+heat input <span class="math inline">\(q_{\text{in}}\)</span>, and cycle
+efficiency <span class="math inline">\(\eta_{\text{th}}\)</span> (noting
+how reheat improves LP exit quality compared to no reheat, <span
+class="math inline">\(x_{4,\text{no-reheat}} = 0.7934\)</span>).</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Pump Work &amp; Boiler Feed Enthalpy (<span
+class="math inline">\(h_2\)</span>):</strong> <span
+class="math display">\[w_p \approx (0.001010)(10,000 - 10) = 10.09\text{
+kJ/kg} \implies h_2 = 191.81 + 10.09 = 201.90\text{
+kJ/kg}\]</span></p></li>
+<li><p><strong>Two-Stage Turbine Work &amp; Total Heat
+Addition:</strong> <span class="math display">\[w_t = (h_3 - h_4) + (h_5
+- h_6) = (3375.1 - 2820.1) + (3476.9 - 2433.7) = 555.0 + 1043.3 =
+1598.3\text{ kJ/kg}\]</span> <span class="math display">\[q_{\text{in}}
+= (h_3 - h_2) + (h_5 - h_4) = (3375.1 - 201.90) + (3476.9 - 2820.1) =
+3173.2 + 656.8 = 3830.0\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Net Work, Thermal Efficiency, &amp; Dryness
+Benefit:</strong> <span class="math display">\[\eta_{\text{th}} =
+\frac{1598.3 - 10.09}{3830.0} = 41.47\%\]</span> Reheating eliminates
+excessive droplet moisture by elevating LP exhaust quality from
+<strong>79.3%</strong> to <strong>93.72%</strong>! Final Result:
+<strong><span class="math inline">\(w_t = 1598.3\text{ kJ/kg}\)</span>,
+<span class="math inline">\(q_{\text{in}} = 3830.0\text{
+kJ/kg}\)</span>, <span class="math inline">\(\eta_{\text{th}} =
+41.47\%\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-actual-350-mw-reheat-utility-steam-turbine-mass-flow-sizing">Practice
+Problem 2 — Actual 350-MW Reheat Utility Steam Turbine &amp; Mass Flow
+Sizing</h3>
+<p>Re-evaluate the reheat steam cycle from Practice Problem 1 with
+realistic turbomachinery efficiencies: <span
+class="math inline">\(\eta_{T,\text{HP}} = 87.0\%\)</span>, <span
+class="math inline">\(\eta_{T,\text{LP}} = 89.0\%\)</span>, and <span
+class="math inline">\(\eta_P = 82.0\%\)</span> (note: the reheater still
+restores steam to <span class="math inline">\(1.20\text{ MPa}\)</span>,
+<span class="math inline">\(500^\circ\text{C}\)</span> at State 5,
+starting from actual HP exit <span
+class="math inline">\(h_{4a}\)</span>). Using the reference isentropic
+states from Problem 1, compute actual <span
+class="math inline">\(h_{4a}\)</span>, <span
+class="math inline">\(h_{6a}\)</span>, actual thermal efficiency <span
+class="math inline">\(\eta_{\text{th,act}}\)</span>, and the steam mass
+flow rate <span class="math inline">\(\dot{m}\)</span> needed to deliver
+<span class="math inline">\(\dot{W}_{\text{net}} = 350\text{
+MW}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Actual Pump &amp; Turbine Enthalpies:</strong> <span
+class="math display">\[w_{p,a} = \frac{10.09}{0.82} = 12.31\text{ kJ/kg}
+\implies h_{2a} = 191.81 + 12.31 = 204.11\text{ kJ/kg}\]</span> <span
+class="math display">\[h_{4a} = 3375.1 - 0.87(3375.1 - 2820.1) =
+2892.3\text{ kJ/kg}, \qquad h_{6a} = 3476.9 - 0.89(3476.9 - 2433.7) =
+2548.4\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Actual Net Specific Work, Heat Input, &amp; Thermal
+Efficiency:</strong> <span class="math display">\[w_{\text{net,act}} =
+(3375.1 - 2892.3) + (3476.9 - 2548.4) - 12.31 = 1399.1\text{
+kJ/kg}\]</span> <span class="math display">\[q_{\text{in,act}} = (3375.1
+- 204.11) + (3476.9 - 2892.3) = 3755.7\text{ kJ/kg} \implies
+\eta_{\text{th,act}} = \frac{1399.1}{3755.7} = 37.25\%\]</span></p></li>
+<li><p><strong>Required Steam Mass Flow Rate for 350 MW Net
+Output:</strong> <span class="math display">\[\dot{m} =
+\frac{350,000\text{ kW}}{1399.1\text{ kJ/kg}} = 250.2\text{
+kg/s}\]</span> Final Result: <strong><span class="math inline">\(h_{4a}
+= 2892.3\text{ kJ/kg}\)</span>, <span class="math inline">\(h_{6a} =
+2548.4\text{ kJ/kg}\)</span>, <span
+class="math inline">\(\eta_{\text{th,act}} = 37.25\%\)</span>, <span
+class="math inline">\(\dot{m} = 250.2\text{
+kg/s}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-supercritical-ultra-high-pressure-reheat-steam-cycle-p_textboiler-25text-mpa">Practice
+Problem 3 — Supercritical Ultra-High-Pressure Reheat Steam Cycle (<span
+class="math inline">\(P_{\text{boiler}} = 25\text{ MPa}\)</span>)</h3>
+<p>A supercritical fossil steam unit operates above water’s critical
+pressure (<span class="math inline">\(P_{\text{crit}} = 22.06\text{
+MPa}\)</span>) at <span class="math inline">\(P_3 = 25.0\text{
+MPa}\)</span>, <span class="math inline">\(T_3 =
+580^\circ\text{C}\)</span> (<span class="math inline">\(h_3 =
+3433.3\text{ kJ/kg}\)</span>, <span class="math inline">\(s_3 =
+6.2940\)</span>) with single reheat at <span class="math inline">\(P_4 =
+P_5 = 3.50\text{ MPa}\)</span> (<span class="math inline">\(h_{4s} =
+2892.3\text{ kJ/kg}\)</span>) back to <span class="math inline">\(T_5 =
+560^\circ\text{C}\)</span> (<span class="math inline">\(h_5 =
+3587.7\text{ kJ/kg}\)</span>, LP exhaust at <span
+class="math inline">\(10\text{ kPa}\)</span>: <span
+class="math inline">\(h_{6s} = 2322.3\text{ kJ/kg}\)</span>, <span
+class="math inline">\(x_{6s} = 0.8907\)</span>). Condenser outlet is
+saturated liquid at <span class="math inline">\(10\text{ kPa}\)</span>
+(<span class="math inline">\(v_1 = 0.001010\text{
+m}^3/\text{kg}\)</span>, <span class="math inline">\(h_1 = 191.81\text{
+kJ/kg}\)</span>). Compute the ideal supercritical cycle efficiency <span
+class="math inline">\(\eta_{\text{th}}\)</span> and explain why <span
+class="math inline">\(w_p\)</span> rises significantly yet remains a
+minor fraction of turbine work.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>High-Pressure Feed Pump &amp; Boiler Inlet
+State:</strong> <span class="math display">\[w_p \approx
+(0.001010)(25,000 - 10) = 25.25\text{ kJ/kg} \implies h_2 = 191.81 +
+25.25 = 217.05\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Net Specific Work &amp; Total Heat Addition:</strong>
+<span class="math display">\[w_t = (3433.3 - 2892.3) + (3587.7 - 2322.3)
+= 1806.5\text{ kJ/kg}, \qquad w_{\text{net}} = 1781.2\text{
+kJ/kg}\]</span> <span class="math display">\[q_{\text{in}} = (3433.3 -
+217.05) + (3587.7 - 2892.3) = 3911.7\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Ideal Supercritical Efficiency &amp; Back-Work
+Check:</strong> <span class="math display">\[\eta_{\text{th}} =
+\frac{1781.2}{3911.7} = 45.54\%, \qquad \text{BWR} =
+\frac{25.25}{1806.5} = 1.40\%\]</span> Raising pressure above <span
+class="math inline">\(22\text{ MPa}\)</span> boosts mean heat-addition
+temperature dramatically, pushing ideal <span
+class="math inline">\(\eta_{\text{th}}\)</span> toward <strong><span
+class="math inline">\(45.5\%\)</span></strong> while keeping pump work
+under <span class="math inline">\(1.6\%\)</span> of turbine
+output.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-superheating-gain-turbine-dryness-and-cycle-efficiency-jump-350circtextc-to-550circtextc">Practice
+Problem 4 — Superheating Gain: Turbine Dryness and Cycle Efficiency Jump
+(<span class="math inline">\(350^\circ\text{C} \to
+550^\circ\text{C}\)</span>)</h3>
+<p>Compare two ideal non-reheat Rankine designs at fixed boiler pressure
+<span class="math inline">\(P_3 = 4.0\text{ MPa}\)</span> and condenser
+pressure <span class="math inline">\(P_4 = 15\text{ kPa}\)</span> (<span
+class="math inline">\(h_2 = 229.99\text{ kJ/kg}\)</span>, <span
+class="math inline">\(w_p = 4.04\text{ kJ/kg}\)</span>):</p>
+<ul>
+<li><strong>Design A (<span class="math inline">\(T_3 =
+350^\circ\text{C}\)</span>):</strong> <span class="math inline">\(h_3 =
+3093.3\text{ kJ/kg}\)</span>, <span class="math inline">\(h_{4s} =
+2132.9\text{ kJ/kg}\)</span> (<span class="math inline">\(x_{4s} =
+0.8038\)</span>).</li>
+<li><strong>Design B (<span class="math inline">\(T_3 =
+550^\circ\text{C}\)</span>):</strong> <span class="math inline">\(h_3 =
+3560.3\text{ kJ/kg}\)</span>, <span class="math inline">\(h_{4s} =
+2345.9\text{ kJ/kg}\)</span> (<span class="math inline">\(x_{4s} =
+0.8936\)</span>). Compute thermal efficiencies <span
+class="math inline">\(\eta_A\)</span> and <span
+class="math inline">\(\eta_B\)</span>, net specific work <span
+class="math inline">\(w_{\text{net}}\)</span>, and discuss the dual
+benefit of higher superheat.</li>
+</ul>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Design A (<span
+class="math inline">\(350^\circ\text{C}\)</span>):</strong> <span
+class="math inline">\(w_{\text{net},A} = (3093.3 - 2132.9) - 4.04 =
+956.4\text{ kJ/kg}\)</span>: <span class="math display">\[\eta_A =
+\frac{956.4}{2863.3} = 33.40\%\]</span></p></li>
+<li><p><strong>Design B (<span
+class="math inline">\(550^\circ\text{C}\)</span>):</strong> <span
+class="math inline">\(w_{\text{net},B} = (3560.3 - 2345.9) - 4.04 =
+1210.4\text{ kJ/kg}\)</span>: <span class="math display">\[\eta_B =
+\frac{1210.4}{3330.3} = 36.35\%\]</span></p></li>
+<li><p><strong>Dual Benefit:</strong> Superheating <span
+class="math inline">\(+200^\circ\text{C}\)</span> raises <span
+class="math inline">\(\eta_{\text{th}}\)</span> by <strong>+2.94
+points</strong>, boosts work output by <strong>+26.6%</strong>, and
+lifts turbine exhaust quality from an eroding <span
+class="math inline">\(80.4\%\)</span> to a safe <strong><span
+class="math inline">\(89.4\%\)</span></strong>!</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Superheating increases the mean temperature of heat addition (<span
+class="math inline">\(\bar{T}_{\text{in}}\)</span>), raising thermal
+efficiency while simultaneously shifting the turbine exit toward the
+superheated vapor region.</li>
+<li>Supercritical cycles operate above water’s critical point (<span
+class="math inline">\(P &gt; 22.06\text{ MPa}\)</span>, <span
+class="math inline">\(T_c = 374.14^\circ\text{C}\)</span>). Water
+transitions smoothly from liquid-like to vapor-like density without
+boiling or a liquid-vapor interface.</li>
+<li>The primary engineering motivation for Reheat is moisture control:
+it allows plants to exploit ultra-high boiler pressures without allowing
+turbine exhaust quality to fall below the damage threshold (x &gt;
+0.90).</li>
+<li>In an ideal reheat cycle, net turbine work is <span
+class="math inline">\(w_t = (h_3 - h_4) + (h_5 - h_6)\)</span>, and heat
+input is <span class="math inline">\(q_{\text{in}} = (h_3 - h_2) + (h_5
+- h_4)\)</span>.</li>
+<li>The optimal intermediate reheat pressure is typically between 20%
+and 25% of the primary boiler pressure.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed., Section 8.3 <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>, Section 3.8.2 <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li>Carl Wassgren, <em>Thermodynamics I</em> YouTube Lecture 136:
+‘Rankine Cycle Improvements’ (<code>VH20l3std48</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+<li>Carl Wassgren, <em>Thermodynamics I</em> YouTube Lecture 137:
+‘Rankine Cycle Example - Cycles 12’ (<code>Yq91NogZ--I</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em>, Section 8.6 <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_34.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">34. The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_36.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">36. Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

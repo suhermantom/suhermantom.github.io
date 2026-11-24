@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 16: Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`) – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item active"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>07-File-IO-Data</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_07_file_io_data_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/07-File-IO-Data__01-Text-Files.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/Lab_Raw_Thermocouple_Log.txt" class="ipynb-dl-btn" download>📊 Lab_Raw_Thermocouple_Log.txt</a>
+        </div>
+      </div>
+      <h1
+id="lesson-16-automating-plain-text-files-raw-lab-sensor-logs-with-open-pathlib">Lesson
+16: Automating Plain-Text Files &amp; Raw Lab Sensor Logs
+(<code>with open</code> &amp; <code>pathlib</code>)</h1>
+<h2
+id="the-boring-stuff-problem-messy-instrument-text-dumps-manual-report-writing">The
+“Boring Stuff” Problem: Messy Instrument Text Dumps &amp; Manual Report
+Writing</h2>
+<p>Test stands, CNC controllers, finite-element post-processors, and
+thermocouples do <strong>not</strong> always hand you spotless Excel
+workbooks. Most lab hardware writes raw plain-text logs packed with
+<code>#</code> header comments, blank lines, weird spacing, and
+occasional <code>"ERR_OPEN_TC"</code> or <code>"-999.0"</code> sensor
+dropouts (<code>datasets/Lab_Raw_Thermocouple_Log.txt</code>).</p>
+<p>Opening a 5,000-line file in Notepad to delete <code>#</code> lines
+by hand invites mistakes. Instead, let’s automate text parsing and
+report writing cleanly using Python’s <code>pathlib.Path</code> and
+<code>with open(...)</code> context managers.</p>
+<hr />
+<h2 id="safe-reading-writing-rules-pathlib-with-open">Safe Reading &amp;
+Writing Rules (<code>pathlib</code> + <code>with open</code>)</h2>
+<ol type="1">
+<li><strong>Always Use
+<code>with open(path, mode, encoding="utf-8") as f:</code>:</strong>
+Think of <code>with</code> like an automatic safety interlock—even if an
+exception occurs mid-file, Python closes the file handle safely so your
+OS never locks it!</li>
+<li><strong>Never Hardcode Windows-Only Backslashes
+(<code>"C:\\Users\\..."</code>):</strong> Use
+<code>pathlib.Path("datasets") / "Lab_Raw_Thermocouple_Log.txt"</code>
+so your script works identically on Windows, macOS, and Linux!</li>
+<li><strong>Use <code>try / except ValueError</code> Around
+<code>float()</code> Conversion:</strong> Expect corrupt sensor tokens
+(<code>ERR_OPEN_TC</code>). Catching bad rows logs a warning instead of
+crashing an entire test pipeline.</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Heat Transfer Rig Automation): Parse Real Raw Lab Log &amp; Flag Sensor Faults</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>log_path <span class="op">=</span> <span class="bu">next</span>(</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    p <span class="cf">for</span> p <span class="kw">in</span> [</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;datasets/Lab_Raw_Thermocouple_Log.txt&quot;</span>),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../datasets/Lab_Raw_Thermocouple_Log.txt&quot;</span>),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    ] <span class="cf">if</span> p.exists()</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>clean_records <span class="op">=</span> []</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>faults <span class="op">=</span> []</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(log_path, <span class="st">&quot;r&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line_num, raw_line <span class="kw">in</span> <span class="bu">enumerate</span>(f, <span class="dv">1</span>):</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        line <span class="op">=</span> raw_line.strip()</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> line <span class="kw">or</span> line.startswith(<span class="st">&quot;#&quot;</span>):</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span>   <span class="co"># Skip blank lines and instrument comment headers!</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>        cols <span class="op">=</span> [c.strip() <span class="cf">for</span> c <span class="kw">in</span> line.split(<span class="st">&quot;,&quot;</span>)]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span>:</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>            t_s, vel, tb, tt, ta <span class="op">=</span> [<span class="bu">float</span>(x) <span class="cf">for</span> x <span class="kw">in</span> cols]</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">except</span> <span class="pp">ValueError</span>:</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>            faults.append((line_num, <span class="ss">f&quot;Non-numeric sensor token in &#39;</span><span class="sc">{</span>line<span class="sc">}</span><span class="ss">&#39;&quot;</span>))</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Physics sanity check: reject -999.0 sentinel or base colder than ambient!</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> tb <span class="op">&lt;</span> <span class="op">-</span><span class="fl">200.0</span> <span class="kw">or</span> tt <span class="op">&lt;</span> <span class="op">-</span><span class="fl">200.0</span> <span class="kw">or</span> ta <span class="op">&lt;</span> <span class="op">-</span><span class="fl">200.0</span>:</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>            faults.append((line_num, <span class="ss">f&quot;Sentinel dropout (-999) at t=</span><span class="sc">{</span>t_s<span class="sc">:.1f}</span><span class="ss">s&quot;</span>))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        clean_records.append((t_s, vel, tb, tt, ta, tb <span class="op">-</span> tt))</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Raw Thermocouple Log Audit Report ===&quot;</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;File           : </span><span class="sc">{</span>log_path<span class="sc">.</span>name<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Valid Rows     : </span><span class="sc">{</span><span class="bu">len</span>(clean_records)<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Rejected Faults: </span><span class="sc">{</span><span class="bu">len</span>(faults)<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ln, msg <span class="kw">in</span> faults:</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;  [Line </span><span class="sc">{</span>ln<span class="sc">:2d}</span><span class="ss">] </span><span class="sc">{</span>msg<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">First 4 Clean Validated Readings:&quot;</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> row <span class="kw">in</span> clean_records[:<span class="dv">4</span>]:</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;  t=</span><span class="sc">{</span>row[<span class="dv">0</span>]<span class="sc">:5.1f}</span><span class="ss">s | V=</span><span class="sc">{</span>row[<span class="dv">1</span>]<span class="sc">:4.2f}</span><span class="ss"> m/s | T_base=</span><span class="sc">{</span>row[<span class="dv">2</span>]<span class="sc">:.2f}</span><span class="ss"> C | T_tip=</span><span class="sc">{</span>row[<span class="dv">3</span>]<span class="sc">:.2f}</span><span class="ss"> C | dT_fin=</span><span class="sc">{</span>row[<span class="dv">5</span>]<span class="sc">:.2f}</span><span class="ss"> K&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Raw Thermocouple Log Audit Report ===
+File           : Lab_Raw_Thermocouple_Log.txt
+Valid Rows     : 22
+Rejected Faults: 2
+  [Line 12] Non-numeric sensor token in &#39;35.0,  4.45,   ERR_OPEN_TC,   63.61,  22.42&#39;
+  [Line 21] Sentinel dropout (-999) at t=80.0s
+
+First 4 Clean Validated Readings:
+  t=  0.0s | V=2.00 m/s | T_base=84.50 C | T_tip=70.30 C | dT_fin=14.20 K
+  t=  5.0s | V=2.35 m/s | T_base=84.08 C | T_tip=69.46 C | dT_fin=14.62 K
+  t= 10.0s | V=2.70 m/s | T_base=83.54 C | T_tip=68.50 C | dT_fin=15.04 K
+  t= 15.0s | V=3.05 m/s | T_base=82.87 C | T_tip=67.41 C | dT_fin=15.46 K</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2: Writing a Clean Formatted Engineering Summary Back Out to Disk</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Using Path.write_text() or &#39;with open(..., &quot;w&quot;)&#39; inside a local output folder</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>out_report <span class="op">=</span> Path(<span class="st">&quot;datasets/_sample_rig_audit_report.txt&quot;</span>) <span class="cf">if</span> Path(<span class="st">&quot;datasets&quot;</span>).exists() <span class="cf">else</span> Path(<span class="st">&quot;../datasets/_sample_rig_audit_report.txt&quot;</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>avg_fin_drop <span class="op">=</span> <span class="bu">sum</span>(r[<span class="dv">5</span>] <span class="cf">for</span> r <span class="kw">in</span> clean_records) <span class="op">/</span> <span class="bu">len</span>(clean_records)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>max_vel <span class="op">=</span> <span class="bu">max</span>(r[<span class="dv">1</span>] <span class="cf">for</span> r <span class="kw">in</span> clean_records)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>lines_out <span class="op">=</span> [</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;AUTOMATED LAB TEST-RIG AUDIT REPORT&quot;</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;=&quot;</span> <span class="op">*</span> <span class="dv">45</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f&quot;Source Log       : </span><span class="sc">{</span>log_path<span class="sc">.</span>name<span class="sc">}</span><span class="ss">&quot;</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f&quot;Clean Data Count : </span><span class="sc">{</span><span class="bu">len</span>(clean_records)<span class="sc">}</span><span class="ss"> timestamps&quot;</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f&quot;Rejected Faults  : </span><span class="sc">{</span><span class="bu">len</span>(faults)<span class="sc">}</span><span class="ss">&quot;</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f&quot;Max Air Velocity : </span><span class="sc">{</span>max_vel<span class="sc">:.2f}</span><span class="ss"> m/s&quot;</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f&quot;Mean Fin Drop dT : </span><span class="sc">{</span>avg_fin_drop<span class="sc">:.2f}</span><span class="ss"> K&quot;</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(out_report, <span class="st">&quot;w&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>) <span class="im">as</span> fw:</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    fw.write(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>.join(lines_out) <span class="op">+</span> <span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Wrote report cleanly -&gt;&quot;</span>, out_report)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(out_report.read_text(encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>))</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean up temporary demo report file</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>out_report.unlink()</span></code></pre></div>
+<pre class="text"><code>Wrote report cleanly -&gt; datasets\_sample_rig_audit_report.txt
+AUTOMATED LAB TEST-RIG AUDIT REPORT
+=============================================
+Source Log       : Lab_Raw_Thermocouple_Log.txt
+Clean Data Count : 22 timestamps
+Rejected Faults  : 2
+Max Air Velocity : 10.05 m/s
+Mean Fin Drop dT : 19.03 K</code></pre>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>What is the difference between opening a file in mode
+<code>"r"</code>, <code>"w"</code>, and <code>"a"</code>? Which one
+silently erases an existing file?!</li>
+<li>Why is <code>with open(...) as f:</code> safer than writing
+<code>f = open(...); ...; f.close()</code>?</li>
+<li>What does <code>try / except ValueError</code> let our parser do
+when encountering <code>"ERR_OPEN_TC"</code>?</li>
+<li>Why does <code>Path("datasets") / "file.txt"</code> beat
+<code>"datasets\\file.txt"</code>?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-batch-header-scanner-for-all-website-csvs-pathlib.glob">Guided
+Practice Problem 1 (Worked Self-Check): Batch Header Scanner for All
+Website CSVs (<code>pathlib.glob</code>)</h2>
+<p>Using <code>pathlib.Path.glob("*.csv")</code> on the
+<code>datasets/</code> directory, loop across every CSV file
+automatically, read ONLY its first line (header), and print each
+filename alongside its number of columns and file size in KB—Automate
+the Boring Stuff file inventory in 10 lines!</p>
+<details>
+<summary>
+Hint: Use sorted(ds_dir.glob(“*.csv”)) and with open(p, “r”) as f:
+header = f.readline().strip()
+</summary>
+<p>Calling <code>f.readline()</code> reads JUST line 1 instead of
+loading huge files into RAM!</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Automated CSV Folder Inspector</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>ds_dir <span class="op">=</span> Path(<span class="st">&quot;datasets&quot;</span>) <span class="cf">if</span> Path(<span class="st">&quot;datasets&quot;</span>).is_dir() <span class="cf">else</span> Path(<span class="st">&quot;../datasets&quot;</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="st">&#39;Dataset Filename&#39;</span><span class="sc">:&lt;48}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;Cols&#39;</span><span class="sc">:&gt;4}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;Size [KB]&#39;</span><span class="sc">:&gt;9}</span><span class="ss">&quot;</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">68</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> csv_f <span class="kw">in</span> <span class="bu">sorted</span>(ds_dir.glob(<span class="st">&quot;*.csv&quot;</span>)):</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(csv_f, <span class="st">&quot;r&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        ncols <span class="op">=</span> <span class="bu">len</span>(f.readline().strip().split(<span class="st">&quot;,&quot;</span>))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    kb <span class="op">=</span> csv_f.stat().st_size <span class="op">/</span> <span class="fl">1024.0</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>csv_f<span class="sc">.</span>name<span class="sc">:&lt;48}</span><span class="ss"> | </span><span class="sc">{</span>ncols<span class="sc">:4d}</span><span class="ss"> | </span><span class="sc">{</span>kb<span class="sc">:9.2f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Dataset Filename                                 | Cols | Size [KB]
+--------------------------------------------------------------------
+Dynamics_Mass_Spring_Accelerometer_Data.csv      |    4 |      0.55
+Fluids_Moody_Friction_Dataset.csv                |    8 |      0.74
+Fluids_Property_and_Viscosity_Table.csv          |    9 |      0.91
+Fluids_Pump_and_Pipe_Network_Data.csv            |   10 |      0.80
+HMT_Heat_Exchanger_NTU_Data.csv                  |   10 |      0.85
+HMT_Pin_Fin_Heat_Sink_Data.csv                   |    9 |      0.78
+HMT_Steel_Quenching_Transient_Data.csv           |    8 |      0.88
+ME200_Air_Ideal_Gas_Table.csv                    |    4 |      2.96
+ME200_Saturated_Water_Temp_Table.csv             |   18 |      5.66
+ME300_Combined_Cycle_Plant_Telemetry.csv         |   10 |      6.95
+Solar_Collector_FlatPlate_Hourly_Data.csv        |    5 |      0.61
+Solids_Cantilever_Beam_Deflection_Data.csv       |    2 |      0.25
+Solids_Tensile_Stress_Strain_RTD_Data.csv        |    5 |      0.61</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Export Clean CSV From Faulty Text Log:</strong> Read
+<code>Lab_Raw_Thermocouple_Log.txt</code>, filter out comments and bad
+sensor rows, compute fin temperature effectiveness
+<code>(T_base - T_tip)/(T_base - T_amb)</code>, and write a clean
+comma-separated text file in memory/output.</li>
+<li><strong>Header Metadata Extractor:</strong> Extract ONLY the
+<code>#</code> comment lines from
+<code>Lab_Raw_Thermocouple_Log.txt</code> into a metadata dictionary
+<code>{"LAB_RIG": ..., "OPERATOR": ..., ...}</code>.</li>
+<li><strong>Stress-Test Report Writer (<code>Statics</code>):</strong>
+Given a list of <code>(part_id, sigma_MPa, Sy_MPa)</code> records, write
+a formatted inspection summary file tagging every part whose
+<code>Sy / sigma &lt; 1.5</code> as <code>REQUIRES REDESIGN</code>.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Lab Log Line Filter Parser</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_16_LabLogLineFilterParserScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_15.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">15. Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<a href="lesson_17.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">17. Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

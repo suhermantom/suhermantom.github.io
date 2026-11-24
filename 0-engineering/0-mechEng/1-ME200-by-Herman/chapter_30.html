@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 30: Entropy Change of an Ideal Gas and Isentropic Processes – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_30_entropy_ideal_gas.ipynb" class="dl-btn" download title="Download Chapter 30 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_30_entropy_ideal_gas_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 30 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item active"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_30_entropy_ideal_gas.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_30_entropy_ideal_gas.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_30_entropy_ideal_gas_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1 id="entropy-change-of-an-ideal-gas-and-isentropic-processes">30.
+Entropy Change of an Ideal Gas and Isentropic Processes</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Derive specific entropy change relations for ideal gases from both
+fundamental T ds equations <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>.</li>
+<li>Apply the exact variable specific heat method using standard entropy
+<span class="math inline">\(s^\circ(T)\)</span>, relative pressure <span
+class="math inline">\(p_r\)</span>, and relative volume <span
+class="math inline">\(v_r\)</span> <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>.</li>
+<li>Formulate and apply constant specific heat isentropic relations:
+<span class="math inline">\(T v^{k-1} = \text{const}\)</span>, <span
+class="math inline">\(T P^{(1-k)/k} = \text{const}\)</span>, and <span
+class="math inline">\(P v^k = \text{const}\)</span> <span
+class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>.</li>
+<li>Compare accuracy between exact variable-heat and constant-heat
+approximations for compression and expansion <span class="citation"
+data-cites="yan2020">(Yan 2022)</span>.</li>
+<li>Solve isentropic and polytropic ideal-gas processes (Purdue ME 200
+Examples <code>SecondLaw_10</code>, 28, 31, 32 <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>).</li>
+</ol>
+<h2 id="derivation-of-entropy-change-for-an-ideal-gas">30.1 Derivation
+of Entropy Change for an Ideal Gas</h2>
+<p>For an ideal gas, the thermal equation of state is <span
+class="math inline">\(Pv = RT\)</span>, with internal energy and
+enthalpy depending solely on temperature: <span class="math inline">\(du
+= c_v(T)\,dT\)</span> and <span class="math inline">\(dh =
+c_p(T)\,dT\)</span> <span class="citation" data-cites="moran2014">(Moran
+et al. 2014)</span>, <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>.</p>
+<h3 id="in-terms-of-temperature-and-volume-t-and-v">30.1.1 In Terms of
+Temperature and Volume (<span class="math inline">\(T\)</span> and <span
+class="math inline">\(v\)</span>)</h3>
+<p>Substituting <span class="math inline">\(du = c_v(T)\,dT\)</span> and
+<span class="math inline">\(P/T = R/v\)</span> into the First <span
+class="math inline">\(T\,ds\)</span> relation:</p>
+<p><span class="math display">\[ ds = \frac{du}{T} + \frac{P}{T}\,dv =
+c_v(T)\,\frac{dT}{T} + R\,\frac{dv}{v} \tag{30.1} \]</span></p>
+<p>Integrating from state 1 to state 2:</p>
+<p><span class="math display">\[ s_2 - s_1 = \int_{T_1}^{T_2}
+c_v(T)\,\frac{dT}{T} + R\,\ln\left( \frac{v_2}{v_1} \right) \tag{30.2}
+\]</span></p>
+<h3 id="in-terms-of-temperature-and-pressure-t-and-p">30.1.2 In Terms of
+Temperature and Pressure (<span class="math inline">\(T\)</span> and
+<span class="math inline">\(P\)</span>)</h3>
+<p>Substituting <span class="math inline">\(dh = c_p(T)\,dT\)</span> and
+<span class="math inline">\(v/T = R/P\)</span> into the Second <span
+class="math inline">\(T\,ds\)</span> relation:</p>
+<p><span class="math display">\[ ds = \frac{dh}{T} - \frac{v}{T}\,dP =
+c_p(T)\,\frac{dT}{T} - R\,\frac{dP}{P} \tag{30.3} \]</span></p>
+<p>Integrating from state 1 to state 2:</p>
+<p><span class="math display">\[ s_2 - s_1 = \int_{T_1}^{T_2}
+c_p(T)\,\frac{dT}{T} - R\,\ln\left( \frac{P_2}{P_1} \right) \tag{30.4}
+\]</span></p>
+<h2 id="variable-specific-heats-the-scirct-and-relative-functions">30.2
+Variable Specific Heats: The <span
+class="math inline">\(s^\circ(T)\)</span> and Relative Functions</h2>
+<p>Because specific heats of real gases increase significantly with
+temperature (due to excitation of rotational and vibrational quantum
+modes), high-accuracy calculations require integrating <span
+class="math inline">\(c_p(T)\)</span> <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span>.</p>
+<h3 id="the-standard-entropy-function-scirct">30.2.1 The Standard
+Entropy Function <span class="math inline">\(s^\circ(T)\)</span></h3>
+<p>We define the temperature-dependent reference function <span
+class="math inline">\(s^\circ(T)\)</span> (tabulated in Ideal Gas Tables
+A-22 for air):</p>
+<p><span class="math display">\[ s^\circ(T) \equiv \int_0^T
+\frac{c_p(T&#39;)}{T&#39;}\,dT&#39; \tag{30.5} \]</span></p>
+<p>Substituting into Equation (30.4) gives the <strong>exact entropy
+change</strong>:</p>
+<p><span class="math display">\[ s_2 - s_1 = s^\circ(T_2) - s^\circ(T_1)
+- R\,\ln\left( \frac{P_2}{P_1} \right) \tag{30.6} \]</span></p>
+<h3
+id="isentropic-processes-with-variable-specific-heats-s_2-s_1">30.2.2
+Isentropic Processes with Variable Specific Heats (<span
+class="math inline">\(s_2 = s_1\)</span>)</h3>
+<p>For an isentropic process (<span class="math inline">\(\Delta s =
+0\)</span>), Equation (30.6) yields:</p>
+<p><span class="math display">\[ \ln\left( \frac{P_2}{P_1} \right) =
+\frac{s^\circ(T_2) - s^\circ(T_1)}{R} \implies \frac{P_2}{P_1} =
+\frac{\exp[s^\circ(T_2)/R]}{\exp[s^\circ(T_1)/R]} \equiv
+\frac{p_r(T_2)}{p_r(T_1)} \tag{30.7} \]</span></p>
+<p>where <span class="math inline">\(p_r(T) \equiv
+\exp[s^\circ(T)/R]\)</span> is the dimensionless <strong>relative
+pressure</strong> <span class="citation" data-cites="moran2014">(Moran
+et al. 2014)</span>.<br />
+Similarly, using the ideal gas law with <span
+class="math inline">\(P_2/P_1 = p_r(T_2)/p_r(T_1)\)</span>:</p>
+<p><span class="math display">\[ \left( \frac{v_2}{v_1}
+\right)_{s_2=s_1} = \left( \frac{T_2}{T_1} \right) \left(
+\frac{P_1}{P_2} \right) = \frac{R T_2 / p_r(T_2)}{R T_1 / p_r(T_1)}
+\equiv \frac{v_r(T_2)}{v_r(T_1)} \tag{30.8} \]</span></p>
+<p>where <span class="math inline">\(v_r(T)\)</span> is the
+dimensionless <strong>relative volume</strong>.</p>
+<h2 id="constant-specific-heat-model">30.3 Constant Specific Heat
+Model</h2>
+<p>When temperature variations are moderate, specific heats may be
+treated as constant (<span class="math inline">\(c_{p0}, c_{v0}\)</span>
+evaluated at average temperature) <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>, <span class="citation"
+data-cites="yan2020">(Yan 2022)</span>:</p>
+<p><span class="math display">\[ s_2 - s_1 = c_v\,\ln\left(
+\frac{T_2}{T_1} \right) + R\,\ln\left( \frac{v_2}{v_1} \right)
+\tag{30.9} \]</span></p>
+<p><span class="math display">\[ s_2 - s_1 = c_p\,\ln\left(
+\frac{T_2}{T_1} \right) - R\,\ln\left( \frac{P_2}{P_1} \right)
+\tag{30.10} \]</span></p>
+<h3 id="isentropic-relations-with-constant-specific-heats">30.3.1
+Isentropic Relations with Constant Specific Heats</h3>
+<p>Setting <span class="math inline">\(s_2 = s_1\)</span> and using
+<span class="math inline">\(c_p / R = k / (k - 1)\)</span> and <span
+class="math inline">\(c_v / R = 1 / (k - 1)\)</span> where <span
+class="math inline">\(k = c_p / c_v\)</span>:</p>
+<p><span class="math display">\[ \left( \frac{T_2}{T_1}
+\right)_{s_2=s_1} = \left( \frac{v_1}{v_2} \right)^{k-1} = \left(
+\frac{P_2}{P_1} \right)^{\frac{k-1}{k}} \tag{30.11} \]</span></p>
+<p><span class="math display">\[ P_1 v_1^k = P_2 v_2^k \implies P v^k =
+\text{constant} \tag{30.12} \]</span></p>
+<div class="callout callout-caution">
+<p><strong>Caution: Polytropic vs Isentropic Index</strong></p>
+<p>An isentropic process of an ideal gas with constant specific heats
+has path index <span class="math inline">\(n = k = c_p/c_v\)</span>. For
+air at room temperature, <span class="math inline">\(k \approx
+1.40\)</span>. If a process is irreversible or involves heat transfer,
+<span class="math inline">\(P v^n = \text{const}\)</span> with <span
+class="math inline">\(n \ne k\)</span>.</p>
+</div>
+<h2 id="worked-examples-purdue-me-200">30.4 Worked Examples (Purdue ME
+200)</h2>
+<div class="callout callout-example">
+<p><strong>Example 30.1: Isentropic Compression of Air
+(<code>SecondLaw_10</code> &amp; 28)</strong></p>
+<p>Air is compressed reversibly and adiabatically in a steady-flow
+compressor from <span class="math inline">\(P_1 = 1.0\text{
+bar}\)</span>, <span class="math inline">\(T_1 = 300\text{ K}\)</span>
+to <span class="math inline">\(P_2 = 5.0\text{ bar}\)</span> <span
+class="citation" data-cites="wassgren_youtube">(Wassgren 2021)</span>.
+Determine the exit temperature <span class="math inline">\(T_2\)</span>
+and compressor work per unit mass <span class="math inline">\(w_c = h_2
+- h_1\)</span> using:</p>
+<ol type="1">
+<li>The exact variable specific heat method (Table A-22 <span
+class="math inline">\(p_r\)</span> function).</li>
+<li>The constant specific heat approximation with <span
+class="math inline">\(k = 1.40\)</span> and <span
+class="math inline">\(c_p = 1.005\text{
+kJ/(kg}\cdot\text{K)}\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<p><strong>1. Exact Method:</strong></p>
+<p>At <span class="math inline">\(T_1 = 300\text{ K}\)</span>: <span
+class="math inline">\(h_1 = 300.19\text{ kJ/kg}\)</span>, <span
+class="math inline">\(p_{r1} = 1.3860\)</span>. <span
+class="math inline">\(p_{r2} = p_{r1} \times (P_2 / P_1) = 1.3860 \times
+5.0 = 6.930\)</span>. Interpolating in Table A-22 at <span
+class="math inline">\(p_{r2} = 6.930\)</span>: <span
+class="math inline">\(T_{2s} = 472.1\text{ K}\)</span>, <span
+class="math inline">\(h_{2s} = 474.7\text{ kJ/kg}\)</span>. <span
+class="math inline">\(w_c = h_{2s} - h_1 = 474.7 - 300.19 = 174.5\text{
+kJ/kg}\)</span>.</p>
+<p><strong>2. Constant Specific Heat Method:</strong></p>
+<p><span class="math inline">\(T_{2s} = T_1 (P_2 / P_1)^{(k-1)/k} = 300
+\times (5.0)^{0.4/1.4} = 300 \times (5.0)^{0.2857} = 300 \times 1.5838 =
+475.1\text{ K}\)</span>. <span class="math inline">\(w_c = c_p (T_{2s} -
+T_1) = 1.005 \times (475.1 - 300.0) = 176.0\text{ kJ/kg}\)</span>. The
+constant <span class="math inline">\(k\)</span> approximation
+overestimates <span class="math inline">\(T_2\)</span> by only <span
+class="math inline">\(3.0\text{ K}\)</span> (<span
+class="math inline">\(0.6\%\)</span>) and work by <span
+class="math inline">\(1.5\text{ kJ/kg}\)</span> (<span
+class="math inline">\(0.8\%\)</span>).</p>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.idealgas <span class="im">as</span> idealgas</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Purdue ME 200 Example SecondLaw_10 / 28: Isentropic air compression</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>air <span class="op">=</span> idealgas.Properties(<span class="st">&#39;Air&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>P1 <span class="op">=</span> Quantity(<span class="fl">1.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> Quantity(<span class="fl">300.0</span>, <span class="st">&#39;K&#39;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> air.h(T<span class="op">=</span>T1)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> air.s(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>P2 <span class="op">=</span> Quantity(<span class="fl">5.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>T2s <span class="op">=</span> air.T(p<span class="op">=</span>P2, s<span class="op">=</span>s1)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>h2s <span class="op">=</span> air.h(T<span class="op">=</span>T2s)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>w_exact <span class="op">=</span> (h2s <span class="op">-</span> h1).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Constant specific heat model (k = 1.40, cp = 1.0045 kJ/kg/K)</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="fl">1.40</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>cp_const <span class="op">=</span> Quantity(<span class="fl">1.0045</span>, <span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>T2_approx <span class="op">=</span> T1 <span class="op">*</span> (P2 <span class="op">/</span> P1)<span class="op">**</span>((k <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> k)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>w_approx <span class="op">=</span> (cp_const <span class="op">*</span> (T2_approx <span class="op">-</span> T1)).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>error <span class="op">=</span> <span class="bu">float</span>(<span class="bu">abs</span>(w_approx <span class="op">-</span> w_exact) <span class="op">/</span> w_exact <span class="op">*</span> <span class="dv">100</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;--- State 1 (Inlet) ---&quot;</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;P1 = </span><span class="sc">{</span>P1<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> bar, T1 = </span><span class="sc">{</span>T1<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> K, h1 = </span><span class="sc">{</span>h1<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;--- State 2s (Exit, Isentropic) ---&quot;</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Exact Variable cp:  T2s = </span><span class="sc">{</span>T2s<span class="sc">.</span>to(<span class="st">&#39;K&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> K, w_s = </span><span class="sc">{</span>w_exact<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Constant cp Model:  T2s = </span><span class="sc">{</span>T2_approx<span class="sc">.</span>to(<span class="st">&#39;K&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> K, w_s = </span><span class="sc">{</span>w_approx<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Discrepancy:        </span><span class="sc">{</span>error<span class="sc">:.2f}</span><span class="ss">%&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>--- Exact Method (Variable Specific Heats) ---
+T1 = 300.00 K, h1 = 300.19 kJ/kg
+T2s = 472.05 K, h2s = 474.65 kJ/kg
+Work w_c (exact) = 174.46 kJ/kg
+
+--- Constant Specific Heat Approx (k = 1.40) ---
+T2s (approx) = 475.15 K
+Work w_c (approx) = 176.02 kJ/kg
+Relative error in work: 0.90%</code></pre>
+<h3 id="irreversible-expansion-and-polytropic-behavior">30.4.2
+Irreversible Expansion and Polytropic Behavior</h3>
+<div class="callout callout-example">
+<p><strong>Example 30.2: Entropy Generation in an Air Expansion
+(<code>SecondLaw_31</code> &amp; 32)</strong></p>
+<p>Air in a piston-cylinder device expands from <span
+class="math inline">\(P_1 = 6.0\text{ bar}\)</span>, <span
+class="math inline">\(T_1 = 600\text{ K}\)</span> to <span
+class="math inline">\(P_2 = 1.5\text{ bar}\)</span>. The process is
+polytropic with <span class="math inline">\(P v^{1.25} =
+\text{constant}\)</span> <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>. Assume <span
+class="math inline">\(R = 0.287\text{ kJ/(kg}\cdot\text{K)}\)</span> and
+<span class="math inline">\(k = 1.40\)</span>. Determine the final
+temperature <span class="math inline">\(T_2\)</span>, the entropy change
+<span class="math inline">\(\Delta s = s_2 - s_1\)</span>, and explain
+the heat transfer and entropy behavior.</p>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<p>Polytropic temperature relation: <span class="math inline">\(T_2 =
+T_1 (P_2 / P_1)^{(n-1)/n} = 600 \times (1.5 / 6.0)^{(1.25 - 1)/1.25} =
+600 \times (0.25)^{0.2} = 600 \times 0.75786 = 454.7\text{ K}\)</span>.
+Entropy change using constant specific heats (<span
+class="math inline">\(c_p = k R / (k - 1) = 1.0045\text{
+kJ/(kg}\cdot\text{K)}\)</span>): <span class="math inline">\(\Delta s =
+c_p \ln(T_2/T_1) - R \ln(P_2/P_1)\)</span> <span
+class="math inline">\(\Delta s = 1.0045 \times \ln(454.7 / 600.0) -
+0.287 \times \ln(1.5 / 6.0)\)</span> <span class="math inline">\(\Delta
+s = 1.0045 \times (-0.2770) - 0.287 \times (-1.3863) = -0.2782 + 0.3979
+= +0.1197\text{ kJ/(kg}\cdot\text{K)}\)</span>. Because <span
+class="math inline">\(n = 1.25 &lt; k = 1.40\)</span>, heat was
+transferred <em>into</em> the gas during expansion, increasing
+entropy!</p>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Purdue ME 200 Example SecondLaw_31 / 32: Polytropic expansion of air</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>P1 <span class="op">=</span> Quantity(<span class="fl">6.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> Quantity(<span class="fl">600.0</span>, <span class="st">&#39;K&#39;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>P2 <span class="op">=</span> Quantity(<span class="fl">1.5</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="fl">1.25</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="fl">1.40</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> Quantity(<span class="fl">0.287</span>, <span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>cp <span class="op">=</span> Quantity(<span class="fl">1.0045</span>, <span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Polytropic final temperature</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>T2 <span class="op">=</span> T1 <span class="op">*</span> (P2 <span class="op">/</span> P1)<span class="op">**</span>((n <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> n)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Entropy change: Delta s = cp*ln(T2/T1) - R*ln(P2/P1)</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>delta_s <span class="op">=</span> (cp <span class="op">*</span> np.log((T2 <span class="op">/</span> T1).magnitude) <span class="op">-</span> R <span class="op">*</span> np.log((P2 <span class="op">/</span> P1).magnitude)).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Polytropic work: w = R*(T2 - T1) / (1 - n)</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>w_b <span class="op">=</span> (R <span class="op">*</span> (T2 <span class="op">-</span> T1) <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> n)).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Polytropic Exponent n: </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Initial State: P1 = </span><span class="sc">{</span>P1<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> bar, T1 = </span><span class="sc">{</span>T1<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> K&quot;</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Final State:   P2 = </span><span class="sc">{</span>P2<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> bar, T2 = </span><span class="sc">{</span>T2<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> K&quot;</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Boundary Work: w_b = </span><span class="sc">{</span>w_b<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Entropy Change: Delta s = </span><span class="sc">{</span>delta_s<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/(kg*K) (&gt; 0, heat added)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Inlet: P1 = 6.0 bar, T1 = 600.00 K
+Exit:  P2 = 1.5 bar, T2 = 454.71 K
+Entropy Change Delta s: 0.1197 kJ/(kg·K)</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-constant-vs.-variable-specific-heat-entropy-change-for-high-temperature-air">Practice
+Problem 1 — Constant vs. Variable Specific-Heat Entropy Change for
+High-Temperature Air</h3>
+<p>Air (<span class="math inline">\(R = 0.287\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) is compressed from <span
+class="math inline">\(P_1 = 100\text{ kPa}\)</span>, <span
+class="math inline">\(T_1 = 300\text{ K}\)</span> to <span
+class="math inline">\(P_2 = 650\text{ kPa}\)</span>, <span
+class="math inline">\(T_2 = 950\text{ K}\)</span>. (a) Estimate <span
+class="math inline">\(\Delta s\)</span> using constant <span
+class="math inline">\(c_p(300\text{ K}) = 1.005\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>, (b) repeat using average <span
+class="math inline">\(c_{p,\text{avg}}(625\text{ K}) = 1.0570\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>, and (c) compare against the exact
+variable-specific-heat <code>CoolProp</code> result <span
+class="math inline">\(\Delta s_{\text{exact}} = 0.6708\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Room-Temperature Constant-<span
+class="math inline">\(c_p\)</span> Formula:</strong> <span
+class="math display">\[\Delta s_{\text{cold}} =
+1.005\ln\left(\frac{950}{300}\right) -
+0.287\ln\left(\frac{650}{100}\right) = 0.6212\text{
+kJ}/(\text{kg}\cdot\text{K})\]</span></p></li>
+<li><p><strong>Midpoint Average-<span class="math inline">\(c_p\)</span>
+Formula (<span class="math inline">\(625\text{ K}\)</span>):</strong>
+<span class="math display">\[\Delta s_{\text{avg}} =
+1.0570\ln\left(\frac{950}{300}\right) -
+0.287\ln\left(\frac{650}{100}\right) = 0.6812\text{
+kJ}/(\text{kg}\cdot\text{K})\]</span></p></li>
+<li><p><strong>Error Analysis vs. Exact (<code>CoolProp</code> <span
+class="math inline">\(\Delta s = 0.6708\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>):</strong> Cold-<span
+class="math inline">\(c_p\)</span> underpredicts by <span
+class="math inline">\(7.39\%\)</span>, whereas midpoint <span
+class="math inline">\(c_{p,\text{avg}}\)</span> matches within
+<strong><span class="math inline">\(1.55\%\)</span></strong>!</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-monatomic-vs.-diatomic-isentropic-compression-temperature-power-comparison">Practice
+Problem 2 — Monatomic vs. Diatomic Isentropic Compression Temperature
+&amp; Power Comparison</h3>
+<p>An adiabatic reversible compressor receives either
+<strong>Argon</strong> (<span class="math inline">\(k = 1.667\)</span>,
+<span class="math inline">\(c_p = 0.520\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) or <strong>Nitrogen</strong>
+(<span class="math inline">\(k = 1.400\)</span>, <span
+class="math inline">\(c_p = 1.039\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) at <span
+class="math inline">\(P_1 = 100\text{ kPa}\)</span>, <span
+class="math inline">\(T_1 = 300\text{ K}\)</span> and compresses each
+isentropically across a pressure ratio of <span
+class="math inline">\(r_p = P_2/P_1 = 8.0\)</span>. Compute the exit
+temperature <span class="math inline">\(T_2\)</span>, volume compression
+ratio <span class="math inline">\(v_1/v_2\)</span>, and specific
+compressor work <span class="math inline">\(w_c\)</span> for both
+gases.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Argon (<span class="math inline">\(k =
+1.667\)</span>):</strong> <span class="math display">\[T_{2,\text{Ar}} =
+300(8.0)^{0.667/1.667} = 689.4\text{ K}, \quad \frac{v_1}{v_2} =
+8.0^{1/1.667} = 3.48, \quad w_{c,\text{Ar}} = 0.520(689.4 - 300) =
+202.6\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Nitrogen (<span class="math inline">\(k =
+1.400\)</span>):</strong> <span class="math display">\[T_{2,\text{N}_2}
+= 300(8.0)^{0.4/1.4} = 543.4\text{ K}, \quad \frac{v_1}{v_2} =
+8.0^{1/1.4} = 4.42, \quad w_{c,\text{N}_2} = 1.039(543.4 - 300) =
+252.9\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Takeaway:</strong> Higher <span
+class="math inline">\(k\)</span> produces much hotter discharge
+temperatures (<span class="math inline">\(689\text{ K}\)</span>
+vs. <span class="math inline">\(543\text{ K}\)</span>), even though
+argon’s heavy molar mass keeps its per-kg work lower!</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-closed-cylinder-isentropic-compression-in-a-spark-ignition-engine-cylinder">Practice
+Problem 3 — Closed-Cylinder Isentropic Compression in a Spark-Ignition
+Engine Cylinder</h3>
+<p>Air (<span class="math inline">\(k = 1.40\)</span>, <span
+class="math inline">\(R = 0.287\)</span>, <span
+class="math inline">\(c_v = 0.718\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) inside an engine cylinder is
+compressed isentropically from bottom dead center (<span
+class="math inline">\(V_1 = 4.50\text{ L}\)</span>, <span
+class="math inline">\(P_1 = 95\text{ kPa}\)</span>, <span
+class="math inline">\(T_1 = 310\text{ K}\)</span>) by a compression
+ratio of <span class="math inline">\(r = V_1/V_2 = 9.0\)</span>.
+Determine the final pressure <span class="math inline">\(P_2\)</span>,
+final temperature <span class="math inline">\(T_2\)</span>, air mass
+<span class="math inline">\(m\)</span>, and boundary work input <span
+class="math inline">\(|W_b|\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Isentropic Pressure and Temperature Ratios (<span
+class="math inline">\(r = 9.0\)</span>):</strong> <span
+class="math display">\[P_2 = P_1 r^k = 95(9.0)^{1.40} = 2059.0\text{
+kPa}, \qquad T_2 = T_1 r^{k-1} = 310(9.0)^{0.40} = 746.5\text{
+K}\]</span></p></li>
+<li><p><strong>Air Mass &amp; Boundary Work (<span
+class="math inline">\(Q = 0 \implies W_b = -\Delta U\)</span>):</strong>
+<span class="math display">\[m = \frac{(95)(0.0045)}{(0.287)(310)} =
+0.00480\text{ kg} \; (4.80\text{ g})\]</span> <span
+class="math display">\[W_b = -m c_v (T_2 - T_1) =
+-(0.00480)(0.718)(746.5 - 310) = -1.506\text{ kJ}\]</span></p></li>
+<li><p><strong>Result:</strong> <strong><span class="math inline">\(P_2
+= 2059\text{ kPa}\)</span>, <span class="math inline">\(T_2 =
+746.5\text{ K}\)</span>, <span class="math inline">\(m = 4.80\text{
+g}\)</span>, <span class="math inline">\(|W_b| = 1.506\text{
+kJ}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-isentropic-vs.-internally-reversible-isothermal-gas-compressor-work">Practice
+Problem 4 — Isentropic vs. Internally Reversible Isothermal Gas
+Compressor Work</h3>
+<p>An industrial compressed-air plant raises air (<span
+class="math inline">\(R = 0.287\)</span>, <span
+class="math inline">\(c_p = 1.005\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>, <span class="math inline">\(k =
+1.40\)</span>) steadily from <span class="math inline">\(P_1 = 100\text{
+kPa}\)</span>, <span class="math inline">\(T_1 = 300\text{ K}\)</span>
+to <span class="math inline">\(P_2 = 600\text{ kPa}\)</span>. Compare
+the reversible specific shaft work <span
+class="math inline">\(|w_{\text{rev}}|\)</span> required under: (a) an
+adiabatic isentropic compression, and (b) an internally reversible
+isothermal compression at <span class="math inline">\(300\text{
+K}\)</span>, reporting the percentage work saved by cooling.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Adiabatic Isentropic Compressor Work:</strong> <span
+class="math inline">\(T_{2s} = 300(6.0)^{0.2857} = 500.55\text{
+K}\)</span>: <span class="math display">\[|w_s| = c_p(T_{2s} - T_1) =
+1.005(500.55 - 300) = 201.56\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Reversible Isothermal Compressor Work (<span
+class="math inline">\(w_{\text{rev}} = -\int v\,dP\)</span> at constant
+<span class="math inline">\(T_1\)</span>):</strong> <span
+class="math display">\[|w_{\text{isoT}}| = R T_1
+\ln\left(\frac{P_2}{P_1}\right) = (0.287)(300)\ln(6.0) = 154.27\text{
+kJ/kg}\]</span></p></li>
+<li><p><strong>Work Savings:</strong> Continuous cooling cuts specific
+volume throughout compression, saving <strong><span
+class="math inline">\(47.29\text{ kJ/kg}\)</span> (<span
+class="math inline">\(23.5\%\)</span>)</strong> of shaft power! Final
+Result: <strong><span class="math inline">\(w_s = 201.56\text{
+kJ/kg}\)</span>, <span class="math inline">\(w_{\text{isoT}} =
+154.27\text{ kJ/kg}\)</span> (<span
+class="math inline">\(23.5\%\)</span> savings)</strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Ideal gas entropy change involves two independent terms: a
+temperature contribution and a volume or pressure ratio term <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>.</li>
+<li>The exact variable specific heat approach evaluates <span
+class="math inline">\(\Delta s = s^\circ(T_2) - s^\circ(T_1) -
+R\ln(P_2/P_1)\)</span>, where <span class="math inline">\(s^\circ(T) =
+\int (c_p/T)dT\)</span> <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>.</li>
+<li>Isentropic variable-heat processes utilize relative pressure <span
+class="math inline">\(p_r(T)\)</span> and relative volume <span
+class="math inline">\(v_r(T)\)</span> functions from gas tables <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>.</li>
+<li>Constant specific heat isentropic relations follow <span
+class="math inline">\(T v^{k-1} = \text{const}\)</span>, <span
+class="math inline">\(T P^{(1-k)/k} = \text{const}\)</span>, and <span
+class="math inline">\(P v^k = \text{const}\)</span> with <span
+class="math inline">\(k = c_p/c_v\)</span> <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span>.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em> (8th Ed.): Sections 6.5, 6.11 <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>: Section 3.7 <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>:
+Section 6.7 <span class="citation" data-cites="yan2020">(Yan
+2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em>: Section 5.4 <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span></li>
+<li>Prof. Carl Wassgren YouTube Playlist (<code>@cw2306</code>): Video
+111 (<em>Entropy Change for an Ideal Gas</em> <code>UEGJTqGeIV4</code>),
+Video 112 (<em>Isentropic Processes</em> <code>wP-H4QISWds</code>),
+Video 113 (<em>Entropy Review</em> <code>_FvNa-BsrKM</code>), Video 122
+(<code>SecondLaw_10</code>), Video 123 (<code>SecondLaw_28</code>),
+Video 124 (<code>SecondLaw_32</code>), Video 126
+(<code>SecondLaw_31</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_29.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">29. Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_31.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">31. Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

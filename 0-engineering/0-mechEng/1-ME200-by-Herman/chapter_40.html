@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 40: Vapor-Compression Refrigeration Cycles – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_40_refrigeration.ipynb" class="dl-btn" download title="Download Chapter 40 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_40_refrigeration_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 40 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item active"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_40_refrigeration.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_40_refrigeration.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_40_refrigeration_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1 id="vapor-compression-refrigeration-cycles">40. Vapor-Compression
+Refrigeration Cycles</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Explain why the Carnot refrigeration cycle is modified into the
+practical Vapor-Compression Refrigeration cycle.</li>
+<li>Construct and interpret vapor-compression cycles on
+Temperature-Entropy (T-s) and Pressure-Enthalpy (P-h) diagrams.</li>
+<li>Perform mass and energy balances across each component to evaluate
+cooling capacity and Coefficient of Performance (<span
+class="math inline">\(\text{COP}_R\)</span>).</li>
+<li>Define the Ton of Refrigeration (TR) and evaluate refrigeration load
+requirements.</li>
+<li>Identify environmental and thermophysical criteria for industrial
+refrigerant selection (ODP, GWP, saturation pressures).</li>
+<li>Evaluate non-ideal refrigeration cycle effects including compressor
+isentropic efficiency, superheating, and subcooling.</li>
+</ol>
+<h2 id="from-reversed-carnot-to-vapor-compression-refrigeration">40.1
+From Reversed Carnot to Vapor-Compression Refrigeration</h2>
+<p>A refrigerator is a thermodynamic device that transfers heat
+continuously from a low-temperature refrigerated space (<span
+class="math inline">\(T_L\)</span>) to a higher-temperature ambient
+environment (<span class="math inline">\(T_H\)</span>) by consuming
+mechanical work (<span
+class="math inline">\(W_{\text{in}}\)</span>).</p>
+<p>The theoretical benchmark is the <strong>Reversed Carnot
+Cycle</strong>, whose maximum possible coefficient of performance
+is:</p>
+<p><span class="math display">\[ \text{COP}_{R,\text{Carnot}} =
+\frac{Q_L}{W_{\text{in}}} = \frac{T_L}{T_H - T_L} \tag{40.1}
+\]</span></p>
+<p>However, physical implementation of the reversed Carnot vapor cycle
+fails for two decisive engineering reasons:</p>
+<ol type="1">
+<li><strong>Compressor Liquid Slug Damage:</strong> Compressing a
+two-phase liquid-vapor mixture causes droplet erosion and compressor
+destruction. Real systems require <strong>dry compression</strong>,
+where vapor entering the compressor is saturated or slightly superheated
+vapor.</li>
+<li><strong>Impractical Expansion Engine:</strong> Expanding saturated
+liquid through an expansion turbine recovers an infinitesimal amount of
+shaft work that is easily eclipsed by mechanical friction and seal
+losses. Real systems replace the expensive turbine with an inexpensive,
+reliable <strong>throttling expansion valve</strong> (or capillary
+tube).</li>
+</ol>
+<h2 id="cycle-architecture-and-p-h-t-s-representation">40.2 Cycle
+Architecture and P-h / T-s Representation</h2>
+<p>The standard <strong>Vapor-Compression Refrigeration Cycle</strong>
+operates across four components:</p>
+<ul>
+<li><strong>Process 1 <span class="math inline">\(\to\)</span> 2
+(Compressor):</strong> Saturated or superheated vapor at low pressure
+<span class="math inline">\(P_{\text{evap}}\)</span> is compressed to
+condenser pressure <span
+class="math inline">\(P_{\text{cond}}\)</span>.</li>
+<li><strong>Process 2 <span class="math inline">\(\to\)</span> 3
+(Condenser):</strong> Superheated vapor discharges heat to ambient air
+or cooling water, desuperheating and condensing into saturated liquid at
+<span class="math inline">\(P_{\text{cond}}\)</span>.</li>
+<li><strong>Process 3 <span class="math inline">\(\to\)</span> 4
+(Throttling Expansion Valve):</strong> Saturated liquid expands
+isenthalpically through an orifice or thermostatic expansion valve (TXV)
+to <span class="math inline">\(P_{\text{evap}}\)</span>:</li>
+</ul>
+<p><span class="math display">\[ h_4 = h_3 \tag{40.2} \]</span></p>
+<ul>
+<li><strong>Process 4 <span class="math inline">\(\to\)</span> 1
+(Evaporator):</strong> Cold two-phase mixture absorbs heat from the
+refrigerated space at constant pressure <span
+class="math inline">\(P_{\text{evap}}\)</span>, vaporizing into
+saturated vapor.</li>
+</ul>
+<p><strong>Component Balances and Performance:</strong></p>
+<p><span class="math display">\[ q_L = q_{\text{in}} = h_1 - h_4 = h_1 -
+h_3 \tag{40.3} \]</span></p>
+<p><span class="math display">\[ w_c = h_2 - h_1 \tag{40.4}
+\]</span></p>
+<p><span class="math display">\[ q_H = q_{\text{out}} = h_2 - h_3
+\tag{40.5} \]</span></p>
+<p><span class="math display">\[ \text{COP}_R = \frac{\text{Cooling
+Capacity}}{\text{Work Input}} = \frac{q_L}{w_c} = \frac{h_1 - h_4}{h_2 -
+h_1} \tag{40.6} \]</span></p>
+<div class="callout callout-definition">
+<p><strong>Definition: Ton of Refrigeration (TR)</strong></p>
+<p>The rate of heat removal required to freeze 1 short ton (2000 lb
+<span class="math inline">\(\approx\)</span> 907.18 kg) of water at
+<span class="math inline">\(0^\circ\text{C}\)</span> (<span
+class="math inline">\(32^\circ\text{F}\)</span>) into ice in 24 hours
+(<span class="math inline">\(1\text{ TR} = 12{,}000\text{ Btu/hr} =
+211\text{ kJ/min} = 3.517\text{ kW}\)</span>).</p>
+</div>
+<h2
+id="industrial-refrigerant-criteria-and-non-ideal-cycle-effects">40.3
+Industrial Refrigerant Criteria and Non-Ideal Cycle Effects</h2>
+<h3 id="refrigerant-selection-criteria">Refrigerant Selection
+Criteria</h3>
+<ol type="1">
+<li><strong>Evaporator Pressure (<span
+class="math inline">\(P_{\text{evap}} &gt; 1\text{
+atm}\)</span>):</strong> Operating the evaporator slightly above
+atmospheric pressure prevents ambient air and humidity from leaking into
+the system, which would freeze inside expansion valves and foul heat
+exchangers.</li>
+<li><strong>Moderate Condenser Pressure (<span
+class="math inline">\(P_{\text{cond}} &lt; 15-20\text{
+bar}\)</span>):</strong> Avoids costly, thick-walled pressure vessels
+and piping.</li>
+<li><strong>High Latent Heat of Vaporization (<span
+class="math inline">\(h_{fg}\)</span>):</strong> Maximizes cooling
+capacity per kilogram of circulating refrigerant, minimizing compressor
+size and pipe diameters.</li>
+<li><strong>Environmental Criteria:</strong>
+<ul>
+<li><strong>Ozone Depletion Potential (ODP):</strong> Must equal 0 (CFCs
+like R12 and HCFCs like R22 are phased out under the Montreal
+Protocol).</li>
+<li><strong>Global Warming Potential (GWP):</strong> Low carbon
+footprint (transitioning from HFC-134a with <span
+class="math inline">\(\text{GWP}=1430\)</span> to HFO-1234yf with <span
+class="math inline">\(\text{GWP} &lt; 1\)</span>, <span
+class="math inline">\(\text{CO}_2\)</span> with <span
+class="math inline">\(\text{GWP}=1\)</span>, and hydrocarbons like
+propane).</li>
+</ul></li>
+</ol>
+<h3
+id="non-ideal-effects-compressor-efficiency-subcooling-and-superheat">Non-Ideal
+Effects: Compressor Efficiency, Subcooling, and Superheat</h3>
+<ul>
+<li><strong>Compressor Isentropic Efficiency:</strong> <span
+class="math inline">\(\eta_c = (h_{2s} - h_1)/(h_2 - h_1) \implies h_2 =
+h_1 + (h_{2s}-h_1)/\eta_c\)</span>.</li>
+<li><strong>Evaporator Superheating:</strong> Heating vapor <span
+class="math inline">\(5-10^\circ\text{C}\)</span> above saturation at
+the evaporator exit ensures no liquid droplets enter the
+compressor.</li>
+<li><strong>Condenser Subcooling:</strong> Cooling liquid <span
+class="math inline">\(3-5^\circ\text{C}\)</span> below saturation before
+throttling lowers <span class="math inline">\(h_3 = h_4\)</span>,
+directly increasing the specific cooling capacity <span
+class="math inline">\(q_L = h_1 - h_4\)</span>!</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example Cycles 01: Standard Vapor-Compression Refrigeration Cycle using kilojoule</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>r134a <span class="op">=</span> realfluid.Properties(<span class="st">&#39;R134a&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>T_evap <span class="op">=</span> Quantity(<span class="op">-</span><span class="dv">10</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>P_cond <span class="op">=</span> Quantity(<span class="fl">0.9</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>cooling_load <span class="op">=</span> Quantity(<span class="fl">5.0</span> <span class="op">*</span> <span class="fl">3.51685</span>, <span class="st">&#39;kW&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># State 1: Saturated vapor at evaporator temperature</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>P_evap <span class="op">=</span> r134a.p(T<span class="op">=</span>T_evap, x<span class="op">=</span><span class="dv">1</span>).to(<span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> r134a.h(T<span class="op">=</span>T_evap, x<span class="op">=</span><span class="dv">1</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> r134a.s(T<span class="op">=</span>T_evap, x<span class="op">=</span><span class="dv">1</span>).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># State 2s: Isentropic compression to P_cond</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>h2s <span class="op">=</span> r134a.h(p<span class="op">=</span>P_cond, s<span class="op">=</span>s1).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>T2s <span class="op">=</span> r134a.T(p<span class="op">=</span>P_cond, s<span class="op">=</span>s1).to(<span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># State 3 &amp; 4: Saturated liquid at condenser pressure and throttled exit</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>h3 <span class="op">=</span> r134a.h(p<span class="op">=</span>P_cond, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>T3 <span class="op">=</span> r134a.T(p<span class="op">=</span>P_cond, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>h4 <span class="op">=</span> h3</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>x4 <span class="op">=</span> <span class="bu">float</span>(r134a.x(p<span class="op">=</span>P_evap, h<span class="op">=</span>h4))</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>q_L <span class="op">=</span> h1 <span class="op">-</span> h4</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>w_c <span class="op">=</span> h2s <span class="op">-</span> h1</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>cop_r <span class="op">=</span> <span class="bu">float</span>(q_L <span class="op">/</span> w_c)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>cop_carnot <span class="op">=</span> <span class="bu">float</span>(T_evap.to(<span class="st">&#39;K&#39;</span>) <span class="op">/</span> (T3.to(<span class="st">&#39;K&#39;</span>) <span class="op">-</span> T_evap.to(<span class="st">&#39;K&#39;</span>)))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>m_dot <span class="op">=</span> (cooling_load <span class="op">/</span> q_L).to(<span class="st">&#39;kg/s&#39;</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>W_dot_comp <span class="op">=</span> (m_dot <span class="op">*</span> w_c).to(<span class="st">&#39;kW&#39;</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;=== Ideal R134a Refrigeration Cycle (Cycles 01) ===&quot;</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Evaporator Pressure:        </span><span class="sc">{</span>P_evap<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kPa (&gt; 101.3 kPa, prevents vacuum leaks)&quot;</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Condenser Saturation Temp:  </span><span class="sc">{</span>T3<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> degC (Condenses to ambient)&quot;</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 1 (Sat Vapor):        h1 = </span><span class="sc">{</span>h1<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 2s (Compressor Exit): h2 = </span><span class="sc">{</span>h2s<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, T2 = </span><span class="sc">{</span>T2s<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> degC&quot;</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 3 (Sat Liquid):       h3 = </span><span class="sc">{</span>h3<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 4 (Throttled Exit):   h4 = </span><span class="sc">{</span>h4<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, Quality x4 = </span><span class="sc">{</span>x4<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Refrigeration Capacity:     q_L = </span><span class="sc">{</span>q_L<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Compressor Work Input:      w_c = </span><span class="sc">{</span>w_c<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;COP_R:                      </span><span class="sc">{</span>cop_r<span class="sc">:.2f}</span><span class="ss"> (Carnot upper limit: </span><span class="sc">{</span>cop_carnot<span class="sc">:.2f}</span><span class="ss">)&quot;</span>)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Mass Flow Rate for 5 TR:    m_dot = </span><span class="sc">{</span>m_dot<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kg/s&quot;</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Compressor Power Required:  W_comp = </span><span class="sc">{</span>W_dot_comp<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kW&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Ideal R134a Refrigeration Cycle (Cycles 01) ===
+Evaporator Pressure:        200.60 kPa (&gt; 101.3 kPa, prevents vacuum leaks)
+Condenser Saturation Temp:  35.53 degC (Condenses to ambient)
+State 1 (Sat Vapor):        h1 = 392.66 kJ/kg
+State 2s (Compressor Exit): h2 = 423.89 kJ/kg, T2 = 41.51 degC
+State 3 (Sat Liquid):       h3 = 249.78 kJ/kg
+State 4 (Throttled Exit):   h4 = 249.78 kJ/kg, Quality x4 = 0.3063
+Refrigeration Capacity:     q_L = 142.89 kJ/kg
+Compressor Work Input:      w_c = 31.23 kJ/kg
+COP_R:                      4.58 (Carnot upper limit: 5.78)
+Mass Flow Rate for 5 TR:    m_dot = 0.1231 kg/s
+Compressor Power Required:  W_comp = 3.84 kW</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparison: Actual Refrigeration Cycle with eta_c = 0.80 and Subcooling/Superheating using kilojoule</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.templates.default <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>r134a <span class="op">=</span> realfluid.Properties(<span class="st">&#39;R134a&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>eta_c <span class="op">=</span> <span class="fl">0.80</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 5 K superheat at evaporator exit</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>T1_act <span class="op">=</span> Quantity(<span class="op">-</span><span class="dv">5</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>h1_act <span class="op">=</span> r134a.h(p<span class="op">=</span>P_evap, T<span class="op">=</span>T1_act).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>s1_act <span class="op">=</span> r134a.s(p<span class="op">=</span>P_evap, T<span class="op">=</span>T1_act).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Isentropic compression from superheated state</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>h2s_act <span class="op">=</span> r134a.h(p<span class="op">=</span>P_cond, s<span class="op">=</span>s1_act).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>w_c_act <span class="op">=</span> (h2s_act <span class="op">-</span> h1_act) <span class="op">/</span> eta_c</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"># 5 K subcooling at condenser exit</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>T3_act <span class="op">=</span> Quantity(T3.magnitude <span class="op">-</span> <span class="fl">5.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>h3_act <span class="op">=</span> r134a.h(p<span class="op">=</span>P_cond, T<span class="op">=</span>T3_act).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>h4_act <span class="op">=</span> h3_act</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>q_L_act <span class="op">=</span> h1_act <span class="op">-</span> h4_act</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>cop_r_act <span class="op">=</span> <span class="bu">float</span>(q_L_act <span class="op">/</span> w_c_act)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Actual Cycle Performance with Real Modifications ===&quot;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Evaporator Exit Superheat:     5 K (T1 = </span><span class="sc">{</span>T1_act<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> degC)&quot;</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Condenser Exit Subcooling:     5 K (T3 = </span><span class="sc">{</span>T3_act<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> degC)&quot;</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Cooling Capacity (q_L):        </span><span class="sc">{</span>q_L_act<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Actual Compressor Work (w_c):  </span><span class="sc">{</span>w_c_act<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Actual COP_R:                  </span><span class="sc">{</span>cop_r_act<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize refrigeration cycle on P-h diagram</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">11</span>] <span class="op">=</span> Quantity(<span class="fl">200.6</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">11</span>] <span class="op">=</span> Quantity(<span class="fl">1.0</span>, <span class="st">&#39;&#39;</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">11</span>, r134a)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">12</span>] <span class="op">=</span> Quantity(<span class="fl">900.0</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">12</span>] <span class="op">=</span> s[<span class="dv">11</span>]</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">12</span>, r134a)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">13</span>] <span class="op">=</span> Quantity(<span class="fl">900.0</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">13</span>] <span class="op">=</span> Quantity(<span class="fl">0.0</span>, <span class="st">&#39;&#39;</span>)</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">13</span>, r134a)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">14</span>] <span class="op">=</span> Quantity(<span class="fl">200.6</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>h[<span class="dv">14</span>] <span class="op">=</span> h[<span class="dv">13</span>]</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">14</span>, r134a)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>ph <span class="op">=</span> r134a.ph_diagram()</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> ph.ax.lines[:<span class="dv">2</span>]:</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>    l.set_color(<span class="st">&#39;#0055ff&#39;</span>)</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>    l.set_linewidth(<span class="fl">2.0</span>)</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>ph.ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">&#39;both&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, color<span class="op">=</span><span class="st">&#39;gray&#39;</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>ph.ax.axhline(<span class="fl">900.0</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>, alpha<span class="op">=</span><span class="fl">0.85</span>)</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>ph.ax.axhline(<span class="fl">200.6</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>, alpha<span class="op">=</span><span class="fl">0.85</span>)</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> st <span class="kw">in</span> [<span class="dv">11</span>, <span class="dv">12</span>, <span class="dv">13</span>, <span class="dv">14</span>]:</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    ph.plot_state(states[st], label<span class="op">=</span><span class="bu">str</span>(st<span class="op">-</span><span class="dv">10</span>))</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>ph.plot_process(states[<span class="dv">11</span>], states[<span class="dv">12</span>], path<span class="op">=</span><span class="st">&#39;isentropic&#39;</span>, label<span class="op">=</span><span class="st">&#39;Compressor&#39;</span>)</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>ph.plot_process(states[<span class="dv">12</span>], states[<span class="dv">13</span>], path<span class="op">=</span><span class="st">&#39;isobaric&#39;</span>, label<span class="op">=</span><span class="st">&#39;Condenser&#39;</span>)</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>ph.plot_process(states[<span class="dv">13</span>], states[<span class="dv">14</span>], path<span class="op">=</span><span class="st">&#39;isenthalpic&#39;</span>, label<span class="op">=</span><span class="st">&#39;Throttle&#39;</span>)</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>ph.plot_process(states[<span class="dv">14</span>], states[<span class="dv">11</span>], path<span class="op">=</span><span class="st">&#39;isobaric&#39;</span>, label<span class="op">=</span><span class="st">&#39;Evaporator&#39;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Actual Cycle Performance with Real Modifications ===
+Evaporator Exit Superheat:     5 K (T1 = -5.0 degC)
+Condenser Exit Subcooling:     5 K (T3 = 30.5 degC)
+Cooling Capacity (q_L):        154.26 kJ/kg (boosted by subcooling from 142.89 kJ/kg)
+Actual Compressor Work (w_c):  42.50 kJ/kg (up from 31.23 kJ/kg)
+Actual COP_R:                  3.63</code></pre>
+<figure>
+<img src="images/lecture_40_refrigeration_ph.png"
+alt="Vapor-Compression Refrigeration Cycle on P-h Diagram (Cycles 01)" />
+<figcaption aria-hidden="true">Vapor-Compression Refrigeration Cycle on
+P-h Diagram (Cycles 01)</figcaption>
+</figure>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-ideal-vapor-compression-refrigeration-cycle-using-r-134a">Practice
+Problem 1 — Ideal Vapor-Compression Refrigeration Cycle Using
+R-134a</h3>
+<p>An ideal vapor-compression refrigerator circulates <span
+class="math inline">\(\dot{m} = 0.085\text{ kg/s}\)</span> of R-134a
+between an evaporator at <span class="math inline">\(P_1 = 160\text{
+kPa}\)</span> (<span class="math inline">\(T_{\text{sat}} =
+-15.59^\circ\text{C}\)</span>, <span class="math inline">\(h_1 = h_g =
+389.27\text{ kJ/kg}\)</span>, <span class="math inline">\(s_1 = s_g =
+1.7376\)</span>) and a condenser at <span class="math inline">\(P_2 =
+1.00\text{ MPa}\)</span> (<span class="math inline">\(T_{\text{sat}} =
+39.39^\circ\text{C}\)</span>, <span class="math inline">\(h_3 = h_f =
+255.50\text{ kJ/kg}\)</span>, isentropic compressor exit <span
+class="math inline">\(h_2 = 427.48\text{ kJ/kg}\)</span>, <span
+class="math inline">\(T_2 = 46.86^\circ\text{C}\)</span>). Determine the
+compressor power input <span class="math inline">\(\dot{W}_c\)</span>,
+refrigeration capacity <span class="math inline">\(\dot{Q}_L\)</span>
+(in <span class="math inline">\(\text{kW}\)</span> and tons of
+refrigeration), condenser heat rejection <span
+class="math inline">\(\dot{Q}_H\)</span>, and <span
+class="math inline">\(\text{COP}_R\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Cycle Enthalpies (<span class="math inline">\(h_4 = h_3 =
+255.50\text{ kJ/kg}\)</span> across TXV):</strong> <span
+class="math display">\[q_L = h_1 - h_4 = 389.27 - 255.50 = 133.77\text{
+kJ/kg}, \qquad w_c = h_2 - h_1 = 427.48 - 389.27 = 38.21\text{
+kJ/kg}\]</span></p></li>
+<li><p><strong>Capacity, Power, &amp; Rejection (<span
+class="math inline">\(1\text{ ton} = 3.517\text{ kW}\)</span>):</strong>
+<span class="math display">\[\dot{Q}_L = 0.085(133.77) = 11.37\text{ kW}
+\; (3.23\text{ tons}), \qquad \dot{W}_c = 0.085(38.21) = 3.25\text{
+kW}\]</span> <span class="math display">\[\dot{Q}_H = \dot{Q}_L +
+\dot{W}_c = 11.37 + 3.25 = 14.62\text{ kW}\]</span></p></li>
+<li><p><strong>Coefficient of Performance:</strong> <span
+class="math display">\[\text{COP}_R = \frac{133.77}{38.21} =
+3.50\]</span> Final Result: <strong><span
+class="math inline">\(\dot{W}_c = 3.25\text{ kW}\)</span>, <span
+class="math inline">\(\dot{Q}_L = 11.37\text{ kW}\)</span> (<span
+class="math inline">\(3.23\text{ tons}\)</span>), <span
+class="math inline">\(\dot{Q}_H = 14.62\text{ kW}\)</span>, <span
+class="math inline">\(\text{COP}_R = 3.50\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-actual-vcr-cycle-with-superheating-subcooling-and-compressor-inefficiency">Practice
+Problem 2 — Actual VCR Cycle with Superheating, Subcooling, and
+Compressor Inefficiency</h3>
+<p>An R-134a cold-room chiller maintains an evaporator pressure of <span
+class="math inline">\(P_{\text{evap}} = 163.9\text{ kPa}\)</span> (<span
+class="math inline">\(T_{\text{sat}} = -15^\circ\text{C}\)</span>) and
+condenser pressure <span class="math inline">\(P_{\text{cond}} =
+1016.6\text{ kPa}\)</span> (<span class="math inline">\(T_{\text{sat}} =
+40^\circ\text{C}\)</span>) to provide <span
+class="math inline">\(\dot{Q}_L = 18.0\text{ kW}\)</span> of cooling. To
+prevent liquid slugging and flash losses, R-134a enters the compressor
+(<span class="math inline">\(\eta_C = 78.0\%\)</span>) superheated by
+<span class="math inline">\(5^\circ\text{C}\)</span> at <span
+class="math inline">\(-10^\circ\text{C}\)</span> (<span
+class="math inline">\(h_1 = 393.80\text{ kJ/kg}\)</span>, isentropic
+exit <span class="math inline">\(h_{2s} = 432.84\text{ kJ/kg}\)</span>)
+and leaves the condenser subcooled by <span
+class="math inline">\(5^\circ\text{C}\)</span> at <span
+class="math inline">\(35^\circ\text{C}\)</span> (<span
+class="math inline">\(h_3 = 248.99\text{ kJ/kg}\)</span>). Calculate
+actual enthalpy <span class="math inline">\(h_{2a}\)</span>, required
+refrigerant mass flow rate <span class="math inline">\(\dot{m}\)</span>,
+compressor power <span class="math inline">\(\dot{W}_c\)</span>, and
+<span class="math inline">\(\text{COP}_R\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Actual Compressor Exit Enthalpy &amp; Specific
+Work:</strong> <span class="math display">\[h_{2a} = h_1 + \frac{h_{2s}
+- h_1}{\eta_C} = 393.80 + \frac{432.84 - 393.80}{0.78} = 443.85\text{
+kJ/kg}\]</span> <span class="math display">\[w_{c,a} = 443.85 - 393.80 =
+50.06\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Refrigeration Effect, Mass Flow Rate, &amp; Power (<span
+class="math inline">\(h_4 = h_3 = 248.99\text{
+kJ/kg}\)</span>):</strong> <span class="math display">\[q_L = h_1 - h_4
+= 393.80 - 248.99 = 144.80\text{ kJ/kg} \implies \dot{m} =
+\frac{18.0}{144.80} = 0.1243\text{ kg/s}\]</span> <span
+class="math display">\[\dot{W}_c = \dot{m} w_{c,a} = (0.1243)(50.06) =
+6.22\text{ kW}\]</span></p></li>
+<li><p><strong>Actual <span
+class="math inline">\(\text{COP}_R\)</span>:</strong> <span
+class="math display">\[\text{COP}_R = \frac{18.0}{6.22} = 2.89\]</span>
+Final Result: <strong><span class="math inline">\(h_{2a} = 443.85\text{
+kJ/kg}\)</span>, <span class="math inline">\(\dot{m} = 0.1243\text{
+kg/s}\)</span>, <span class="math inline">\(\dot{W}_c = 6.22\text{
+kW}\)</span>, <span class="math inline">\(\text{COP}_R =
+2.89\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-working-fluid-comparison-r-134a-vs.-natural-ammonia-textnh_3-chiller">Practice
+Problem 3 — Working-Fluid Comparison: R-134a vs. Natural Ammonia (<span
+class="math inline">\(\text{NH}_3\)</span>) Chiller</h3>
+<p>Compare ideal vapor-compression cycles operating between <span
+class="math inline">\(T_{\text{evap}} = -10^\circ\text{C}\)</span> and
+<span class="math inline">\(T_{\text{cond}} = 40^\circ\text{C}\)</span>
+for two refrigerants:</p>
+<ul>
+<li><strong>R-134a:</strong> <span class="math inline">\(P_{\text{evap}}
+= 200.6\text{ kPa}\)</span>, <span class="math inline">\(P_{\text{cond}}
+= 1016.6\text{ kPa}\)</span>; <span class="math inline">\(h_1 =
+392.66\)</span>, <span class="math inline">\(h_2 = 426.48\)</span>,
+<span class="math inline">\(h_3 = 256.41\text{ kJ/kg}\)</span>.</li>
+<li><strong>Ammonia (<span
+class="math inline">\(\text{NH}_3\)</span>):</strong> <span
+class="math inline">\(P_{\text{evap}} = 290.6\text{ kPa}\)</span>, <span
+class="math inline">\(P_{\text{cond}} = 1554.5\text{ kPa}\)</span>;
+<span class="math inline">\(h_1 = 1595.9\)</span>, <span
+class="math inline">\(h_2 = 1843.5\)</span>, <span
+class="math inline">\(h_3 = 536.1\text{ kJ/kg}\)</span>. Compute the
+compressor pressure ratio <span
+class="math inline">\(P_{\text{cond}}/P_{\text{evap}}\)</span>,
+refrigeration effect <span class="math inline">\(q_L\)</span>, and <span
+class="math inline">\(\text{COP}_R\)</span> for both fluids, plus why
+ammonia needs a fraction of the mass flow rate of R-134a for a <span
+class="math inline">\(100\text{ kW}\)</span> freezer.</li>
+</ul>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>R-134a Metrics:</strong> <span class="math display">\[r_p
+= \frac{1016.6}{200.6} = 5.07, \quad q_L = 392.66 - 256.41 =
+136.26\text{ kJ/kg}, \quad w_c = 33.81\text{ kJ/kg}, \quad \text{COP}_R
+= 4.03\]</span></p></li>
+<li><p><strong>Ammonia (<span
+class="math inline">\(\text{NH}_3\)</span>) Metrics:</strong> <span
+class="math display">\[r_p = \frac{1554.5}{290.6} = 5.35, \quad q_L =
+1595.9 - 536.1 = 1059.8\text{ kJ/kg}, \quad w_c = 247.5\text{ kJ/kg},
+\quad \text{COP}_R = 4.28\]</span></p></li>
+<li><p><strong>Mass Flow Ratio for <span class="math inline">\(100\text{
+kW}\)</span> Cooling:</strong> Ammonia’s latent heat is almost <span
+class="math inline">\(8\times\)</span> larger: <span
+class="math inline">\(\dot{m}_{\text{R134a}} = 0.734\text{
+kg/s}\)</span> vs. <span class="math inline">\(\dot{m}_{\text{NH}_3} =
+0.0944\text{ kg/s}\)</span>, and ammonia achieves higher <strong><span
+class="math inline">\(\text{COP}_R = 4.28\)</span></strong>
+(vs. <strong><span
+class="math inline">\(4.03\)</span></strong>)!</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-two-stage-cascade-vapor-compression-freezer-coupled-through-an-intermediate-hx">Practice
+Problem 4 — Two-Stage Cascade Vapor-Compression Freezer Coupled Through
+an Intermediate HX</h3>
+<p>An ultra-cold storage plant operates an ideal two-stage cascade cycle
+using R-134a in both loops with <span class="math inline">\(\dot{m}_L =
+0.250\text{ kg/s}\)</span> in the low stage:</p>
+<ul>
+<li><strong>Low-Temperature Loop (<span class="math inline">\(140\text{
+kPa} \leftrightarrow 420\text{ kPa}\)</span>):</strong> <span
+class="math inline">\(h_1 = 387.32\)</span>, <span
+class="math inline">\(h_2 = 409.77\)</span>, <span
+class="math inline">\(h_3 = h_4 = 214.11\text{ kJ/kg}\)</span>.</li>
+<li><strong>High-Temperature Loop (<span class="math inline">\(340\text{
+kPa} \leftrightarrow 1200\text{ kPa}\)</span>):</strong> <span
+class="math inline">\(h_5 = 401.03\)</span>, <span
+class="math inline">\(h_6 = 427.23\)</span>, <span
+class="math inline">\(h_7 = h_8 = 265.95\text{ kJ/kg}\)</span>. The two
+loops transfer heat across an adiabatic cascade heat exchanger (<span
+class="math inline">\(P_{\text{high,evap}} = 340\text{ kPa} &lt;
+P_{\text{low,cond}} = 420\text{ kPa}\)</span> to ensure a positive <span
+class="math inline">\(\Delta T\)</span>). Find the high-loop mass flow
+rate <span class="math inline">\(\dot{m}_H\)</span>, total cooling
+capacity <span class="math inline">\(\dot{Q}_L\)</span>, combined
+compressor power <span
+class="math inline">\(\dot{W}_{\text{tot}}\)</span>, and overall cascade
+<span class="math inline">\(\text{COP}_R\)</span>.</li>
+</ul>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Cascade Heat Exchanger Energy Balance (<span
+class="math inline">\(\dot{m}_H (h_5 - h_8) = \dot{m}_L (h_2 -
+h_3)\)</span>):</strong> <span
+class="math display">\[\frac{\dot{m}_H}{\dot{m}_L} = \frac{409.77 -
+214.11}{401.03 - 265.95} = 1.4484 \implies \dot{m}_H = (0.250)(1.4484) =
+0.3621\text{ kg/s}\]</span></p></li>
+<li><p><strong>Cooling Capacity &amp; Combined Compressor
+Power:</strong> <span class="math display">\[\dot{Q}_L = \dot{m}_L(h_1 -
+h_4) = 0.250(387.32 - 214.11) = 43.30\text{ kW}\]</span> <span
+class="math display">\[\dot{W}_{\text{tot}} = 0.250(409.77 - 387.32) +
+0.3621(427.23 - 401.03) = 15.10\text{ kW}\]</span></p></li>
+<li><p><strong>Overall Cascade <span
+class="math inline">\(\text{COP}_R\)</span>:</strong> <span
+class="math display">\[\text{COP}_R =
+\frac{\dot{Q}_L}{\dot{W}_{\text{tot}}} = \frac{43.30}{15.10} =
+2.87\]</span> Final Result: <strong><span
+class="math inline">\(\dot{m}_H = 0.3621\text{ kg/s}\)</span>, <span
+class="math inline">\(\dot{Q}_L = 43.30\text{ kW}\)</span>, <span
+class="math inline">\(\dot{W}_{\text{tot}} = 15.10\text{ kW}\)</span>,
+<span class="math inline">\(\text{COP}_R =
+2.87\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>The reversed Carnot cycle is impractical for refrigeration due to:
+(1) damage from wet two-phase compression, and (2) negligible work
+recovery from liquid expansion turbines.</li>
+<li>The practical Vapor-Compression cycle incorporates dry compression
+(compressor inlet is saturated or superheated vapor) and replaces the
+turbine with a simple, reliable throttling valve (isenthalpic expansion,
+<span class="math inline">\(h_4 = h_3\)</span>).</li>
+<li>The performance metric is the Coefficient of Performance for
+cooling: <span class="math inline">\(\text{COP}_R = q_L / w_c = (h_1 -
+h_4)/(h_2 - h_1)\)</span>.</li>
+<li>One Ton of Refrigeration (1 TR) is defined as 3.517 kW (211 kJ/min),
+representing the latent cooling rate required to freeze 2000 lbm of
+water into ice at 0 C in 24 hours.</li>
+<li>Modern refrigerant selection balances thermodynamic properties
+(evaporator pressure <span class="math inline">\(P_{\text{evap}} &gt;
+1\text{ atm}\)</span>, moderate condenser pressure) with environmental
+regulations (zero ODP, low GWP).</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed., Sections 10.1–10.3 <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>, Section 3.8.3 <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li>Carl Wassgren, <em>Thermodynamics I</em> YouTube Lecture 138: ‘Vapor
+Compression Refrigeration Cycles’ (<code>VgKJHZTm7M8</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+<li>Carl Wassgren, <em>Thermodynamics I</em> YouTube Lecture 139:
+‘Refrigeration Cycle Example - Cycles 01’ (<code>Rcyi_795bGQ</code>)
+<span class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_39.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">39. Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_41.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">41. Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

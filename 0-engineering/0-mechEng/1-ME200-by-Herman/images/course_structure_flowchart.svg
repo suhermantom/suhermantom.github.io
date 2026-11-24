@@ -1,0 +1,345 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 1070" width="100%" height="100%">
+  <defs>
+    <filter id="card-shadow" x="-4%" y="-3%" width="108%" height="108%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <linearGradient id="header-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f9ff" />
+      <stop offset="100%" stop-color="#e0f2fe" />
+    </linearGradient>
+    <linearGradient id="laws-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="solve-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5" />
+      <stop offset="100%" stop-color="#d1fae5" />
+    </linearGradient>
+    <linearGradient id="cycles-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="100%" stop-color="#fef3c7" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .font-sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+    .main-title { font-size: 15.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .col-title { font-size: 13px; font-weight: 800; letter-spacing: 0.03em; }
+    .card-head { font-size: 12.5px; font-weight: 700; }
+    .card-body { font-size: 10.8px; fill: #334155; line-height: 1.45; }
+    .card-body-bold { font-size: 11.5px; font-weight: 600; fill: #0f172a; }
+    .math-serif { font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif; }
+    .tag-badge { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .line-blue { stroke: #0284c7; stroke-width: 2.2; fill: none; stroke-linecap: round; }
+    .line-slate { stroke: #64748b; stroke-width: 2.2; fill: none; stroke-linecap: round; }
+    .frac-bar { stroke: #0369a1; stroke-width: 1.2; stroke-linecap: round; }
+  </style>
+
+  <!-- Clean Background -->
+  <rect width="100%" height="100%" fill="#ffffff" rx="10" />
+
+  <!-- =========================================================================
+       1. TOP LEVEL: PRELIMINARY FOUNDATIONS &amp; DEFINITIONS
+       ========================================================================= -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="25" width="770" height="98" rx="8" fill="url(#header-grad)" stroke="#0284c7" stroke-width="2" />
+    <text x="425" y="51" text-anchor="middle" class="font-sans main-title" fill="#0369a1">PRELIMINARY DEFINITIONS &amp; FOUNDATIONAL CONCEPTS</text>
+    <text x="425" y="73" text-anchor="middle" class="font-sans card-body-bold" fill="#0c4a6e">Systems (Closed System / Control Mass, Open System / Control Volume, Isolated System)</text>
+    <!-- Revised wording per request 1 -->
+    <text x="425" y="92" text-anchor="middle" class="font-sans card-body" fill="#0369a1">Boundaries and Systems details... • Continuum Hypothesis • State Postulate</text>
+    <text x="425" y="110" text-anchor="middle" class="font-sans card-body" fill="#0c4a6e">
+      Four Thermodynamic Equilibria: Thermal (<tspan class="math-serif" font-style="italic">T</tspan>), Mechanical (<tspan class="math-serif" font-style="italic">P</tspan>), Phase (mass), Chemical (<tspan class="math-serif" font-style="italic">μ</tspan>) • Processes &amp; Cycles
+    </text>
+  </g>
+
+  <!-- Branching Arrows from Top to 3 Pillars -->
+  <path d="M 425 123 L 425 146" class="line-blue" />
+  <path d="M 170 146 L 680 146" class="line-blue" />
+  <path d="M 170 146 L 170 170" class="line-blue" marker-end="url(#arrow-blue)" />
+  <path d="M 425 146 L 425 170" class="line-blue" marker-end="url(#arrow-blue)" />
+  <path d="M 680 146 L 680 170" class="line-blue" marker-end="url(#arrow-blue)" />
+
+  <!-- =========================================================================
+       2. THREE PILLARS (COLUMNS)
+       ========================================================================= -->
+
+  <!-- Pillar 1: Fluid Properties -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="175" width="245" height="240" rx="8" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.8" />
+    <path d="M 40 183 A 8 8 0 0 1 48 175 L 277 175 A 8 8 0 0 1 285 183 L 285 210 L 40 210 Z" fill="#eff6ff" />
+    <text x="162" y="198" text-anchor="middle" class="font-sans col-title" fill="#1d4ed8">1. FLUID PROPERTIES</text>
+    
+    <text x="54" y="230" class="font-sans card-body-bold" fill="#1e293b">State Variables:</text>
+    <text x="64" y="248" class="font-sans card-body">
+      • Extensive: <tspan class="math-serif" font-style="italic">V, U, H, S, m, E<tspan font-size="8.5px" dy="2">k</tspan><tspan dy="-2">, E</tspan><tspan font-size="8.5px" dy="2">p</tspan></tspan>
+    </text>
+    <text x="64" y="266" class="font-sans card-body">
+      • Intensive: <tspan class="math-serif" font-style="italic">P, T, ρ</tspan>, specific properties
+    </text>
+    <text x="64" y="284" class="font-sans card-body">
+        (<tspan class="math-serif" font-style="italic">v</tspan> = 1/<tspan class="math-serif" font-style="italic">ρ</tspan>, <tspan class="math-serif" font-style="italic">u</tspan> = <tspan class="math-serif" font-style="italic">U/m</tspan>, <tspan class="math-serif" font-style="italic">h</tspan> = <tspan class="math-serif" font-style="italic">u</tspan> + <tspan class="math-serif" font-style="italic">Pv</tspan>, <tspan class="math-serif" font-style="italic">s</tspan>)
+    </text>
+
+    <text x="54" y="309" class="font-sans card-body-bold" fill="#1e293b">Property Evaluation Models:</text>
+    <text x="64" y="327" class="font-sans card-body">• Property Tables (Steam, R-134a)</text>
+    <text x="64" y="344" class="font-sans card-body">
+      • Two-Phase Liquid-Vapor (Quality <tspan class="math-serif" font-style="italic">x</tspan>)
+    </text>
+    <text x="64" y="362" class="font-sans card-body">
+      • Incompressible: <tspan class="math-serif" font-style="italic">c<tspan font-size="8.5px" dy="2">p</tspan><tspan dy="-2"> ≈ c</tspan><tspan font-size="8.5px" dy="2">v</tspan><tspan dy="-2"> = c</tspan></tspan>
+    </text>
+    <text x="64" y="380" class="font-sans card-body">
+      • Ideal Gas: <tspan class="math-serif" font-style="italic">Pv = RT, Δu, Δh</tspan>
+    </text>
+    <text x="64" y="398" class="font-sans card-body">• Python: CoolProp &amp; kilojoule</text>
+  </g>
+
+  <!-- Pillar 2: Work &amp; Heat Transfer -->
+  <g filter="url(#card-shadow)">
+    <rect x="302" y="175" width="245" height="240" rx="8" fill="#f8fafc" stroke="#f59e0b" stroke-width="1.8" />
+    <path d="M 302 183 A 8 8 0 0 1 310 175 L 539 175 A 8 8 0 0 1 547 175 L 547 210 L 302 210 Z" fill="#fffbeb" />
+    <text x="425" y="198" text-anchor="middle" class="font-sans col-title" fill="#b45309">2. WORK &amp; HEAT TRANSFER</text>
+
+    <text x="316" y="230" class="font-sans card-body-bold" fill="#1e293b">Work Interactions (<tspan class="math-serif" font-style="italic">W</tspan>):</text>
+    <text x="326" y="248" class="font-sans card-body">• Boundary Work (Path-Dependent):</text>
+    
+    <text x="338" y="267" class="math-serif" font-size="13px" fill="#0f172a">
+        <tspan font-style="italic">W</tspan><tspan font-size="9px" dy="2">b</tspan><tspan dy="-2"> = </tspan><tspan font-size="15px">∫</tspan> <tspan font-style="italic">P</tspan> d<tspan font-style="italic">V</tspan>
+    </text>
+
+    <text x="326" y="286" class="font-sans card-body">
+      • Polytropic: <tspan class="math-serif" font-style="italic">P V<tspan font-size="8.5px" dy="-4">n</tspan><tspan dy="4"> = C</tspan></tspan>
+    </text>
+    <text x="326" y="304" class="font-sans card-body">
+      • Shaft Work: <tspan class="math-serif" font-style="italic">Ẇ<tspan font-size="8.5px" dy="2">sh</tspan><tspan dy="-2"> = 2π ṅ τ</tspan></tspan>
+    </text>
+    <text x="326" y="322" class="font-sans card-body">
+      • Spring Work: <tspan class="math-serif" font-style="italic">W<tspan font-size="8.5px" dy="2">s</tspan><tspan dy="-2"> = ½ k (x</tspan><tspan font-size="8.5px" dy="-4">2</tspan><tspan font-size="8.5px" dy="5">2</tspan><tspan dy="-1"> − x</tspan><tspan font-size="8.5px" dy="-4">2</tspan><tspan font-size="8.5px" dy="5">1</tspan><tspan dy="-1">)</tspan></tspan>
+    </text>
+
+    <text x="316" y="347" class="font-sans card-body-bold" fill="#1e293b">Heat Transfer (<tspan class="math-serif" font-style="italic">Q</tspan>):</text>
+    <text x="326" y="365" class="font-sans card-body">
+      • Driven by thermal gradient <tspan class="math-serif" font-style="italic">ΔT</tspan>
+    </text>
+    <text x="326" y="383" class="font-sans card-body">• Conduction, Convection, Radiation</text>
+    <text x="326" y="401" class="font-sans card-body">
+      • Adiabatic Boundary (<tspan class="math-serif" font-style="italic">Q = 0</tspan>)
+    </text>
+  </g>
+
+  <!-- Pillar 3: Limits of Performance -->
+  <g filter="url(#card-shadow)">
+    <rect x="565" y="175" width="245" height="240" rx="8" fill="#f8fafc" stroke="#8b5cf6" stroke-width="1.8" />
+    <path d="M 565 183 A 8 8 0 0 1 573 175 L 802 175 A 8 8 0 0 1 810 175 L 810 210 L 565 210 Z" fill="#f5f3ff" />
+    <text x="687" y="198" text-anchor="middle" class="font-sans col-title" fill="#6d28d9">3. LIMITS OF PERFORMANCE</text>
+
+    <text x="579" y="230" class="font-sans card-body-bold" fill="#1e293b">Directionality &amp; Degradation:</text>
+    <text x="589" y="248" class="font-sans card-body">• Natural vs. Unnatural Direction</text>
+    <text x="589" y="265" class="font-sans card-body">• First Law Feasible ≠ Second Law Possible</text>
+    <text x="589" y="282" class="font-sans card-body">• Reversible vs. Irreversible Paths</text>
+
+    <text x="579" y="307" class="font-sans card-body-bold" fill="#1e293b">Irreversibilities &amp; Lost Work:</text>
+    <text x="589" y="325" class="font-sans card-body">• Friction, Unrestrained Expansion</text>
+    <text x="589" y="342" class="font-sans card-body">• Heat transfer across finite <tspan class="math-serif" font-style="italic">ΔT</tspan></text>
+    <text x="589" y="359" class="font-sans card-body">• Internal &amp; External Irreversibilities</text>
+
+    <text x="579" y="380" class="font-sans card-body-bold" fill="#1e293b">Carnot Bounds:</text>
+    <text x="589" y="399" class="math-serif" font-size="12px" fill="#0f172a">
+      • <tspan font-style="italic">η</tspan><tspan font-size="8.5px" dy="2">th,max</tspan><tspan dy="-2"> = 1 − </tspan><tspan font-style="italic">T</tspan><tspan font-size="8.5px" dy="2">C</tspan><tspan dy="-2"> / </tspan><tspan font-style="italic">T</tspan><tspan font-size="8.5px" dy="2">H</tspan><tspan dy="-2">, COP</tspan><tspan font-size="8.5px" dy="2">max</tspan>
+    </text>
+  </g>
+
+  <!-- Converging Connectors to Fundamental Laws -->
+  <path d="M 162 415 L 162 442 M 425 415 L 425 442 M 687 415 L 687 442" class="line-slate" />
+  <path d="M 162 442 L 687 442" class="line-slate" />
+  <path d="M 425 442 L 425 466" class="line-slate" marker-end="url(#arrow-slate)" />
+
+  <!-- =========================================================================
+       3. FUNDAMENTAL PHYSICAL LAWS OF THERMODYNAMICS
+       ========================================================================= -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="470" width="770" height="162" rx="8" fill="url(#laws-grad)" stroke="#1d4ed8" stroke-width="2" />
+    <text x="425" y="496" text-anchor="middle" class="font-sans main-title" fill="#1e3a8a">FUNDAMENTAL PHYSICAL LAWS OF THERMODYNAMICS</text>
+
+    <!-- Sub-card 1: Conservation of Mass -->
+    <g transform="translate(54, 510)">
+      <rect x="0" y="0" width="230" height="108" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3" />
+      <text x="115" y="20" text-anchor="middle" class="font-sans card-head" fill="#1e40af">1. Conservation of Mass</text>
+      <line x1="12" y1="28" x2="218" y2="28" stroke="#e2e8f0" stroke-width="1" />
+      
+      <!-- Typeset Fraction -->
+      <g transform="translate(18, 48)">
+        <text x="16" y="-3" text-anchor="middle" class="math-serif" font-size="11.5px" font-style="italic" fill="#0369a1">d<tspan font-style="normal">m</tspan><tspan font-size="8px" dy="2">cv</tspan></text>
+        <line x1="0" y1="0" x2="32" y2="0" class="frac-bar" />
+        <text x="16" y="10" text-anchor="middle" class="math-serif" font-size="11.5px" font-style="italic" fill="#0369a1">dt</text>
+        
+        <text x="38" y="4" class="math-serif" font-size="13px" fill="#0369a1">=</text>
+        <text x="52" y="5" class="math-serif" font-size="14px" fill="#0369a1">∑</text>
+        <text x="65" y="4" class="math-serif" font-size="12px" fill="#0369a1">ṁ<tspan font-size="8.5px" dy="2">in</tspan><tspan dy="-2"> −</tspan></text>
+        <text x="110" y="5" class="math-serif" font-size="14px" fill="#0369a1">∑</text>
+        <text x="123" y="4" class="math-serif" font-size="12px" fill="#0369a1">ṁ<tspan font-size="8.5px" dy="2">out</tspan></text>
+      </g>
+      
+      <text x="14" y="81" class="font-sans card-body">• Steady Flow: <tspan class="math-serif" font-style="italic">Σ ṁ<tspan font-size="8.5px" dy="2">in</tspan><tspan dy="-2"> = Σ ṁ</tspan><tspan font-size="8.5px" dy="2">out</tspan></tspan></text>
+      <text x="14" y="99" class="font-sans card-body">• Mass Flux: <tspan class="math-serif" font-style="italic">ṁ = ρ A V<tspan font-size="8.5px" dy="2">avg</tspan></tspan></text>
+    </g>
+
+    <!-- Sub-card 2: First Law (Energy Balance) -->
+    <g transform="translate(295, 510)">
+      <rect x="0" y="0" width="260" height="108" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3" />
+      <text x="130" y="20" text-anchor="middle" class="font-sans card-head" fill="#1e40af">2. First Law (Energy Balance)</text>
+      <line x1="12" y1="28" x2="248" y2="28" stroke="#e2e8f0" stroke-width="1" />
+      
+      <!-- Typeset Fraction -->
+      <g transform="translate(10, 48)">
+        <text x="14" y="-3" text-anchor="middle" class="math-serif" font-size="11.5px" font-style="italic" fill="#0369a1">d<tspan font-style="normal">E</tspan><tspan font-size="8px" dy="2">cv</tspan></text>
+        <line x1="0" y1="0" x2="28" y2="0" class="frac-bar" />
+        <text x="14" y="10" text-anchor="middle" class="math-serif" font-size="11.5px" font-style="italic" fill="#0369a1">dt</text>
+        
+        <text x="34" y="4" class="math-serif" font-size="12.5px" fill="#0369a1">= Q̇ − Ẇ + ∑ṁ<tspan font-size="8.5px" dy="2">in</tspan><tspan dy="-2">θ</tspan><tspan font-size="8.5px" dy="2">in</tspan><tspan dy="-2"> − ∑ṁ</tspan><tspan font-size="8.5px" dy="2">out</tspan><tspan dy="-2">θ</tspan><tspan font-size="8.5px" dy="2">out</tspan></text>
+      </g>
+      
+      <text x="12" y="81" class="font-sans card-body">
+        • Closed System: <tspan class="math-serif" font-style="italic">ΔU + ΔE<tspan font-size="8.5px" dy="2">k</tspan><tspan dy="-2"> + ΔE</tspan><tspan font-size="8.5px" dy="2">p</tspan><tspan dy="-2"> = Q − W</tspan></tspan>
+      </text>
+      <text x="12" y="99" class="font-sans card-body">
+        • Specific Flow Energy: <tspan class="math-serif" font-style="italic">θ = h + ½ V<tspan font-size="8.5px" dy="-4">2</tspan><tspan dy="4"> + gz</tspan></tspan>
+      </text>
+    </g>
+
+    <!-- Sub-card 3: Second Law (Entropy Balance) -->
+    <g transform="translate(566, 510)">
+      <rect x="0" y="0" width="230" height="108" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3" />
+      <text x="115" y="20" text-anchor="middle" class="font-sans card-head" fill="#1e40af">3. Second Law (Entropy Balance)</text>
+      <line x1="12" y1="28" x2="218" y2="28" stroke="#e2e8f0" stroke-width="1" />
+      
+      <!-- Typeset Fraction -->
+      <g transform="translate(14, 48)">
+        <text x="14" y="-3" text-anchor="middle" class="math-serif" font-size="11.5px" font-style="italic" fill="#0369a1">d<tspan font-style="normal">S</tspan><tspan font-size="8px" dy="2">cv</tspan></text>
+        <line x1="0" y1="0" x2="28" y2="0" class="frac-bar" />
+        <text x="14" y="10" text-anchor="middle" class="math-serif" font-size="11.5px" font-style="italic" fill="#0369a1">dt</text>
+        
+        <text x="33" y="4" class="math-serif" font-size="12px" fill="#0369a1">= ∑</text>
+        <text x="56" y="-3" text-anchor="middle" class="math-serif" font-size="10.5px" fill="#0369a1">Q̇<tspan font-size="7.5px" dy="2">j</tspan></text>
+        <line x1="48" y1="0" x2="64" y2="0" class="frac-bar" />
+        <text x="56" y="10" text-anchor="middle" class="math-serif" font-size="10.5px" font-style="italic" fill="#0369a1">T<tspan font-size="7.5px" dy="2">j</tspan></text>
+        
+        <text x="69" y="4" class="math-serif" font-size="12px" fill="#0369a1">+ ∑ṁs + Ṡ<tspan font-size="8.5px" dy="2">gen</tspan></text>
+      </g>
+      
+      <text x="14" y="81" class="font-sans card-body">
+        • Entropy Generation: <tspan class="math-serif" font-style="italic">Ṡ<tspan font-size="8.5px" dy="2">gen</tspan><tspan dy="-2"> ≥ 0</tspan></tspan> (Irreversible)
+      </text>
+      <text x="14" y="99" class="font-sans card-body">
+        • Clausius Inequality: <tspan class="math-serif" font-size="13px">∮</tspan> <tspan class="math-serif" font-style="italic">δQ / T ≤ 0</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- Connector to Problem Solving -->
+  <path d="M 425 632 L 425 658" class="line-slate" marker-end="url(#arrow-slate)" />
+
+  <!-- =========================================================================
+       4. ENGINEERING PROBLEM SOLVING &amp; COMPONENT MODELS
+       ========================================================================= -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="660" width="770" height="124" rx="8" fill="url(#solve-grad)" stroke="#059669" stroke-width="1.8" />
+    <text x="425" y="684" text-anchor="middle" class="font-sans main-title" fill="#065f46">ENGINEERING PROBLEM SOLVING &amp; COMPONENT ANALYSIS</text>
+    <text x="425" y="704" text-anchor="middle" class="font-sans card-body-bold" fill="#047857">Closed Systems (Control Mass) vs. Open Systems (Control Volume with Outward Normal n̂)</text>
+    <text x="425" y="721" text-anchor="middle" class="font-sans card-body" fill="#064e3b">Steady-State Steady-Flow (SSSF) vs. Transient (Unsteady Uniform-State Uniform-Flow) Analysis</text>
+    
+    <!-- Component badges bar with 2-line layout to prevent text clipping -->
+    <g transform="translate(56, 736)">
+      <!-- Badge 1: Turbines -->
+      <rect x="0" y="0" width="140" height="36" rx="5" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" />
+      <text x="70" y="16" text-anchor="middle" class="font-sans card-head" font-size="11" fill="#047857">Turbines</text>
+      <text x="70" y="29" text-anchor="middle" class="math-serif" font-size="10.5" fill="#047857">(<tspan font-style="italic">Ẇ</tspan><tspan font-size="7.5px" dy="2">out</tspan><tspan dy="-2"> > 0</tspan>)</text>
+
+      <!-- Badge 2: Compressors &amp; Pumps -->
+      <rect x="149.5" y="0" width="140" height="36" rx="5" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" />
+      <text x="219.5" y="16" text-anchor="middle" class="font-sans card-head" font-size="10.5" fill="#047857">Compressors &amp; Pumps</text>
+      <text x="219.5" y="29" text-anchor="middle" class="math-serif" font-size="10.5" fill="#047857">(<tspan font-style="italic">Ẇ</tspan><tspan font-size="7.5px" dy="2">in</tspan><tspan dy="-2"> > 0</tspan>)</text>
+
+      <!-- Badge 3: Nozzles &amp; Diffusers -->
+      <rect x="299" y="0" width="140" height="36" rx="5" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" />
+      <text x="369" y="16" text-anchor="middle" class="font-sans card-head" font-size="10.5" fill="#047857">Nozzles &amp; Diffusers</text>
+      <text x="369" y="29" text-anchor="middle" class="math-serif" font-size="10" fill="#047857">(Δ<tspan font-style="italic">KE</tspan> ≠ 0, <tspan font-style="italic">Ẇ</tspan> = 0)</text>
+
+      <!-- Badge 4: Heat Exchangers -->
+      <rect x="448.5" y="0" width="140" height="36" rx="5" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" />
+      <text x="518.5" y="16" text-anchor="middle" class="font-sans card-head" font-size="10.5" fill="#047857">Heat Exchangers</text>
+      <text x="518.5" y="29" text-anchor="middle" class="math-serif" font-size="10" fill="#047857">(<tspan font-style="italic">Q̇</tspan> ≠ 0, <tspan font-style="italic">Ẇ</tspan> = 0)</text>
+
+      <!-- Badge 5: Throttling Valves -->
+      <rect x="598" y="0" width="140" height="36" rx="5" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2" />
+      <text x="668" y="16" text-anchor="middle" class="font-sans card-head" font-size="10.5" fill="#047857">Throttling Valves</text>
+      <text x="668" y="29" text-anchor="middle" class="math-serif" font-size="10.5" fill="#047857">(<tspan font-style="italic">h</tspan><tspan font-size="7.5px" dy="2">1</tspan><tspan dy="-2"> ≈ </tspan><tspan font-style="italic">h</tspan><tspan font-size="7.5px" dy="2">2</tspan>)</text>
+    </g>
+  </g>
+
+  <!-- Connector to Cycles -->
+  <path d="M 425 784 L 425 808" class="line-slate" marker-end="url(#arrow-slate)" />
+
+  <!-- =========================================================================
+       5. PRACTICAL POWER &amp; REFRIGERATION CYCLES
+       ========================================================================= -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="810" width="770" height="205" rx="8" fill="url(#cycles-grad)" stroke="#d97706" stroke-width="2" />
+    <text x="425" y="835" text-anchor="middle" class="font-sans main-title" fill="#92400e">PRACTICAL THERMODYNAMIC POWER &amp; REFRIGERATION CYCLES</text>
+    <text x="425" y="853" text-anchor="middle" class="font-sans card-body" fill="#a16207">Integration of multiple components into closed-loop and open-loop thermodynamic power &amp; cooling cycles</text>
+
+    <!-- 4 Cycle Cards widened to 178px with balanced, wrapped typography -->
+    <g transform="translate(54, 866)">
+      <!-- Cycle 1: Rankine -->
+      <rect x="0" y="0" width="178" height="135" rx="6" fill="#ffffff" stroke="#fde68a" stroke-width="1.3" />
+      <text x="89" y="21" text-anchor="middle" class="font-sans card-head" fill="#b45309">Rankine Cycle</text>
+      <text x="89" y="36" text-anchor="middle" class="font-sans tag-badge" fill="#d97706">Steam Power Plants</text>
+      <line x1="14" y1="43" x2="164" y2="43" stroke="#fef3c7" stroke-width="1" />
+      <text x="14" y="62" class="font-sans card-body">• Boiler (<tspan class="math-serif" font-style="italic">Q̇<tspan font-size="8px" dy="2">in</tspan></tspan>)</text>
+      <text x="14" y="80" class="font-sans card-body">• Turbine (<tspan class="math-serif" font-style="italic">Ẇ<tspan font-size="8px" dy="2">out</tspan></tspan>)</text>
+      <text x="14" y="98" class="font-sans card-body">• Condenser (<tspan class="math-serif" font-style="italic">Q̇<tspan font-size="8px" dy="2">out</tspan></tspan>)</text>
+      <text x="14" y="116" class="font-sans card-body">• Pump (<tspan class="math-serif" font-style="italic">Ẇ<tspan font-size="8px" dy="2">in</tspan></tspan>) &amp; Reheat</text>
+
+      <!-- Cycle 2: Otto &amp; Diesel -->
+      <rect x="188" y="0" width="178" height="135" rx="6" fill="#ffffff" stroke="#fde68a" stroke-width="1.3" />
+      <text x="277" y="21" text-anchor="middle" class="font-sans card-head" fill="#b45309">Otto &amp; Diesel Cycles</text>
+      <text x="277" y="36" text-anchor="middle" class="font-sans tag-badge" fill="#d97706">Internal Combustion</text>
+      <line x1="202" y1="43" x2="352" y2="43" stroke="#fef3c7" stroke-width="1" />
+      <text x="202" y="62" class="font-sans card-body">• Comp. Ratio <tspan class="math-serif" font-style="italic">r = V<tspan font-size="7.5px" dy="2">1</tspan><tspan dy="-2">/V</tspan><tspan font-size="7.5px" dy="2">2</tspan></tspan></text>
+      <text x="202" y="80" class="font-sans card-body">• Otto: Spark Ign. (<tspan class="math-serif" font-style="italic">v = c</tspan>)</text>
+      <text x="202" y="98" class="font-sans card-body">• Diesel: Comp. Ign. (<tspan class="math-serif" font-style="italic">P = c</tspan>)</text>
+      <text x="202" y="116" class="font-sans card-body">• Mean Eff. Pressure (MEP)</text>
+
+      <!-- Cycle 3: Brayton -->
+      <rect x="376" y="0" width="178" height="135" rx="6" fill="#ffffff" stroke="#fde68a" stroke-width="1.3" />
+      <text x="465" y="21" text-anchor="middle" class="font-sans card-head" fill="#b45309">Brayton Cycle</text>
+      <text x="465" y="36" text-anchor="middle" class="font-sans tag-badge" fill="#d97706">Gas Turbines &amp; Aviation</text>
+      <line x1="390" y1="43" x2="540" y2="43" stroke="#fef3c7" stroke-width="1" />
+      <text x="390" y="62" class="font-sans card-body">• Compressor (<tspan class="math-serif" font-style="italic">Ẇ<tspan font-size="8px" dy="2">in</tspan></tspan>)</text>
+      <text x="390" y="80" class="font-sans card-body">• Combustor (<tspan class="math-serif" font-style="italic">P = c</tspan>)</text>
+      <text x="390" y="98" class="font-sans card-body">• Turbine &amp; Jet Nozzle</text>
+      <text x="390" y="116" class="font-sans card-body">• Reheat &amp; Regeneration</text>
+
+      <!-- Cycle 4: Refrigeration &amp; Heat Pumps -->
+      <rect x="564" y="0" width="178" height="135" rx="6" fill="#ffffff" stroke="#fde68a" stroke-width="1.3" />
+      <text x="653" y="21" text-anchor="middle" class="font-sans card-head" fill="#b45309">Refrigeration &amp; HP</text>
+      <text x="653" y="36" text-anchor="middle" class="font-sans tag-badge" fill="#d97706">Vapor-Compression</text>
+      <line x1="578" y1="43" x2="728" y2="43" stroke="#fef3c7" stroke-width="1" />
+      <text x="578" y="62" class="font-sans card-body">• Evaporator (<tspan class="math-serif" font-style="italic">Q̇<tspan font-size="8px" dy="2">in</tspan></tspan>)</text>
+      <text x="578" y="80" class="font-sans card-body">• Compressor (<tspan class="math-serif" font-style="italic">Ẇ<tspan font-size="8px" dy="2">in</tspan></tspan>)</text>
+      <text x="578" y="98" class="font-sans card-body">• Condenser (<tspan class="math-serif" font-style="italic">Q̇<tspan font-size="8px" dy="2">out</tspan></tspan>)</text>
+      <text x="578" y="116" class="font-sans card-body">• Expansion Valve (<tspan class="math-serif" font-style="italic">h = c</tspan>)</text>
+    </g>
+  </g>
+
+  <!-- Footer text -->
+  <text x="425" y="1046" text-anchor="middle" class="font-sans" font-size="11" fill="#64748b">
+    Purdue University • School of Mechanical Engineering • ME 200: Thermodynamics I • Course Structure Map
+  </text>
+</svg>

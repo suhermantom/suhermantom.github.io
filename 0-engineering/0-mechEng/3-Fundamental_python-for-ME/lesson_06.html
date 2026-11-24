@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 06: `while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item active"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>02-Control-Flow</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_02_control_flow_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/02-Control-Flow__03-While-Loops.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          
+        </div>
+      </div>
+      <h1
+id="lesson-06-while-loops-convergence-criteria-hand-built-nonlinear-solvers">Lesson
+06: <code>while</code> Loops, Convergence Criteria &amp; Hand-Built
+Nonlinear Solvers</h1>
+<h2
+id="the-boring-stuff-problem-implicit-engineering-equations-you-cannot-isolate">The
+“Boring Stuff” Problem: Implicit Engineering Equations You Cannot
+Isolate</h2>
+<p>Look at the famous <strong>Colebrook–White Equation</strong> from
+<em>Fluid Mechanics Module 5</em>: <span
+class="math display">\[\frac{1}{\sqrt{f}} = -2.0
+\log_{10}\left(\frac{\varepsilon/D}{3.7} +
+\frac{2.51}{\text{Re}_D\sqrt{f}}\right)\]</span> Notice friction factor
+<span class="math inline">\(f\)</span> sits trapped on <strong>both
+sides</strong> inside a square root and a base-10 logarithm! There is NO
+closed-form algebraic formula <span class="math inline">\(f =
+\dots\)</span> you can type once on a calculator. In the old days,
+engineers squinted at a tiny printed Moody chart.</p>
+<p>With a Python <strong><code>while</code> loop</strong>, you simply
+guess <span class="math inline">\(f_0 = 0.02\)</span>, plug it into the
+right-hand side to get a sharper estimate <span
+class="math inline">\(f_1\)</span>, and keep looping <em>while the
+change <span class="math inline">\(|f_{\text{new}} - f_{\text{old}}|
+&gt; 10^{-8}\)</span></em>! In 5–7 automatic passes (less than
+<code>0.05 milliseconds</code>), Python nails <span
+class="math inline">\(f\)</span> to <strong>8+ significant
+figures</strong>.</p>
+<hr />
+<h2
+id="how-while-differs-from-for-plus-the-golden-infinite-loop-guard">How
+<code>while</code> Differs from <code>for</code> (Plus the Golden
+Infinite-Loop Guard!)</h2>
+<p>A <code>for</code> loop runs for a <strong>known count</strong>
+(<code>24</code> hours, <code>5</code> diameters). A <code>while</code>
+loop repeats <strong>as long as a condition stays
+<code>True</code></strong>—making it ideal for convergence solvers, tank
+draining simulation, and input validation.</p>
+<h3 id="watch-out-two-golden-rules-to-never-freeze-your-notebook">Watch
+Out! Two Golden Rules to Never Freeze Your Notebook</h3>
+<ol type="1">
+<li><strong>Always Include a <code>max_iter</code> Counter:</strong>
+Even if an equation diverges or has a typo,
+<code>while err &gt; tol and iters &lt; max_iter:</code> prevents an
+infinite loop from locking up your computer!</li>
+<li><strong>Always Update the Loop Variable Inside the Body:</strong>
+Before writing <code>while ...</code>, ask yourself: <em>“What single
+line inside this loop guarantees the condition eventually flips
+<code>False</code>?”</em></li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Fluid Mechanics Module 5): Fixed-Point Colebrook-White Darcy Friction Solver</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>Re_D <span class="op">=</span> <span class="fl">2.5e5</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>eps_D <span class="op">=</span> <span class="fl">0.0005</span>  <span class="co"># Commercial steel roughness ratio (epsilon / D)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Seed with explicit Haaland approximation for ultra-fast convergence</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> (<span class="op">-</span><span class="fl">1.8</span> <span class="op">*</span> math.log10((eps_D <span class="op">/</span> <span class="fl">3.7</span>) <span class="op">**</span> <span class="fl">1.11</span> <span class="op">+</span> <span class="fl">6.9</span> <span class="op">/</span> Re_D)) <span class="op">**</span> <span class="op">-</span><span class="dv">2</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>tol <span class="op">=</span> <span class="fl">1e-10</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>err <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>iters <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>max_iter <span class="op">=</span> <span class="dv">50</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Iter | Friction Factor f | Change |f_new - f_old|&quot;</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">52</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> err <span class="op">&gt;</span> tol <span class="kw">and</span> iters <span class="op">&lt;</span> max_iter:</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    iters <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    rhs <span class="op">=</span> <span class="op">-</span><span class="fl">2.0</span> <span class="op">*</span> math.log10((eps_D <span class="op">/</span> <span class="fl">3.7</span>) <span class="op">+</span> (<span class="fl">2.51</span> <span class="op">/</span> (Re_D <span class="op">*</span> math.sqrt(f))))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    f_new <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (rhs <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    err <span class="op">=</span> <span class="bu">abs</span>(f_new <span class="op">-</span> f)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> f_new</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>iters<span class="sc">:4d}</span><span class="ss"> | </span><span class="sc">{</span>f<span class="sc">:17.10f}</span><span class="ss"> | </span><span class="sc">{</span>err<span class="sc">:.2e}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">Converged to f = </span><span class="sc">{</span>f<span class="sc">:.8f}</span><span class="ss"> in </span><span class="sc">{</span>iters<span class="sc">}</span><span class="ss"> iterations!&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Iter | Friction Factor f | Change |f_new - f_old|
+----------------------------------------------------
+   1 |      0.0184691207 | 1.63e-04
+   2 |      0.0184622643 | 6.86e-06
+   3 |      0.0184625503 | 2.86e-07
+   4 |      0.0184625384 | 1.19e-08
+   5 |      0.0184625389 | 4.98e-10
+   6 |      0.0184625389 | 2.08e-11
+
+Converged to f = 0.01846254 in 6 iterations!</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Heat Transfer Module 7): Newton-Raphson Solver for Combined Convection + Radiation Surface T_s</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Balance: q_flux_elec = h * (T_s - T_air) + eps * sigma * (T_s^4 - T_surr^4)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Solve g(T_s) = h*(T_s - T_air) + eps*sigma*(T_s^4 - T_surr^4) - q_flux = 0</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>q_flux <span class="op">=</span> <span class="fl">6500.0</span>          <span class="co"># Chip power flux [W/m^2]</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> <span class="fl">35.0</span>                 <span class="co"># Air convection [W/(m^2*K)]</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>T_air <span class="op">=</span> <span class="fl">298.15</span>           <span class="co"># 25 degC [K]</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>T_surr <span class="op">=</span> <span class="fl">298.15</span>          <span class="co"># Walls at 25 degC [K]</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>eps <span class="op">=</span> <span class="fl">0.85</span>               <span class="co"># Emissivity [-]</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> <span class="fl">5.670374419e-8</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>T_s <span class="op">=</span> <span class="fl">400.0</span>              <span class="co"># Initial Kelvin guess</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>iters <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>step <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="bu">abs</span>(step) <span class="op">&gt;</span> <span class="fl">1e-7</span> <span class="kw">and</span> iters <span class="op">&lt;</span> <span class="dv">40</span>:</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    iters <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    g_val <span class="op">=</span> h <span class="op">*</span> (T_s <span class="op">-</span> T_air) <span class="op">+</span> eps <span class="op">*</span> sigma <span class="op">*</span> (T_s<span class="op">**</span><span class="dv">4</span> <span class="op">-</span> T_surr<span class="op">**</span><span class="dv">4</span>) <span class="op">-</span> q_flux</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    dg_dT <span class="op">=</span> h <span class="op">+</span> <span class="fl">4.0</span> <span class="op">*</span> eps <span class="op">*</span> sigma <span class="op">*</span> (T_s <span class="op">**</span> <span class="dv">3</span>)  <span class="co"># Exact analytical derivative!</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    step <span class="op">=</span> g_val <span class="op">/</span> dg_dT</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    T_s <span class="op">-=</span> step</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Newton-Raphson Combined Convection + Radiation Solver ===&quot;</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Iterations  : </span><span class="sc">{</span>iters<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Surface T_s : </span><span class="sc">{</span>T_s<span class="sc">:.4f}</span><span class="ss"> K (</span><span class="sc">{</span>T_s <span class="op">-</span> <span class="fl">273.15</span><span class="sc">:.2f}</span><span class="ss"> degC)&quot;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify residual balance:</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>residual <span class="op">=</span> h <span class="op">*</span> (T_s <span class="op">-</span> T_air) <span class="op">+</span> eps <span class="op">*</span> sigma <span class="op">*</span> (T_s<span class="op">**</span><span class="dv">4</span> <span class="op">-</span> T_surr<span class="op">**</span><span class="dv">4</span>) <span class="op">-</span> q_flux</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Energy Check: residual = </span><span class="sc">{</span>residual<span class="sc">:.2e}</span><span class="ss"> W/m^2&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Newton-Raphson Combined Convection + Radiation Solver ===
+Iterations  : 4
+Surface T_s : 442.1264 K (168.98 degC)
+Energy Check: residual = 0.00e+00 W/m^2</code></pre>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>What happens if you forget <code>iters += 1</code> inside a
+<code>while err &gt; tol and iters &lt; max_iter:</code> loop whose
+equation fails to converge?</li>
+<li>Why does Fixed-Point Iteration converge on Colebrook–White in only
+~3 iterations when seeded with Haaland’s formula?</li>
+<li>What extra mathematical piece does Newton–Raphson require compared
+to the Bisection Method, and why is Newton–Raphson much faster when it
+works?</li>
+<li>When simulating a draining water tank
+<code>while height &gt; 0.05:</code>, why might subtracting
+<code>dh</code> without checking <code>if height &lt;= 0:</code>
+overshoot slightly negative?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-unsteady-cylindrical-tank-draining-time-fluid-mechanics">Guided
+Practice Problem 1 (Worked Self-Check): Unsteady Cylindrical Tank
+Draining Time (<code>Fluid Mechanics</code>)</h2>
+<p>A vertical cylindrical tank of diameter <span
+class="math inline">\(D_t = 1.20\text{ m}\)</span> holds water up to
+<span class="math inline">\(h_0 = 2.00\text{ m}\)</span> and drains out
+a bottom orifice of diameter <span class="math inline">\(d_o = 40\text{
+mm}\)</span> (<span class="math inline">\(C_d = 0.61\)</span>). Using
+Torricelli’s law <span class="math inline">\(\frac{dh}{dt} = -C_d
+\left(\frac{d_o}{D_t}\right)^2 \sqrt{2gh}\)</span>, step time forward
+with Euler steps <span class="math inline">\(\Delta t = 1.0\text{
+s}\)</span> using a <code>while</code> loop until depth drops below
+<span class="math inline">\(h_{\text{final}} = 0.20\text{ m}\)</span>.
+Compare your loop time to the exact analytical draining time: <span
+class="math display">\[t_{\text{exact}} = \frac{2\left(\sqrt{h_0} -
+\sqrt{h_{\text{final}}}\right)}{C_d (d_o / D_t)^2
+\sqrt{2g}}\]</span></p>
+<details>
+<summary>
+Hint: Track t = 0.0 and h = h0 before the loop
+</summary>
+<p>Inside <code>while h &gt; h_final:</code>, compute
+<code>dh_dt</code>, update <code>h += dh_dt * dt</code>, and increment
+<code>t += dt</code>.</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: While-Loop Tank Draining Simulation</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>D_t, d_o, C_d, g <span class="op">=</span> <span class="fl">1.20</span>, <span class="fl">0.040</span>, <span class="fl">0.61</span>, <span class="fl">9.81</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>h, h_final <span class="op">=</span> <span class="fl">2.00</span>, <span class="fl">0.20</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>dt <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>coeff <span class="op">=</span> C_d <span class="op">*</span> ((d_o <span class="op">/</span> D_t) <span class="op">**</span> <span class="dv">2</span>) <span class="op">*</span> math.sqrt(<span class="fl">2.0</span> <span class="op">*</span> g)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> h <span class="op">&gt;</span> h_final <span class="kw">and</span> t <span class="op">&lt;</span> <span class="dv">50000</span>:</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    dh_dt <span class="op">=</span> <span class="op">-</span>coeff <span class="op">*</span> math.sqrt(h)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    h <span class="op">+=</span> dh_dt <span class="op">*</span> dt</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    t <span class="op">+=</span> dt</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>t_exact <span class="op">=</span> (<span class="fl">2.0</span> <span class="op">*</span> (math.sqrt(<span class="fl">2.00</span>) <span class="op">-</span> math.sqrt(<span class="fl">0.20</span>))) <span class="op">/</span> coeff</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;While-Loop Time (dt=1 s) : </span><span class="sc">{</span>t<span class="sc">:.1f}</span><span class="ss"> s (</span><span class="sc">{</span>t<span class="op">/</span><span class="dv">60</span><span class="sc">:.2f}</span><span class="ss"> min)&quot;</span>)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Exact Analytical Time    : </span><span class="sc">{</span>t_exact<span class="sc">:.1f}</span><span class="ss"> s (</span><span class="sc">{</span>t_exact<span class="op">/</span><span class="dv">60</span><span class="sc">:.2f}</span><span class="ss"> min)&quot;</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Relative Error           : </span><span class="sc">{</span><span class="bu">abs</span>(t <span class="op">-</span> t_exact)<span class="op">/</span>t_exact<span class="sc">:.3%}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>While-Loop Time (dt=1 s) : 644.0 s (10.73 min)
+Exact Analytical Time    : 644.2 s (10.74 min)
+Relative Error           : 0.031%</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Bisection Solver for Pipe Diameter Sizing
+(<code>Fluid Mechanics</code> Type III):</strong> Using
+<code>while (D_hi - D_lo) &gt; 1e-6:</code>, find the exact pipe
+diameter <span class="math inline">\(D \in [0.05, 0.40]\text{
+m}\)</span> needed to deliver <span class="math inline">\(Q =
+0.035\text{ m}^3/\text{s}\)</span> of water over <span
+class="math inline">\(L = 250\text{ m}\)</span> with fixed friction
+factor <span class="math inline">\(f = 0.022\)</span> and allowable head
+loss <span class="math inline">\(h_f = 12.0\text{ m}\)</span> (<span
+class="math inline">\(h_f = \frac{8 f L Q^2}{\pi^2 g
+D^5}\)</span>).</li>
+<li><strong>Compounded Fatigue Miner’s Damage Counter
+(<code>Solid Mechanics</code>):</strong> Repeated thermal-pressure
+cycles inflict damage <span class="math inline">\(10^{-4}\)</span> each
+at full load. Use a <code>while</code> loop simulating random occasional
+overstress peaks (<code>1.5e-4</code> every 5th cycle using
+<code>cycle % 5 == 0</code>) to count how many cycles remain before
+Palmgren–Miner damage sum <span class="math inline">\(D_{\text{cum}} \ge
+1.0\)</span>.</li>
+<li><strong>Adiabatic Cooling Iteration
+(<code>Heat Transfer</code>):</strong> Find how many minutes a <span
+class="math inline">\(T_0 = 650^\circ\text{C}\)</span> steel billet
+cools with Euler <span class="math inline">\(\Delta t = 5\text{
+s}\)</span> under lumped convection (<span class="math inline">\(\tau =
+280\text{ s}\)</span>, <span class="math inline">\(T_\infty =
+30^\circ\text{C}\)</span>) before reaching safe handling temperature
+<span class="math inline">\(T \le 60^\circ\text{C}\)</span>.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Colebrook While Convergence</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_06_ColebrookWhileConvergenceScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_05.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">05. `for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_07.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">07. Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

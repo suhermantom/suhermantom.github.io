@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 14: Immutable Coordinate Tuples & Pollutant Sets (union, intersection, difference) – Fundamental Python for Environmental Engineers &amp; Scientists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Environmental Engineers &amp; Scientists</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-1-python-env.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to EnvEng Python Course Hub</a></div>
+        <div class="book-badge">Env Eng • Course #1 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Environmental Engineers &amp; Scientists</h1>
+        <div class="book-subtitle">Automate the Boring Environmental Engineering Stuff</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Environmental Python — Automating the Boring Engineering Stuff</span></a>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Conda Environments, Scientific Libraries & Real UCI Environmental Datasets</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Jupyter Workflows, Markdown Engineering Reports & Mass-Balance Thinking</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Numbers, Arithmetic Operators, Modulo Batching & Scientific Notation</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>Strings, Cleaning Dirty Field Telemetry & f-String Compliance Tables</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>Mastering Environmental Units — Air (ppmv ↔ ug/m^3), Water (pH, meq/L), Flows & LCA Scaling</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Conditionals (if-elif-else) — Automating EPA Compliance & Hydraulic Safety Gates</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>for Loops, Accumulators & Parametric Environmental Sweeps</span></a>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>while Loops, Bisection Solvers & Iterative Environmental Equilibrium</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>Defining Engineering Functions (def) — print vs. return & Isolated Scope</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>Default Arguments, Keyword Calls & Guarding Against Classic Python Argument Bugs</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Standard Library Toolkits (csv, statistics, math) & Auditing Real UCI/LCA CSVs cleanly</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>Lists, Slicing, Comprehensions & The List-Copying Trap (copy())</span></a>
+<a href="lesson_14.html" class="nav-item active"><span class="chapter-num">14</span><span>Immutable Coordinate Tuples & Pollutant Sets (union, intersection, difference)</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Dictionaries (dict) & Registry Lookups — EPA MCLs, Henry Constants & LCA Footprints</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>NumPy Vectorized Arrays, Boolean Masks & Real 43,824-Hour Airshed Analytics</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Broadcasting, np.meshgrid 2D Plume Fields & Solar Decarbonization Arrays</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Matrix Linear Algebra (np.linalg.solve) — LCA (s = A⁻¹f), MFA (x = Ax + y) & Coupled Lakes</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>Matplotlib Object-Oriented Plotting (fig, ax) — River DO Sag & Pump Curves</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>Multi-Panel Subplots, Storm Hydrographs (twinx) & Gas Turbine Emissions</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>Spatial Contaminant Contours, Ecotoxicity Maps & Low-Carbon Concrete Visualization</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>File I/O & Parsing Dirty Field Probe .txt Logs (with open, -999.0, ERR_PROBE, ND)</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>Reading Messy Real CSV Dialects & Exporting Clean Audited Reports (Pandas + csv)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>Automated Sensor QA/QC Pipelines — Gap Filling, Anomaly Detection & Audit Figures</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>SciPy Optimization (brentq, root, minimize) — Treatment Costs & Carbon Concrete</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Solving Coupled Environmental ODEs (scipy.integrate.solve_ivp) — BOD-DO & Monod Growth</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Curve Fitting (curve_fit) & Interpolation — Adsorption Isotherms & Solar Models</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>SymPy Symbolic Algebra & Aqueous Carbonate Chemistry Speciation</span></a>
+<a href="lesson_29.html" class="nav-item"><span class="chapter-num">29</span><span>SymPy Differentiation, Integration & Deriving Critical River Oxygen Sag (t_c)</span></a>
+<a href="lesson_30.html" class="nav-item"><span class="chapter-num">30</span><span>Solving Environmental ODEs Symbolically (sp.dsolve) — Reactors, Decay & Radon/Lake Transients</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Pandas DataAnalysis</div>
+<a href="lesson_31.html" class="nav-item"><span class="chapter-num">31</span><span>Pandas DataFrames — Vectorized Table Engineering Over Slow iterrows() Loops</span></a>
+<a href="lesson_32.html" class="nav-item"><span class="chapter-num">32</span><span>Complex Filtering, groupby().agg() & Multi-Site / Ecotoxicity Tier Audits</span></a>
+<a href="lesson_33.html" class="nav-item"><span class="chapter-num">33</span><span>Environmental Time Series — DatetimeIndex, EPA 24h/8h Rolling Attainment & Water Years (YS-OCT)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">11 Environmental Applications</div>
+<a href="lesson_34.html" class="nav-item"><span class="chapter-num">34</span><span>Water Quality Assessment — Composite WQI, Cation–Anion Balance (%CBE) & LSI Corrosion Index</span></a>
+<a href="lesson_35.html" class="nav-item"><span class="chapter-num">35</span><span>Multi-Stack Wind-Rotated Gaussian Plume Superposition (UCI_Gas_Turbine_2015_Emissions.csv)</span></a>
+<a href="lesson_36.html" class="nav-item"><span class="chapter-num">36</span><span>Spatial Geostatistics — Inverse Distance Weighting (IDW) & Experimental Semivariograms gamma(h)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">12 Final Projects</div>
+<a href="lesson_37.html" class="nav-item"><span class="chapter-num">37</span><span>Drinking Water Treatment Plant Sizing & Real UCI Wastewater Audit</span></a>
+<a href="lesson_38.html" class="nav-item"><span class="chapter-num">38</span><span>Urban Airshed PM2.5 Forecasting & Leak-Free Temporal Machine Learning</span></a>
+<a href="lesson_39.html" class="nav-item"><span class="chapter-num">39</span><span>Subsurface Remediation — Ogata–Banks erfc Plume Breakthrough & Aquifer Retardation</span></a>
+<a href="lesson_40.html" class="nav-item"><span class="chapter-num">40</span><span>Decarbonization, Monte Carlo LCA & Low-Carbon Energy Integration</span></a>
+<a href="lesson_41.html" class="nav-item"><span class="chapter-num">41</span><span>Activated Sludge Optimization & Leak-Free QSAR Aquatic Ecotoxicity ML</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Undergraduate Course • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>04-Data-Structures</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/EnvPy_Module_04_data_structures_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/04-Data-Structures__02-Tuples-Sets.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/UCI_Beijing_PM25_Meteorology.csv" class="ipynb-dl-btn" download>📊 UCI_Beijing_PM25_Meteorology.csv</a> <a href="datasets/LCA1_LCIA_Characterization_Factors.csv" class="ipynb-dl-btn" download>📊 LCA1_LCIA_Characterization_Factors.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-14-immutable-coordinate-tuples-pollutant-sets-union-intersection-difference">Lesson
+14: Immutable Coordinate Tuples &amp; Pollutant Sets
+(<code>union</code>, <code>intersection</code>,
+<code>difference</code>)</h1>
+<h2
+id="the-boring-stuff-problem-locking-field-well-gps-coordinates-comparing-exceedance-lists">The
+“Boring Stuff” Problem: Locking Field Well GPS Coordinates &amp;
+Comparing Exceedance Lists</h2>
+<p>Two common tasks require specialized Python containers instead of
+plain mutable lists:</p>
+<ol type="1">
+<li><strong>Monitoring Coordinates That Must Never Shift
+(<code>tuple</code>):</strong> A tuple
+<code>(well_id, x_km, y_km, screen_elev_m)</code> is
+<strong>immutable</strong>—if code accidentally tries to reassign
+<code>well[1] = 0.0</code>, Python raises <code>TypeError</code>
+immediately instead of moving a monitoring well 5 km off-map!</li>
+<li><strong>Unique Species &amp; Regulatory Set Audits
+(<code>set</code>):</strong> Suppose <strong>Upstream Lab A</strong>
+detected <code>{"Nitrate", "Atrazine", "Chloride", "Sulfate"}</code>
+while <strong>Downstream Lab B</strong> detected
+<code>{"Nitrate", "Atrazine", "PFAS", "Lead", "Zinc"}</code>. Sets
+answer <em>“Which NEW contaminants entered downstream between Site A and
+Site B?”</em> in <strong>one symbol</strong>:
+<code>downstream - upstream</code>!</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> data_file(name):</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Locate a dataset file whether running from SRC_DIR, module folder, HOMEWORK, or EXAMS.&quot;&quot;&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> p <span class="kw">in</span> [</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../../datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    ]:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> p.exists():</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> p</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="ss">f&quot;Missing dataset </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> in datasets/&quot;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Watershed Forensics): Set Difference Comparing Upstream vs Downstream Species</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>upstream_detected <span class="op">=</span> {<span class="st">&quot;Nitrate&quot;</span>, <span class="st">&quot;Chloride&quot;</span>, <span class="st">&quot;Sulfate&quot;</span>, <span class="st">&quot;Atrazine&quot;</span>, <span class="st">&quot;Iron&quot;</span>}</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>downstream_detected <span class="op">=</span> {<span class="st">&quot;Nitrate&quot;</span>, <span class="st">&quot;Atrazine&quot;</span>, <span class="st">&quot;PFOS&quot;</span>, <span class="st">&quot;Benzene&quot;</span>, <span class="st">&quot;Lead&quot;</span>, <span class="st">&quot;Zinc&quot;</span>}</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>new_downstream <span class="op">=</span> downstream_detected <span class="op">-</span> upstream_detected</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>persistent_both <span class="op">=</span> upstream_detected <span class="op">&amp;</span> downstream_detected</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>all_watershed <span class="op">=</span> upstream_detected <span class="op">|</span> downstream_detected</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Watershed Source-Tracking Set Algebra ===&quot;</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;New Pollutants Entering Reach :&quot;</span>, <span class="bu">sorted</span>(new_downstream))</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Persistent Upstream -&gt; Down   :&quot;</span>, <span class="bu">sorted</span>(persistent_both))</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Combined Monitoring Panel     :&quot;</span>, <span class="bu">sorted</span>(all_watershed))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Check unique wind sectors inside UCI_Beijing_PM25_Meteorology.csv using a set!</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> data_file(<span class="st">&quot;UCI_Beijing_PM25_Meteorology.csv&quot;</span>).<span class="bu">open</span>(encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    wind_sectors <span class="op">=</span> {r[<span class="st">&quot;cbwd&quot;</span>] <span class="cf">for</span> r <span class="kw">in</span> csv.DictReader(f)}</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Unique Wind Direction Codes in Beijing UCI Dataset:&quot;</span>, <span class="bu">sorted</span>(wind_sectors))</span></code></pre></div>
+<pre class="text"><code>=== Watershed Source-Tracking Set Algebra ===
+New Pollutants Entering Reach : [&#39;Benzene&#39;, &#39;Lead&#39;, &#39;PFOS&#39;, &#39;Zinc&#39;]
+Persistent Upstream -&gt; Down   : [&#39;Atrazine&#39;, &#39;Nitrate&#39;]
+Combined Monitoring Panel     : [&#39;Atrazine&#39;, &#39;Benzene&#39;, &#39;Chloride&#39;, &#39;Iron&#39;, &#39;Lead&#39;, &#39;Nitrate&#39;, &#39;PFOS&#39;, &#39;Sulfate&#39;, &#39;Zinc&#39;]
+Unique Wind Direction Codes in Beijing UCI Dataset: [&#39;NE&#39;, &#39;NW&#39;, &#39;SE&#39;, &#39;cv&#39;]</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2: Immutable Well Coordinate Tuples + Pairwise Well Distance Check</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>wells <span class="op">=</span> [</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;MW-01_Source&quot;</span>, <span class="fl">1.2</span>, <span class="fl">3.4</span>, <span class="fl">185.0</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;MW-02_Mid&quot;</span>,    <span class="fl">2.8</span>, <span class="fl">3.9</span>, <span class="fl">181.2</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;MW-03_Well&quot;</span>,   <span class="fl">4.5</span>, <span class="fl">4.1</span>, <span class="fl">177.5</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(wells) <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    w1_id, x1, y1, h1 <span class="op">=</span> wells[i]</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    w2_id, x2, y2, h2 <span class="op">=</span> wells[i <span class="op">+</span> <span class="dv">1</span>]</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    dist_km <span class="op">=</span> math.hypot(x2 <span class="op">-</span> x1, y2 <span class="op">-</span> y1)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    grad <span class="op">=</span> (h1 <span class="op">-</span> h2) <span class="op">/</span> (dist_km <span class="op">*</span> <span class="fl">1000.0</span>)   <span class="co"># Hydraulic gradient dh / dL [m/m]</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Reach </span><span class="sc">{</span>w1_id<span class="sc">}</span><span class="ss"> -&gt; </span><span class="sc">{</span>w2_id<span class="sc">}</span><span class="ss">: d=</span><span class="sc">{</span>dist_km<span class="sc">:.2f}</span><span class="ss"> km | Hydraulic Gradient i = </span><span class="sc">{</span>grad<span class="sc">:.5f}</span><span class="ss"> m/m&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Reach MW-01_Source -&gt; MW-02_Mid: d=1.68 km | Hydraulic Gradient i = 0.00227 m/m
+Reach MW-02_Mid -&gt; MW-03_Well: d=1.71 km | Hydraulic Gradient i = 0.00216 m/m</code></pre>
+<hr />
+<h2 id="concept-check-questions">Concept Check Questions</h2>
+<ol type="1">
+<li>Why is <code>("MW-01", 1.2, 3.4)</code> safer as a tuple than a
+mutable list when storing GPS monitoring station locations?</li>
+<li>What is the difference between <code>set_a &amp; set_b</code>,
+<code>set_a | set_b</code>, and <code>set_a - set_b</code>?</li>
+<li>Note how <code>{r["cbwd"] for r in ...}</code> uses curly braces
+like a dict without colons (<code>set comprehension</code>). Can a
+Python set contain duplicates?</li>
+</ol>
+<h2
+id="guided-practice-problem-1-lca-biosphere-compartment-deduplication-lca1_lcia_characterization_factors.csv">Guided
+Practice Problem 1: LCA Biosphere Compartment Deduplication
+(<code>LCA1_LCIA_Characterization_Factors.csv</code>)</h2>
+<p>Load <code>LCA1_LCIA_Characterization_Factors.csv</code>, build two
+sets: <code>air_flows</code> (where <code>Compartment == "air"</code>)
+and <code>high_gwp</code> (where <code>GWP100_kgCO2eq &gt;= 1.0</code>).
+Print all compartments present and find
+<code>high_gwp &amp; air_flows</code>.</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Guided Practice 1 Starter</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> data_file(<span class="st">&quot;LCA1_LCIA_Characterization_Factors.csv&quot;</span>).<span class="bu">open</span>(encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> <span class="bu">list</span>(csv.DictReader(f))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>compartments <span class="op">=</span> {r[<span class="st">&quot;Compartment&quot;</span>] <span class="cf">for</span> r <span class="kw">in</span> rows}</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>high_gwp <span class="op">=</span> {r[<span class="st">&quot;Flow_ID&quot;</span>] <span class="cf">for</span> r <span class="kw">in</span> rows <span class="cf">if</span> <span class="bu">float</span>(r[<span class="st">&quot;GWP100_kgCO2eq&quot;</span>]) <span class="op">&gt;=</span> <span class="fl">1.0</span>}</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;LCA Compartments:&quot;</span>, <span class="bu">sorted</span>(compartments), <span class="st">&quot;| High GWP Flows:&quot;</span>, <span class="bu">sorted</span>(high_gwp))</span></code></pre></div>
+<pre class="text"><code>LCA Compartments: [&#39;air&#39;, &#39;water&#39;] | High GWP Flows: [&#39;elem_ch4&#39;, &#39;elem_co2&#39;, &#39;elem_co2_fos&#39;, &#39;elem_n2o&#39;]</code></pre>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_13.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">13. Lists, Slicing, Comprehensions & The List-Copying Trap (copy())</span></a>
+<a href="lesson_15.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">15. Dictionaries (dict) & Registry Lookups — EPA MCLs, Henry Constants & LCA Footprints</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

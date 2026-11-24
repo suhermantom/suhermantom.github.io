@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 06: Mastering Environmental Units — Air (ppmv ↔ ug/m^3), Water (pH, meq/L), Flows & LCA Scaling – Fundamental Python for Environmental Engineers &amp; Scientists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Environmental Engineers &amp; Scientists</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-1-python-env.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to EnvEng Python Course Hub</a></div>
+        <div class="book-badge">Env Eng • Course #1 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Environmental Engineers &amp; Scientists</h1>
+        <div class="book-subtitle">Automate the Boring Environmental Engineering Stuff</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Environmental Python — Automating the Boring Engineering Stuff</span></a>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Conda Environments, Scientific Libraries & Real UCI Environmental Datasets</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Jupyter Workflows, Markdown Engineering Reports & Mass-Balance Thinking</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Numbers, Arithmetic Operators, Modulo Batching & Scientific Notation</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>Strings, Cleaning Dirty Field Telemetry & f-String Compliance Tables</span></a>
+<a href="lesson_06.html" class="nav-item active"><span class="chapter-num">06</span><span>Mastering Environmental Units — Air (ppmv ↔ ug/m^3), Water (pH, meq/L), Flows & LCA Scaling</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Conditionals (if-elif-else) — Automating EPA Compliance & Hydraulic Safety Gates</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>for Loops, Accumulators & Parametric Environmental Sweeps</span></a>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>while Loops, Bisection Solvers & Iterative Environmental Equilibrium</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>Defining Engineering Functions (def) — print vs. return & Isolated Scope</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>Default Arguments, Keyword Calls & Guarding Against Classic Python Argument Bugs</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Standard Library Toolkits (csv, statistics, math) & Auditing Real UCI/LCA CSVs cleanly</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>Lists, Slicing, Comprehensions & The List-Copying Trap (copy())</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Immutable Coordinate Tuples & Pollutant Sets (union, intersection, difference)</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Dictionaries (dict) & Registry Lookups — EPA MCLs, Henry Constants & LCA Footprints</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>NumPy Vectorized Arrays, Boolean Masks & Real 43,824-Hour Airshed Analytics</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Broadcasting, np.meshgrid 2D Plume Fields & Solar Decarbonization Arrays</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Matrix Linear Algebra (np.linalg.solve) — LCA (s = A⁻¹f), MFA (x = Ax + y) & Coupled Lakes</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>Matplotlib Object-Oriented Plotting (fig, ax) — River DO Sag & Pump Curves</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>Multi-Panel Subplots, Storm Hydrographs (twinx) & Gas Turbine Emissions</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>Spatial Contaminant Contours, Ecotoxicity Maps & Low-Carbon Concrete Visualization</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>File I/O & Parsing Dirty Field Probe .txt Logs (with open, -999.0, ERR_PROBE, ND)</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>Reading Messy Real CSV Dialects & Exporting Clean Audited Reports (Pandas + csv)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>Automated Sensor QA/QC Pipelines — Gap Filling, Anomaly Detection & Audit Figures</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>SciPy Optimization (brentq, root, minimize) — Treatment Costs & Carbon Concrete</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Solving Coupled Environmental ODEs (scipy.integrate.solve_ivp) — BOD-DO & Monod Growth</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Curve Fitting (curve_fit) & Interpolation — Adsorption Isotherms & Solar Models</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>SymPy Symbolic Algebra & Aqueous Carbonate Chemistry Speciation</span></a>
+<a href="lesson_29.html" class="nav-item"><span class="chapter-num">29</span><span>SymPy Differentiation, Integration & Deriving Critical River Oxygen Sag (t_c)</span></a>
+<a href="lesson_30.html" class="nav-item"><span class="chapter-num">30</span><span>Solving Environmental ODEs Symbolically (sp.dsolve) — Reactors, Decay & Radon/Lake Transients</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Pandas DataAnalysis</div>
+<a href="lesson_31.html" class="nav-item"><span class="chapter-num">31</span><span>Pandas DataFrames — Vectorized Table Engineering Over Slow iterrows() Loops</span></a>
+<a href="lesson_32.html" class="nav-item"><span class="chapter-num">32</span><span>Complex Filtering, groupby().agg() & Multi-Site / Ecotoxicity Tier Audits</span></a>
+<a href="lesson_33.html" class="nav-item"><span class="chapter-num">33</span><span>Environmental Time Series — DatetimeIndex, EPA 24h/8h Rolling Attainment & Water Years (YS-OCT)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">11 Environmental Applications</div>
+<a href="lesson_34.html" class="nav-item"><span class="chapter-num">34</span><span>Water Quality Assessment — Composite WQI, Cation–Anion Balance (%CBE) & LSI Corrosion Index</span></a>
+<a href="lesson_35.html" class="nav-item"><span class="chapter-num">35</span><span>Multi-Stack Wind-Rotated Gaussian Plume Superposition (UCI_Gas_Turbine_2015_Emissions.csv)</span></a>
+<a href="lesson_36.html" class="nav-item"><span class="chapter-num">36</span><span>Spatial Geostatistics — Inverse Distance Weighting (IDW) & Experimental Semivariograms gamma(h)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">12 Final Projects</div>
+<a href="lesson_37.html" class="nav-item"><span class="chapter-num">37</span><span>Drinking Water Treatment Plant Sizing & Real UCI Wastewater Audit</span></a>
+<a href="lesson_38.html" class="nav-item"><span class="chapter-num">38</span><span>Urban Airshed PM2.5 Forecasting & Leak-Free Temporal Machine Learning</span></a>
+<a href="lesson_39.html" class="nav-item"><span class="chapter-num">39</span><span>Subsurface Remediation — Ogata–Banks erfc Plume Breakthrough & Aquifer Retardation</span></a>
+<a href="lesson_40.html" class="nav-item"><span class="chapter-num">40</span><span>Decarbonization, Monte Carlo LCA & Low-Carbon Energy Integration</span></a>
+<a href="lesson_41.html" class="nav-item"><span class="chapter-num">41</span><span>Activated Sludge Optimization & Leak-Free QSAR Aquatic Ecotoxicity ML</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Undergraduate Course • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>01-Variables-DataTypes</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/EnvPy_Module_01_variables_datatypes_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/01-Variables-DataTypes__03-Environmental-Units.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/LCA1_Soybean_Coproduction_Allocation.csv" class="ipynb-dl-btn" download>📊 LCA1_Soybean_Coproduction_Allocation.csv</a> <a href="datasets/HMT_Diffusivity_Henry_Solubility.csv" class="ipynb-dl-btn" download>📊 HMT_Diffusivity_Henry_Solubility.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-06-mastering-environmental-units-air-ppmv-leftrightarrow-mutextgm3-water-ph-meql-flows-lca-scaling">Lesson
+06: Mastering Environmental Units — Air (<code>ppmv</code> <span
+class="math inline">\(\leftrightarrow\)</span> <span
+class="math inline">\(\mu\text{g/m}^3\)</span>), Water (<code>pH</code>,
+<code>meq/L</code>), Flows &amp; LCA Scaling</h1>
+<h2
+id="the-boring-stuff-problem-22.414text-lmol-vs.-24.465text-lmol-and-natural-log-ph-traps">The
+“Boring Stuff” Problem: <span class="math inline">\(22.414\text{
+L/mol}\)</span> vs. <span class="math inline">\(24.465\text{
+L/mol}\)</span> and Natural Log <code>pH</code> Traps</h2>
+<p>Unit mismatches sink more environmental permits than bad
+calculus:</p>
+<ul>
+<li>Using STP molar volume (<span class="math inline">\(22.414\text{
+L/mol}\)</span> at <span class="math inline">\(0^\circ\text{C}\)</span>)
+for EPA ambient air (<span class="math inline">\(25^\circ\text{C},
+1\text{ atm}\)</span>, where <span class="math inline">\(V_m =
+24.465\text{ L/mol}\)</span>) injects an immediate <strong>9.1%
+bias</strong>!</li>
+<li>Writing <code>math.log(1e-7)</code> instead of
+<code>math.log10(1e-7)</code> turns neutral water (<span
+class="math inline">\(\text{pH } 7.0\)</span>) into <strong><span
+class="math inline">\(\text{pH } 16.12\)</span></strong>!</li>
+<li>Using US Million Gallons per Day (<code>MGD</code>) alongside metric
+kg/day requires explicit factor
+<code>1 MGD = 3,785.41 m^3/day</code>.</li>
+</ul>
+<p>Let’s unify all four environmental unit families cleanly in
+Python!</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> data_file(name):</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Locate a dataset file whether running from SRC_DIR, module folder, HOMEWORK, or EXAMS.&quot;&quot;&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> p <span class="kw">in</span> [</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../../datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    ]:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> p.exists():</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> p</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="ss">f&quot;Missing dataset </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> in datasets/&quot;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1: Trace Gas ppmv &lt;-&gt; ug/m^3 Across Pressure &amp; Temperature Regimes (ME 200 Ideal Gas)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>R_atm <span class="op">=</span> <span class="fl">0.082057</span>  <span class="co"># L * atm / (mol * K)</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gas_vm_L_mol(T_C, P_atm<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> R_atm <span class="op">*</span> (T_C <span class="op">+</span> <span class="fl">273.15</span>) <span class="op">/</span> P_atm</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Molar Vol @ STP (0 C, 1 atm)      : </span><span class="sc">{</span>gas_vm_L_mol(<span class="fl">0.0</span>, <span class="fl">1.0</span>)<span class="sc">:.3f}</span><span class="ss"> L/mol&quot;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Molar Vol @ EPA Ambient (25 C)    : </span><span class="sc">{</span>gas_vm_L_mol(<span class="fl">25.0</span>, <span class="fl">1.0</span>)<span class="sc">:.3f}</span><span class="ss"> L/mol&quot;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Molar Vol @ Denver Summer (32C,.83): </span><span class="sc">{</span>gas_vm_L_mol(<span class="fl">32.0</span>, <span class="fl">0.83</span>)<span class="sc">:.3f}</span><span class="ss"> L/mol&quot;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare SO2 (MW = 64.06 g/mol) at 0.075 ppmv (75 ppbv EPA 1-hr standard)</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>so2_ppb <span class="op">=</span> <span class="fl">75.0</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>mw_so2 <span class="op">=</span> <span class="fl">64.06</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> city, tc, patm <span class="kw">in</span> [(<span class="st">&quot;Sea-Level EPA&quot;</span>, <span class="fl">25.0</span>, <span class="fl">1.0</span>), (<span class="st">&quot;Denver Altitude&quot;</span>, <span class="fl">32.0</span>, <span class="fl">0.83</span>)]:</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    c_ug_m3 <span class="op">=</span> so2_ppb <span class="op">*</span> mw_so2 <span class="op">/</span> gas_vm_L_mol(tc, patm)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;  75 ppb SO2 in </span><span class="sc">{</span>city<span class="sc">:&lt;16s}</span><span class="ss"> -&gt; </span><span class="sc">{</span>c_ug_m3<span class="sc">:6.2f}</span><span class="ss"> ug/m^3&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Molar Vol @ STP (0 C, 1 atm)      : 22.414 L/mol
+Molar Vol @ EPA Ambient (25 C)    : 24.465 L/mol
+Molar Vol @ Denver Summer (32C,.83): 30.168 L/mol
+  75 ppb SO2 in Sea-Level EPA    -&gt; 196.38 ug/m^3
+  75 ppb SO2 in Denver Altitude  -&gt; 159.26 ug/m^3</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2: Aqueous pH Log-Trap Check + MGD Flow + LCA Functional Unit Reference Flow</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>H_mol_L <span class="op">=</span> <span class="fl">1.0e-7</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>wrong_ph <span class="op">=</span> <span class="op">-</span>math.log(H_mol_L)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>right_ph <span class="op">=</span> <span class="op">-</span>math.log10(H_mol_L)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;DEADLY BUG  (-math.log(1e-7))   : pH = </span><span class="sc">{</span>wrong_ph<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;CORRECT     (-math.log10(1e-7)) : pH = </span><span class="sc">{</span>right_ph<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># US Water Utility Flow (MGD) -&gt; Metric Loading -&gt; Hardness in CaCO3 equivalents</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>flow_MGD <span class="op">=</span> <span class="fl">12.5</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>flow_m3_d <span class="op">=</span> flow_MGD <span class="op">*</span> <span class="fl">3785.411784</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>ca_mgL <span class="op">=</span> <span class="fl">64.0</span>     <span class="co"># Ca2+ (MW=40.08, z=2 -&gt; EW=20.04)</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>mg_mgL <span class="op">=</span> <span class="fl">18.0</span>     <span class="co"># Mg2+ (MW=24.31, z=2 -&gt; EW=12.155)</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>hardness_caco3 <span class="op">=</span> <span class="fl">50.0</span> <span class="op">*</span> (ca_mgL <span class="op">/</span> <span class="fl">20.04</span> <span class="op">+</span> mg_mgL <span class="op">/</span> <span class="fl">12.155</span>)  <span class="co"># mg/L as CaCO3 (EW_CaCO3=50)</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">Water Plant Flow : </span><span class="sc">{</span>flow_MGD<span class="sc">}</span><span class="ss"> MGD = </span><span class="sc">{</span>flow_m3_d<span class="sc">:,</span><span class="fl">.0</span><span class="er">f</span><span class="sc">}</span><span class="ss"> m^3/day (</span><span class="sc">{</span>flow_m3_d<span class="op">/</span><span class="dv">86400</span><span class="sc">:.3f}</span><span class="ss"> m^3/s)&quot;</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Total Hardness   : </span><span class="sc">{</span>hardness_caco3<span class="sc">:.1f}</span><span class="ss"> mg/L as CaCO3 (Very Hard &gt; 180!)&quot;</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"># LCA Track 1 Soybean Oil vs Meal Allocation Unit Conversion (from LCA1_Soybean_Coproduction_Allocation.csv)</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>soy_rows <span class="op">=</span> data_file(<span class="st">&quot;LCA1_Soybean_Coproduction_Allocation.csv&quot;</span>).read_text(encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>).splitlines()[<span class="dv">1</span>:]</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>oil_mass, oil_lhv, oil_price <span class="op">=</span> [<span class="bu">float</span>(x) <span class="cf">for</span> x <span class="kw">in</span> soy_rows[<span class="dv">0</span>].split(<span class="st">&quot;,&quot;</span>)[<span class="dv">2</span>:<span class="dv">5</span>]]</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>meal_mass, meal_lhv, meal_price <span class="op">=</span> [<span class="bu">float</span>(x) <span class="cf">for</span> x <span class="kw">in</span> soy_rows[<span class="dv">1</span>].split(<span class="st">&quot;,&quot;</span>)[<span class="dv">2</span>:<span class="dv">5</span>]]</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>a_mass <span class="op">=</span> oil_mass <span class="op">/</span> (oil_mass <span class="op">+</span> meal_mass)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>a_energy <span class="op">=</span> (oil_mass <span class="op">*</span> oil_lhv) <span class="op">/</span> (oil_mass <span class="op">*</span> oil_lhv <span class="op">+</span> meal_mass <span class="op">*</span> meal_lhv)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>a_econ <span class="op">=</span> (oil_mass <span class="op">*</span> oil_price) <span class="op">/</span> (oil_mass <span class="op">*</span> oil_price <span class="op">+</span> meal_mass <span class="op">*</span> meal_price)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">LCA Allocation to Soy Oil -&gt; Mass: </span><span class="sc">{</span>a_mass<span class="sc">:.1%}</span><span class="ss"> | Energy: </span><span class="sc">{</span>a_energy<span class="sc">:.1%}</span><span class="ss"> | Economic: </span><span class="sc">{</span>a_econ<span class="sc">:.1%}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>DEADLY BUG  (-math.log(1e-7))   : pH = 16.12
+CORRECT     (-math.log10(1e-7)) : pH = 7.00
+
+Water Plant Flow : 12.5 MGD = 47,318 m^3/day (0.548 m^3/s)
+Total Hardness   : 233.7 mg/L as CaCO3 (Very Hard &gt; 180!)
+
+LCA Allocation to Soy Oil -&gt; Mass: 19.4% | Energy: 35.0% | Economic: 38.6%</code></pre>
+<hr />
+<h2 id="concept-check-questions">Concept Check Questions</h2>
+<ol type="1">
+<li>Why is soybean oil’s economic allocation share much higher than its
+mass allocation share (<code>190 kg</code> oil vs <code>790 kg</code>
+meal)?</li>
+<li>Why does <span class="math inline">\(75\text{ ppb}_v\)</span> of
+<span class="math inline">\(\text{SO}_2\)</span> weigh fewer <span
+class="math inline">\(\mu\text{g/m}^3\)</span> in high-altitude Denver
+(<span class="math inline">\(0.83\text{ atm}\)</span>) than at sea level
+(<span class="math inline">\(1.0\text{ atm}\)</span>)?</li>
+<li>Write the exact conversion from <code>mg/L</code> <span
+class="math inline">\(\text{NO}_3^-\)</span> to <code>mg/L</code> as
+<span class="math inline">\(\text{N}\)</span> (<span
+class="math inline">\(\text{MW}_{\text{NO}_3} = 62.00\)</span>, <span
+class="math inline">\(\text{MW}_{\text{N}} = 14.01\)</span>).</li>
+</ol>
+<h2
+id="guided-practice-problem-1-henrys-law-gas-water-stripping-unit-check-hmt-water">Guided
+Practice Problem 1: Henry’s Law &amp; Gas-Water Stripping Unit Check
+(<code>HMT</code> + <code>Water</code>)</h2>
+<p>Using
+<strong><code>HMT_Diffusivity_Henry_Solubility.csv</code></strong> (from
+<em>Heat &amp; Mass Transfer Module 7</em>), read
+<code>Species_A</code>, <code>T_ref_K</code>, <code>D_AB_m2_s</code>,
+and <code>Molar_Mass_A_kg_kmol</code> cleanly for all gas pairs, and
+convert <span class="math inline">\(\text{CO}_2\)</span> (<span
+class="math inline">\(420\text{ ppm}_v\)</span>, <span
+class="math inline">\(\text{MW} = 44.01\text{ g/mol}\)</span>) at <span
+class="math inline">\(20^\circ\text{C}, 1\text{ atm}\)</span> to <span
+class="math inline">\(\text{mg/m}^3\)</span>.</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Guided Practice 1 Starter</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>hmt_rows <span class="op">=</span> data_file(<span class="st">&quot;HMT_Diffusivity_Henry_Solubility.csv&quot;</span>).read_text(encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>).splitlines()[<span class="dv">1</span>:]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> row <span class="kw">in</span> hmt_rows[:<span class="dv">4</span>]:</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    cols <span class="op">=</span> row.split(<span class="st">&quot;,&quot;</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>cols[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> | </span><span class="sc">{</span>cols[<span class="dv">1</span>]<span class="sc">:&lt;22s}</span><span class="ss"> | T=</span><span class="sc">{</span>cols[<span class="dv">4</span>]<span class="sc">}</span><span class="ss"> K | D_AB=</span><span class="sc">{</span><span class="bu">float</span>(cols[<span class="dv">5</span>])<span class="sc">:.2e}</span><span class="ss"> m^2/s | MW=</span><span class="sc">{</span>cols[<span class="dv">6</span>]<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>GAS_01 | H2O (Water Vapor)      | T=298.0 K | D_AB=2.60e-05 m^2/s | MW=18.015
+GAS_02 | O2 (Oxygen)            | T=298.0 K | D_AB=2.06e-05 m^2/s | MW=32.0
+GAS_03 | CO2 (Carbon Dioxide)   | T=298.0 K | D_AB=1.60e-05 m^2/s | MW=44.01
+GAS_04 | H2 (Hydrogen)          | T=298.0 K | D_AB=7.20e-05 m^2/s | MW=2.016</code></pre>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_05.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">05. Strings, Cleaning Dirty Field Telemetry & f-String Compliance Tables</span></a>
+<a href="lesson_07.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">07. Conditionals (if-elif-else) — Automating EPA Compliance & Hydraulic Safety Gates</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

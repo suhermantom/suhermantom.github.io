@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 28: Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item active"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>10-Final-Projects</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_10_integrated_capstones_ml_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/10-Final-Projects__04-Vibration-Analysis.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/Dynamics_Mass_Spring_Accelerometer_Data.csv" class="ipynb-dl-btn" download>📊 Dynamics_Mass_Spring_Accelerometer_Data.csv</a> <a href="datasets/Fluids_Pump_and_Pipe_Network_Data.csv" class="ipynb-dl-btn" download>📊 Fluids_Pump_and_Pipe_Network_Data.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-28-capstone-4-vibrations-fft-spectral-diagnostics-first-principles-machine-learning">Lesson
+28 (Capstone 4): Vibrations, FFT Spectral Diagnostics &amp;
+First-Principles Machine Learning</h1>
+<p><strong>Courses Integrated:</strong> <em>Dynamics &amp; Mechanical
+Vibrations (Calc I Weeks 8–9)</em> + <em>Fluid Cavitation
+Monitoring</em> + <em>Applied Machine Learning Capstones
+(<code>COURSE_HUB.html</code>)</em><br />
+<strong>Companion Datasets:</strong>
+<code>Dynamics_Mass_Spring_Accelerometer_Data.csv</code>,
+<code>Fluids_Pump_and_Pipe_Network_Data.csv</code></p>
+<h2
+id="complete-engineering-loop-physics-models-meet-data-driven-ml">Complete
+Engineering Loop: Physics Models Meet Data-Driven ML</h2>
+<ol type="1">
+<li><strong>Modal &amp; Spectral Vibration Analysis
+(<code>solve_ivp</code> + <code>np.fft.rfft</code>):</strong> Fit
+undamped/damped seismic mass-spring parameters from real accelerometer
+readings (<code>Dynamics_Mass_Spring_Accelerometer_Data.csv</code>) and
+pinpoint noisy bearing resonance frequencies cleanly in the
+<strong>frequency domain via FFT</strong>!</li>
+<li><strong>2-DOF Tuned Vibration Absorber (<code>TMD</code>):</strong>
+Cancel machine resonance shake cleanly with a tuned auxiliary absorber
+mass.</li>
+<li><strong>First-Principles Machine Learning
+(<code>Zero Black Boxes</code>):</strong> Implement Gradient Descent
+Linear Regression AND a Logistic Regression Binary Failure Classifier
+<strong>from scratch in pure NumPy</strong>—detecting centrifugal pump
+cavitation (<code>Suction_Status</code>) directly from operating
+measurements!</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> curve_fit</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Part A: System Identification &amp; FFT Spectral Analysis on Accelerometer Telemetry ---</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>dyn_p <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path(<span class="st">&quot;datasets/Dynamics_Mass_Spring_Accelerometer_Data.csv&quot;</span>), Path(<span class="st">&quot;../datasets/Dynamics_Mass_Spring_Accelerometer_Data.csv&quot;</span>)] <span class="cf">if</span> p.exists())</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>ddf <span class="op">=</span> pd.read_csv(dyn_p)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>t_exp, x_exp <span class="op">=</span> ddf[<span class="st">&quot;Time_s&quot;</span>].values, ddf[<span class="st">&quot;Disp_mm&quot;</span>].values</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit damped harmonic sinusoid x(t) = A * exp(-zeta*wn*t) * sin(wd*t + phi)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> vib_fit(t, A, decay, omega, phi):</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> A <span class="op">*</span> np.exp(<span class="op">-</span>decay <span class="op">*</span> t) <span class="op">*</span> np.sin(omega <span class="op">*</span> t <span class="op">+</span> phi)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>popt_v, _ <span class="op">=</span> curve_fit(vib_fit, t_exp, x_exp, p0<span class="op">=</span>[<span class="fl">12.0</span>, <span class="fl">0.5</span>, <span class="fl">25.0</span>, <span class="fl">0.0</span>])</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>A_f, decay_f, om_f, phi_f <span class="op">=</span> popt_v</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>freq_hz <span class="op">=</span> om_f <span class="op">/</span> (<span class="fl">2.0</span> <span class="op">*</span> np.pi)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Identified Vibration Mode : f_d = </span><span class="sc">{</span>freq_hz<span class="sc">:.3f}</span><span class="ss"> Hz (omega = </span><span class="sc">{</span>om_f<span class="sc">:.2f}</span><span class="ss"> rad/s), decay = </span><span class="sc">{</span>decay_f<span class="sc">:.3f}</span><span class="ss"> 1/s&quot;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate high-rate noisy gearbox vibration time history (bearing defect @ 28 Hz + motor @ 11 Hz) for FFT!</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>fs <span class="op">=</span> <span class="fl">400.0</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>t_fft <span class="op">=</span> np.arange(<span class="fl">0.0</span>, <span class="fl">2.0</span>, <span class="fl">1.0</span> <span class="op">/</span> fs)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">101</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>sig_vib <span class="op">=</span> <span class="fl">1.4</span> <span class="op">*</span> np.sin(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span><span class="fl">11.0</span><span class="op">*</span>t_fft) <span class="op">+</span> <span class="fl">0.85</span> <span class="op">*</span> np.sin(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span><span class="fl">28.0</span><span class="op">*</span>t_fft) <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="bu">len</span>(t_fft))</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>freqs <span class="op">=</span> np.fft.rfftfreq(<span class="bu">len</span>(t_fft), d<span class="op">=</span><span class="fl">1.0</span><span class="op">/</span>fs)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>amp_spec <span class="op">=</span> <span class="fl">2.0</span> <span class="op">*</span> np.<span class="bu">abs</span>(np.fft.rfft(sig_vib)) <span class="op">/</span> <span class="bu">len</span>(t_fft)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>top_peaks <span class="op">=</span> freqs[np.argsort(amp_spec)[<span class="op">-</span><span class="dv">2</span>:][::<span class="op">-</span><span class="dv">1</span>]]</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;FFT Pinpointed Dominant Frequencies : </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">round</span>(top_peaks, <span class="dv">1</span>)<span class="sc">}</span><span class="ss"> Hz (through heavy broadband noise!)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Identified Vibration Mode : f_d = 4.000 Hz (omega = 25.13 rad/s), decay = 0.000 1/s
+FFT Pinpointed Dominant Frequencies : [11. 28.] Hz (through heavy broadband noise!)</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Part B: First-Principles Logistic Regression Cavitation Classifier (Pure NumPy Gradient Descent!) ---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>pump_p <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path(<span class="st">&quot;datasets/Fluids_Pump_and_Pipe_Network_Data.csv&quot;</span>), Path(<span class="st">&quot;../datasets/Fluids_Pump_and_Pipe_Network_Data.csv&quot;</span>)] <span class="cf">if</span> p.exists())</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>pdf <span class="op">=</span> pd.read_csv(pump_p)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Augment realistic multi-run pump operating samples around the physical boundary (NPSHa - NPSHr &lt; 0.5 m -&gt; fault)</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>Q_samples <span class="op">=</span> np.concatenate([pdf[<span class="st">&quot;Flow_Rate_Q_L_s&quot;</span>].values, rng.uniform(<span class="dv">5</span>, <span class="dv">38</span>, <span class="dv">150</span>)])</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>dH_margin <span class="op">=</span> np.interp(Q_samples, pdf[<span class="st">&quot;Flow_Rate_Q_L_s&quot;</span>], pdf[<span class="st">&quot;NPSH_Available_m&quot;</span>] <span class="op">-</span> pdf[<span class="st">&quot;NPSH_Required_m&quot;</span>]) <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.35</span>, <span class="bu">len</span>(Q_samples))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>eff_samples <span class="op">=</span> np.interp(Q_samples, pdf[<span class="st">&quot;Flow_Rate_Q_L_s&quot;</span>], pdf[<span class="st">&quot;Pump_Efficiency_eta&quot;</span>]) <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.02</span>, <span class="bu">len</span>(Q_samples))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>y_cav <span class="op">=</span> (dH_margin <span class="op">&lt;</span> <span class="fl">0.3</span>).astype(<span class="bu">float</span>)   <span class="co"># 1 = Cavitation Warning/Danger, 0 = Safe</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> np.column_stack([Q_samples, dH_margin, eff_samples])</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>X_norm <span class="op">=</span> (X <span class="op">-</span> X.mean(axis<span class="op">=</span><span class="dv">0</span>)) <span class="op">/</span> X.std(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>X_b <span class="op">=</span> np.column_stack([np.ones(<span class="bu">len</span>(X_norm)), X_norm])</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Pure NumPy Logistic Regression Training (Binary Cross-Entropy Gradient Descent)</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> np.zeros(X_b.shape[<span class="dv">1</span>])</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>losses <span class="op">=</span> []</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>lr <span class="op">=</span> <span class="fl">0.25</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>sigmoid <span class="op">=</span> <span class="kw">lambda</span> z: <span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">+</span> np.exp(<span class="op">-</span>np.clip(z, <span class="op">-</span><span class="dv">20</span>, <span class="dv">20</span>)))</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">250</span>):</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    p_hat <span class="op">=</span> sigmoid(X_b <span class="op">@</span> w)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> <span class="op">-</span>np.mean(y_cav <span class="op">*</span> np.log(p_hat <span class="op">+</span> <span class="fl">1e-12</span>) <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> y_cav) <span class="op">*</span> np.log(<span class="dv">1</span> <span class="op">-</span> p_hat <span class="op">+</span> <span class="fl">1e-12</span>))</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    losses.append(loss)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    grad <span class="op">=</span> (X_b.T <span class="op">@</span> (p_hat <span class="op">-</span> y_cav)) <span class="op">/</span> <span class="bu">len</span>(y_cav)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    w <span class="op">-=</span> lr <span class="op">*</span> grad</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>acc <span class="op">=</span> np.mean((sigmoid(X_b <span class="op">@</span> w) <span class="op">&gt;=</span> <span class="fl">0.5</span>) <span class="op">==</span> y_cav)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;First-Principles Cavitation ML Classifier Accuracy = </span><span class="sc">{</span>acc<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% | Final Log-Loss = </span><span class="sc">{</span>losses[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">11.0</span>, <span class="fl">4.1</span>))</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>ax1.plot(freqs, amp_spec, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, lw<span class="op">=</span><span class="fl">1.6</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>ax1.set_xlim(<span class="dv">0</span>, <span class="dv">50</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">&quot;Bearing Vibration FFT Frequency Spectrum&quot;</span>)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">&quot;Frequency [Hz]&quot;</span>)<span class="op">;</span> ax1.set_ylabel(<span class="st">&quot;Amplitude [mm/s]&quot;</span>)<span class="op">;</span> ax1.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>ax2.plot(losses, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="ss">f&quot;Pump Cavitation Logistic Regression Training (</span><span class="sc">{</span>acc<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% Acc)&quot;</span>)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">&quot;Gradient Descent Epoch&quot;</span>)<span class="op">;</span> ax2.set_ylabel(<span class="st">&quot;Binary Cross-Entropy Loss&quot;</span>)<span class="op">;</span> ax2.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_28_fig_01.png" alt="Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning Output Plot 1" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<pre class="text"><code>First-Principles Cavitation ML Classifier Accuracy = 100.0% | Final Log-Loss = 0.0209</code></pre>
+<hr />
+<h2
+id="congratulations-you-completed-all-28-interactive-engineering-notebooks">Congratulations!
+You Completed All 28 Interactive Engineering Notebooks</h2>
+<p>Across this curriculum you went from typing simple unit conversions
+all the way to building <strong>coupled Rankine/Brayton digital twins,
+finite-element beam solvers, thermal-fluid Pareto sweeps, FFT
+diagnostics, and pure-NumPy ML classifiers</strong> using real datasets
+from every Mechanical Engineering course on this website!</p>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 FFT Spectrum And ML Boundary</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_28_FFTSpectrumAndMLBoundaryScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_27.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">27. Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="index.html" class="nav-card next"><span class="nav-card-label">Course Complete →</span><span class="nav-card-title">Return to Course Index</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 20: Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_20_second_law_intro.ipynb" class="dl-btn" download title="Download Chapter 20 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_20_second_law_intro_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 20 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item active"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_20_second_law_intro.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_20_second_law_intro.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_20_second_law_intro_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="introduction-to-the-second-law-of-thermodynamics-heat-engines-and-cycle-statements">20.
+Introduction to the Second Law of Thermodynamics, Heat Engines, and
+Cycle Statements</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Explain the limitations of the First Law and why physical processes
+exhibit an inherent directionality.</li>
+<li>Define Thermal Energy Reservoirs (TERs) and model heat engines
+operating in cyclic energy conversion.</li>
+<li>Formulate and interpret the Kelvin-Planck and Clausius statements of
+the Second Law of Thermodynamics.</li>
+<li>Prove the rigorous equivalence of the Kelvin-Planck and Clausius
+statements using composite cycle analysis.</li>
+</ol>
+<h2 id="limitations-of-the-first-law-directionality-of-nature">20.1
+Limitations of the First Law &amp; Directionality of Nature</h2>
+<p>The First Law of Thermodynamics guarantees that energy is conserved
+across all physical interactions (<span class="math inline">\(\Delta E =
+Q - W\)</span>). However, energy conservation by itself does not dictate
+whether a proposed physical process can actually take place in nature
+<span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>, <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>:</p>
+<ul>
+<li>A hot cup of coffee left in a cool room spontaneously cools down
+until reaching thermal equilibrium. Energy is conserved. The reverse
+process—a room-temperature cup of coffee spontaneously drawing heat from
+the cooler surrounding air to boil—would also conserve energy, yet it
+<strong>never</strong> occurs spontaneously.</li>
+<li>A spinning flywheel brought to rest by friction converts mechanical
+kinetic energy entirely into thermal internal energy of the brake pad.
+The reverse process—heating the stationary brake pad to spontaneously
+spin up the flywheel—satisfies the First Law completely, yet it
+<strong>never</strong> happens.</li>
+</ul>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: The Role of the Second Law</strong></p>
+<p>The <strong>Second Law of Thermodynamics</strong> establishes:</p>
+<ol type="1">
+<li>The <strong>direction</strong> of spontaneous natural processes
+(processes proceed only in the direction of increasing total
+entropy).</li>
+<li>That energy has both <strong>quantity</strong> and
+<strong>quality</strong> (high-grade mechanical work vs. low-grade
+dispersed thermal energy).</li>
+<li>The theoretical upper limit on the thermal efficiency of heat
+engines and the performance of heat pumps and refrigerators.</li>
+</ol>
+</div>
+<h2 id="thermal-energy-reservoirs-heat-engines">20.2 Thermal Energy
+Reservoirs &amp; Heat Engines</h2>
+<h3 id="thermal-energy-reservoirs-ters">20.2.1 Thermal Energy Reservoirs
+(TERs)</h3>
+<p>A <strong>Thermal Energy Reservoir</strong> is an idealized
+thermodynamic body possessing an infinite thermal heat capacity (<span
+class="math inline">\(m c_p \to \infty\)</span>) <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span>, <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>. It can absorb
+or supply finite quantities of heat without undergoing any measurable
+temperature change (<span class="math inline">\(dT_R = 0\)</span>):</p>
+<ul>
+<li><strong>Source:</strong> A high-temperature reservoir at temperature
+<span class="math inline">\(T_H\)</span> that supplies heat (e.g.,
+combustion furnace, nuclear reactor core, solar concentrator).</li>
+<li><strong>Sink:</strong> A low-temperature reservoir at temperature
+<span class="math inline">\(T_L\)</span> that absorbs waste heat (e.g.,
+atmospheric air, river, ocean, lake).</li>
+</ul>
+<h3 id="heat-engines-and-thermal-efficiency">20.2.2 Heat Engines and
+Thermal Efficiency</h3>
+<p>A <strong>heat engine</strong> is a device that operates on a
+thermodynamic cycle to convert thermal energy from a high-temperature
+source into net useful mechanical shaft work:</p>
+<ol type="1">
+<li>Receives heat from a high-temperature source: <span
+class="math inline">\(Q_H &gt; 0\)</span>.</li>
+<li>Converts part of this heat into useful work: <span
+class="math inline">\(W_{\text{net,out}} &gt; 0\)</span>.</li>
+<li>Rejects waste heat to a low-temperature sink: <span
+class="math inline">\(Q_L &gt; 0\)</span>.</li>
+<li>Operates in a cycle: <span class="math inline">\(\Delta
+U_{\text{cycle}} = 0\)</span>.</li>
+</ol>
+<p>Applying the First Law of Thermodynamics to the heat engine
+cycle:</p>
+<p><span class="math display">\[ W_{\text{net}} = Q_{\text{net}} = Q_H -
+Q_L \tag{20.1} \]</span></p>
+<p>The <strong>thermal efficiency</strong> <span
+class="math inline">\(\eta_{\text{th}}\)</span> is the ratio of useful
+work output to the thermal energy input purchased:</p>
+<p><span class="math display">\[ \eta_{\text{th}} \equiv
+\frac{W_{\text{net}}}{Q_H} = \frac{Q_H - Q_L}{Q_H} = 1 - \frac{Q_L}{Q_H}
+\tag{20.2} \]</span></p>
+<div class="callout callout-caution">
+<p><strong>Caution: The Universal Necessity of Heat
+Rejection</strong></p>
+<p>Notice that for <span class="math inline">\(\eta_{\text{th}}\)</span>
+to equal <span class="math inline">\(1.0\)</span> (<span
+class="math inline">\(100\%\)</span>), the engine would have to reject
+zero heat to the surroundings (<span class="math inline">\(Q_L =
+0\)</span>). As we establish below, rejecting waste heat to a
+low-temperature sink is <strong>mandatory</strong> for any cyclic heat
+engine!</p>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Energy Balance and Thermal Efficiency of Heat Engines using kilojoule</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Thermal power plant parameters</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>Q_dot_H <span class="op">=</span> Quantity(<span class="fl">2500.0</span>, <span class="st">&#39;MW&#39;</span>)       <span class="co"># Heat input rate from nuclear reactor</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>W_dot_net <span class="op">=</span> Quantity(<span class="fl">850.0</span>, <span class="st">&#39;MW&#39;</span>)      <span class="co"># Net electrical generator power output</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. First Law energy balance: Q_dot_net = W_dot_net</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Q_dot_H - Q_dot_L = W_dot_net</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>Q_dot_L <span class="op">=</span> Q_dot_H <span class="op">-</span> W_dot_net</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Thermal efficiency</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>eta_th <span class="op">=</span> (W_dot_net <span class="op">/</span> Q_dot_H).magnitude</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Cooling water demand: River water absorbs Q_dot_L with allowable Delta_T = 8 °C</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>c_water <span class="op">=</span> Quantity(<span class="fl">4.184</span>, <span class="st">&#39;kJ/kg/K&#39;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>delta_T_cooling <span class="op">=</span> Quantity(<span class="fl">8.0</span>, <span class="st">&#39;delta_degC&#39;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>m_dot_cooling <span class="op">=</span> (Q_dot_L <span class="op">/</span> (c_water <span class="op">*</span> delta_T_cooling)).to(<span class="st">&#39;kg/s&#39;</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat Input Rate:      Q_dot_H   = </span><span class="sc">{</span>Q_dot_H<span class="sc">.</span>to(<span class="st">&#39;MW&#39;</span>)<span class="sc">:.1f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Net Shaft Power:      W_dot_net = </span><span class="sc">{</span>W_dot_net<span class="sc">.</span>to(<span class="st">&#39;MW&#39;</span>)<span class="sc">:.1f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Waste Heat Rejected:  Q_dot_L   = </span><span class="sc">{</span>Q_dot_L<span class="sc">.</span>to(<span class="st">&#39;MW&#39;</span>)<span class="sc">:.1f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Thermal Efficiency:   eta_th    = </span><span class="sc">{</span>eta_th<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%&quot;</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Cooling River Flow:   m_dot     = </span><span class="sc">{</span>m_dot_cooling<span class="sc">.</span>to(<span class="st">&#39;kg/s&#39;</span>)<span class="sc">:.1f}</span><span class="ss"> kg/s (</span><span class="sc">{</span>m_dot_cooling<span class="sc">.</span>to(<span class="st">&#39;ton/min&#39;</span>)<span class="sc">:.1f}</span><span class="ss"> metric tons/min)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Heat Input Rate:      Q_dot_H   = 2500.0 MW
+Net Shaft Power:      W_dot_net = 850.0 MW
+Waste Heat Rejected:  Q_dot_L   = 1650.0 MW
+Thermal Efficiency:   eta_th    = 34.00%
+Cooling River Flow:   m_dot     = 49295.4 kg/s (2957.7 ton/min)</code></pre>
+<h2 id="classical-statements-of-the-second-law">20.3 Classical
+Statements of the Second Law</h2>
+<p>Two historic formulations capture the physical essence of the Second
+Law for cyclic devices <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>:</p>
+<h3 id="the-kelvin-planck-statement">20.3.1 The Kelvin-Planck
+Statement</h3>
+<div class="callout callout-definition">
+<p><strong>Definition: Kelvin-Planck Statement</strong></p>
+<p><em>“It is impossible for any device that operates on a thermodynamic
+cycle to receive heat from a single thermal reservoir and deliver a net
+amount of work.”</em></p>
+</div>
+<p>The Kelvin-Planck statement explicitly states that <strong>no heat
+engine can have a thermal efficiency of 100%</strong>:</p>
+<p><span class="math display">\[ \eta_{\text{th}} &lt; 100\%, \quad Q_L
+&gt; 0 \tag{20.3} \]</span></p>
+<p>A cyclic heat engine <strong>must</strong> exchange heat with at
+least two thermal reservoirs at different temperatures (<span
+class="math inline">\(T_H\)</span> and <span
+class="math inline">\(T_L\)</span>).</p>
+<h3 id="the-clausius-statement">20.3.2 The Clausius Statement</h3>
+<div class="callout callout-definition">
+<p><strong>Definition: Clausius Statement</strong></p>
+<p><em>“It is impossible to construct a device that operates on a
+thermodynamic cycle and produces no effect other than the transfer of
+heat from a lower-temperature body to a higher-temperature
+body.”</em></p>
+</div>
+<p>Heat cannot spontaneously flow uphill from a cold body to a warmer
+body without requiring an external work input (<span
+class="math inline">\(W_{\text{in}} &gt; 0\)</span>). Refrigerators and
+heat pumps cannot run without power!</p>
+<h3 id="proof-of-equivalence-kelvin-planck-iff-clausius">20.3.3 Proof of
+Equivalence: Kelvin-Planck <span class="math inline">\(\iff\)</span>
+Clausius</h3>
+<p>Although the Kelvin-Planck statement addresses power generation and
+the Clausius statement addresses refrigeration, they are logically and
+physically identical. A violation of either statement leads directly to
+a violation of the other.</p>
+<h4
+id="part-1-violation-of-kelvin-planck-implies-violation-of-clausius">Part
+1: Violation of Kelvin-Planck Implies Violation of Clausius</h4>
+<ol type="1">
+<li>Suppose a hypothetical engine <span
+class="math inline">\(E_{\text{KP-violator}}\)</span> operates on a
+cycle, receives heat <span class="math inline">\(Q_H\)</span> from a
+single reservoir at <span class="math inline">\(T_H\)</span>, and
+produces net work <span class="math inline">\(W = Q_H\)</span>,
+rejecting zero heat (<span class="math inline">\(Q_L = 0\)</span>).</li>
+<li>Now, use this work output <span class="math inline">\(W\)</span> to
+drive a standard, Clausius-compliant refrigerator <span
+class="math inline">\(R\)</span> operating between low-temperature
+reservoir <span class="math inline">\(T_L\)</span> and high-temperature
+reservoir <span class="math inline">\(T_H\)</span>. The refrigerator
+extracts heat <span class="math inline">\(Q_L\)</span> from <span
+class="math inline">\(T_L\)</span> and discharges heat <span
+class="math inline">\(Q_H&#39; = Q_L + W\)</span> to reservoir <span
+class="math inline">\(T_H\)</span>.</li>
+<li>Couple the engine and refrigerator into a single composite system.
+The net work transferred across the combined boundary is <span
+class="math inline">\(W_{\text{net}} = W - W = 0\)</span>.</li>
+<li>The net heat transferred from the low-temperature reservoir <span
+class="math inline">\(T_L\)</span> is <span
+class="math inline">\(Q_L\)</span>. The net heat delivered to the
+high-temperature reservoir <span class="math inline">\(T_H\)</span> is
+<span class="math inline">\(Q_H&#39; - Q_H = (Q_L + W) - W =
+Q_L\)</span>.</li>
+<li>The combined device produces <strong>no effect other than
+transferring heat <span class="math inline">\(Q_L\)</span> from <span
+class="math inline">\(T_L\)</span> to <span
+class="math inline">\(T_H\)</span> without any work
+input</strong>—violating the Clausius statement!</li>
+</ol>
+<h4
+id="part-2-violation-of-clausius-implies-violation-of-kelvin-planck">Part
+2: Violation of Clausius Implies Violation of Kelvin-Planck</h4>
+<ol type="1">
+<li>Suppose a hypothetical refrigerator <span
+class="math inline">\(R_{\text{Clausius-violator}}\)</span> transfers
+heat <span class="math inline">\(Q_L\)</span> from <span
+class="math inline">\(T_L\)</span> to <span
+class="math inline">\(T_H\)</span> while requiring zero work (<span
+class="math inline">\(W = 0\)</span>).</li>
+<li>Couple this refrigerator with a standard heat engine <span
+class="math inline">\(E\)</span> that extracts <span
+class="math inline">\(Q_H\)</span> from <span
+class="math inline">\(T_H\)</span>, produces work <span
+class="math inline">\(W = Q_H - Q_L\)</span>, and rejects <span
+class="math inline">\(Q_L\)</span> to <span
+class="math inline">\(T_L\)</span>.</li>
+<li>The net heat extracted from <span class="math inline">\(T_L\)</span>
+is <span class="math inline">\(Q_L - Q_L = 0\)</span>. The net heat
+extracted from <span class="math inline">\(T_H\)</span> is <span
+class="math inline">\(Q_H - Q_L\)</span>.</li>
+<li>The composite system extracts net heat <span
+class="math inline">\((Q_H - Q_L)\)</span> from a <strong>single
+reservoir</strong> at <span class="math inline">\(T_H\)</span> and
+converts it entirely into net work <span class="math inline">\(W = Q_H -
+Q_L\)</span>, rejecting zero heat to any other reservoir—violating the
+Kelvin-Planck statement!</li>
+</ol>
+<p>Thus, the Kelvin-Planck and Clausius statements are completely
+equivalent.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Cycle Feasibility Evaluator: Checking First and Second Law Compliance</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> evaluate_heat_engine(Q_H, Q_L, W_net):</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&#39;&#39;&#39;Evaluate whether a proposed heat engine cycle satisfies the 1st and 2nd Laws.&#39;&#39;&#39;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Check First Law: Q_H - Q_L == W_net</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    first_law_satisfied <span class="op">=</span> <span class="bu">abs</span>((Q_H <span class="op">-</span> Q_L) <span class="op">-</span> W_net) <span class="op">&lt;</span> <span class="fl">1e-4</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Check Second Law (Kelvin-Planck): Q_L must be &gt; 0 and eta &lt; 1.0</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    eta <span class="op">=</span> W_net <span class="op">/</span> Q_H</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    second_law_satisfied <span class="op">=</span> (Q_L <span class="op">&gt;</span> <span class="dv">0</span>) <span class="kw">and</span> (eta <span class="op">&lt;</span> <span class="fl">1.0</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Cycle: Q_H = </span><span class="sc">{</span>Q_H<span class="sc">}</span><span class="ss"> kJ, Q_L = </span><span class="sc">{</span>Q_L<span class="sc">}</span><span class="ss"> kJ, W_net = </span><span class="sc">{</span>W_net<span class="sc">}</span><span class="ss"> kJ | eta = </span><span class="sc">{</span>eta<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%&quot;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> first_law_satisfied:</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot; -&gt; IMPOSSIBLE: Violates First Law of Thermodynamics (Energy not conserved)!&quot;</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> <span class="kw">not</span> second_law_satisfied:</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot; -&gt; IMPOSSIBLE: Violates Second Law (Kelvin-Planck statement: 100</span><span class="sc">% e</span><span class="st">fficiency claimed)!&quot;</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot; -&gt; PHYSICALLY FEASIBLE: Satisfies First and Second Laws.&quot;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Test three design proposals</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Evaluating Proposed Heat Engine Designs:&quot;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>evaluate_heat_engine(Q_H<span class="op">=</span><span class="dv">1000</span>, Q_L<span class="op">=</span><span class="dv">400</span>, W_net<span class="op">=</span><span class="dv">600</span>)   <span class="co"># Valid engine</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>evaluate_heat_engine(Q_H<span class="op">=</span><span class="dv">1000</span>, Q_L<span class="op">=</span><span class="dv">200</span>, W_net<span class="op">=</span><span class="dv">900</span>)   <span class="co"># Violates First Law</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>evaluate_heat_engine(Q_H<span class="op">=</span><span class="dv">1000</span>, Q_L<span class="op">=</span><span class="dv">0</span>,   W_net<span class="op">=</span><span class="dv">1000</span>)  <span class="co"># Violates Second Law (Kelvin-Planck)</span></span></code></pre></div>
+<pre class="text"><code>Evaluating Proposed Heat Engine Designs:
+Cycle: Q_H = 1000 kJ, Q_L = 400 kJ, W_net = 600 kJ | eta = 60.0%
+ -&gt; PHYSICALLY FEASIBLE: Satisfies First and Second Laws.
+Cycle: Q_H = 1000 kJ, Q_L = 200 kJ, W_net = 900 kJ | eta = 90.0%
+ -&gt; IMPOSSIBLE: Violates First Law of Thermodynamics (Energy not conserved)!
+Cycle: Q_H = 1000 kJ, Q_L = 0 kJ, W_net = 1000 kJ | eta = 100.0%
+ -&gt; IMPOSSIBLE: Violates Second Law (Kelvin-Planck statement: 100% efficiency claimed)!</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-thermal-efficiency-fuel-burn-and-condenser-cooling-flow-of-a-steam-power-plant">Practice
+Problem 1 — Thermal Efficiency, Fuel Burn, and Condenser Cooling Flow of
+a Steam Power Plant</h3>
+<p>A steam-electric generating station produces <span
+class="math inline">\(\dot{W}_{\text{net}} = 620\text{ MW}\)</span> of
+continuous electrical power at an overall thermal efficiency of <span
+class="math inline">\(\eta_{\text{th}} = 41.5\%\)</span>. Natural gas
+fuel releases <span class="math inline">\(49,500\text{ kJ/kg}\)</span>
+in the furnace, and river cooling water absorbs the condenser heat
+rejection with a maximum permitted temperature rise of <span
+class="math inline">\(\Delta T_w = 10.0^\circ\text{C}\)</span> (<span
+class="math inline">\(c_w = 4.184\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). Determine: (a) boiler heat input
+<span class="math inline">\(\dot{Q}_H\)</span> in <span
+class="math inline">\(\text{MW}\)</span>, (b) heat rejected <span
+class="math inline">\(\dot{Q}_L\)</span> in <span
+class="math inline">\(\text{MW}\)</span>, (c) fuel mass flow rate <span
+class="math inline">\(\dot{m}_f\)</span>, and (d) required river
+cooling-water flow rate <span
+class="math inline">\(\dot{m}_w\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Heat Input and Condenser Rejection Rates:</strong> <span
+class="math display">\[\dot{Q}_H =
+\frac{\dot{W}_{\text{net}}}{\eta_{\text{th}}} = \frac{620}{0.415} =
+1494.0\text{ MW}\]</span> <span class="math display">\[\dot{Q}_L =
+\dot{Q}_H - \dot{W}_{\text{net}} = 1494.0 - 620 = 874.0\text{
+MW}\]</span></p></li>
+<li><p><strong>Fuel Consumption Rate:</strong> <span
+class="math display">\[\dot{m}_f = \frac{1493976\text{ kW}}{49,500\text{
+kJ/kg}} = 30.18\text{ kg/s}\]</span></p></li>
+<li><p><strong>Cooling-Water Mass Flow Rate:</strong> <span
+class="math display">\[\dot{m}_w = \frac{\dot{Q}_L}{c_w \Delta T_w} =
+\frac{873976\text{ kW}}{(4.184)(10.0)} = 20889\text{ kg/s} \;
+(20.89\text{ m}^3/\text{s})\]</span> Final Result: <strong><span
+class="math inline">\(\dot{Q}_H = 1494.0\text{ MW}\)</span>, <span
+class="math inline">\(\dot{Q}_L = 874.0\text{ MW}\)</span>, <span
+class="math inline">\(\dot{m}_f = 30.18\text{ kg/s}\)</span>, <span
+class="math inline">\(\dot{m}_w = 20889\text{
+kg/s}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-kelvinplanck-statement-audit-of-claimed-heat-engine-designs">Practice
+Problem 2 — Kelvin–Planck Statement Audit of Claimed Heat Engine
+Designs</h3>
+<p>Two startups pitch thermal power modules to an engineering review
+board:</p>
+<ul>
+<li><strong>Concept A (Ocean Thermal Surface Converter):</strong>
+Extracts <span class="math inline">\(\dot{Q}_{\text{in}} = 450\text{
+kW}\)</span> from tropical seawater at <span
+class="math inline">\(28^\circ\text{C}\)</span> and claims to generate
+<span class="math inline">\(\dot{W}_{\text{net}} = 450\text{
+kW}\)</span> of continuous electrical power without discharging any
+waste heat to deep cold water.</li>
+<li><strong>Concept B (Geothermal Binary Engine):</strong> Absorbs <span
+class="math inline">\(\dot{Q}_H = 1200\text{ kW}\)</span> from <span
+class="math inline">\(180^\circ\text{C}\)</span> brine, rejects <span
+class="math inline">\(\dot{Q}_L = 960\text{ kW}\)</span> to <span
+class="math inline">\(20^\circ\text{C}\)</span> ambient air, and
+produces <span class="math inline">\(\dot{W}_{\text{net}} = 240\text{
+kW}\)</span> (note: check both First Law and Kelvin–Planck!). Analyze
+both concepts against the First Law and the <strong>Kelvin–Planck
+statement</strong> of the Second Law.</li>
+</ul>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><strong>Audit Concept A:</strong> Although <span
+class="math inline">\(\dot{W}_{\text{net}} =
+\dot{Q}_{\text{in}}\)</span> (<span class="math inline">\(450\text{ kW}
+= 450\text{ kW}\)</span>) satisfies the First Law (Energy Conservation),
+it produces net cyclic work while exchanging heat with <strong>only a
+single thermal reservoir</strong> (<span class="math inline">\(\dot{Q}_L
+= 0, \; \eta_{\text{th}} = 100\%\)</span>). This directly
+<strong>violates the Kelvin–Planck statement</strong> (a Perpetual
+Motion Machine of the Second Kind, PMM2) and is <strong>physically
+impossible</strong>.</li>
+<li><strong>Audit Concept B:</strong> First Law check gives <span
+class="math inline">\(\dot{W}_{\text{net}} = \dot{Q}_H - \dot{Q}_L =
+1200 - 960 = 240\text{ kW}\)</span> (<span
+class="math inline">\(\checkmark\)</span>), and its efficiency is <span
+class="math inline">\(\eta = 240/1200 = 20.0\%\)</span>. Since it
+rejects positive waste heat to a cold sink (satisfying Kelvin–Planck)
+and sits below the Carnot ceiling (<span class="math inline">\(1 -
+293.15/453.15 = 35.3\%\)</span>), <strong>Concept B is thermodynamically
+feasible</strong>.</li>
+<li><strong>Final Verdict:</strong> <strong>Concept A is impossible
+(violates Kelvin–Planck / PMM2); Concept B is feasible (<span
+class="math inline">\(\eta = 20.0\%\)</span>)</strong>.</li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-combined-cycle-cascaded-heat-engines-overall-efficiency-derivation">Practice
+Problem 3 — Combined-Cycle Cascaded Heat Engines &amp; Overall
+Efficiency Derivation</h3>
+<p>A topping gas-turbine engine (<span class="math inline">\(\eta_1 =
+36.0\%\)</span>) receives <span class="math inline">\(\dot{Q}_H =
+100.0\text{ MW}\)</span> from burning fuel and delivers all of its
+exhaust waste heat <span class="math inline">\(\dot{Q}_{L,1}\)</span>
+directly as the heat input <span
+class="math inline">\(\dot{Q}_{H,2}\)</span> to a bottoming steam heat
+engine (<span class="math inline">\(\eta_2 = 25.0\%\)</span>). (a)
+Compute <span class="math inline">\(\dot{W}_1\)</span>, <span
+class="math inline">\(\dot{Q}_{L,1}\)</span>, <span
+class="math inline">\(\dot{W}_2\)</span>, final waste heat <span
+class="math inline">\(\dot{Q}_{L,2}\)</span>, and the combined-cycle
+efficiency <span class="math inline">\(\eta_{\text{overall}}\)</span>.
+(b) Prove symbolically that <span
+class="math inline">\(\eta_{\text{overall}} = \eta_1 + \eta_2 - \eta_1
+\eta_2\)</span> (not <span class="math inline">\(\eta_1 +
+\eta_2\)</span>!).</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Stage-by-Stage Energy Accounting:</strong> <span
+class="math display">\[\dot{W}_1 = 0.36(100) = 36.0\text{ MW}, \qquad
+\dot{Q}_{L,1} = \dot{Q}_{H,2} = 100 - 36.0 = 64.0\text{ MW}\]</span>
+<span class="math display">\[\dot{W}_2 = 0.25(64.0) = 16.0\text{ MW},
+\qquad \dot{Q}_{L,2} = 64.0 - 16.0 = 48.0\text{ MW}\]</span></p></li>
+<li><p><strong>Combined Efficiency:</strong> Total net work is <span
+class="math inline">\(\dot{W}_{\text{tot}} = 36.0 + 16.0 = 52.0\text{
+MW}\)</span>: <span class="math display">\[\eta_{\text{overall}} =
+\frac{52.0}{100.0} = 0.520 \; (52.0\%)\]</span></p></li>
+<li><p><strong>Symbolic Proof:</strong> Since <span
+class="math inline">\(\dot{W}_2 = \eta_2 \dot{Q}_{H,2} = \eta_2(1 -
+\eta_1)\dot{Q}_H\)</span>: <span
+class="math display">\[\eta_{\text{overall}} = \frac{\dot{W}_1 +
+\dot{W}_2}{\dot{Q}_H} = \eta_1 + \eta_2(1 - \eta_1) = \mathbf{\eta_1 +
+\eta_2 - \eta_1 \eta_2}\]</span> Check: <span class="math inline">\(0.36
++ 0.25 - (0.36)(0.25) = 0.520\)</span>. Final Result: <strong><span
+class="math inline">\(\eta_{\text{overall}} = 52.0\%\)</span>, <span
+class="math inline">\(\dot{W}_{\text{tot}} = 52.0\text{
+MW}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-solar-dish-collector-area-thermal-rejection-for-a-concentrated-power-unit">Practice
+Problem 4 — Solar Dish Collector Area &amp; Thermal Rejection for a
+Concentrated Power Unit</h3>
+<p>A concentrated solar-thermal parabolic dish plant generates <span
+class="math inline">\(\dot{W}_{\text{net}} = 120\text{ kW}\)</span>
+under direct solar irradiance <span class="math inline">\(G = 880\text{
+W/m}^2\)</span>. The optical receiver captures <span
+class="math inline">\(72\%\)</span> of incident solar radiation into
+thermal heat <span class="math inline">\(\dot{Q}_H\)</span>, which
+drives a heat engine operating at <span
+class="math inline">\(\eta_{\text{th}} = 35\%\)</span>. Compute the
+engine heat input <span class="math inline">\(\dot{Q}_H\)</span>, waste
+heat rejected <span class="math inline">\(\dot{Q}_L\)</span>, overall
+solar-to-electric efficiency, and total mirror aperture area <span
+class="math inline">\(A_{\text{col}}\)</span> in <span
+class="math inline">\(\text{m}^2\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Heat Engine Energy Balance (<span
+class="math inline">\(\eta_{\text{th}} = 0.35\)</span>):</strong> <span
+class="math display">\[\dot{Q}_H = \frac{120}{0.35} = 342.9\text{ kW},
+\qquad \dot{Q}_L = 342.9 - 120 = 222.9\text{ kW}\]</span></p></li>
+<li><p><strong>Solar Collector Optical Requirement (<span
+class="math inline">\(\eta_{\text{col}} = 0.72\)</span>):</strong> <span
+class="math display">\[\dot{Q}_{\text{solar}} = \frac{\dot{Q}_H}{0.72} =
+\frac{342.9}{0.72} = 476.2\text{ kW}, \qquad \eta_{\text{overall}} =
+(0.72)(0.35) = 25.2\%\]</span></p></li>
+<li><p><strong>Required Mirror Area (<span
+class="math inline">\(A_{\text{col}} = \dot{Q}_{\text{solar}} /
+G\)</span>):</strong> <span class="math display">\[A_{\text{col}} =
+\frac{476190\text{ W}}{880\text{ W/m}^2} = 541.1\text{ m}^2\]</span>
+Final Result: <strong><span class="math inline">\(\dot{Q}_H =
+342.9\text{ kW}\)</span>, <span class="math inline">\(\dot{Q}_L =
+222.9\text{ kW}\)</span>, <span
+class="math inline">\(\eta_{\text{overall}} = 25.2\%\)</span>, <span
+class="math inline">\(A_{\text{col}} = 541.1\text{
+m}^2\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>The First Law governs the quantity of energy conserved; the Second
+Law governs the quality of energy and the direction of spontaneous
+physical processes.</li>
+<li>Thermal Energy Reservoirs (TERs) provide or absorb finite heat
+without changing temperature (<span class="math inline">\(dT_R =
+0\)</span>).</li>
+<li>Heat engines operate in a cycle to convert heat from a
+high-temperature source into work, rejecting waste heat to a
+low-temperature sink: <span class="math inline">\(\eta_{\text{th}} =
+W_{\text{net}}/Q_H = 1 - Q_L/Q_H\)</span>.</li>
+<li>The Kelvin-Planck statement dictates that no heat engine can convert
+all heat input into work (<span class="math inline">\(\eta_{\text{th}}
+&lt; 100\%\)</span>); waste heat rejection is mandatory.</li>
+<li>The Clausius statement dictates that heat cannot flow spontaneously
+from cold to hot without external work input.</li>
+<li>The Kelvin-Planck and Clausius statements are logically and
+mathematically equivalent; violating one inherently violates the
+other.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li><strong>Moran &amp; Shapiro (8th Ed.):</strong> Chapter 2, Section
+2.6 (Cycle Energy Analysis); Chapter 5, Sections 5.1–5.4 (Second Law,
+Reservoirs, Heat Engines, Statements) <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li><strong>Wassgren Notes:</strong> Chapter 3.4 (Thermodynamic Cycles);
+Chapter 3.6.1–3.6.2 (The Second Law and Heat Engines) <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li><strong>Claire Yu Yan:</strong> Chapter 6.1 (The Second Law of
+Thermodynamics); Chapter 6.3 (Heat Engines) <span class="citation"
+data-cites="yan2020">(Yan 2022)</span></li>
+<li><strong>MIT Unified Thermodynamics:</strong> Sections 3.1–3.2 (The
+Second Law); Section 5.1 (Heat Engines and Second Law Statements) <span
+class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span></li>
+<li><strong>YouTube Video Lectures (<code>@cw2306</code>):</strong>
+<ul>
+<li>Video 85: <em>Energy Analysis of Cycles</em>
+(<code>X4XZM9WfuhM</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Video 86: <em>Cycle Example 1</em> (<code>Cycles 04</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+<li>Video 87: <em>Cycle Example 2</em> (<code>COE 24</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+<li>Video 88: <em>Cycle Example 3</em> (<code>Cycles 05</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+<li>Video 89: <em>Cycle Example 4</em> (<code>Cycles 06</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+<li>Video 94: <em>Introduction to the Second Law and
+Irreversibilities</em> (<code>v6epElJdoGs</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+</ul></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_19.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">19. Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_21.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">21. Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 4: Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_04_energy_work.ipynb" class="dl-btn" download title="Download Chapter 04 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_04_energy_work_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 04 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item active"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_04_energy_work.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_04_energy_work.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_04_energy_work_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="macroscopic-and-microscopic-energy-introduction-to-thermodynamic-work">4.
+Macroscopic and Microscopic Energy &amp; Introduction to Thermodynamic
+Work</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Distinguish between macroscopic forms of energy (KE, PE) and
+microscopic internal energy (U).</li>
+<li>Derive the kinetic and gravitational potential energy expressions
+from first principles using Newton’s Second Law.</li>
+<li>State the thermodynamic definition of work and power, comparing
+classical and IUPAC sign conventions.</li>
+<li>Differentiate between exact differentials (state functions) and
+inexact differentials (path functions).</li>
+</ol>
+<h2 id="forms-of-energy-macroscopic-vs.-microscopic">4.1 Forms of
+Energy: Macroscopic vs. Microscopic</h2>
+<p>Energy can exist in numerous forms: thermal, mechanical, kinetic,
+potential, electric, magnetic, chemical, and nuclear <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>.
+In thermodynamics, the total energy <span
+class="math inline">\(E\)</span> of a system is categorized into two
+domains:</p>
+<ol type="1">
+<li><strong>Macroscopic Energy</strong>: Forms of energy that the system
+possesses as a whole with respect to an outside coordinate frame of
+reference (kinetic and potential energy).</li>
+<li><strong>Microscopic Energy</strong>: The energy associated with the
+molecular structure and the degree of molecular activity, collectively
+designated as <strong>Internal Energy (<span
+class="math inline">\(U\)</span>)</strong>.</li>
+</ol>
+<p>The total energy <span class="math inline">\(E\)</span> of a closed
+system is the sum of microscopic internal energy and macroscopic kinetic
+and potential energies <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>:</p>
+<p><span class="math display">\[ E = U + KE + PE \tag{4.1} \]</span></p>
+<p>On a unit-mass basis:</p>
+<p><span class="math display">\[ e = u + ke + pe = u +
+\frac{1}{2}\mathcal{V}^2 + gz \tag{4.2} \]</span></p>
+<h3 id="components-of-microscopic-internal-energy-u">4.1.1 Components of
+Microscopic Internal Energy (<span
+class="math inline">\(U\)</span>)</h3>
+<ul>
+<li><strong>Sensible Energy</strong>: Kinetic energy of translation,
+rotation, and vibration of molecules, directly related to
+temperature.</li>
+<li><strong>Latent Energy</strong>: Energy associated with the phase of
+a substance (binding forces between molecules in solids, liquids, and
+gases).</li>
+<li><strong>Chemical Energy</strong>: Energy stored in the chemical
+bonds holding atoms together within molecules.</li>
+<li><strong>Nuclear Energy</strong>: Enormous binding energies binding
+protons and neutrons inside atomic nuclei.</li>
+</ul>
+<h2 id="derivation-of-macroscopic-kinetic-and-potential-energy">4.2
+Derivation of Macroscopic Kinetic and Potential Energy</h2>
+<p>The macroscopic energy terms are derived directly from classical
+mechanics <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>, <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span>.</p>
+<h3 id="derivation-of-kinetic-energy-delta-ke">4.2.1 Derivation of
+Kinetic Energy (<span class="math inline">\(\Delta KE\)</span>)</h3>
+<p>Consider a body of mass <span class="math inline">\(m\)</span> acted
+upon by a net external force <span
+class="math inline">\(\vec{F}\)</span>. From Newton’s Second Law:</p>
+<p><span class="math display">\[ \vec{F} = m
+\frac{d\vec{\mathcal{V}}}{dt} \tag{4.3} \]</span></p>
+<p>The incremental work done by this force along a displacement <span
+class="math inline">\(d\vec{s} = \vec{\mathcal{V}}\,dt\)</span> is:</p>
+<p><span class="math display">\[ \delta W = \vec{F} \cdot d\vec{s} = m
+\frac{d\vec{\mathcal{V}}}{dt} \cdot (\vec{\mathcal{V}}\,dt) = m
+\vec{\mathcal{V}} \cdot d\vec{\mathcal{V}} \tag{4.4} \]</span></p>
+<p>Integrating from velocity <span
+class="math inline">\(\mathcal{V}_1\)</span> to <span
+class="math inline">\(\mathcal{V}_2\)</span>:</p>
+<p><span class="math display">\[ \Delta KE = \int_1^2 m
+\vec{\mathcal{V}} \cdot d\vec{\mathcal{V}} = \frac{1}{2} m
+(\mathcal{V}_2^2 - \mathcal{V}_1^2) \tag{4.5} \]</span></p>
+<h3 id="derivation-of-gravitational-potential-energy-delta-pe">4.2.2
+Derivation of Gravitational Potential Energy (<span
+class="math inline">\(\Delta PE\)</span>)</h3>
+<p>The work done by gravity when moving a mass <span
+class="math inline">\(m\)</span> vertically upward by <span
+class="math inline">\(dz\)</span> against the gravitational force vector
+<span class="math inline">\(\vec{F}_g = -mg\hat{k}\)</span> is:</p>
+<p><span class="math display">\[ \delta W_{\text{gravity}} = -mg\,dz
+\tag{4.6} \]</span></p>
+<p>The change in gravitational potential energy is defined as the
+negative of the work done by gravity:</p>
+<p><span class="math display">\[ \Delta PE = -\int_{z_1}^{z_2} (-mg)\,dz
+= mg(z_2 - z_1) \tag{4.7} \]</span></p>
+<p>In US Customary units, both equations must include the gravitational
+proportionality constant <span class="math inline">\(g_c\)</span>:</p>
+<p><span class="math display">\[ KE = \frac{m \mathcal{V}^2}{2 g_c},
+\quad PE = \frac{m g z}{g_c} \tag{4.8} \]</span></p>
+<h2 id="thermodynamic-work-and-power">4.3 Thermodynamic Work and
+Power</h2>
+<p>Work is an energy interaction across the boundary of a thermodynamic
+system <span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>, <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</p>
+<p><img src="images/fig1WorkIntoHeat_web.png"
+alt="Work Dissipation into Thermal Energy" /> <em>Figure 4.1: Joule’s
+paddle-wheel experiment illustrating the irreversible conversion of
+mechanical shaft work into internal thermal energy within an insulated
+fluid container.</em></p>
+<div class="callout callout-definition">
+<p><strong>Definition: Thermodynamic Work</strong></p>
+<p>Work is done by a system on its surroundings if the sole effect on
+everything external to the system could have been the raising of a
+weight.</p>
+</div>
+<p>This thermodynamic definition is broader than the mechanical <span
+class="math inline">\(\vec{F} \cdot d\vec{s}\)</span> definition; for
+example, an electric battery discharging through a resistor is
+performing thermodynamic work because the electricity could instead
+drive an ideal electric motor to raise a weight.</p>
+<h3 id="mathematical-definition-and-power">4.3.1 Mathematical Definition
+and Power</h3>
+<p>The incremental mechanical work done by force <span
+class="math inline">\(\vec{F}\)</span> over displacement <span
+class="math inline">\(d\vec{s}\)</span> is:</p>
+<p><span class="math display">\[ \delta W = \vec{F} \cdot d\vec{s}
+\implies W_{12} = \int_1^2 \vec{F} \cdot d\vec{s} \tag{4.9}
+\]</span></p>
+<p>The time rate of doing work is <strong>Power</strong> (<span
+class="math inline">\(\dot{W}\)</span>):</p>
+<p><span class="math display">\[ \dot{W} = \frac{\delta W}{dt} = \vec{F}
+\cdot \frac{d\vec{s}}{dt} = \vec{F} \cdot \vec{\mathcal{V}} \tag{4.10}
+\]</span></p>
+<h3 id="sign-conventions-moran-shapiro-vs.-wassgren-iupac">4.3.2 Sign
+Conventions: Moran &amp; Shapiro vs. Wassgren / IUPAC</h3>
+<ul>
+<li><strong>Classical / Engineering Convention (Moran &amp; Shapiro,
+Çengel)</strong>:
+<ul>
+<li>Work done <strong>BY</strong> the system is positive: <span
+class="math inline">\(W_{\text{by}} &gt; 0\)</span> (e.g., turbine
+producing power).</li>
+<li>Work done <strong>ON</strong> the system is negative: <span
+class="math inline">\(W_{\text{by}} &lt; 0\)</span> (e.g., compressor
+consuming power).</li>
+</ul></li>
+<li><strong>Directional Subscript Convention (Wassgren)</strong>:
+<ul>
+<li>To prevent sign confusion, Wassgren explicitly uses directional
+subscripts: <span class="math inline">\(W_{\text{by}} =
+-W_{\text{on}}\)</span>.</li>
+<li>In this textbook, we will consistently use <span
+class="math inline">\(W_{\text{by}}\)</span> (or <span
+class="math inline">\(\dot{W}_{\text{by}}\)</span>) in the First Law:
+<span class="math inline">\(\Delta E = Q_{\text{into}} -
+W_{\text{by}}\)</span>.</li>
+</ul></li>
+</ul>
+<h2 id="exact-vs.-inexact-differentials">4.4 Exact vs. Inexact
+Differentials</h2>
+<p>A fundamental mathematical distinction exists between thermodynamic
+properties and energy transfers <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>.</p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: State Functions vs. Path Functions</strong></p>
+<ul>
+<li><strong>Thermodynamic Properties (State Functions)</strong>: Depend
+solely on the current state, independent of the process path. Their
+differentials are <strong>exact</strong> (<span
+class="math inline">\(dE, dU, dV, dT, dP\)</span>). Over a process,
+<span class="math inline">\(\int_1^2 dE = E_2 - E_1 = \Delta E\)</span>,
+and for any cyclic process, <span class="math inline">\(\oint dE =
+0\)</span>.</li>
+<li><strong>Energy Transfers (Path Functions)</strong>: Depend on the
+specific path followed during the process. Their differentials are
+<strong>inexact</strong> (<span class="math inline">\(\delta W, \delta
+Q\)</span>). Over a process, <span class="math inline">\(\int_1^2 \delta
+W = W_{12}\)</span> (never <span class="math inline">\(W_2 -
+W_1\)</span>). For a power cycle, net work <span
+class="math inline">\(\oint \delta W = W_{\text{net,cycle}} &gt;
+0\)</span>.</li>
+</ul>
+</div>
+<p><span class="math display">\[ \int_1^2 dE = E_2 - E_1 = \Delta E,
+\quad \oint dE = 0 \tag{4.11} \]</span></p>
+<p><span class="math display">\[ \int_1^2 \delta W = W_{12}, \quad \oint
+\delta W = W_{\text{net,cycle}} \tag{4.12} \]</span></p>
+<div class="callout callout-example">
+<p><strong>Example 4.1: Energy Changes of an Aircraft</strong></p>
+<p>A commercial airliner with mass <span class="math inline">\(m =
+50{,}000\text{ kg}\)</span> accelerates on a runway from rest (<span
+class="math inline">\(\mathcal{V}_1 = 0\)</span>) to takeoff speed <span
+class="math inline">\(\mathcal{V}_2 = 250\text{ m/s}\)</span> and climbs
+to a cruising altitude of <span class="math inline">\(z_2 =
+10{,}000\text{ m}\)</span>. Calculate the changes in kinetic, potential,
+and total macroscopic energy.</p>
+<p><strong>Solution / Analysis</strong></p>
+<p>Using Eqs. (4.5) and (4.7) with <span class="math inline">\(g =
+9.807\text{ m/s}^2\)</span>: <span class="math inline">\(\Delta KE =
+\frac{1}{2} (50000\text{ kg}) (250\text{ m/s})^2 = 1.5625 \times
+10^9\text{ J} = 1562.5\text{ MJ}\)</span>. <span
+class="math inline">\(\Delta PE = (50000\text{ kg}) (9.807\text{ m/s}^2)
+(10000\text{ m}) = 4.9035 \times 10^9\text{ J} = 4903.5\text{
+MJ}\)</span>. <span class="math inline">\(\Delta E_{\text{macro}} =
+\Delta KE + \Delta PE = 1562.5 + 4903.5 = 6466.0\text{ MJ}\)</span>.</p>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 4.1: Aircraft kinetic and potential energy evaluation</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>m_plane <span class="op">=</span> Quantity(<span class="fl">50000.0</span>, <span class="st">&#39;kg&#39;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>V1 <span class="op">=</span> Quantity(<span class="fl">0.0</span>, <span class="st">&#39;m/s&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>V2 <span class="op">=</span> Quantity(<span class="fl">250.0</span>, <span class="st">&#39;m/s&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>z1 <span class="op">=</span> Quantity(<span class="fl">0.0</span>, <span class="st">&#39;m&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>z2 <span class="op">=</span> Quantity(<span class="fl">10000.0</span>, <span class="st">&#39;m&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> Quantity(<span class="fl">9.80665</span>, <span class="st">&#39;m/s^2&#39;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>delta_KE <span class="op">=</span> (<span class="fl">0.5</span> <span class="op">*</span> m_plane <span class="op">*</span> (V2<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> V1<span class="op">**</span><span class="dv">2</span>)).to(<span class="st">&#39;MJ&#39;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>delta_PE <span class="op">=</span> (m_plane <span class="op">*</span> g <span class="op">*</span> (z2 <span class="op">-</span> z1)).to(<span class="st">&#39;MJ&#39;</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>delta_E_macro <span class="op">=</span> delta_KE <span class="op">+</span> delta_PE</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Aircraft Mass: </span><span class="sc">{</span>m_plane<span class="sc">:</span><span class="op">~</span><span class="fl">.0</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Delta KE:      </span><span class="sc">{</span>delta_KE<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Delta PE:      </span><span class="sc">{</span>delta_PE<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Delta E_macro: </span><span class="sc">{</span>delta_E_macro<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Aircraft Mass: 50000 kg
+Delta KE:      1562.50 MJ
+Delta PE:      4903.32 MJ
+Delta E_macro: 6465.82 MJ</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Quick Verification Check: Hoist work and power calculation</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>m_cage <span class="op">=</span> Quantity(<span class="fl">1200.0</span>, <span class="st">&#39;kg&#39;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> Quantity(<span class="fl">9.80665</span>, <span class="st">&#39;m/s^2&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>delta_z <span class="op">=</span> Quantity(<span class="fl">45.0</span>, <span class="st">&#39;m&#39;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>time <span class="op">=</span> Quantity(<span class="fl">20.0</span>, <span class="st">&#39;s&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate lifting force, work done, and average power</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>F_lift <span class="op">=</span> (m_cage <span class="op">*</span> g).to(<span class="st">&#39;kN&#39;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>W_lift <span class="op">=</span> (m_cage <span class="op">*</span> g <span class="op">*</span> delta_z).to(<span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>P_avg <span class="op">=</span> (W_lift <span class="op">/</span> time).to(<span class="st">&#39;kW&#39;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>P_hp <span class="op">=</span> P_avg.to(<span class="st">&#39;hp&#39;</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Lifting Force:          </span><span class="sc">{</span>F_lift<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Total Work Done on Cage:</span><span class="sc">{</span>W_lift<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Average Power (kW):     </span><span class="sc">{</span>P_avg<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Average Power (hp):     </span><span class="sc">{</span>P_hp<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Lifting Force:          11.77 kN
+Total Work Done on Cage:529.56 kJ
+Average Power (kW):     26.48 kW
+Average Power (hp):     35.51 hp</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-macroscopic-kinetic-and-potential-energy-demand-for-an-uphill-ev-acceleration">Practice
+Problem 1 — Macroscopic Kinetic and Potential Energy Demand for an
+Uphill EV Acceleration</h3>
+<p>An electric delivery van of mass <span class="math inline">\(m =
+1950\text{ kg}\)</span> accelerates smoothly from <span
+class="math inline">\(\mathcal{V}_1 = 54\text{ km/h}\)</span> to <span
+class="math inline">\(\mathcal{V}_2 = 108\text{ km/h}\)</span> while
+climbing a highway grade of vertical rise <span
+class="math inline">\(\Delta z = 65\text{ m}\)</span> in <span
+class="math inline">\(\Delta t = 18\text{ s}\)</span> (<span
+class="math inline">\(g = 9.807\text{ m/s}^2\)</span>). Neglecting
+aerodynamic drag and rolling resistance, compute: (a) the kinetic energy
+change <span class="math inline">\(\Delta KE\)</span>, (b) the potential
+energy change <span class="math inline">\(\Delta PE\)</span>, and (c)
+the minimum average traction motor power in <span
+class="math inline">\(\text{kW}\)</span> and <span
+class="math inline">\(\text{hp}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Convert Speeds to SI:</strong> <span
+class="math inline">\(\mathcal{V}_1 = 54/3.6 = 15.0\text{ m/s}\)</span>
+and <span class="math inline">\(\mathcal{V}_2 = 108/3.6 = 30.0\text{
+m/s}\)</span>. Compute kinetic energy change: <span
+class="math display">\[\Delta KE = \frac{1}{2} m (\mathcal{V}_2^2 -
+\mathcal{V}_1^2) = \frac{0.5(1950)(30.0^2 - 15.0^2)}{1000} =
+658.12\text{ kJ}\]</span></p></li>
+<li><p><strong>Gravitational Potential Energy Change:</strong> <span
+class="math display">\[\Delta PE = m g \Delta z =
+\frac{(1950)(9.807)(65)}{1000} = 1243.04\text{ kJ}\]</span> <span
+class="math display">\[\Delta E_{\text{macro}} = \Delta KE + \Delta PE =
+658.12 + 1243.04 = 1901.16\text{ kJ}\]</span></p></li>
+<li><p><strong>Average Traction Power:</strong> Divide <span
+class="math inline">\(\Delta E_{\text{macro}}\)</span> by <span
+class="math inline">\(\Delta t = 18\text{ s}\)</span> (<span
+class="math inline">\(1\text{ hp} = 0.7457\text{ kW}\)</span>): <span
+class="math display">\[\dot{W}_{\text{avg}} = \frac{1901.16\text{
+kJ}}{18\text{ s}} = 105.62\text{ kW} = 141.6\text{ hp}\]</span> Final
+Result: <strong><span class="math inline">\(\Delta KE = 658.12\text{
+kJ}\)</span>, <span class="math inline">\(\Delta PE = 1243.04\text{
+kJ}\)</span>, <span class="math inline">\(\dot{W}_{\text{avg}} =
+105.62\text{ kW}\)</span> (<span
+class="math inline">\(\mathbf{141.6\text{
+hp}}\)</span>)</strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-shaft-torque-power-vs.-electrical-input-power-on-a-motor-dynamometer">Practice
+Problem 2 — Shaft Torque Power vs. Electrical Input Power on a Motor
+Dynamometer</h3>
+<p>An industrial permanent-magnet drive motor draws <span
+class="math inline">\(I = 132\text{ A}\)</span> from a <span
+class="math inline">\(V = 400\text{ V}\)</span> DC bus while driving a
+brake dynamometer at <span class="math inline">\(N = 2400\text{
+rpm}\)</span> against a steady reaction torque <span
+class="math inline">\(\tau = 185\text{ N}\cdot\text{m}\)</span>. During
+a continuous <span class="math inline">\(12\text{-min}\)</span>
+endurance run, compute: (a) the electrical power input <span
+class="math inline">\(\dot{W}_{\text{elec}}\)</span> in <span
+class="math inline">\(\text{kW}\)</span>, (b) the shaft mechanical power
+output <span class="math inline">\(\dot{W}_{\text{shaft}}\)</span> in
+<span class="math inline">\(\text{kW}\)</span> and total shaft work
+<span class="math inline">\(W_{\text{shaft}}\)</span> in <span
+class="math inline">\(\text{MJ}\)</span>, and (c) the electromechanical
+efficiency <span class="math inline">\(\eta_{\text{motor}} =
+\dot{W}_{\text{shaft}}/\dot{W}_{\text{elec}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Electrical Input Power:</strong> <span
+class="math display">\[\dot{W}_{\text{elec}} = V I = (400\text{
+V})(132\text{ A}) = 52,800\text{ W} = 52.80\text{ kW}\]</span></p></li>
+<li><p><strong>Shaft Power and Cumulative 12-Minute Work:</strong> With
+rotational speed <span class="math inline">\(\dot{n} = 2400/60 =
+40\text{ rev/s}\)</span>: <span
+class="math display">\[\dot{W}_{\text{shaft}} = 2\pi \dot{n} \tau = 2\pi
+(40)(185) = 46495.6\text{ W} = 46.50\text{ kW}\]</span> <span
+class="math display">\[W_{\text{shaft}} = \dot{W}_{\text{shaft}} \Delta
+t = (46.50\text{ kW})(12 \times 60\text{ s}) = 33476.8\text{ kJ} =
+33.48\text{ MJ}\]</span></p></li>
+<li><p><strong>Drive Efficiency:</strong> <span
+class="math display">\[\eta_{\text{motor}} = \frac{46.50}{52.80} =
+0.8806 \; (88.06\%)\]</span> Final Result: <strong><span
+class="math inline">\(\dot{W}_{\text{elec}} = 52.80\text{ kW}\)</span>,
+<span class="math inline">\(\dot{W}_{\text{shaft}} = 46.50\text{
+kW}\)</span> (<span class="math inline">\(W_{\text{shaft}} = 33.48\text{
+MJ}\)</span>), <span class="math inline">\(\eta =
+88.06\%\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-path-dependence-of-inexact-boundary-work-differential-delta-w-vs.-dv">Practice
+Problem 3 — Path Dependence of Inexact Boundary Work Differential (<span
+class="math inline">\(\delta W\)</span> vs. <span
+class="math inline">\(dV\)</span>)</h3>
+<p>Gas inside a piston-cylinder expands slowly between fixed end states
+<span class="math inline">\((P_1 = 400\text{ kPa},\; V_1 = 0.05\text{
+m}^3)\)</span> and <span class="math inline">\((P_2 = 120\text{ kPa},\;
+V_2 = 0.15\text{ m}^3)\)</span> along three quasi-equilibrium paths:</p>
+<ul>
+<li><strong>Path A:</strong> Constant pressure at <span
+class="math inline">\(400\text{ kPa}\)</span> to <span
+class="math inline">\(V_2 = 0.15\text{ m}^3\)</span>, followed by
+constant-volume cooling to <span class="math inline">\(120\text{
+kPa}\)</span>.</li>
+<li><strong>Path B:</strong> Constant-volume cooling at <span
+class="math inline">\(0.05\text{ m}^3\)</span> to <span
+class="math inline">\(120\text{ kPa}\)</span>, followed by
+constant-pressure expansion to <span
+class="math inline">\(V_2\)</span>.</li>
+<li><strong>Path C:</strong> A single straight line on the <span
+class="math inline">\(P\)</span>-<span class="math inline">\(V\)</span>
+diagram joining state 1 directly to state 2. Compute <span
+class="math inline">\(\Delta V\)</span> and the boundary work <span
+class="math inline">\(W_b = \int P\,dV\)</span> along each path,
+demonstrating why <span class="math inline">\(V\)</span> is a property
+while <span class="math inline">\(W_b\)</span> is a path function.</li>
+</ul>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Exact Volume Change (State Function):</strong> Regardless
+of path: <span class="math display">\[\Delta V = V_2 - V_1 = 0.15 - 0.05
+= 0.10\text{ m}^3\]</span></p></li>
+<li><p><strong>Evaluate <span class="math inline">\(W_b = \int_1^2
+P\,dV\)</span> Along All Three Paths:</strong> <span
+class="math display">\[W_A = P_1(V_2 - V_1) + 0 = 400(0.15 - 0.05) =
+40.0\text{ kJ}\]</span> <span class="math display">\[W_B = 0 + P_2(V_2 -
+V_1) = 120(0.15 - 0.05) = 12.0\text{ kJ}\]</span> <span
+class="math display">\[W_C = \frac{P_1 + P_2}{2}(V_2 - V_1) = \frac{400
++ 120}{2}(0.10) = 26.0\text{ kJ}\]</span></p></li>
+<li><p><strong>Thermodynamic Significance:</strong> All three paths
+share identical end states (<span class="math inline">\(\Delta V =
+0.10\text{ m}^3\)</span>, and hence identical <span
+class="math inline">\(\Delta U\)</span>), yet yield completely different
+work values (<strong><span class="math inline">\(W_A = 40.0\text{
+kJ}\)</span>, <span class="math inline">\(W_B = 12.0\text{ kJ}\)</span>,
+<span class="math inline">\(W_C = 26.0\text{ kJ}\)</span></strong>),
+proving <span class="math inline">\(\delta W\)</span> is an inexact
+differential whose integral equals the area beneath each <span
+class="math inline">\(P\)</span>-<span class="math inline">\(V\)</span>
+curve.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-rotational-kinetic-energy-dissipation-into-microscopic-internal-energy">Practice
+Problem 4 — Rotational Kinetic Energy Dissipation into Microscopic
+Internal Energy</h3>
+<p>An experimental composite flywheel (<span class="math inline">\(I =
+0.85\text{ kg}\cdot\text{m}^2\)</span>) spinning at <span
+class="math inline">\(\omega_1 = 1800\text{ rpm}\)</span> is braked down
+to <span class="math inline">\(\omega_2 = 900\text{ rpm}\)</span> using
+a completely insulated copper brake caliper of mass <span
+class="math inline">\(m_{\text{Cu}} = 2.4\text{ kg}\)</span> (<span
+class="math inline">\(c = 0.385\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). Treating the flywheel and
+caliper together as an isolated system with negligible flywheel
+temperature rise, determine: (a) the macroscopic rotational kinetic
+energy released (in <span class="math inline">\(\text{kJ}\)</span>), and
+(b) the temperature increase <span class="math inline">\(\Delta
+T_{\text{Cu}}\)</span> of the copper brake caliper due to conversion of
+macroscopic energy into microscopic internal energy.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Convert Angular Speeds to <span
+class="math inline">\(\text{rad/s}\)</span>:</strong> <span
+class="math display">\[\omega_1 = \frac{2\pi(1800)}{60} = 188.50\text{
+rad/s}, \qquad \omega_2 = \frac{2\pi(900)}{60} = 94.25\text{
+rad/s}\]</span></p></li>
+<li><p><strong>Rotational Kinetic Energy Released:</strong> <span
+class="math display">\[|\Delta KE_{\text{rot}}| = \frac{1}{2} I
+(\omega_1^2 - \omega_2^2) = \frac{0.5(0.85)(188.50^2 - 94.25^2)}{1000} =
+11.325\text{ kJ}\]</span></p></li>
+<li><p><strong>Conversion to Microscopic Internal Energy:</strong> For
+the adiabatic isolated system (<span class="math inline">\(Q = 0, W =
+0\)</span>), <span class="math inline">\(\Delta KE_{\text{rot}} + \Delta
+U_{\text{Cu}} = 0\)</span>, giving <span
+class="math inline">\(m_{\text{Cu}} c \Delta T_{\text{Cu}} = |\Delta
+KE_{\text{rot}}|\)</span>: <span class="math display">\[\Delta
+T_{\text{Cu}} = \frac{11.325}{(2.4)(0.385)} = 12.26\text{ K} \;
+(12.26^\circ\text{C})\]</span> Final Result: <strong><span
+class="math inline">\(KE_{\text{released}} = 11.325\text{ kJ}\)</span>,
+<span class="math inline">\(\Delta T_{\text{Cu}} = 12.26\text{
+K}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Total energy <span class="math inline">\(E = U + KE + PE\)</span>
+combines microscopic internal energy with macroscopic kinetic and
+potential energies.</li>
+<li>Kinetic energy <span class="math inline">\(\Delta KE =
+\frac{1}{2}m(\mathcal{V}_2^2 - \mathcal{V}_1^2)\)</span> and potential
+energy <span class="math inline">\(\Delta PE = mg(z_2 - z_1)\)</span>
+are derived from Newton’s Second Law.</li>
+<li>Work is done by a system if the sole effect on the surroundings
+could be the raising of a weight; power <span
+class="math inline">\(\dot{W} = \vec{F} \cdot \vec{\mathcal{V}}\)</span>
+is the rate of work.</li>
+<li>Thermodynamic properties are state functions with exact
+differentials (<span class="math inline">\(dE, dU\)</span>); heat and
+work are path functions with inexact differentials (<span
+class="math inline">\(\delta Q, \delta W\)</span>).</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, Sections
+2.1–2.2.2.</li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>, Chapters 3.2.1–3.2.2.</li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span>, Chapters
+4.1, 4.3.</li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span>, Chapter 1.3.</li>
+<li>YouTube Video Lecture: Prof. Carl Wassgren, <em>Introduction to the
+1st Law and Work</em> (<code>Fr9oeb4riGc</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>.</li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_03.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">3. Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_05.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">5. Expansion/Compression Work and Other Work Modes</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

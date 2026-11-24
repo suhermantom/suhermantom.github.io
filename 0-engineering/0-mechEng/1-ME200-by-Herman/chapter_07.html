@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 7: Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_07_pure_substances.ipynb" class="dl-btn" download title="Download Chapter 07 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_07_pure_substances_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 07 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item active"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_07_pure_substances.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_07_pure_substances.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_07_pure_substances_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="properties-of-a-pure-simple-compressible-substance-phases-and-property-diagrams">7.
+Properties of a Pure, Simple Compressible Substance: Phases and Property
+Diagrams</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Define a pure substance and explain the microscopic mechanisms of
+solid, liquid, and vapor phase transformations.</li>
+<li>Trace constant-pressure phase change through subcooled liquid,
+saturated mixture, and superheated vapor states.</li>
+<li>Interpret 3D P-v-T surfaces and contrast substances that expand upon
+freezing (water) versus those that contract.</li>
+<li>Locate the critical point, triple point, and vapor dome on P-T, T-v,
+and P-v thermodynamic property diagrams.</li>
+</ol>
+<h2 id="pure-substances-and-phase-change-phenomena">7.1 Pure Substances
+and Phase-Change Phenomena</h2>
+<p>A <strong>pure substance</strong> is defined as matter that possesses
+a fixed and uniform chemical composition throughout <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</p>
+<ul>
+<li>A pure substance may exist in multiple phases simultaneously,
+provided the chemical composition remains identical across all phases
+(e.g., a mixture of liquid water and steam).</li>
+<li>Atmospheric air is treated as a pure substance in standard
+engineering gas dynamics as long as it remains entirely in the gaseous
+phase without moisture condensation or chemical reaction <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>.</li>
+</ul>
+<h3 id="the-classical-constant-pressure-heating-experiment">7.1.1 The
+Classical Constant-Pressure Heating Experiment</h3>
+<p>Consider <span class="math inline">\(1\text{ kg}\)</span> of liquid
+water at <span class="math inline">\(20^\circ\text{C}\)</span> and <span
+class="math inline">\(1\text{ atm}\)</span> (<span
+class="math inline">\(101.325\text{ kPa}\)</span>) enclosed in a
+piston-cylinder device maintaining constant pressure:</p>
+<ol type="1">
+<li><strong>State 1: Compressed Liquid (Subcooled Liquid)</strong>:
+Water is entirely in liquid phase, and its temperature is below the
+saturation temperature corresponding to the applied pressure (<span
+class="math inline">\(T &lt; T_{\text{sat}}(P)\)</span>).</li>
+<li><strong>State 2: Saturated Liquid (<span
+class="math inline">\(f\)</span>)</strong>: As heat is added, the
+temperature reaches <span class="math inline">\(T_{\text{sat}} =
+99.6^\circ\text{C}\)</span>. The liquid is on the verge of vaporizing;
+any infinitesimal heat addition causes the first bubble of vapor to
+form.</li>
+<li><strong>State 3: Saturated Liquid-Vapor Mixture (<span
+class="math inline">\(f+g\)</span>)</strong>: Continued heating causes
+boiling. Liquid and vapor coexist in equilibrium. Crucially, the
+temperature and pressure remain strictly constant (<span
+class="math inline">\(T = T_{\text{sat}}, P = P_{\text{sat}}\)</span>)
+while volume expands rapidly.</li>
+<li><strong>State 4: Saturated Vapor (<span
+class="math inline">\(g\)</span>)</strong>: The last drop of liquid
+evaporates. The substance is entirely gaseous and on the verge of
+condensing; any infinitesimal heat removal causes the first droplet of
+condensation.</li>
+<li><strong>State 5: Superheated Vapor</strong>: Further heating raises
+both temperature and specific volume (<span class="math inline">\(T &gt;
+T_{\text{sat}}(P)\)</span>); the vapor is not about to condense.</li>
+</ol>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Saturation Temperature and Pressure</strong></p>
+<p>The temperature at which phase change occurs at a given pressure is
+the <strong>saturation temperature</strong> <span
+class="math inline">\(T_{\text{sat}}(P)\)</span>. The pressure at which
+phase change occurs at a given temperature is the <strong>saturation
+pressure</strong> <span
+class="math inline">\(P_{\text{sat}}(T)\)</span>. The energy required to
+vaporize a unit mass of saturated liquid is the <strong>latent heat of
+vaporization</strong> <span class="math inline">\(h_{fg} = h_g -
+h_f\)</span>.</p>
+</div>
+<h2 id="the-p-v-t-surface-and-2d-property-projections">7.2 The <span
+class="math inline">\(P\)</span>-<span
+class="math inline">\(v\)</span>-<span class="math inline">\(T\)</span>
+Surface and 2D Property Projections</h2>
+<p>The thermodynamic state of a pure substance is represented
+geometrically by a continuous two-dimensional surface in
+three-dimensional <span class="math inline">\((P, v, T)\)</span> space
+<span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>, <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</p>
+<p><img src="images/fig1DiagramPV_web.png" alt="P-v Phase Diagram" />
+<em>Figure 7.1: Pressure-specific volume (<span
+class="math inline">\(P\)</span>-<span class="math inline">\(v\)</span>)
+diagram showing the two-phase liquid-vapor saturation dome, saturated
+liquid/vapor lines, critical state, and supercritical isotherm.</em></p>
+<h3 id="expanding-vs.-contracting-substances-upon-freezing">7.2.1
+Expanding vs. Contracting Substances Upon Freezing</h3>
+<ul>
+<li><strong>Substances that Contract on Freezing</strong> (most
+substances, e.g., <span class="math inline">\(\text{CO}_2\)</span>,
+refrigerants): Volume decreases during solidification (<span
+class="math inline">\(v_{\text{solid}} &lt; v_{\text{liquid}}\)</span>).
+The fusion line on the <span class="math inline">\(P\)</span>-<span
+class="math inline">\(T\)</span> diagram has a positive slope (<span
+class="math inline">\(dP/dT &gt; 0\)</span>).</li>
+<li><strong>Substances that Expand on Freezing</strong> (water):
+Anomalous hydrogen bonding causes ice to occupy a larger specific volume
+than liquid water (<span class="math inline">\(v_{\text{ice}} &gt;
+v_{\text{liquid}}\)</span>). The fusion line on the <span
+class="math inline">\(P\)</span>-<span class="math inline">\(T\)</span>
+diagram has a <strong>negative slope</strong> (<span
+class="math inline">\(dP/dT &lt; 0\)</span>), meaning ice melts under
+increased pressure.</li>
+</ul>
+<h3 id="singular-thermodynamic-states">7.2.2 Singular Thermodynamic
+States</h3>
+<ol type="1">
+<li><strong>Critical Point</strong>: The peak of the liquid-vapor
+saturation dome where the saturated liquid and saturated vapor states
+become completely identical:</li>
+</ol>
+<p><span class="math display">\[ \left( \frac{\partial P}{\partial v}
+\right)_{T_c} = 0, \quad \left( \frac{\partial^2 P}{\partial v^2}
+\right)_{T_c} = 0 \tag{7.1} \]</span></p>
+<p>For water: <span class="math inline">\(T_c = 373.95^\circ\text{C} =
+647.10\text{ K}\)</span>, <span class="math inline">\(P_c = 22.064\text{
+MPa}\)</span>, <span class="math inline">\(v_c = 0.003106\text{
+m}^3/\text{kg}\)</span>. Above <span class="math inline">\(T_c\)</span>
+and <span class="math inline">\(P_c\)</span>, no phase boundary exists
+(supercritical fluid).</p>
+<ol start="2" type="1">
+<li><strong>Triple Point / Line</strong>: The thermodynamic state where
+solid, liquid, and vapor phases coexist in simultaneous thermal,
+mechanical, and phase equilibrium: For water: <span
+class="math inline">\(T_{\text{tp}} = 0.01^\circ\text{C} = 273.16\text{
+K}\)</span>, <span class="math inline">\(P_{\text{tp}} = 0.6117\text{
+kPa}\)</span>.</li>
+</ol>
+<h3 id="d-projections-p-t-t-v-and-p-v-diagrams">7.2.3 2D Projections:
+<span class="math inline">\(P\)</span>-<span
+class="math inline">\(T\)</span>, <span
+class="math inline">\(T\)</span>-<span class="math inline">\(v\)</span>,
+and <span class="math inline">\(P\)</span>-<span
+class="math inline">\(v\)</span> Diagrams</h3>
+<ul>
+<li><strong><span class="math inline">\(P\)</span>-<span
+class="math inline">\(T\)</span> (Phase Diagram)</strong>: Two-phase
+regions project as curves (sublimation, vaporization, fusion). The
+triple line collapses into a single triple point.</li>
+<li><strong><span class="math inline">\(T\)</span>-<span
+class="math inline">\(v\)</span> Diagram</strong>: Isobars (<span
+class="math inline">\(P = \text{const}\)</span>) slope upward in the
+subcooled liquid, pass horizontally across the wet dome, and slope
+steeply upward in the superheated region.</li>
+<li><strong><span class="math inline">\(P\)</span>-<span
+class="math inline">\(v\)</span> Diagram</strong>: Isotherms (<span
+class="math inline">\(T = \text{const}\)</span>) slope downward in the
+subcooled liquid, pass horizontally across the wet dome, and slope
+downward hyperbolically in the superheated region.</li>
+</ul>
+<h2 id="engineering-state-identification-and-analysis">7.3 Engineering
+State Identification and Analysis</h2>
+<div class="callout callout-definition">
+<p><strong>Definition: Pure Substance State Postulate</strong></p>
+<p>In single-phase regions (subcooled liquid or superheated vapor),
+specifying any two independent intensive properties (e.g., <span
+class="math inline">\(T\)</span> and <span
+class="math inline">\(P\)</span>) completely fixes the state. Inside the
+saturation dome, however, <span class="math inline">\(T\)</span> and
+<span class="math inline">\(P\)</span> are <strong>dependent</strong>
+(<span class="math inline">\(T = T_{\text{sat}}(P)\)</span>); specifying
+<span class="math inline">\(T\)</span> automatically fixes <span
+class="math inline">\(P\)</span>, so an independent property like
+specific volume <span class="math inline">\(v\)</span> or quality <span
+class="math inline">\(x\)</span> is required to fix the state.</p>
+</div>
+<div class="callout callout-example">
+<p><strong>Example 7.1: Identifying States on Property
+Diagrams</strong></p>
+<p>Determine the phase of water at the following conditions:</p>
+<ol type="1">
+<li><span class="math inline">\(P = 500\text{ kPa}\)</span>, <span
+class="math inline">\(T = 200^\circ\text{C}\)</span></li>
+<li><span class="math inline">\(P = 500\text{ kPa}\)</span>, <span
+class="math inline">\(T = 100^\circ\text{C}\)</span></li>
+<li><span class="math inline">\(T = 150^\circ\text{C}\)</span>, <span
+class="math inline">\(v = 0.20\text{ m}^3/\text{kg}\)</span></li>
+</ol>
+<p><strong>Solution / Analysis</strong></p>
+<ul>
+<li>From saturated water tables at <span class="math inline">\(P =
+500\text{ kPa}\)</span>, <span class="math inline">\(T_{\text{sat}} =
+151.86^\circ\text{C}\)</span>.</li>
+<li>Case 1: Since <span class="math inline">\(T = 200^\circ\text{C} &gt;
+T_{\text{sat}}\)</span>, water is in the <strong>superheated
+vapor</strong> region.</li>
+<li>Case 2: Since <span class="math inline">\(T = 100^\circ\text{C} &lt;
+T_{\text{sat}}\)</span>, water is in the <strong>compressed (subcooled)
+liquid</strong> region.</li>
+<li>For Case 3, at <span class="math inline">\(T =
+150^\circ\text{C}\)</span>, <span class="math inline">\(v_f =
+0.001091\text{ m}^3/\text{kg}\)</span> and <span
+class="math inline">\(v_g = 0.3928\text{ m}^3/\text{kg}\)</span>.</li>
+<li>Since <span class="math inline">\(v_f &lt; v = 0.20\text{
+m}^3/\text{kg} &lt; v_g\)</span>, water is a <strong>saturated
+liquid-vapor mixture</strong>.</li>
+</ul>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify water properties across phase transitions at 100 kPa</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> Quantity(<span class="fl">100.0</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Saturated states at 100 kPa</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>T_sat <span class="op">=</span> water.T(p<span class="op">=</span>P, x<span class="op">=</span><span class="fl">0.0</span>).to(<span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>v_f <span class="op">=</span> water.v(p<span class="op">=</span>P, x<span class="op">=</span><span class="fl">0.0</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>v_g <span class="op">=</span> water.v(p<span class="op">=</span>P, x<span class="op">=</span><span class="fl">1.0</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>h_fg <span class="op">=</span> (water.h(p<span class="op">=</span>P, x<span class="op">=</span><span class="fl">1.0</span>) <span class="op">-</span> water.h(p<span class="op">=</span>P, x<span class="op">=</span><span class="fl">0.0</span>)).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Superheated state at 300 degC</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>T_sup <span class="op">=</span> Quantity(<span class="fl">300.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>v_sup <span class="op">=</span> water.v(p<span class="op">=</span>P, T<span class="op">=</span>T_sup)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Saturation Temperature at 100 kPa: </span><span class="sc">{</span>T_sat<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Saturated Liquid Volume (v_f):     </span><span class="sc">{</span>v_f<span class="sc">:</span><span class="op">~</span><span class="fl">.6</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Saturated Vapor Volume (v_g):      </span><span class="sc">{</span>v_g<span class="sc">:</span><span class="op">~</span><span class="fl">.4</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Latent Heat of Vaporization (h_fg):</span><span class="sc">{</span>h_fg<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Superheated Vapor Volume @ 300 C:  </span><span class="sc">{</span>v_sup<span class="sc">:</span><span class="op">~</span><span class="fl">.4</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Saturation Temperature at 100 kPa: 99.61 °C
+Saturated Liquid Volume (v_f):     0.001043 m ** 3 / kg
+Saturated Vapor Volume (v_g):      1.6939 m ** 3 / kg
+Latent Heat of Vaporization (h_fg):2257.48 kJ / kg
+Superheated Vapor Volume @ 300 C:  2.6388 m ** 3 / kg</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare refrigerant R-134a phase behavior at 20 degC</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>r134a <span class="op">=</span> realfluid.Properties(<span class="st">&#39;R134a&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> Quantity(<span class="fl">20.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>P_sat <span class="op">=</span> r134a.p(T<span class="op">=</span>T, x<span class="op">=</span><span class="fl">0.0</span>).to(<span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>v_f <span class="op">=</span> r134a.v(T<span class="op">=</span>T, x<span class="op">=</span><span class="fl">0.0</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>v_g <span class="op">=</span> r134a.v(T<span class="op">=</span>T, x<span class="op">=</span><span class="fl">1.0</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>h_fg <span class="op">=</span> (r134a.h(T<span class="op">=</span>T, x<span class="op">=</span><span class="fl">1.0</span>) <span class="op">-</span> r134a.h(T<span class="op">=</span>T, x<span class="op">=</span><span class="fl">0.0</span>)).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Refrigerant R-134a at T = </span><span class="sc">{</span>T<span class="sc">:</span><span class="op">~</span><span class="fl">.1</span><span class="er">f</span><span class="sc">}</span><span class="ss">:&quot;</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Saturation Pressure: </span><span class="sc">{</span>P_sat<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Saturated Liquid v_f:</span><span class="sc">{</span>v_f<span class="sc">:</span><span class="op">~</span><span class="fl">.6</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Saturated Vapor v_g: </span><span class="sc">{</span>v_g<span class="sc">:</span><span class="op">~</span><span class="fl">.5</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Enthalpy of Vaporization h_fg: </span><span class="sc">{</span>h_fg<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate T-v property diagram with kilojoule</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>Tv <span class="op">=</span> water.Tv_diagram()</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> Tv.ax.lines[:<span class="dv">2</span>]:</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    l.set_color(<span class="st">&#39;#0055ff&#39;</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    l.set_linewidth(<span class="fl">2.0</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>Tv.ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">&#39;both&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, color<span class="op">=</span><span class="st">&#39;gray&#39;</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p_val <span class="kw">in</span> [<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">10000</span>]:</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    Tv.plot_isobar(Quantity(p_val, <span class="st">&#39;kPa&#39;</span>), label<span class="op">=</span><span class="ss">f&#39;</span><span class="sc">{</span>p_val<span class="sc">}</span><span class="ss"> kPa&#39;</span>, pos<span class="op">=</span><span class="fl">0.8</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>Tv.plot_critical_point(label<span class="op">=</span><span class="st">&#39;Critical Point (374 °C, 22.06 MPa)&#39;</span>)</span></code></pre></div>
+<pre class="text"><code>Refrigerant R-134a at T = 20.0 °C:
+  Saturation Pressure: 571.71 kPa
+  Saturated Liquid v_f:0.000816 m ** 3 / kg
+  Saturated Vapor v_g: 0.03600 m ** 3 / kg
+  Enthalpy of Vaporization h_fg: 182.27 kJ / kg</code></pre>
+<figure>
+<img src="images/lecture_07_water_tv.png"
+alt="Water T-v Saturation Dome, Constant-Pressure Isobars, and Critical Point" />
+<figcaption aria-hidden="true">Water T-v Saturation Dome,
+Constant-Pressure Isobars, and Critical Point</figcaption>
+</figure>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-phase-region-identification-using-t-v-and-p-v-projections">Practice
+Problem 1 — Phase-Region Identification Using <span
+class="math inline">\(T\)</span>-<span class="math inline">\(v\)</span>
+and <span class="math inline">\(P\)</span>-<span
+class="math inline">\(v\)</span> Projections</h3>
+<p>Using pure-substance saturation bounds, classify the thermodynamic
+phase region (compressed liquid, saturated two-phase mixture,
+superheated vapor, or supercritical fluid) of each independent
+state:</p>
+<ul>
+<li><strong>State A:</strong> Water at <span class="math inline">\(P =
+600\text{ kPa}\)</span> (<span class="math inline">\(T_{\text{sat}} =
+158.83^\circ\text{C}\)</span>, <span class="math inline">\(v_f =
+0.001101\text{ m}^3/\text{kg}\)</span>, <span class="math inline">\(v_g
+= 0.3156\text{ m}^3/\text{kg}\)</span>) with specific volume <span
+class="math inline">\(v = 0.180\text{ m}^3/\text{kg}\)</span>.</li>
+<li><strong>State B:</strong> Water at <span class="math inline">\(T =
+300^\circ\text{C}\)</span> (<span class="math inline">\(P_{\text{sat}} =
+8.588\text{ MPa}\)</span>) and <span class="math inline">\(P =
+12.0\text{ MPa}\)</span>.</li>
+<li><strong>State C:</strong> Refrigerant R-134a (<span
+class="math inline">\(T_{\text{crit}} = 101.06^\circ\text{C}\)</span>,
+<span class="math inline">\(P_{\text{crit}} = 4059\text{ kPa}\)</span>)
+at <span class="math inline">\(P = 800\text{ kPa}\)</span> (<span
+class="math inline">\(T_{\text{sat}} = 31.33^\circ\text{C}\)</span>) and
+<span class="math inline">\(T = 50^\circ\text{C}\)</span>.</li>
+<li><strong>State D:</strong> R-134a at <span class="math inline">\(P =
+5000\text{ kPa}\)</span> and <span class="math inline">\(T =
+115^\circ\text{C}\)</span>.</li>
+</ul>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><strong>State A &amp; State B (Water):</strong> At <span
+class="math inline">\(P = 600\text{ kPa}\)</span>, <span
+class="math inline">\(v_f = 0.001101 &lt; v = 0.180 &lt; v_g =
+0.3156\text{ m}^3/\text{kg}\)</span>, so <strong>State A is a saturated
+liquid-vapor mixture</strong> (at <span class="math inline">\(T =
+158.83^\circ\text{C}\)</span>). At <span class="math inline">\(T =
+300^\circ\text{C}\)</span>, <span class="math inline">\(P = 12.0\text{
+MPa} &gt; P_{\text{sat}} = 8.588\text{ MPa}\)</span>, placing
+<strong>State B in the compressed (subcooled) liquid</strong>
+region.</li>
+<li><strong>State C &amp; State D (R-134a):</strong> At <span
+class="math inline">\(P = 800\text{ kPa}\)</span>, <span
+class="math inline">\(T = 50^\circ\text{C} &gt; T_{\text{sat}} =
+31.33^\circ\text{C}\)</span>, so <strong>State C is a superheated
+vapor</strong>. For State D, both <span class="math inline">\(P =
+5000\text{ kPa} &gt; P_{\text{crit}} = 4059\text{ kPa}\)</span> and
+<span class="math inline">\(T = 115^\circ\text{C} &gt; T_{\text{crit}} =
+101.06^\circ\text{C}\)</span>, so <strong>State D is a supercritical
+fluid</strong>.</li>
+<li><strong>Summary:</strong> <strong>A: Saturated Mixture; B:
+Compressed Liquid; C: Superheated Vapor; D: Supercritical
+Fluid</strong>.</li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-crossing-the-vapor-dome-boundary-during-rigid-tank-heating-of-r-134a">Practice
+Problem 2 — Crossing the Vapor Dome Boundary During Rigid-Tank Heating
+of R-134a</h3>
+<p>A sealed, rigid steel canister contains saturated liquid-vapor R-134a
+at <span class="math inline">\(P_1 = 240\text{ kPa}\)</span> (<span
+class="math inline">\(T_{\text{sat}} = -5.37^\circ\text{C}\)</span>,
+<span class="math inline">\(v_f = 0.000762\text{
+m}^3/\text{kg}\)</span>, <span class="math inline">\(v_g = 0.08391\text{
+m}^3/\text{kg}\)</span>) with initial vapor quality <span
+class="math inline">\(x_1 = 0.35\)</span>. Heat is added steadily until
+all liquid evaporates and the fluid reaches the saturated-vapor line
+(before entering superheated vapor). (a) Compute the fixed specific
+volume <span class="math inline">\(v_1 = v_2\)</span> during this
+isochoric process, and (b) use <code>CoolProp</code>/saturation tables
+to find the pressure <span class="math inline">\(P_2\)</span> and
+temperature <span class="math inline">\(T_2\)</span> at the instant the
+last drop of liquid vaporizes.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Compute Constant Specific Volume:</strong> Using <span
+class="math inline">\(v = v_f + x(v_g - v_f)\)</span> at state 1: <span
+class="math display">\[v_1 = 0.000762 + 0.35(0.08391 - 0.000762) =
+0.02986\text{ m}^3/\text{kg}\]</span></p></li>
+<li><p><strong>Locate the Saturated-Vapor Crossing (<span
+class="math inline">\(v_g(P_2) = v_1\)</span>):</strong> Since mass and
+volume are fixed, <span class="math inline">\(v_2 = v_1\)</span>. At the
+saturated vapor line, <span class="math inline">\(v_g(P_2) =
+0.02986\text{ m}^3/\text{kg}\)</span> (density <span
+class="math inline">\(\rho_2 = 1/v_2 = 33.49\text{ kg/m}^3\)</span>).
+Looking up <span class="math inline">\(v_g\)</span> along the saturation
+curve gives:</p></li>
+<li><p><span class="math display">\[P_2 = 688.5\text{ kPa}, \qquad T_2 =
+26.15^\circ\text{C}\]</span> Any further heating at constant <span
+class="math inline">\(v\)</span> raises <span class="math inline">\((P,
+T)\)</span> above the vapor dome into the superheated region. Final
+Result: <strong><span class="math inline">\(v = 0.02986\text{
+m}^3/\text{kg}\)</span>, <span class="math inline">\(P_2 = 688.5\text{
+kPa}\)</span>, <span class="math inline">\(T_2 =
+26.15^\circ\text{C}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-liquid-vapor-meniscus-motion-relative-to-critical-specific-volume-v_textcrit">Practice
+Problem 3 — Liquid-Vapor Meniscus Motion Relative to Critical Specific
+Volume (<span class="math inline">\(v_{\text{crit}}\)</span>)</h3>
+<p>Water has critical properties <span
+class="math inline">\(T_{\text{crit}} = 373.95^\circ\text{C}\)</span>,
+<span class="math inline">\(P_{\text{crit}} = 22.06\text{ MPa}\)</span>,
+and <span class="math inline">\(v_{\text{crit}} = 0.003106\text{
+m}^3/\text{kg}\)</span>. Two sealed sapphire sight-glass pressure cells
+contain saturated water mixtures at <span class="math inline">\(P_1 =
+300\text{ kPa}\)</span>, heated slowly until only one homogeneous phase
+remains: <strong>Cell I</strong> is loaded with bulk specific volume
+<span class="math inline">\(v_I = 0.00180\text{ m}^3/\text{kg}\)</span>,
+while <strong>Cell II</strong> is loaded at <span
+class="math inline">\(v_{II} = 0.0250\text{ m}^3/\text{kg}\)</span>.
+Without needing full steam tables, state whether the liquid-vapor
+meniscus in each cell <strong>rises to fill the vessel</strong> or
+<strong>falls until it disappears</strong>, and record the exact
+boundary-crossing temperatures (<span
+class="math inline">\(T_{\text{cross}}\)</span>) predicted along the
+saturation dome.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><strong>Compare Specific Volumes Against <span
+class="math inline">\(v_{\text{crit}} = 0.003106\text{
+m}^3/\text{kg}\)</span>:</strong> During rigid heating (<span
+class="math inline">\(v = \text{const}\)</span>), a vertical line on the
+<span class="math inline">\(T\)</span>-<span
+class="math inline">\(v\)</span> diagram left of <span
+class="math inline">\(v_{\text{crit}}\)</span> intersects the
+<strong>saturated liquid curve (<span
+class="math inline">\(v_f\)</span>)</strong>, whereas a vertical line
+right of <span class="math inline">\(v_{\text{crit}}\)</span> intersects
+the <strong>saturated vapor curve (<span
+class="math inline">\(v_g\)</span>)</strong>.</li>
+<li><strong>Cell I (<span class="math inline">\(v_I = 0.00180 &lt;
+v_{\text{crit}}\)</span>):</strong> Liquid thermal expansion outpaces
+evaporation; the liquid level <strong>rises</strong> until the cell
+fills completely with saturated liquid at <span
+class="math inline">\(T_{\text{cross,I}} = 354.48^\circ\text{C}\)</span>
+(<span class="math inline">\(P = 17.46\text{ MPa}\)</span>), becoming
+compressed liquid thereafter.</li>
+<li><strong>Cell II (<span class="math inline">\(v_{II} = 0.0250 &gt;
+v_{\text{crit}}\)</span>):</strong> Vaporization dominates; the liquid
+level <strong>drops</strong> until the last liquid evaporates into
+saturated vapor at <span class="math inline">\(T_{\text{cross,II}} =
+291.33^\circ\text{C}\)</span> (<span class="math inline">\(P =
+7.59\text{ MPa}\)</span>), becoming superheated vapor thereafter. Final
+Result: <strong>Cell I meniscus rises (<span
+class="math inline">\(v_f\)</span> at <span
+class="math inline">\(354.48^\circ\text{C}\)</span>); Cell II meniscus
+falls (<span class="math inline">\(v_g\)</span> at <span
+class="math inline">\(291.33^\circ\text{C}\)</span>)</strong>.</li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-isobaric-phase-transition-expansion-work-across-the-vapor-dome">Practice
+Problem 4 — Isobaric Phase Transition &amp; Expansion Work Across the
+Vapor Dome</h3>
+<p>A frictionless weighted piston-cylinder encloses <span
+class="math inline">\(m = 2.5\text{ kg}\)</span> of liquid water at
+<span class="math inline">\(P_1 = 400\text{ kPa}\)</span> and <span
+class="math inline">\(T_1 = 40^\circ\text{C}\)</span> (<span
+class="math inline">\(v_1 = 0.001008\text{ m}^3/\text{kg}\)</span>).
+Heat is added at constant pressure (<span
+class="math inline">\(T_{\text{sat}} = 143.61^\circ\text{C}\)</span>)
+until the water becomes superheated steam at <span
+class="math inline">\(T_2 = 250^\circ\text{C}\)</span> (<span
+class="math inline">\(v_2 = 0.59520\text{ m}^3/\text{kg}\)</span>).
+Describe the qualitative path on a <span
+class="math inline">\(T\)</span>-<span class="math inline">\(v\)</span>
+diagram (naming the sub-stages) and compute the volume expansion <span
+class="math inline">\(\Delta V\)</span> and constant-pressure boundary
+work <span class="math inline">\(W_b\)</span> in <span
+class="math inline">\(\text{kJ}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong><span class="math inline">\(T\)</span>-<span
+class="math inline">\(v\)</span> Path Stages:</strong> Heating at <span
+class="math inline">\(P = 400\text{ kPa}\)</span> proceeds from
+compressed liquid (<span
+class="math inline">\(40^\circ\text{C}\)</span>) up to saturated liquid
+(<span class="math inline">\(143.61^\circ\text{C}\)</span>, sensible
+liquid heating), across the dome at constant <span
+class="math inline">\(T = 143.61^\circ\text{C}\)</span> (latent
+vaporization <span class="math inline">\(v_f \to v_g\)</span>), and
+upward into superheated steam at <span
+class="math inline">\(250^\circ\text{C}\)</span>.</p></li>
+<li><p><strong>Total Volume Change:</strong> <span
+class="math display">\[\Delta V = m(v_2 - v_1) = 2.5(0.59520 - 0.001008)
+= 1.4855\text{ m}^3\]</span></p></li>
+<li><p><strong>Isobaric Boundary Work:</strong> Since pressure remains
+constant (<span class="math inline">\(400\text{ kPa}\)</span>): <span
+class="math display">\[W_b = P \Delta V = (400\text{ kPa})(1.4855\text{
+m}^3) = 594.19\text{ kJ}\]</span> Final Result: <strong><span
+class="math inline">\(\Delta V = 1.4855\text{ m}^3\)</span>, <span
+class="math inline">\(W_b = 594.19\text{ kJ}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>A pure substance has a fixed chemical composition; constant-pressure
+heating transitions it through subcooled liquid, wet mixture, and
+superheated vapor.</li>
+<li>Under the saturation dome, temperature and pressure are mutually
+dependent: <span class="math inline">\(T =
+T_{\text{sat}}(P)\)</span>.</li>
+<li>The critical point marks the state above which distinct liquid and
+gas phases do not exist (<span class="math inline">\((\partial
+P/\partial v)_{T_c} = 0\)</span>).</li>
+<li>Water is unique in expanding upon freezing (<span
+class="math inline">\(dP/dT &lt; 0\)</span> along the fusion curve),
+unlike most substances which contract upon freezing.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, Sections
+3.1–3.3.</li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>, Chapter 3.5.</li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span>, Chapters
+2.1–2.3.</li>
+<li>YouTube Video Lecture: Prof. Carl Wassgren, <em>Property Plots and
+Tables</em> (<code>Z1hxotiCyqo</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>.</li>
+<li>Worked Examples: <code>Properties 01</code>,
+<code>Properties 22</code>, <code>Properties 23</code>,
+<code>Properties 21</code>, <code>COE 47</code> <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>.</li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_06.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">6. Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_08.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">8. Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 04: Decision Making in Engineering (`if` / `elif` / `else`) – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item active"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>02-Control-Flow</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_02_control_flow_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/02-Control-Flow__01-If-Else-Conditions.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          
+        </div>
+      </div>
+      <h1 id="lesson-04-decision-making-in-engineering-if-elif-else">Lesson
+04: Decision Making in Engineering (<code>if</code> / <code>elif</code>
+/ <code>else</code>)</h1>
+<h2
+id="the-boring-stuff-problem-manual-engineering-decisions-that-cannot-afford-mistakes">The
+“Boring Stuff” Problem: Manual Engineering Decisions That Cannot Afford
+Mistakes</h2>
+<p>Every real engineering workflow is full of branch points:</p>
+<ul>
+<li><strong>Fluid Mechanics:</strong> Is the pipe flow laminar (<span
+class="math inline">\(\text{Re}_D &lt; 2300\)</span>), transitional
+(<span class="math inline">\(2300 \le \text{Re}_D \le 4000\)</span>), or
+turbulent (<span class="math inline">\(\text{Re}_D &gt; 4000\)</span>)?
+Picking the wrong correlation throws off your pump sizing by 400%!</li>
+<li><strong>Heat Transfer (<code>Biot Number</code>):</strong> Is <span
+class="math inline">\(\text{Bi} = h L_c / k &lt; 0.1\)</span>? If yes,
+simple lumped capacitance is valid; if no, you need spatial PDE
+series!</li>
+<li><strong>Thermodynamics (<code>Steam Phase</code>):</strong> At
+pressure <span class="math inline">\(P\)</span>, is enthalpy <span
+class="math inline">\(h &lt; h_f\)</span> (compressed liquid), <span
+class="math inline">\(h_f \le h \le h_g\)</span> (two-phase wet vapor),
+or <span class="math inline">\(h &gt; h_g\)</span> (superheated
+steam)?</li>
+</ul>
+<p>Python’s conditional statements let you encode these engineering
+rules into airtight, automated inspection gates.</p>
+<hr />
+<h2 id="comparison-operators-boolean-logic-chained-ranges">Comparison
+Operators, Boolean Logic &amp; Chained Ranges</h2>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Operator</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>==</code></td>
+<td style="text-align: left;">Equal to</td>
+<td style="text-align: left;"><code>material == "Al6061"</code></td>
+<td style="text-align: left;"><strong>Two equals signs</strong> compare;
+single <code>=</code> assigns!</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>!=</code></td>
+<td style="text-align: left;">Not equal</td>
+<td style="text-align: left;"><code>status != "CAVITATING"</code></td>
+<td style="text-align: left;">Case-sensitive on strings</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>&lt;</code>, <code>&lt;=</code>,
+<code>&gt;</code>, <code>&gt;=</code></td>
+<td style="text-align: left;">Order tests</td>
+<td
+style="text-align: left;"><code>2300 &lt;= Re_D &lt;= 4000</code></td>
+<td style="text-align: left;">Python allows <strong>chained
+comparisons</strong> just like math!</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>and</code>, <code>or</code>,
+<code>not</code></td>
+<td style="text-align: left;">Boolean gates</td>
+<td
+style="text-align: left;"><code>(fos &gt;= 1.5) and (defl_mm &lt; limit_mm)</code></td>
+<td style="text-align: left;">Combine multiple safety criteria
+cleanly</td>
+</tr>
+</tbody>
+</table>
+<h3 id="watch-out-two-classic-conditional-bugs">Watch Out! Two Classic
+Conditional Bugs</h3>
+<ol type="1">
+<li><strong>Order Matters in <code>if / elif / elif</code>:</strong>
+Python picks ONLY the <strong>first</strong> branch whose condition is
+<code>True</code>, then skips the rest! Write strict thresholds cleanly
+(<code>Re &lt; 2300</code>, <code>elif Re &lt;= 4000</code>,
+<code>else</code>).</li>
+<li><strong>Never Compare Floats with Exact <code>==</code>:</strong>
+Due to binary rounding (<code>0.1 + 0.2</code>), write
+<code>abs(energy_in - energy_out) &lt; 1e-6</code> when verifying
+conservation balances.</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Fluid Mechanics): Automated Pipe Flow &amp; Suction Cavitation Inspector</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>rho <span class="op">=</span> <span class="fl">998.2</span>       <span class="co"># Water density at 20 degC [kg/m^3]</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>mu <span class="op">=</span> <span class="fl">1.002e-3</span>     <span class="co"># Dynamic viscosity [Pa*s]</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> <span class="fl">0.080</span>         <span class="co"># Pipe diameter [m]</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> <span class="fl">2.4</span>           <span class="co"># Bulk velocity [m/s]</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>NPSH_avail <span class="op">=</span> <span class="fl">4.2</span>  <span class="co"># Available Net Positive Suction Head [m]</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>NPSH_req <span class="op">=</span> <span class="fl">4.6</span>    <span class="co"># Manufacturer Required NPSH [m]</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>Re_D <span class="op">=</span> (rho <span class="op">*</span> V <span class="op">*</span> D) <span class="op">/</span> mu</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> Re_D <span class="op">&lt;</span> <span class="dv">2300</span>:</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    regime <span class="op">=</span> <span class="st">&quot;Laminar (exact f = 64 / Re_D)&quot;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> <span class="dv">2300</span> <span class="op">&lt;=</span> Re_D <span class="op">&lt;=</span> <span class="dv">4000</span>:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    regime <span class="op">=</span> <span class="st">&quot;Transitional (unstable — avoid operating here!)&quot;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    regime <span class="op">=</span> <span class="st">&quot;Turbulent (solve Colebrook-White / Haaland)&quot;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Combined Pump Safety Gate</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (NPSH_avail <span class="op">-</span> NPSH_req) <span class="op">&gt;=</span> <span class="fl">0.5</span>:</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    pump_status <span class="op">=</span> <span class="st">&quot;PASS (safe &gt;= 0.5 m cavitation margin)&quot;</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> NPSH_avail <span class="op">&gt;=</span> NPSH_req:</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    pump_status <span class="op">=</span> <span class="st">&quot;WARNING (borderline margin &lt; 0.5 m)&quot;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    pump_status <span class="op">=</span> <span class="st">&quot;FAIL — CAVITATION DANGER (raise suction tank or slow pump!)&quot;</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Re_D = </span><span class="sc">{</span>Re_D<span class="sc">:,</span><span class="fl">.0</span><span class="er">f</span><span class="sc">}</span><span class="ss"> -&gt; </span><span class="sc">{</span>regime<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;NPSH Margin = </span><span class="sc">{</span>NPSH_avail <span class="op">-</span> NPSH_req<span class="sc">:+.2f}</span><span class="ss"> m -&gt; </span><span class="sc">{</span>pump_status<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Re_D = 191,272 -&gt; Turbulent (solve Colebrook-White / Haaland)
+NPSH Margin = -0.40 m -&gt; FAIL — CAVITATION DANGER (raise suction tank or slow pump!)</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (ME 200 Thermodynamics): Automated Saturated / Wet / Superheated Phase Classifier</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross-checking steam state at T = 150 degC using exact table bounds from Sat_Water_Temp</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>T_steam_c <span class="op">=</span> <span class="fl">150.0</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>h_f, h_g <span class="op">=</span> <span class="fl">632.18</span>, <span class="fl">2746.4</span>    <span class="co"># Saturated liquid &amp; vapor enthalpy at 150 C [kJ/kg]</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>h_sample <span class="op">=</span> <span class="fl">2150.0</span>            <span class="co"># Measured turbine enthalpy [kJ/kg]</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> h_sample <span class="op">&lt;</span> h_f:</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    phase <span class="op">=</span> <span class="st">&quot;Compressed Liquid&quot;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    quality <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> h_sample <span class="op">&lt;=</span> h_g:</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    quality <span class="op">=</span> (h_sample <span class="op">-</span> h_f) <span class="op">/</span> (h_g <span class="op">-</span> h_f)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    phase <span class="op">=</span> <span class="ss">f&quot;Two-Phase Saturated Mixture (quality x = </span><span class="sc">{</span>quality<span class="sc">:.4f}</span><span class="ss">)&quot;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> quality <span class="op">&lt;</span> <span class="fl">0.88</span>:</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        phase <span class="op">+=</span> <span class="st">&quot; [WARNING: Turbine blade droplet erosion risk!]&quot;</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    phase <span class="op">=</span> <span class="st">&quot;Superheated Vapor (quality undefined, x &gt; 1)&quot;</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;At T = </span><span class="sc">{</span>T_steam_c<span class="sc">:.1f}</span><span class="ss"> C, h = </span><span class="sc">{</span>h_sample<span class="sc">:.1f}</span><span class="ss"> kJ/kg -&gt; </span><span class="sc">{</span>phase<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>At T = 150.0 C, h = 2150.0 kJ/kg -&gt; Two-Phase Saturated Mixture (quality x = 0.7179) [WARNING: Turbine blade droplet erosion risk!]</code></pre>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>What is the difference between writing two separate <code>if</code>
+statements vs. one <code>if / elif / else</code> chain?</li>
+<li>Why does <code>if grade == "steel" or "aluminum":</code> ALWAYS
+evaluate to <code>True</code>? How must you write that test properly
+(<code>grade == "steel" or grade == "aluminum"</code> or
+<code>grade in ("steel", "aluminum")</code>)?</li>
+<li>When checking <code>delta_e = abs(E_in - E_out)</code>, why compare
+<code>delta_e &lt; 1e-6</code> instead of
+<code>E_in == E_out</code>?</li>
+<li>In nested checks (like quality <code>&lt; 0.88</code> inside
+two-phase steam), why must indentation match (<code>4 spaces</code> per
+level)?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-biot-number-lumped-capacitance-gate-heat-mass-transfer">Guided
+Practice Problem 1 (Worked Self-Check): Biot Number &amp; Lumped
+Capacitance Gate (<code>Heat &amp; Mass Transfer</code>)</h2>
+<p>From <strong>Heat &amp; Mass Transfer Module 2</strong>
+(<code>Steel_Quenching_Transient_Thermocouple_Dataset</code>), a flat
+steel plate of half-thickness <span class="math inline">\(L_c = 25\text{
+mm}\)</span> (<span class="math inline">\(k = 45\text{
+W/(m}\cdot\text{K)}\)</span>) is quenched in oil with convection
+coefficient <span class="math inline">\(h = 420\text{
+W/(m}^2\cdot\text{K)}\)</span>. Calculate <span
+class="math inline">\(\text{Bi} = h L_c / k\)</span>, and classify
+whether lumped capacitance applies (<span
+class="math inline">\(\text{Bi} &lt; 0.1\)</span>), one-term Heisler
+spatial approximation is needed (<span class="math inline">\(\text{Fo}
+&gt; 0.2\)</span> and <span class="math inline">\(\text{Bi} \ge
+0.1\)</span>), or multi-term series / numerical FDM is required.</p>
+<details>
+<summary>
+Hint: Convert L_c = 25 mm to 0.025 m First!
+</summary>
+<p><code>Bi = h * L_c / k</code>. Here
+<code>420 * 0.025 / 45 = 0.2333 &gt;= 0.1</code>, so lumped capacitance
+overpredicts cooling speed—we need spatial conduction!</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Quenching Model Selector</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>h_conv <span class="op">=</span> <span class="fl">420.0</span>   <span class="co"># W/(m^2*K)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>k_steel <span class="op">=</span> <span class="fl">45.0</span>   <span class="co"># W/(m*K)</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>L_c <span class="op">=</span> <span class="fl">0.025</span>      <span class="co"># Half-thickness [m]</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>Fo <span class="op">=</span> <span class="fl">0.35</span>        <span class="co"># Fourier number alpha*t / L_c^2</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>Bi <span class="op">=</span> (h_conv <span class="op">*</span> L_c) <span class="op">/</span> k_steel</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> Bi <span class="op">&lt;</span> <span class="fl">0.1</span>:</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> <span class="st">&quot;Lumped Capacitance valid (&lt; 5</span><span class="sc">% s</span><span class="st">patial temperature gradient)&quot;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> Fo <span class="op">&gt;</span> <span class="fl">0.2</span>:</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> <span class="st">&quot;Biot &gt;= 0.1 and Fo &gt; 0.2 -&gt; Use Spatial 1-Term Heisler Approximation&quot;</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> <span class="st">&quot;Biot &gt;= 0.1 and Early Time (Fo &lt;= 0.2) -&gt; Full Eigenseries or Numerical FDM required&quot;</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Bi = </span><span class="sc">{</span>Bi<span class="sc">:.4f}</span><span class="ss">, Fo = </span><span class="sc">{</span>Fo<span class="sc">:.2f}</span><span class="ss"> -&gt; </span><span class="sc">{</span>model<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Bi = 0.2333, Fo = 0.35 -&gt; Biot &gt;= 0.1 and Fo &gt; 0.2 -&gt; Use Spatial 1-Term Heisler Approximation</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Combined Tension &amp; Torsion Yield Check
+(<code>Solid Mechanics</code>):</strong> Given normal stress <span
+class="math inline">\(\sigma_x = 140\text{ MPa}\)</span>, shear stress
+<span class="math inline">\(\tau_{xy} = 85\text{ MPa}\)</span>, and
+steel yield <span class="math inline">\(S_y = 290\text{ MPa}\)</span>,
+compute von Mises equivalent stress <span
+class="math inline">\(\sigma&#39; = \sqrt{\sigma_x^2 +
+3\tau_{xy}^2}\)</span> and safety factor <span class="math inline">\(n =
+S_y / \sigma&#39;\)</span>, classifying <code>UNSAFE</code> (<span
+class="math inline">\(n &lt; 1.0\)</span>), <code>MARGINAL</code> (<span
+class="math inline">\(1.0 \le n &lt; 1.5\)</span>), <code>SAFE</code>
+(<span class="math inline">\(n \ge 1.5\)</span>).</li>
+<li><strong>Normal Shock Mach Checker
+(<code>Fluid Mechanics Module 7</code>):</strong> Given upstream
+velocity <span class="math inline">\(V_1 = 580\text{ m/s}\)</span> and
+air temperature <span class="math inline">\(T_1 = 240\text{ K}\)</span>
+(<span class="math inline">\(\gamma = 1.4, R = 287\text{
+J/(kg}\cdot\text{K)}\)</span>), compute <span class="math inline">\(Ma_1
+= V_1 / \sqrt{\gamma R T_1}\)</span> and print whether a normal shock is
+physically impossible (<span class="math inline">\(Ma_1 \le 1\)</span>,
+Second Law <span class="math inline">\(\Delta s \ge 0\)</span>) or
+evaluate post-shock Mach number <span
+class="math inline">\(Ma_2\)</span>.</li>
+<li><strong>Solar Thermal Stagnation Guard
+(<code>Solar Thermal</code>):</strong> Given <span
+class="math inline">\(T_{\text{tank}} = 94^\circ\text{C}\)</span> and
+boiler limit <span class="math inline">\(95^\circ\text{C}\)</span> (with
+glycol loop pump fault <code>pump_running = False</code>), write a
+safety controller setting dump-valve state.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Reynolds Flow Gate</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_04_ReynoldsFlowGateScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_03.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">03. Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<a href="lesson_05.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">05. `for` Loops & Automating Parametric Design Sweeps</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

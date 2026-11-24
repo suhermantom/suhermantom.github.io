@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 3: Engineering Problem Solving Methodology and Energy Flow Diagrams – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_03_problem_solving.ipynb" class="dl-btn" download title="Download Chapter 03 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_03_problem_solving_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 03 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item active"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_03_problem_solving.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_03_problem_solving.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_03_problem_solving_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="engineering-problem-solving-methodology-and-energy-flow-diagrams">3.
+Engineering Problem Solving Methodology and Energy Flow Diagrams</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Apply the structured engineering problem-solving methodology (Known,
+Find, Schematic, Assumptions, Analysis, Discussion).</li>
+<li>Adopt the symbolic-first analytical approach for error prevention,
+dimensional checking, and physical insight.</li>
+<li>Ensure dimensional homogeneity and perform accurate conversions
+between SI and US Customary units including gc.</li>
+<li>Construct precise Energy Flow Diagrams (EFDs) with defined control
+boundaries and energy/mass transfer interactions.</li>
+</ol>
+<h2 id="the-engineering-approach-to-problem-solving">3.1 The Engineering
+Approach to Problem Solving</h2>
+<p>Professional engineering practice requires solving complex
+thermal-fluid problems in an organized, transparent, and reproducible
+manner <span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>, <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</p>
+<h3 id="the-standard-7-step-solution-architecture">3.1.1 The Standard
+7-Step Solution Architecture</h3>
+<p>Every homework, exam, and design problem should follow this rigorous
+structure:</p>
+<ol type="1">
+<li><strong>Known</strong>: State concisely what physical system is
+given and summarize numerical values with units.</li>
+<li><strong>Find</strong>: Explicitly list the target quantities to be
+determined.</li>
+<li><strong>Schematic &amp; Given Data</strong>: Sketch the physical
+apparatus, identify state points, and draw the system boundary.</li>
+<li><strong>Assumptions / Idealizations</strong>: List all simplifying
+engineering approximations (e.g., steady state, ideal gas behavior,
+negligible kinetic/potential energy changes, well-insulated adiabatic
+boundary).</li>
+<li><strong>Physical Laws / Governing Equations</strong>: State the
+fundamental governing conservation principles in general form before
+substituting specific terms.</li>
+<li><strong>Analysis / Symbolic Derivation</strong>: Rearrange equations
+algebraically to obtain closed-form symbolic expressions for unknown
+variables before substituting numerical values.</li>
+<li><strong>Discussion / Sanity Check</strong>: Check dimensional
+consistency, evaluate the order of magnitude of the result, and discuss
+physical implications.</li>
+</ol>
+<h2 id="symbolic-vs.-numeric-analysis-dimensional-homogeneity">3.2
+Symbolic vs. Numeric Analysis &amp; Dimensional Homogeneity</h2>
+<p>A hallmark of expert engineering analysis is <strong>symbolic
+derivation prior to numerical evaluation</strong> <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>.</p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Symbolic First, Numbers Last</strong></p>
+<ol type="1">
+<li><strong>Dimensional Verification</strong>: Every term in an
+algebraic relation must possess identical physical dimensions
+(dimensional homogeneity). An algebraic error is immediately detected if
+dimensions do not match.</li>
+<li><strong>Physical Insight &amp; Sensitivity</strong>: Symbolic
+expressions reveal parameter dependencies (e.g., how doubling pressure
+or quadrupling mass impacts power output).</li>
+<li><strong>Error Mitigation &amp; Reusability</strong>: Carrying
+numbers through multi-step arithmetic compounds rounding errors; a
+symbolic formula is easily implemented in Python without intermediate
+truncation.</li>
+</ol>
+</div>
+<h3 id="dimensions-and-units">3.2.1 Dimensions and Units</h3>
+<ul>
+<li><strong>Primary (Fundamental) Dimensions</strong>: Mass <span
+class="math inline">\([M]\)</span>, Length <span
+class="math inline">\([L]\)</span>, Time <span
+class="math inline">\([T]\)</span>, Temperature <span
+class="math inline">\([\theta]\)</span>, Electric Current <span
+class="math inline">\([I]\)</span>, Amount of Substance <span
+class="math inline">\([N]\)</span>, and Luminous Intensity <span
+class="math inline">\([J]\)</span>.</li>
+<li><strong>Secondary (Derived) Dimensions</strong>: Formed by products
+of primary dimensions (e.g., Force <span class="math inline">\([M L
+T^{-2}]\)</span>, Energy <span class="math inline">\([M L^2
+T^{-2}]\)</span>, Pressure <span class="math inline">\([M L^{-1}
+T^{-2}]\)</span>).</li>
+</ul>
+<h3
+id="newtons-second-law-and-the-gravitational-proportionality-constant-g_c">3.2.2
+Newton’s Second Law and the Gravitational Proportionality Constant
+(<span class="math inline">\(g_c\)</span>)</h3>
+<p>In Newton’s Second Law, <span class="math inline">\(\vec{F} = m
+\vec{a}\)</span>. In the US Customary system, mass is expressed in
+pounds-mass (<span class="math inline">\(\text{lbm}\)</span>) and force
+in pounds-force (<span class="math inline">\(\text{lbf}\)</span>). One
+<span class="math inline">\(\text{lbf}\)</span> accelerates a mass of
+<span class="math inline">\(1\text{ lbm}\)</span> at <span
+class="math inline">\(32.174\text{ ft/s}^2\)</span>:</p>
+<p><span class="math display">\[ F = \frac{m a}{g_c} \tag{3.1}
+\]</span></p>
+<p>where the gravitational proportionality constant is:</p>
+<p><span class="math display">\[ g_c = 32.174 \,
+\frac{\text{lbm}\cdot\text{ft}}{\text{lbf}\cdot\text{s}^2} \tag{3.2}
+\]</span></p>
+<p>Weight <span class="math inline">\(W\)</span> on the surface of a
+celestial body with local gravitational acceleration <span
+class="math inline">\(g\)</span> is:</p>
+<p><span class="math display">\[ W = \frac{m g}{g_c} \tag{3.3}
+\]</span></p>
+<p>In SI units, <span class="math inline">\(1\text{ N} = 1\text{
+kg}\cdot\text{m/s}^2\)</span>, meaning <span class="math inline">\(g_c =
+1\text{ kg}\cdot\text{m}/(\text{N}\cdot\text{s}^2) \equiv 1\)</span>
+(dimensionless unity).</p>
+<div class="callout callout-caution">
+<p><strong>Caution: Unit Conversion Pitfalls and <span
+class="math inline">\(g_c\)</span></strong></p>
+<p>In US Customary calculations, never confuse <span
+class="math inline">\(\text{lbm}\)</span> and <span
+class="math inline">\(\text{lbf}\)</span>. When calculating kinetic
+energy (<span class="math inline">\(\frac{1}{2} m
+\mathcal{V}^2\)</span>) or potential energy (<span
+class="math inline">\(m g z\)</span>), you must divide by <span
+class="math inline">\(g_c\)</span> to obtain energy in <span
+class="math inline">\(\text{ft}\cdot\text{lbf}\)</span>, then convert to
+<span class="math inline">\(\text{Btu}\)</span> (<span
+class="math inline">\(1\text{ Btu} = 778.17\text{
+ft}\cdot\text{lbf}\)</span>).</p>
+</div>
+<h2 id="energy-flow-diagrams-efds">3.3 Energy Flow Diagrams (EFDs)</h2>
+<p>An <strong>Energy Flow Diagram (EFD)</strong> is a schematic
+representation of a thermodynamic system illustrating all mass flows and
+energy transfers across the system boundary <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>.</p>
+<h3 id="rules-for-constructing-efds">3.3.1 Rules for Constructing
+EFDs</h3>
+<ol type="1">
+<li><strong>System Boundary</strong>: Draw the system boundary as a
+distinct dashed line enclosing the matter or region of interest.</li>
+<li><strong>Mass Flow Streams</strong>: Draw solid lines with
+directional arrows for mass inlet (<span
+class="math inline">\(\dot{m}_i\)</span>) and exit (<span
+class="math inline">\(\dot{m}_e\)</span>) ports.</li>
+<li><strong>Heat Transfer (<span
+class="math inline">\(\dot{Q}\)</span>)</strong>: Represent heat
+transfer with an arrow crossing the boundary. The standard convention is
+an arrow pointing into the system for heat addition (<span
+class="math inline">\(\dot{Q}_{\text{in}} &gt; 0\)</span>).</li>
+<li><strong>Work Transfer (<span
+class="math inline">\(\dot{W}\)</span>)</strong>: Represent work
+interaction with an arrow pointing out of the system for work performed
+by the system (<span class="math inline">\(\dot{W}_{\text{out}} &gt;
+0\)</span>).</li>
+<li><strong>Positive Magnitudes</strong>: When assigning values to
+arrows on an EFD, label the arrow with a positive magnitude and let the
+arrow direction define the sign in the governing equations.</li>
+</ol>
+<div class="callout callout-example">
+<p><strong>Example 3.1: Complete Structured Problem with
+EFD</strong></p>
+<p>A stationary closed cylinder fitted with a frictionless piston
+contains <span class="math inline">\(m = 2.5\text{ kg}\)</span> of
+nitrogen gas. During an expansion process, the gas does <span
+class="math inline">\(W_{\text{by}} = 45.0\text{ kJ}\)</span> of
+boundary work while losing <span class="math inline">\(Q_{\text{out}} =
+15.0\text{ kJ}\)</span> of heat to the surroundings. Determine the
+change in internal energy <span class="math inline">\(\Delta
+U\)</span>.</p>
+<p><strong>Solution / Analysis</strong></p>
+<ul>
+<li><p><strong>Known</strong>: Closed system, <span
+class="math inline">\(m = 2.5\text{ kg}\)</span>, <span
+class="math inline">\(W_{\text{by}} = 45.0\text{ kJ}\)</span>, <span
+class="math inline">\(Q_{\text{out}} = 15.0\text{ kJ}\)</span> (<span
+class="math inline">\(Q_{\text{into}} = -15.0\text{
+kJ}\)</span>).</p></li>
+<li><p><strong>Find</strong>: Change in total internal energy <span
+class="math inline">\(\Delta U\)</span> (<span
+class="math inline">\(\text{kJ}\)</span>).</p></li>
+<li><p><strong>Schematic &amp; Assumptions</strong>: System = nitrogen
+gas inside cylinder; closed system (<span class="math inline">\(\Delta m
+= 0\)</span>); stationary system (<span class="math inline">\(\Delta KE
+= \Delta PE = 0\)</span>).</p></li>
+<li><p><strong>Governing Equation</strong>: First Law for closed system:
+<span class="math inline">\(\Delta E = Q_{\text{into}} -
+W_{\text{by}}\)</span>.</p></li>
+<li><p><strong>Symbolic Solution</strong>: Since <span
+class="math inline">\(\Delta E = \Delta U + \Delta KE + \Delta PE =
+\Delta U\)</span>, we have: <span class="math inline">\(\Delta U =
+Q_{\text{into}} - W_{\text{by}} = -Q_{\text{out}} -
+W_{\text{by}}\)</span>.</p></li>
+<li><p><strong>Numeric Calculation</strong>: <span
+class="math inline">\(\Delta U = -15.0\text{ kJ} - 45.0\text{ kJ} =
+-60.0\text{ kJ}\)</span>.</p></li>
+<li><p><strong>Discussion</strong>: Internal energy decreases by <span
+class="math inline">\(60.0\text{ kJ}\)</span> because the gas
+simultaneously transfers heat to the surroundings and performs work on
+the piston.</p></li>
+</ul>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Problem 3.1: Weight calculations in US Customary and SI units</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> Quantity(<span class="fl">250.0</span>, <span class="st">&#39;pound&#39;</span>) <span class="co"># pound mass</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>g_earth <span class="op">=</span> Quantity(<span class="fl">32.174</span>, <span class="st">&#39;ft/s^2&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>g_moon <span class="op">=</span> Quantity(<span class="fl">5.32</span>, <span class="st">&#39;ft/s^2&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># In kilojoule / Pint, multiplying mass by acceleration automatically handles gc</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>W_earth <span class="op">=</span> (m <span class="op">*</span> g_earth).to(<span class="st">&#39;lbf&#39;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>W_moon <span class="op">=</span> (m <span class="op">*</span> g_moon).to(<span class="st">&#39;lbf&#39;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert to SI units</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>m_SI <span class="op">=</span> m.to(<span class="st">&#39;kg&#39;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>W_moon_SI <span class="op">=</span> W_moon.to(<span class="st">&#39;N&#39;</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Payload Mass: </span><span class="sc">{</span>m<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> lbm = </span><span class="sc">{</span>m_SI<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Weight on Earth: </span><span class="sc">{</span>W_earth<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Weight on Moon (US Customary): </span><span class="sc">{</span>W_moon<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Weight on Moon (SI): </span><span class="sc">{</span>W_moon_SI<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Payload Mass: 250.0 lbm = 113.40 kg
+Weight on Earth: 250.00 lbf
+Weight on Moon (US Customary): 41.34 lbf
+Weight on Moon (SI): 183.88 N</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify power conversions and dimensional consistency</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Electrical power input to a compressor</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>P_electric <span class="op">=</span> Quantity(<span class="fl">15.0</span>, <span class="st">&#39;kW&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>P_hp <span class="op">=</span> P_electric.to(<span class="st">&#39;hp&#39;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>P_btu_hr <span class="op">=</span> P_electric.to(<span class="st">&#39;Btu/hour&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Mechanical rate of work: force x velocity</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>force <span class="op">=</span> Quantity(<span class="fl">2500.0</span>, <span class="st">&#39;N&#39;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>velocity <span class="op">=</span> Quantity(<span class="fl">15.0</span>, <span class="st">&#39;m/s&#39;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>power_mech <span class="op">=</span> (force <span class="op">*</span> velocity).to(<span class="st">&#39;kW&#39;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Electrical Power Input:&quot;</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  SI (kW):            </span><span class="sc">{</span>P_electric<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  US Customary (hp):  </span><span class="sc">{</span>P_hp<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Thermal (Btu/h):    </span><span class="sc">{</span>P_btu_hr<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Mechanical Power (F x V): </span><span class="sc">{</span>power_mech<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Electrical Power Input:
+  SI (kW):            15.00 kW
+  US Customary (hp):  20.12 hp
+  Thermal (Btu/h):    51182.12 Btu / h
+Mechanical Power (F x V): 37.50 kW</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-mass-vs.-weight-across-planetary-gravitational-fields-g_c-consistency">Practice
+Problem 1 — Mass vs. Weight Across Planetary Gravitational Fields (<span
+class="math inline">\(g_c\)</span> Consistency)</h3>
+<p>An autonomous Mars rover heat-rejection radiator assembly has a mass
+of <span class="math inline">\(m = 340\text{ lbm}\)</span>. (a)
+Calculate its weight in <span class="math inline">\(\text{lbf}\)</span>
+on Earth (<span class="math inline">\(g_{\text{Earth}} = 32.174\text{
+ft/s}^2\)</span>) and on the Martian surface (<span
+class="math inline">\(g_{\text{Mars}} = 12.17\text{ ft/s}^2\)</span>)
+using the US customary conversion constant <span
+class="math inline">\(g_c = 32.174\text{
+lbm}\cdot\text{ft}/(\text{lbf}\cdot\text{s}^2)\)</span>. (b) Convert the
+rover assembly mass to <span class="math inline">\(\text{kg}\)</span>
+(<span class="math inline">\(1\text{ lbm} = 0.45359\text{ kg}\)</span>)
+and verify its Martian weight in Newtons using <span
+class="math inline">\(g_{\text{Mars}} = 3.711\text{ m/s}^2\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>US Customary Weight Formula:</strong> Weight is <span
+class="math inline">\(W = m g / g_c\)</span> so units cancel cleanly to
+<span class="math inline">\(\text{lbf}\)</span>: <span
+class="math display">\[W_{\text{Earth}} = \frac{(340\text{
+lbm})(32.174\text{ ft/s}^2)}{32.174\text{
+lbm}\cdot\text{ft}/(\text{lbf}\cdot\text{s}^2)} = 340.0\text{
+lbf}\]</span> <span class="math display">\[W_{\text{Mars}} =
+\frac{(340)(12.17)}{32.174} = 128.6\text{ lbf}\]</span></p></li>
+<li><p><strong>SI Conversion Check:</strong> Mass is invariant across
+gravity fields: <span class="math display">\[m = (340\text{
+lbm})(0.453592\text{ kg/lbm}) = 154.22\text{ kg}\]</span> <span
+class="math display">\[W_{\text{Mars,SI}} = m g_{\text{Mars}} =
+(154.22)(3.711) = 572.3\text{ N}\]</span></p></li>
+<li><p><strong>Cross-Unit Verification:</strong> Converting <span
+class="math inline">\(128.6\text{ lbf} \times 4.44822\text{ N/lbf} =
+572.1\text{ N}\)</span>, matching the SI direct calculation. Final
+Answers: <strong><span class="math inline">\(W_{\text{Earth}} =
+340.0\text{ lbf}\)</span>, <span class="math inline">\(W_{\text{Mars}} =
+128.6\text{ lbf}\)</span> (<span
+class="math inline">\(\mathbf{572.3\text{
+N}}\)</span>)</strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-dimensional-homogeneity-audit-of-an-empirical-gas-compression-formula">Practice
+Problem 2 — Dimensional Homogeneity Audit of an Empirical Gas
+Compression Formula</h3>
+<p>A turbomachinery handbook proposes an empirical polytropic power
+correlation for an air blower: <span class="math display">\[\dot{W} =
+\frac{k}{k - 1}\, P_1 \dot{V}_1 \left[
+\left(\frac{P_2}{P_1}\right)^{(k-1)/k} - 1 \right] + C\,\rho_1
+\mathcal{V}_1^2 D^2\]</span> where <span class="math inline">\(P_1,
+P_2\)</span> are pressures (<span
+class="math inline">\(\text{Pa}\)</span>), <span
+class="math inline">\(\dot{V}_1\)</span> is volumetric flow rate (<span
+class="math inline">\(\text{m}^3/\text{s}\)</span>), <span
+class="math inline">\(k = c_p/c_v\)</span> is dimensionless, <span
+class="math inline">\(\rho_1\)</span> is density (<span
+class="math inline">\(\text{kg/m}^3\)</span>), <span
+class="math inline">\(\mathcal{V}_1\)</span> is inlet velocity (<span
+class="math inline">\(\text{m/s}\)</span>), and <span
+class="math inline">\(D\)</span> is impeller diameter (<span
+class="math inline">\(\text{m}\)</span>). Using primary dimensions <span
+class="math inline">\([M, L, t]\)</span>, verify whether the first term
+has units of power, and determine the exact SI units and primary
+dimensions required for the empirical constant <span
+class="math inline">\(C\)</span> so the equation is dimensionally
+homogeneous.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Check Dimensions of the Leading Term:</strong> Pressure
+has <span class="math inline">\([P] = [F/L^2] = [M L^{-1}
+t^{-2}]\)</span> and volumetric flow has <span
+class="math inline">\([\dot{V}] = [L^3 t^{-1}]\)</span>, while <span
+class="math inline">\(k/(k-1)\)</span> and the bracketed ratio are
+dimensionless: <span class="math display">\[[P_1 \dot{V}_1] = (M L^{-1}
+t^{-2})(L^3 t^{-1}) = M L^2 t^{-3} = \text{J/s} =
+\text{W}\]</span></p></li>
+<li><p><strong>Determine Dimensions of the Trailing Kinetic Term
+(without <span class="math inline">\(C\)</span>):</strong> <span
+class="math display">\[[\rho_1 \mathcal{V}_1^2 D^2] = (M L^{-3})(L
+t^{-1})^2 (L^2) = M L^1 t^{-2} = \text{kg}\cdot\text{m}/\text{s}^2 =
+\text{N} \text{ (Force!)}\]</span></p></li>
+<li><p><strong>Enforce Dimensional Homogeneity for Constant <span
+class="math inline">\(C\)</span>:</strong> Because the LHS has
+dimensions of Power (<span class="math inline">\(M L^2 t^{-3} =
+\text{N}\cdot\text{m/s}\)</span>) and the base trailing factor has
+dimensions of Force (<span class="math inline">\(\text{N}\)</span>),
+<span class="math inline">\(C\)</span> <strong>cannot be
+dimensionless</strong>—it must carry dimensions of velocity: <span
+class="math display">\[[C] = \frac{M L^2 t^{-3}}{M L t^{-2}} = L t^{-1}
+\quad (\mathbf{\text{m/s}})\]</span> Physically, <span
+class="math inline">\(C\)</span> represents a characteristic
+leakage/tip-speed velocity scale.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-energy-flow-diagram-efd-accounting-for-a-microturbine-cogeneration-unit">Practice
+Problem 3 — Energy Flow Diagram (EFD) Accounting for a Microturbine
+Cogeneration Unit</h3>
+<p>A natural-gas microturbine cogeneration system receives fuel chemical
+energy at <span class="math inline">\(\dot{E}_{\text{fuel}} = 480\text{
+kW}\)</span> at steady state. It generates <span
+class="math inline">\(\dot{W}_{\text{elec}} = 144\text{ kW}\)</span> of
+net electrical power while recovering <span
+class="math inline">\(\dot{Q}_{\text{CHP}} = 216\text{ kW}\)</span> of
+hot water for campus building heating. The remaining thermal energy
+leaves unrecovered in the flue exhaust stack and casing heat loss.
+Construct the Energy Flow Diagram balance to compute: (a) the
+unrecovered exhaust/casing loss rate <span
+class="math inline">\(\dot{Q}_{\text{loss}}\)</span>, (b) the pure
+electrical conversion efficiency <span
+class="math inline">\(\eta_{\text{elec}}\)</span>, and (c) the overall
+cogeneration utilization factor <span
+class="math inline">\(\eta_{\text{CHP}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Steady-State EFD Conservation Balance (<span
+class="math inline">\(\dot{E}_{\text{in}} =
+\dot{E}_{\text{out}}\)</span>):</strong> <span
+class="math display">\[\dot{E}_{\text{fuel}} = \dot{W}_{\text{elec}} +
+\dot{Q}_{\text{CHP}} + \dot{Q}_{\text{loss}}\]</span> <span
+class="math display">\[\dot{Q}_{\text{loss}} = 480 - 144 - 216 =
+120.0\text{ kW}\]</span></p></li>
+<li><p><strong>Electrical Efficiency:</strong> Ratio of net
+shaft/electrical power to fuel input: <span
+class="math display">\[\eta_{\text{elec}} =
+\frac{\dot{W}_{\text{elec}}}{\dot{E}_{\text{fuel}}} = \frac{144}{480} =
+0.300 \; (30.0\%)\]</span></p></li>
+<li><p><strong>Cogeneration Utilization Factor:</strong> Combines both
+useful power and recovered heating: <span
+class="math display">\[\eta_{\text{CHP}} = \frac{\dot{W}_{\text{elec}} +
+\dot{Q}_{\text{CHP}}}{\dot{E}_{\text{fuel}}} = \frac{144 + 216}{480} =
+0.750 \; (75.0\%)\]</span> Final Answers: <strong><span
+class="math inline">\(\dot{Q}_{\text{loss}} = 120.0\text{ kW}\)</span>,
+<span class="math inline">\(\eta_{\text{elec}} = 30.0\%\)</span>, <span
+class="math inline">\(\eta_{\text{CHP}} =
+75.0\%\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-pascals-law-force-amplification-vs.-energy-conservation-in-a-hydraulic-press">Practice
+Problem 4 — Pascal’s Law Force Amplification vs. Energy Conservation in
+a Hydraulic Press</h3>
+<p>An incompressible hydraulic-fluid forging press connects a small
+plunger (<span class="math inline">\(D_1 = 3.2\text{ cm}\)</span>) to a
+large forming ram (<span class="math inline">\(D_2 = 24.0\text{
+cm}\)</span>). An actuator applies <span class="math inline">\(F_1 =
+180\text{ N}\)</span> downward on the plunger over a stroke <span
+class="math inline">\(s_1 = 25\text{ cm}\)</span>. Neglecting seal
+friction and elevation differences: (a) compute the generated hydraulic
+fluid gauge pressure <span class="math inline">\(\Delta P\)</span> in
+<span class="math inline">\(\text{kPa}\)</span>, (b) compute the upward
+forging force <span class="math inline">\(F_2\)</span> on the ram in
+<span class="math inline">\(\text{kN}\)</span> and its upward
+displacement <span class="math inline">\(s_2\)</span> in <span
+class="math inline">\(\text{mm}\)</span>, and (c) verify quantitatively
+that mechanical energy is conserved (<span
+class="math inline">\(W_{\text{in}} = W_{\text{out}}\)</span>).</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Hydraulic Gauge Pressure:</strong> Apply <span
+class="math inline">\(P = F/A\)</span> at the small plunger (<span
+class="math inline">\(A_1 = \pi D_1^2/4\)</span>): <span
+class="math display">\[A_1 = \frac{\pi (0.032)^2}{4} =
+8.042477e-04\text{ m}^2 \implies \Delta P = \frac{180}{8.042477e-04} =
+223.81\text{ kPa}\]</span></p></li>
+<li><p><strong>Ram Force and Displacement (Incompressible Volume
+Conservation):</strong> <span class="math display">\[F_2 = F_1
+\left(\frac{D_2}{D_1}\right)^2 = 180\left(\frac{24.0}{3.2}\right)^2 =
+10125.0\text{ N} = 10.125\text{ kN}\]</span> <span
+class="math display">\[A_1 s_1 = A_2 s_2 \implies s_2 = s_1
+\left(\frac{D_1}{D_2}\right)^2 = 250\text{ mm}
+\left(\frac{3.2}{24.0}\right)^2 = 4.44\text{ mm}\]</span></p></li>
+<li><p><strong>Work Check:</strong> Hydraulic force amplification trades
+distance for force: <span class="math display">\[W_{\text{in}} = F_1 s_1
+= (180)(0.25) = 45.00\text{ J}, \qquad W_{\text{out}} = F_2 s_2 =
+(10125.0)(0.004444) = 45.00\text{ J}\]</span> Final Answers:
+<strong><span class="math inline">\(\Delta P = 223.81\text{
+kPa}\)</span>, <span class="math inline">\(F_2 = 10.125\text{
+kN}\)</span>, <span class="math inline">\(s_2 = 4.44\text{ mm}\)</span>,
+<span class="math inline">\(W = 45.00\text{
+J}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Structured problem solving (Known, Find, Schematic, Assumptions,
+Analysis, Discussion) provides professional clarity and prevents
+omissions.</li>
+<li>Always derive symbolic algebraic expressions before inserting
+numbers; this ensures dimensional homogeneity and clarifies parameter
+sensitivity.</li>
+<li>In US Customary units, <span class="math inline">\(g_c =
+32.174\text{ lbm}\cdot\text{ft}/(\text{lbf}\cdot\text{s}^2)\)</span>
+reconciles force and mass in Newton’s Second Law.</li>
+<li>Energy Flow Diagrams (EFDs) visualize the system boundary and define
+sign conventions for heat, work, and mass transfer.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, Sections 1.8.2,
+1.9.</li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>, Chapters 1.1–1.4, 3.1.</li>
+<li>YouTube Video Lecture: Prof. Carl Wassgren, <em>Engineering Approach
+to Problem Solving</em> (<code>V5yXLMLE5kA</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span>.</li>
+<li>Worked Examples: <code>EFD 01 (A7G6P8y5X_k)</code>,
+<code>EFD 02 (x3R_w8L0e4A)</code>, <code>EFD 03 (m8N1x2C3v4B)</code>,
+<code>EFD 04 (p9O0i8U7y6T)</code> <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>.</li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_02.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">2. Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_04.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">4. Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

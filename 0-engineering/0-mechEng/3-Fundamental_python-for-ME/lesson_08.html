@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 08: Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item active"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>03-Functions-Modules</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_03_functions_modules_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/03-Functions-Modules__02-Function-Arguments.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/Solids_Cantilever_Beam_Deflection_Data.csv" class="ipynb-dl-btn" download>📊 Solids_Cantilever_Beam_Deflection_Data.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-08-flexible-arguments-args-kwargs-keyword-safety-built-in-modules">Lesson
+08: Flexible Arguments (<code>*args</code>, <code>**kwargs</code>),
+Keyword Safety &amp; Built-In Modules</h1>
+<h2
+id="the-boring-stuff-problem-argument-order-confusion-reinventing-the-wheel">The
+“Boring Stuff” Problem: Argument Order Confusion &amp; Reinventing the
+Wheel</h2>
+<p>Imagine calling <code>tank_force(2.5, 1.6, 3.0, 55.0)</code>.
+Quick—was <code>2.5</code> the gate width or the height? Was
+<code>3.0</code> top depth or density? Mixing up two positional numbers
+silently outputs a plausible-looking wrong bridge load!</p>
+<p>Python solves this cleanly with <strong>keyword arguments</strong>,
+<strong>default parameters</strong>, <strong><code>*args</code> /
+<code>**kwargs</code></strong>, and its “Batteries Included” standard
+library (<code>math</code>, <code>statistics</code>,
+<code>datetime</code>).</p>
+<hr />
+<h2 id="positional-vs.-keyword-vs.-default-arguments">Positional
+vs. Keyword vs. Default Arguments</h2>
+<ol type="1">
+<li><strong>Positional Arguments:</strong> Matched strictly
+left-to-right (<code>calc(10, 20)</code>). Great for 1–2 obvious inputs
+like <code>sin(x)</code>.</li>
+<li><strong>Keyword Arguments:</strong> Named explicitly at call time
+(<code>tank_force(width_m=2.5, height_m=1.6, top_depth_m=3.0, tilt_deg=55.0)</code>).
+Now argument order <em>never</em> causes silent unit swaps!</li>
+<li><strong>Default Parameter Values:</strong> Give common engineering
+constants sensible defaults (<code>rho=998.0, g=9.80665</code>) that
+callers only override when working with oil or on Mars.</li>
+<li><strong>Arbitrary <code>*args</code> and
+<code>**kwargs</code>:</strong>
+<ul>
+<li><code>*args</code> packs any number of positional arguments into a
+tuple (great for summing parallel thermal resistances
+<code>R_total(*resistances)</code> regardless of whether a furnace wall
+has 2 layers or 8 layers!).</li>
+<li><code>**kwargs</code> packs extra named configuration pairs into a
+dictionary.</li>
+</ul></li>
+</ol>
+<h3 id="watch-out-mutable-default-arguments-bug-def-add_sensorlog">Watch
+Out! Mutable Default Arguments Bug
+(<code>def add_sensor(log=[]):</code>)</h3>
+<p>Never write <code>def f(items=[]):</code> in Python! Default lists
+are created <strong>once</strong> when Python defines the function—so
+every later call shares and pollutes the <em>same</em> list! Always
+write <code>def f(items=None):</code> and create
+<code>items = [] if items is None else items</code> inside.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statistics</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (*args for Arbitrary Multi-Layer Conduction Wall — Heat Transfer Module 1):</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> series_thermal_resistance(<span class="op">*</span>layer_tuples):</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">&#39;&#39;&#39;Sum 1D conduction resistances (L_m / k_W_mK) for ANY number of wall layers!</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">    Each argument is a (thickness_m, k_W_mK) tuple.</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">    &#39;&#39;&#39;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    R_total <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> idx, (L_m, k_val) <span class="kw">in</span> <span class="bu">enumerate</span>(layer_tuples, <span class="dv">1</span>):</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        R_i <span class="op">=</span> L_m <span class="op">/</span> k_val</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        R_total <span class="op">+=</span> R_i</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> R_total</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Works seamlessly for 2 layers OR 4 layers without rewriting the function!</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>R_double_wall <span class="op">=</span> series_thermal_resistance((<span class="fl">0.012</span>, <span class="fl">50.0</span>), (<span class="fl">0.080</span>, <span class="fl">0.042</span>))</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>R_furnace_4 <span class="op">=</span> series_thermal_resistance((<span class="fl">0.12</span>, <span class="fl">1.1</span>), (<span class="fl">0.10</span>, <span class="fl">0.045</span>), (<span class="fl">0.05</span>, <span class="fl">0.038</span>), (<span class="fl">0.008</span>, <span class="fl">45.0</span>))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;2-Layer Insulated Wall R&#39;&#39; : </span><span class="sc">{</span>R_double_wall<span class="sc">:.4f}</span><span class="ss"> m^2*K/W&quot;</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;4-Layer Furnace Wall R&#39;&#39;   : </span><span class="sc">{</span>R_furnace_4<span class="sc">:.4f}</span><span class="ss"> m^2*K/W&quot;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Solar Thermal Module 1 + Statistics): Solar Geometry &amp; Irradiance QC</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> solar_declination_and_hour_angle(day_of_year: <span class="bu">int</span>, solar_hour: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">tuple</span>[<span class="bu">float</span>, <span class="bu">float</span>]:</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="co">&#39;&#39;&#39;Cooper equation for solar declination delta [deg] and hour angle omega [deg].&#39;&#39;&#39;</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    delta_deg <span class="op">=</span> <span class="fl">23.45</span> <span class="op">*</span> math.sin(math.radians(<span class="fl">360.0</span> <span class="op">*</span> (<span class="dv">284</span> <span class="op">+</span> day_of_year) <span class="op">/</span> <span class="fl">365.0</span>))</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    omega_deg <span class="op">=</span> <span class="fl">15.0</span> <span class="op">*</span> (solar_hour <span class="op">-</span> <span class="fl">12.0</span>)   <span class="co"># 15 deg per hour from solar noon</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> delta_deg, omega_deg</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>delta_jun21, om_14 <span class="op">=</span> solar_declination_and_hour_angle(day_of_year<span class="op">=</span><span class="dv">172</span>, solar_hour<span class="op">=</span><span class="fl">14.5</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">Summer Solstice Declination : </span><span class="sc">{</span>delta_jun21<span class="sc">:+.2f}</span><span class="ss"> deg | 14:30 Hour Angle : </span><span class="sc">{</span>om_14<span class="sc">:+.1f}</span><span class="ss"> deg&quot;</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Using built-in statistics module on 7 replicate tensile yield readings [MPa]</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>yield_samples_mpa <span class="op">=</span> [<span class="fl">274.2</span>, <span class="fl">276.8</span>, <span class="fl">273.5</span>, <span class="fl">275.9</span>, <span class="fl">277.1</span>, <span class="fl">274.8</span>, <span class="fl">275.0</span>]</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Material Coupon Mean Sy = </span><span class="sc">{</span>statistics<span class="sc">.</span>mean(yield_samples_mpa)<span class="sc">:.2f}</span><span class="ss"> MPa, Std Dev = </span><span class="sc">{</span>statistics<span class="sc">.</span>stdev(yield_samples_mpa)<span class="sc">:.2f}</span><span class="ss"> MPa&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>2-Layer Insulated Wall R&#39;&#39; : 1.9050 m^2*K/W
+4-Layer Furnace Wall R&#39;&#39;   : 3.6473 m^2*K/W
+
+Summer Solstice Declination : +23.45 deg | 14:30 Hour Angle : +37.5 deg
+Material Coupon Mean Sy = 275.33 MPa, Std Dev = 1.33 MPa</code></pre>
+<hr />
+<h2
+id="lambda-functions-lambda-quick-one-line-helper-keyword-packing">Lambda
+Functions (<code>lambda</code> = Quick One-Line Helper) &amp; Keyword
+Packing</h2>
+<p>Sometimes a SciPy solver or <code>sorted()</code> needs a 1-line
+mathematical rule without writing a full 4-line <code>def</code> block.
+A <strong><code>lambda</code></strong> builds a tiny anonymous function
+right inline: <code>pressure_pa = lambda T_k: (m * R * T_k) / V</code>.
+Keep lambdas strictly short and simple—if logic needs an
+<code>if/elif</code> or more than 1 expression, use a normal
+<code>def</code> with a docstring!</p>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>Can a <strong>positional</strong> argument appear <em>after</em> a
+<strong>keyword</strong> argument in a function call like
+<code>calc(rho=998, 0.05)</code>?</li>
+<li>Why does <code>def record(data=[]):</code> cause mysterious bugs
+across multiple function calls, and what is the idiomatic fix?</li>
+<li>Explain the difference between <code>*args</code> and
+<code>**kwargs</code> in a function definition.</li>
+<li>Why might keyword arguments (<code>D=0.08, L=120.0</code>) prevent
+fatal unit/geometry swaps in engineering design scripts?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-parallel-piperesistor-equivalence-function-args">Guided
+Practice Problem 1 (Worked Self-Check): Parallel Pipe/Resistor
+Equivalence Function (<code>*args</code>)</h2>
+<p>In <strong>Heat Transfer</strong> (parallel composite conduction) AND
+<strong>Fluid Mechanics</strong> (parallel pipe flow conductances),
+total conductance is <span class="math inline">\(C_{\text{tot}} = \sum
+G_i\)</span> and overall resistance is <span
+class="math inline">\(R_{\text{eq}} = \left(\sum_{i=1}^N
+\frac{1}{R_i}\right)^{-1}\)</span>. Write a function
+<code>parallel_resistance(*r_values)</code> accepting ANY number of
+parallel resistances, verify on three wall studs vs. insulation paths
+<code>[0.25, 4.2, 4.2]</code> <span
+class="math inline">\(\text{K/W}\)</span>, and return
+<code>R_eq</code>.</p>
+<details>
+<summary>
+Hint: 1.0 / sum(1.0 / r for r in r_values)
+</summary>
+<p>Raise <code>ValueError</code> if <code>*r_values</code> is empty or
+any resistance <code>&lt;= 0</code>.</p>
+</details>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: General *args Parallel Thermal Network</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parallel_resistance(<span class="op">*</span>r_values: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">&#39;&#39;&#39;Return equivalent resistance for any number of parallel thermal paths.&#39;&#39;&#39;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> r_values:</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;Provide at least one resistance.&quot;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">any</span>(r <span class="op">&lt;=</span> <span class="dv">0</span> <span class="cf">for</span> r <span class="kw">in</span> r_values):</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;All resistances must be &gt; 0.&quot;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fl">1.0</span> <span class="op">/</span> <span class="bu">sum</span>(<span class="fl">1.0</span> <span class="op">/</span> r <span class="cf">for</span> r <span class="kw">in</span> r_values)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>R_eq_stud_wall <span class="op">=</span> parallel_resistance(<span class="fl">0.25</span>, <span class="fl">4.2</span>, <span class="fl">4.2</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Composite Stud-Insulation R_eq = </span><span class="sc">{</span>R_eq_stud_wall<span class="sc">:.4f}</span><span class="ss"> K/W&quot;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Two Equal Paths Check (4.0 || 4.0) = </span><span class="sc">{</span>parallel_resistance(<span class="fl">4.0</span>, <span class="fl">4.0</span>)<span class="sc">:.4f}</span><span class="ss"> K/W&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Composite Stud-Insulation R_eq = 0.2234 K/W
+Two Equal Paths Check (4.0 || 4.0) = 2.0000 K/W</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Flexible Gas Compressor Power
+(<code>**kwargs</code>):</strong> Write
+<code>compressor_power(m_dot_kg_s, P1_bar, P2_bar, **gas_props)</code>
+using default <code>gas_props</code> (<code>T1_k=298.15</code>,
+<code>gamma=1.4</code>, <code>cp=1.005</code>, <code>eta_c=0.84</code>)
+so a caller can override only specific properties like
+<code>gamma=1.667, cp=5.19</code> for Helium!</li>
+<li><strong>Sorting Turbines by Efficiency (<code>lambda</code> +
+<code>sorted</code>):</strong> Sort a list of
+<code>(turbine_name, eta_pct, net_mw)</code> tuples in descending order
+of thermal efficiency using
+<code>sorted(..., key=lambda row: row[1], reverse=True)</code>.</li>
+<li><strong>Cantilever Beam Statistical QC
+(<code>statistics</code>):</strong> Compute the sample mean, median, and
+standard deviation of the measured laser deflections in
+<code>datasets/Solids_Cantilever_Beam_Deflection_Data.csv</code>.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Keyword Args And Solar Geometry</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_08_KeywordArgsAndSolarGeometryScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_07.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">07. Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_09.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">09. Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

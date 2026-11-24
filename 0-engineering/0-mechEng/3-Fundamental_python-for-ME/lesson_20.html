@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 20: `SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`) – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item active"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>08-SciPy-Engineering</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_08_scipy_engineering_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/08-SciPy-Engineering__02-Integration-ODEs.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          
+        </div>
+      </div>
+      <h1
+id="lesson-20-scipy-quadrature-quad-dynamic-engineering-odes-solve_ivp">Lesson
+20: <code>SciPy</code> Quadrature (<code>quad</code>) &amp; Dynamic
+Engineering ODEs (<code>solve_ivp</code>)</h1>
+<h2
+id="the-boring-stuff-problem-manual-time-stepping-dt-bugs-higher-order-differential-equations">The
+“Boring Stuff” Problem: Manual Time Stepping (<span
+class="math inline">\(dt\)</span>) Bugs &amp; Higher-Order Differential
+Equations</h2>
+<p>In textbooks, you spend weeks memorizing integrating factors and
+variation of parameters—only for real mechanical systems to add
+<strong>nonlinear radiation cooling (<span
+class="math inline">\(T^4\)</span>)</strong>, <strong>aerodynamic
+quadratic drag (<span class="math inline">\(V^2\)</span>)</strong>, or
+<strong>nonlinear shock absorber damping</strong> that NO
+pencil-and-paper formula can solve!</p>
+<p><strong><code>scipy.integrate</code></strong> handles both:</p>
+<ol type="1">
+<li><strong><code>quad(fn, a, b)</code>:</strong> Adaptive Gauss–Kronrod
+quadrature computing definite integrals like variable-specific-heat
+enthalpy <span class="math inline">\(\Delta h = \int_{T_1}^{T_2}
+c_p(T)\,dT\)</span> (<code>ME 200</code>) to <code>1e-10</code> accuracy
+in one line.</li>
+<li><strong><code>solve_ivp(rhs, (t0, tf), y0, dense_output=True)</code>:</strong>
+Adaptive Runge–Kutta (<code>RK45</code> or stiff
+<code>Radau</code>/<code>BDF</code>) that automatically shrinks step
+sizes during violent transients and enlarges them during slow
+decay!</li>
+</ol>
+<hr />
+<h2
+id="turning-any-2nd-order-mechanical-ode-into-solve_ivp-state-space">Turning
+ANY 2nd-Order Mechanical ODE Into <code>solve_ivp</code> State
+Space</h2>
+<p>Suppose you have Newton’s Second Law for a <strong>damped mass-spring
+suspension</strong> (<code>Dynamics &amp; Vibrations</code>): <span
+class="math display">\[m \ddot{x} + c \dot{x} + k x = F_0 \cos(\omega
+t)\]</span> <code>solve_ivp</code> expects a <strong>1st-order vector
+system</strong> <span class="math inline">\(\frac{d\mathbf{y}}{dt} =
+\mathbf{f}(t, \mathbf{y})\)</span>. Just define two states:
+<code>y = [position_x, velocity_v]</code>! Then:</p>
+<ul>
+<li><span class="math inline">\(\frac{dx}{dt} = v\)</span>
+(<code>y[1]</code>),</li>
+<li><span class="math inline">\(\frac{dv}{dt} = \frac{1}{m}\left(F_0
+\cos(\omega t) - c v - k x\right)\)</span>.</li>
+</ul>
+<h3 id="watch-out-solve_ivp-signature-traps">Watch Out!
+<code>solve_ivp</code> Signature Traps!</h3>
+<ol type="1">
+<li>Function order MUST be <code>rhs(t, y)</code> (time <code>t</code>
+FIRST, state <code>y</code> SECOND—backwards from older
+<code>odeint</code>!).</li>
+<li>Even for a 1-equation thermal ODE (<code>dT/dt = ...</code>),
+initial condition MUST be a list <code>y0 = [T0]</code>, and solution
+<code>sol.y[0]</code> is a 1D row!</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.integrate <span class="im">import</span> quad, solve_ivp</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (ME 200 Thermodynamics + HMT Quenching): Variable-cp Quadrature &amp; Radiative Quench ODE</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Air NASA-style polynomial cp(T) [kJ/(kg*K)] integrated cleanly from 300 K to 1200 K</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>cp_air <span class="op">=</span> <span class="kw">lambda</span> T: <span class="fl">0.994</span> <span class="op">+</span> <span class="fl">1.67e-4</span><span class="op">*</span>T <span class="op">-</span> <span class="fl">7.22e-8</span><span class="op">*</span>(T<span class="op">**</span><span class="dv">2</span>)  <span class="co"># Good ~300-1500 K estimate [kJ/(kg*K)]</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>dh_exact, err_est <span class="op">=</span> quad(cp_air, <span class="fl">300.0</span>, <span class="fl">1200.0</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>dh_const <span class="op">=</span> <span class="fl">1.005</span> <span class="op">*</span> (<span class="fl">1200.0</span> <span class="op">-</span> <span class="fl">300.0</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Variable-cp Air Delta h (300 -&gt; 1200 K) via quad : </span><span class="sc">{</span>dh_exact<span class="sc">:.2f}</span><span class="ss"> kJ/kg (constant-cp err: </span><span class="sc">{</span><span class="bu">abs</span>(dh_exact<span class="op">-</span>dh_const)<span class="sc">:.1f}</span><span class="ss"> kJ/kg)&quot;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Nonlinear Combined Convection + Radiation Steel Sphere Cooling ODE (dT/dt)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>rho_st, cp_st, D_sp <span class="op">=</span> <span class="fl">7850.0</span>, <span class="fl">480.0</span>, <span class="fl">0.040</span>  <span class="co"># 40 mm steel ball initially at 850 C</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>V_sp <span class="op">=</span> np.pi <span class="op">*</span> D_sp<span class="op">**</span><span class="dv">3</span> <span class="op">/</span> <span class="fl">6.0</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>A_sp <span class="op">=</span> np.pi <span class="op">*</span> D_sp<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>h_conv, eps, sigma <span class="op">=</span> <span class="fl">45.0</span>, <span class="fl">0.80</span>, <span class="fl">5.670374419e-8</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>T_inf_K <span class="op">=</span> <span class="fl">25.0</span> <span class="op">+</span> <span class="fl">273.15</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cooling_rhs(t, y):</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    T_K <span class="op">=</span> y[<span class="dv">0</span>]</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    q_loss <span class="op">=</span> A_sp <span class="op">*</span> (h_conv <span class="op">*</span> (T_K <span class="op">-</span> T_inf_K) <span class="op">+</span> eps <span class="op">*</span> sigma <span class="op">*</span> (T_K<span class="op">**</span><span class="dv">4</span> <span class="op">-</span> T_inf_K<span class="op">**</span><span class="dv">4</span>))</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [<span class="op">-</span>q_loss <span class="op">/</span> (rho_st <span class="op">*</span> V_sp <span class="op">*</span> cp_st)]</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> conv_only_rhs(t, y):</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    T_K <span class="op">=</span> y[<span class="dv">0</span>]</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [<span class="op">-</span>(h_conv <span class="op">*</span> A_sp <span class="op">*</span> (T_K <span class="op">-</span> T_inf_K)) <span class="op">/</span> (rho_st <span class="op">*</span> V_sp <span class="op">*</span> cp_st)]</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>t_eval <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">600</span>, <span class="dv">121</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>sol_rad <span class="op">=</span> solve_ivp(cooling_rhs, (<span class="dv">0</span>, <span class="dv">600</span>), [<span class="fl">850.0</span> <span class="op">+</span> <span class="fl">273.15</span>], t_eval<span class="op">=</span>t_eval)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>sol_lin <span class="op">=</span> solve_ivp(conv_only_rhs, (<span class="dv">0</span>, <span class="dv">600</span>), [<span class="fl">850.0</span> <span class="op">+</span> <span class="fl">273.15</span>], t_eval<span class="op">=</span>t_eval)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Temp at t=120s -&gt; Conv+Rad: </span><span class="sc">{</span>sol_rad<span class="sc">.</span>y[<span class="dv">0</span>][<span class="dv">24</span>]<span class="op">-</span><span class="fl">273.15</span><span class="sc">:.1f}</span><span class="ss"> C | Linear Conv-Only: </span><span class="sc">{</span>sol_lin<span class="sc">.</span>y[<span class="dv">0</span>][<span class="dv">24</span>]<span class="op">-</span><span class="fl">273.15</span><span class="sc">:.1f}</span><span class="ss"> C (Radiation cools faster at 850 C!)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Variable-cp Air Delta h (300 -&gt; 1200 K) via quad : 966.39 kJ/kg (constant-cp err: 61.9 kJ/kg)
+Temp at t=120s -&gt; Conv+Rad: 535.1 C | Linear Conv-Only: 690.4 C (Radiation cools faster at 850 C!)</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Dynamics &amp; Vibrations): Resonance vs. Damped Transient Suspension ODE (solve_ivp)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>m, k <span class="op">=</span> <span class="fl">12.0</span>, <span class="fl">4800.0</span>        <span class="co"># Natural frequency omega_n = sqrt(4800/12) = 20.0 rad/s (3.18 Hz)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>omega_n <span class="op">=</span> np.sqrt(k <span class="op">/</span> m)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>c_under <span class="op">=</span> <span class="fl">2.0</span> <span class="op">*</span> <span class="fl">0.12</span> <span class="op">*</span> m <span class="op">*</span> omega_n   <span class="co"># Light damping zeta = 0.12</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>c_crit <span class="op">=</span> <span class="fl">2.0</span> <span class="op">*</span> <span class="fl">0.70</span> <span class="op">*</span> m <span class="op">*</span> omega_n    <span class="co"># Well-damped vehicle shock zeta = 0.70</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sdof_rhs(t, y, c_val):</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    x, v <span class="op">=</span> y</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    F_step <span class="op">=</span> <span class="fl">120.0</span> <span class="cf">if</span> t <span class="op">&gt;=</span> <span class="fl">0.05</span> <span class="cf">else</span> <span class="fl">0.0</span>  <span class="co"># Road bump step input at t = 0.05 s</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [v, (F_step <span class="op">-</span> c_val <span class="op">*</span> v <span class="op">-</span> k <span class="op">*</span> x) <span class="op">/</span> m]</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>t_span <span class="op">=</span> (<span class="fl">0.0</span>, <span class="fl">1.5</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>t_out <span class="op">=</span> np.linspace(<span class="fl">0.0</span>, <span class="fl">1.5</span>, <span class="dv">400</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> solve_ivp(<span class="kw">lambda</span> t, y: sdof_rhs(t, y, c_under), t_span, [<span class="fl">0.0</span>, <span class="fl">0.0</span>], t_eval<span class="op">=</span>t_out, max_step<span class="op">=</span><span class="fl">0.005</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> solve_ivp(<span class="kw">lambda</span> t, y: sdof_rhs(t, y, c_crit), t_span, [<span class="fl">0.0</span>, <span class="fl">0.0</span>], t_eval<span class="op">=</span>t_out, max_step<span class="op">=</span><span class="fl">0.005</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">10.5</span>, <span class="fl">4.0</span>))</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>ax1.plot(s1.t, s1.y[<span class="dv">0</span>]<span class="op">*</span><span class="dv">1000</span>, <span class="st">&quot;-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;Underdamped ($</span><span class="ch">\\</span><span class="st">zeta=0.12$)&quot;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>ax1.plot(s2.t, s2.y[<span class="dv">0</span>]<span class="op">*</span><span class="dv">1000</span>, <span class="st">&quot;--&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;Tuned Damper ($</span><span class="ch">\\</span><span class="st">zeta=0.70$)&quot;</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>ax1.axhline(<span class="fl">120.0</span><span class="op">/</span>k<span class="op">*</span><span class="dv">1000</span>, color<span class="op">=</span><span class="st">&quot;#059669&quot;</span>, ls<span class="op">=</span><span class="st">&quot;:&quot;</span>, label<span class="op">=</span><span class="st">&quot;Static Defl $F/k=25$ mm&quot;</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">&quot;SDOF Step Response (`solve_ivp`)&quot;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">&quot;Time [s]&quot;</span>)<span class="op">;</span> ax1.set_ylabel(<span class="st">&quot;Displacement $x$ [mm]&quot;</span>)<span class="op">;</span> ax1.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)<span class="op">;</span> ax1.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>ax2.plot(s1.y[<span class="dv">0</span>]<span class="op">*</span><span class="dv">1000</span>, s1.y[<span class="dv">1</span>]<span class="op">*</span><span class="dv">1000</span>, <span class="st">&quot;-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, lw<span class="op">=</span><span class="fl">1.6</span>, label<span class="op">=</span><span class="st">&quot;Underdamped Spiral&quot;</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>ax2.plot(s2.y[<span class="dv">0</span>]<span class="op">*</span><span class="dv">1000</span>, s2.y[<span class="dv">1</span>]<span class="op">*</span><span class="dv">1000</span>, <span class="st">&quot;--&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, lw<span class="op">=</span><span class="fl">1.8</span>, label<span class="op">=</span><span class="st">&quot;Fast Convergence&quot;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">&quot;State-Space Phase Portrait ($v$ vs. $x$)&quot;</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">&quot;Position $x$ [mm]&quot;</span>)<span class="op">;</span> ax2.set_ylabel(<span class="st">&quot;Velocity $</span><span class="ch">\\</span><span class="st">dot</span><span class="sc">{x}</span><span class="st">$ [mm/s]&quot;</span>)<span class="op">;</span> ax2.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)<span class="op">;</span> ax2.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_20_fig_01.png" alt="`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`) Output Plot 1" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>Notice we passed <code>max_step=0.005</code> in Example 2 when
+<code>F_step</code> switched instantaneously at <code>t = 0.05 s</code>.
+Why is limiting <code>max_step</code> important around sudden step/pulse
+loads?</li>
+<li>What do the two returned numbers from <code>quad(f, a, b)</code>
+represent (<code>val, err = quad(...)</code>)?</li>
+<li>Why must a 3rd-order Blasius boundary-layer ODE <span
+class="math inline">\(f&#39;&#39;&#39; + \frac{1}{2} f f&#39;&#39; =
+0\)</span> be written as a 3-element state vector
+<code>[f, f', f'']</code> for <code>solve_ivp</code>?</li>
+<li>Look at <code>sol.y</code> shape: for 2 states and 400
+<code>t_eval</code> steps, what is <code>sol.y.shape</code>?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-unsteady-fluid-tank-draining-with-solve_ivp-event-detection">Guided
+Practice Problem 1 (Worked Self-Check): Unsteady Fluid Tank Draining
+with <code>solve_ivp</code> &amp; Event Detection</h2>
+<p>Solve the exact Torricelli tank draining ODE from Lesson 06 (<span
+class="math inline">\(\frac{dh}{dt} = -C_d (d_o/D_t)^2
+\sqrt{2gh}\)</span>, <span class="math inline">\(h_0 = 2.0\text{
+m}\)</span>, <span class="math inline">\(D_t = 1.2\text{ m}, d_o =
+0.04\text{ m}, C_d = 0.61\)</span>) using <strong><code>solve_ivp</code>
+with an <code>events=</code> trigger</strong> that stops integration
+automatically the instant depth hits <span class="math inline">\(h =
+0.20\text{ m}\)</span>!</p>
+<details>
+<summary>
+Hint: Set hit_target.terminal = True and hit_target.direction = -1
+</summary>
+<p><code>events=[lambda t, y: y[0] - 0.20]</code> locates the exact root
+crossing <code>y[0] == 0.20</code> inside
+<code>sol.t_events[0][0]</code>!</p>
+</details>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Exact Event-Triggered Tank Draining (solve_ivp)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>coeff <span class="op">=</span> <span class="fl">0.61</span> <span class="op">*</span> ((<span class="fl">0.040</span> <span class="op">/</span> <span class="fl">1.20</span>) <span class="op">**</span> <span class="dv">2</span>) <span class="op">*</span> np.sqrt(<span class="fl">2.0</span> <span class="op">*</span> <span class="fl">9.81</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> drain_ode(t, y): <span class="cf">return</span> [<span class="op">-</span>coeff <span class="op">*</span> np.sqrt(<span class="bu">max</span>(y[<span class="dv">0</span>], <span class="fl">0.0</span>))]</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hit_20cm(t, y): <span class="cf">return</span> y[<span class="dv">0</span>] <span class="op">-</span> <span class="fl">0.20</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>hit_20cm.terminal <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>hit_20cm.direction <span class="op">=</span> <span class="op">-</span><span class="dv">1</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>sol_drain <span class="op">=</span> solve_ivp(drain_ode, (<span class="fl">0.0</span>, <span class="fl">5000.0</span>), [<span class="fl">2.00</span>], events<span class="op">=</span>hit_20cm, rtol<span class="op">=</span><span class="fl">1e-9</span>, atol<span class="op">=</span><span class="fl">1e-11</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>t_event <span class="op">=</span> sol_drain.t_events[<span class="dv">0</span>][<span class="dv">0</span>]</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>t_exact <span class="op">=</span> (<span class="fl">2.0</span> <span class="op">*</span> (np.sqrt(<span class="fl">2.0</span>) <span class="op">-</span> np.sqrt(<span class="fl">0.20</span>))) <span class="op">/</span> coeff</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;solve_ivp Event Stop Time : </span><span class="sc">{</span>t_event<span class="sc">:.6f}</span><span class="ss"> s | Exact Analytical: </span><span class="sc">{</span>t_exact<span class="sc">:.6f}</span><span class="ss"> s (err </span><span class="sc">{</span><span class="bu">abs</span>(t_event<span class="op">-</span>t_exact)<span class="sc">:.2e}</span><span class="ss"> s!)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>solve_ivp Event Stop Time : 644.198379 s | Exact Analytical: 644.198379 s (err 7.50e-08 s!)</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Solar Thermal Daily Tank Heating ODE
+(<code>Solar Thermal</code>):</strong> Solve <span
+class="math inline">\(M c_p \frac{dT_s}{dt} = \dot{Q}_{\text{col}}(t) -
+U_{\text{tank}} A_s (T_s - T_{\text{room}})\)</span> from <span
+class="math inline">\(t = 8\text{ h}\)</span> to <span
+class="math inline">\(16\text{ h}\)</span> with sinusoidal collector
+input <span class="math inline">\(\dot{Q}_{\text{col}}(t) =
+3200\sin(\pi(t-8)/8)\text{ W}\)</span>.</li>
+<li><strong>Piston-Cylinder Isothermal vs Polytropic Work
+(<code>quad</code>):</strong> Evaluate <span class="math inline">\(W =
+\int_{0.05}^{0.25} P(V)\,dV\)</span> numerically with <code>quad</code>
+and inspect <code>quad</code> error tolerance.</li>
+<li><strong>Rocket Sled Velocity Integration
+(<code>Calculus I Week 12</code>):</strong> Integrate thrust minus
+aerodynamic drag (<span class="math inline">\(m \frac{dv}{dt} =
+T_{\text{thrust}} - \frac{1}{2}\rho C_d A v^2\)</span>) from <span
+class="math inline">\(v(0) = 0\)</span> over <span
+class="math inline">\(t \in [0, 10]\text{ s}\)</span> to find terminal
+speed!</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Solve IVP Phase Portrait</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_20_SolveIVPPhasePortraitScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_19.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">19. `SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_21.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">21. `SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

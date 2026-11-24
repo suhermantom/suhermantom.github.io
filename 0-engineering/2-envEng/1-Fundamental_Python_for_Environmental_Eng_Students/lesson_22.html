@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 22: File I/O & Parsing Dirty Field Probe .txt Logs (with open, -999.0, ERR_PROBE, ND) – Fundamental Python for Environmental Engineers &amp; Scientists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Environmental Engineers &amp; Scientists</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-1-python-env.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to EnvEng Python Course Hub</a></div>
+        <div class="book-badge">Env Eng • Course #1 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Environmental Engineers &amp; Scientists</h1>
+        <div class="book-subtitle">Automate the Boring Environmental Engineering Stuff</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Environmental Python — Automating the Boring Engineering Stuff</span></a>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Conda Environments, Scientific Libraries & Real UCI Environmental Datasets</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Jupyter Workflows, Markdown Engineering Reports & Mass-Balance Thinking</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Numbers, Arithmetic Operators, Modulo Batching & Scientific Notation</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>Strings, Cleaning Dirty Field Telemetry & f-String Compliance Tables</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>Mastering Environmental Units — Air (ppmv ↔ ug/m^3), Water (pH, meq/L), Flows & LCA Scaling</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Conditionals (if-elif-else) — Automating EPA Compliance & Hydraulic Safety Gates</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>for Loops, Accumulators & Parametric Environmental Sweeps</span></a>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>while Loops, Bisection Solvers & Iterative Environmental Equilibrium</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>Defining Engineering Functions (def) — print vs. return & Isolated Scope</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>Default Arguments, Keyword Calls & Guarding Against Classic Python Argument Bugs</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Standard Library Toolkits (csv, statistics, math) & Auditing Real UCI/LCA CSVs cleanly</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>Lists, Slicing, Comprehensions & The List-Copying Trap (copy())</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Immutable Coordinate Tuples & Pollutant Sets (union, intersection, difference)</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Dictionaries (dict) & Registry Lookups — EPA MCLs, Henry Constants & LCA Footprints</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>NumPy Vectorized Arrays, Boolean Masks & Real 43,824-Hour Airshed Analytics</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Broadcasting, np.meshgrid 2D Plume Fields & Solar Decarbonization Arrays</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Matrix Linear Algebra (np.linalg.solve) — LCA (s = A⁻¹f), MFA (x = Ax + y) & Coupled Lakes</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>Matplotlib Object-Oriented Plotting (fig, ax) — River DO Sag & Pump Curves</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>Multi-Panel Subplots, Storm Hydrographs (twinx) & Gas Turbine Emissions</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>Spatial Contaminant Contours, Ecotoxicity Maps & Low-Carbon Concrete Visualization</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_22.html" class="nav-item active"><span class="chapter-num">22</span><span>File I/O & Parsing Dirty Field Probe .txt Logs (with open, -999.0, ERR_PROBE, ND)</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>Reading Messy Real CSV Dialects & Exporting Clean Audited Reports (Pandas + csv)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>Automated Sensor QA/QC Pipelines — Gap Filling, Anomaly Detection & Audit Figures</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>SciPy Optimization (brentq, root, minimize) — Treatment Costs & Carbon Concrete</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Solving Coupled Environmental ODEs (scipy.integrate.solve_ivp) — BOD-DO & Monod Growth</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Curve Fitting (curve_fit) & Interpolation — Adsorption Isotherms & Solar Models</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>SymPy Symbolic Algebra & Aqueous Carbonate Chemistry Speciation</span></a>
+<a href="lesson_29.html" class="nav-item"><span class="chapter-num">29</span><span>SymPy Differentiation, Integration & Deriving Critical River Oxygen Sag (t_c)</span></a>
+<a href="lesson_30.html" class="nav-item"><span class="chapter-num">30</span><span>Solving Environmental ODEs Symbolically (sp.dsolve) — Reactors, Decay & Radon/Lake Transients</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Pandas DataAnalysis</div>
+<a href="lesson_31.html" class="nav-item"><span class="chapter-num">31</span><span>Pandas DataFrames — Vectorized Table Engineering Over Slow iterrows() Loops</span></a>
+<a href="lesson_32.html" class="nav-item"><span class="chapter-num">32</span><span>Complex Filtering, groupby().agg() & Multi-Site / Ecotoxicity Tier Audits</span></a>
+<a href="lesson_33.html" class="nav-item"><span class="chapter-num">33</span><span>Environmental Time Series — DatetimeIndex, EPA 24h/8h Rolling Attainment & Water Years (YS-OCT)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">11 Environmental Applications</div>
+<a href="lesson_34.html" class="nav-item"><span class="chapter-num">34</span><span>Water Quality Assessment — Composite WQI, Cation–Anion Balance (%CBE) & LSI Corrosion Index</span></a>
+<a href="lesson_35.html" class="nav-item"><span class="chapter-num">35</span><span>Multi-Stack Wind-Rotated Gaussian Plume Superposition (UCI_Gas_Turbine_2015_Emissions.csv)</span></a>
+<a href="lesson_36.html" class="nav-item"><span class="chapter-num">36</span><span>Spatial Geostatistics — Inverse Distance Weighting (IDW) & Experimental Semivariograms gamma(h)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">12 Final Projects</div>
+<a href="lesson_37.html" class="nav-item"><span class="chapter-num">37</span><span>Drinking Water Treatment Plant Sizing & Real UCI Wastewater Audit</span></a>
+<a href="lesson_38.html" class="nav-item"><span class="chapter-num">38</span><span>Urban Airshed PM2.5 Forecasting & Leak-Free Temporal Machine Learning</span></a>
+<a href="lesson_39.html" class="nav-item"><span class="chapter-num">39</span><span>Subsurface Remediation — Ogata–Banks erfc Plume Breakthrough & Aquifer Retardation</span></a>
+<a href="lesson_40.html" class="nav-item"><span class="chapter-num">40</span><span>Decarbonization, Monte Carlo LCA & Low-Carbon Energy Integration</span></a>
+<a href="lesson_41.html" class="nav-item"><span class="chapter-num">41</span><span>Activated Sludge Optimization & Leak-Free QSAR Aquatic Ecotoxicity ML</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Undergraduate Course • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>07-File-IO-Data</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/EnvPy_Module_07_file_io_data_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/07-File-IO-Data__01-Text-Files.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/Field_WQ_Sonde_Raw_Log.txt" class="ipynb-dl-btn" download>📊 Field_WQ_Sonde_Raw_Log.txt</a>
+        </div>
+      </div>
+      <h1
+id="lesson-22-file-io-parsing-dirty-field-probe-.txt-logs-with-open--999.0-err_probe-nd">Lesson
+22: File I/O &amp; Parsing Dirty Field Probe <code>.txt</code> Logs
+(<code>with open</code>, <code>-999.0</code>, <code>ERR_PROBE</code>,
+<code>ND</code>)</h1>
+<h2
+id="the-boring-stuff-problem-manual-find-replace-in-notepad-on-messy-usgs-sonde-files">The
+“Boring Stuff” Problem: Manual Find-Replace in Notepad on Messy USGS
+Sonde Files</h2>
+<p>Look at <strong><code>Field_WQ_Sonde_Raw_Log.txt</code></strong> in
+your <code>datasets/</code> folder. Real field sondes write:</p>
+<ul>
+<li><code>#</code> comment header lines
+(<code># STATION_ID: WABASH-GAUGE-07...</code>)</li>
+<li>Sensor optical wiper error strings (<code>ERR_PROBE</code>)</li>
+<li>Out-of-range sentinel numbers (<code>-999.0</code>)</li>
+<li>Analytical chemistry Below-Detection flags (<code>ND</code>, where
+EPA method reporting rules often substitute <strong>half the Detection
+Limit</strong>, e.g., <span class="math inline">\(0.5 \times 0.05 =
+0.025\text{ mg/L}\)</span>!).</li>
+</ul>
+<p>Always read files with Python’s
+<strong><code>with open(path, encoding="utf-8") as f:</code></strong>
+context manager (so OS file handles close safely every time), skip
+<code>#</code> headers cleanly, and explicitly log every fault flag into
+a QA report!</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> data_file(name):</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Locate a dataset file whether running from SRC_DIR, module folder, HOMEWORK, or EXAMS.&quot;&quot;&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> p <span class="kw">in</span> [</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../../datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    ]:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> p.exists():</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> p</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="ss">f&quot;Missing dataset </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> in datasets/&quot;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect the first 8 raw lines of Field_WQ_Sonde_Raw_Log.txt</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>sonde_path <span class="op">=</span> data_file(<span class="st">&quot;Field_WQ_Sonde_Raw_Log.txt&quot;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> sonde_path.<span class="bu">open</span>(<span class="st">&quot;r&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    raw_lines <span class="op">=</span> f.read().splitlines()</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Raw Field Sonde Header &amp; Sample Rows ===&quot;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ln <span class="kw">in</span> raw_lines[:<span class="dv">8</span>]:</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot; &quot;</span>, ln)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Parse cleanly into audited lists with EPA ND substitution (DL = 0.05 -&gt; DL/2 = 0.025 mg/L)</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>timestamps, ph_vals, do_vals, turb_vals, q_vals, no3_vals <span class="op">=</span> [], [], [], [], [], []</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>qa_flags <span class="op">=</span> []</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> row_num, ln <span class="kw">in</span> <span class="bu">enumerate</span>(raw_lines, start<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> ln.strip()</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> s <span class="kw">or</span> s.startswith(<span class="st">&quot;#&quot;</span>):</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    cols <span class="op">=</span> [c.strip() <span class="cf">for</span> c <span class="kw">in</span> s.split(<span class="st">&quot;,&quot;</span>)]</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    ts <span class="op">=</span> cols[<span class="dv">0</span>]</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    timestamps.append(ts[<span class="dv">11</span>:<span class="dv">16</span>])   <span class="co"># HH:MM UTC</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> parse_val(tok, name, nd_sub<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> tok <span class="op">==</span> <span class="st">&quot;ERR_PROBE&quot;</span> <span class="kw">or</span> tok <span class="op">==</span> <span class="st">&quot;-999.0&quot;</span>:</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>            qa_flags.append((ts, name, tok))</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> np.nan</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> tok <span class="op">==</span> <span class="st">&quot;ND&quot;</span>:</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>            qa_flags.append((ts, name, <span class="st">&quot;ND-&gt;DL/2&quot;</span>))</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> nd_sub <span class="cf">if</span> nd_sub <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="cf">else</span> np.nan</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">float</span>(tok)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    ph_vals.append(parse_val(cols[<span class="dv">2</span>], <span class="st">&quot;pH&quot;</span>))</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    do_vals.append(parse_val(cols[<span class="dv">3</span>], <span class="st">&quot;DO_mgL&quot;</span>))</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    turb_vals.append(parse_val(cols[<span class="dv">5</span>], <span class="st">&quot;Turb_NTU&quot;</span>))</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    q_vals.append(<span class="bu">float</span>(cols[<span class="dv">6</span>]))</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    no3_vals.append(parse_val(cols[<span class="dv">7</span>], <span class="st">&quot;NO3_N_mgL&quot;</span>, nd_sub<span class="op">=</span><span class="fl">0.025</span>))</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">Parsed </span><span class="sc">{</span><span class="bu">len</span>(timestamps)<span class="sc">}</span><span class="ss"> half-hour sonde intervals | QA Flags Logged: </span><span class="sc">{</span><span class="bu">len</span>(qa_flags)<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> flag <span class="kw">in</span> qa_flags:</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;  [QA FLAG]&quot;</span>, flag)</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="co"># Compute storm nitrate mass flux (only valid NO3 rows)</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>no3_a <span class="op">=</span> np.array(no3_vals)</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>q_a <span class="op">=</span> np.array(q_vals)</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>m_valid <span class="op">=</span> np.isfinite(no3_a)</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>fwmc_no3 <span class="op">=</span> np.<span class="bu">sum</span>(q_a[m_valid] <span class="op">*</span> no3_a[m_valid]) <span class="op">/</span> np.<span class="bu">sum</span>(q_a[m_valid])</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Storm Flow-Weighted Mean Nitrate-N = </span><span class="sc">{</span>fwmc_no3<span class="sc">:.2f}</span><span class="ss"> mg/L | Peak Discharge = </span><span class="sc">{</span>q_a<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.1f}</span><span class="ss"> m^3/s&quot;</span>)</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">9.6</span>, <span class="fl">3.6</span>))</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>t_hrs <span class="op">=</span> np.arange(<span class="bu">len</span>(timestamps)) <span class="op">*</span> <span class="fl">0.5</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>ax1.plot(t_hrs, q_a, <span class="st">&quot;o-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, label<span class="op">=</span><span class="st">&quot;Stream Q [m^3/s]&quot;</span>)</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">&quot;Audited Sonde Storm Discharge Hydrograph&quot;</span>)<span class="op">;</span> ax1.set_xlabel(<span class="st">&quot;Time [h]&quot;</span>)<span class="op">;</span> ax1.set_ylabel(<span class="st">&quot;Flow [m^3/s]&quot;</span>)<span class="op">;</span> ax1.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>ax2.plot(t_hrs, turb_vals, <span class="st">&quot;s-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#d97706&quot;</span>, label<span class="op">=</span><span class="st">&quot;Turbidity [NTU]&quot;</span>)</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>ax2.plot(t_hrs, no3_a <span class="op">*</span> <span class="fl">5.0</span>, <span class="st">&quot;^--&quot;</span>, color<span class="op">=</span><span class="st">&quot;#059669&quot;</span>, label<span class="op">=</span><span class="st">&quot;NO3-N x 5 [mg/L]&quot;</span>)</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">&quot;QA/QC Filtered Water-Quality Pulse (-999 &amp; ND Handled)&quot;</span>)<span class="op">;</span> ax2.set_xlabel(<span class="st">&quot;Time [h]&quot;</span>)<span class="op">;</span> ax2.legend(fontsize<span class="op">=</span><span class="dv">8</span>)<span class="op">;</span> ax2.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_22_fig_01.png" alt="File I/O & Parsing Dirty Field Probe .txt Logs (with open, -999.0, ERR_PROBE, ND) Output Plot 1" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<pre class="text"><code>=== Raw Field Sonde Header &amp; Sample Rows ===
+  # STATION_ID: WABASH-GAUGE-07 (Continuous Multiparameter Sonde)
+  # PROTOCOL: USGS Field Water-Quality Telemetry (15-min / 30-min log)
+  # COLUMNS: timestamp_iso, temp_C, pH, DO_mgL, cond_uScm, turb_NTU, Q_m3s, NO3_N_mgL
+  # SENTINELS: -999.0 or ERR_PROBE = optical wiper fault; ND = below detection limit (0.05 mg/L)
+  2026-04-14T00:00:00Z, 15.20, 7.59, 9.15, 482.0, 11.50, 18.50, 2.40
+  2026-04-14T00:30:00Z, 15.56, 7.59, 9.03, 487.9, 11.50, 18.50, 2.40
+  2026-04-14T01:00:00Z, 15.90, 7.58, 8.91, 493.1, 11.50, 18.50, 2.40
+  2026-04-14T01:30:00Z, 16.22, 7.57, 8.81, 497.1, 11.50, 18.50, 2.40
+
+Parsed 28 half-hour sonde intervals | QA Flags Logged: 4
+  [QA FLAG] (&#39;2026-04-14T03:00:00Z&#39;, &#39;pH&#39;, &#39;ERR_PROBE&#39;)
+  [QA FLAG] (&#39;2026-04-14T09:30:00Z&#39;, &#39;DO_mgL&#39;, &#39;-999.0&#39;)
+  [QA FLAG] (&#39;2026-04-14T09:30:00Z&#39;, &#39;NO3_N_mgL&#39;, &#39;ND-&gt;DL/2&#39;)
+  [QA FLAG] (&#39;2026-04-14T12:00:00Z&#39;, &#39;Turb_NTU&#39;, &#39;-999.0&#39;)
+Storm Flow-Weighted Mean Nitrate-N = 3.21 mg/L | Peak Discharge = 32.5 m^3/s</code></pre>
+<hr />
+<h2 id="concept-check-questions">Concept Check Questions</h2>
+<ol type="1">
+<li>Why is <code>with path.open("r", encoding="utf-8") as f:</code>
+strictly safer than <code>f = open(...)</code> followed by
+<code>f.close()</code>?</li>
+<li>Why did we replace <code>"ND"</code> (below analytical detection
+limit) with <code>0.025</code> (<code>DL/2</code>) instead of
+<code>0.0</code> or leaving <code>"ND"</code> as text?</li>
+<li>What happened on <code>fig</code> Panel 2 at hours <code>12.0</code>
+(<code>-999.0</code> turbidity -&gt; <code>np.nan</code>)? Notice
+Matplotlib cleanly left a visible data gap instead of plotting an
+impossible spike down to <code>-999</code>!</li>
+</ol>
+<h2
+id="guided-practice-problem-1-count-summarize-sonde-ph-and-do-range-after-qaqc">Guided
+Practice Problem 1: Count &amp; Summarize Sonde pH and DO Range After
+QA/QC</h2>
+<p>Compute valid count, minimum, maximum, and mean <code>pH</code> and
+<code>DO_mgL</code> from <code>ph_vals</code> and <code>do_vals</code>
+above using <code>np.nanmin</code>, <code>np.nanmax</code>, and
+<code>np.nanmean</code> (<code>NaN</code>-safe NumPy aggregations!).</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Guided Practice 1 Starter</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>ph_a, do_a <span class="op">=</span> np.array(ph_vals), np.array(do_vals)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;pH Valid (</span><span class="sc">{</span>np<span class="sc">.</span>isfinite(ph_a)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span><span class="bu">len</span>(ph_a)<span class="sc">}</span><span class="ss">): mean=</span><span class="sc">{</span>np<span class="sc">.</span>nanmean(ph_a)<span class="sc">:.2f}</span><span class="ss">, range=[</span><span class="sc">{</span>np<span class="sc">.</span>nanmin(ph_a)<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>np<span class="sc">.</span>nanmax(ph_a)<span class="sc">:.2f}</span><span class="ss">]&quot;</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;DO Valid (</span><span class="sc">{</span>np<span class="sc">.</span>isfinite(do_a)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span><span class="bu">len</span>(do_a)<span class="sc">}</span><span class="ss">): mean=</span><span class="sc">{</span>np<span class="sc">.</span>nanmean(do_a)<span class="sc">:.2f}</span><span class="ss"> mg/L, range=[</span><span class="sc">{</span>np<span class="sc">.</span>nanmin(do_a)<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>np<span class="sc">.</span>nanmax(do_a)<span class="sc">:.2f}</span><span class="ss">]&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>pH Valid (27/28): mean=7.42, range=[7.31, 7.59]
+DO Valid (27/28): mean=9.13 mg/L, range=[8.60, 9.70]</code></pre>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_21.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">21. Spatial Contaminant Contours, Ecotoxicity Maps & Low-Carbon Concrete Visualization</span></a>
+<a href="lesson_23.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">23. Reading Messy Real CSV Dialects & Exporting Clean Audited Reports (Pandas + csv)</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

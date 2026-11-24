@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 13: Conservation of Mass for Control Volumes (Open Systems) – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_13_mass_conservation.ipynb" class="dl-btn" download title="Download Chapter 13 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_13_mass_conservation_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 13 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item active"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_13_mass_conservation.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_13_mass_conservation.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_13_mass_conservation_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1 id="conservation-of-mass-for-control-volumes-open-systems">13.
+Conservation of Mass for Control Volumes (Open Systems)</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>, <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Distinguish between closed systems (control mass) and open systems
+(control volume, CV) bounded by a control surface (CS).</li>
+<li>Formulate the Reynolds Transport Theorem (RTT) applied to mass,
+deriving the rate equation for control volume mass conservation.</li>
+<li>Relate mass flow rate <span class="math inline">\(\dot{m}\)</span>
+to velocity profiles through area integration <span
+class="math inline">\(\dot{m} = \int_A \rho (\vec{\mathcal{V}} \cdot
+\hat{n}) dA\)</span> and average velocity <span
+class="math inline">\(\dot{m} = \rho \mathcal{V}_{\text{avg}} A =
+\mathcal{V}_{\text{avg}} A / v\)</span>.</li>
+<li>Apply conservation of mass to steady single-inlet/single-outlet and
+multi-stream devices.</li>
+<li>Model unsteady filling and draining processes governed by ordinary
+differential equations (COM 09, COM 16, COM 20, COM 22).</li>
+</ol>
+<h2
+id="system-vs.-control-volume-and-the-reynolds-transport-theorem">13.1
+System vs. Control Volume and the Reynolds Transport Theorem</h2>
+<p>A <strong>closed system</strong> (or control mass) contains a fixed
+identity of matter across whose boundary no mass may cross. An
+<strong>open system</strong> (or <strong>control volume</strong>, CV) is
+a specified region in space through which fluid flows <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>.
+The boundary of the control volume is termed the <strong>control
+surface</strong> (CS).</p>
+<p>To translate physical conservation laws from a moving system of fixed
+identity to a geometric control volume, we apply the <strong>Reynolds
+Transport Theorem (RTT)</strong>:</p>
+<p><span class="math display">\[ \left. \frac{d B_{\text{sys}}}{dt}
+\right|_{t=t_0} = \frac{d}{dt} \int_{\text{CV}} \rho b \, dV +
+\int_{\text{CS}} \rho b (\vec{\mathcal{V}}_{\text{rel}} \cdot \hat{n})
+\, dA \tag{13.1} \]</span></p>
+<p>where <span class="math inline">\(B\)</span> is any extensive
+property, <span class="math inline">\(b = B/m\)</span> is its intensive
+counterpart, <span
+class="math inline">\(\vec{\mathcal{V}}_{\text{rel}}\)</span> is the
+fluid velocity relative to the control surface, and <span
+class="math inline">\(\hat{n}\)</span> is the outward unit normal
+vector.</p>
+<p>For mass conservation, <span class="math inline">\(B = m\)</span> and
+<span class="math inline">\(b = 1\)</span>. Since the mass of a closed
+system is strictly conserved (<span
+class="math inline">\(dm_{\text{sys}}/dt = 0\)</span>):</p>
+<p><span class="math display">\[ 0 = \frac{d}{dt} \int_{\text{CV}} \rho
+\, dV + \int_{\text{CS}} \rho (\vec{\mathcal{V}}_{\text{rel}} \cdot
+\hat{n}) \, dA \tag{13.2} \]</span></p>
+<p>Defining the instantaneous control volume mass <span
+class="math inline">\(m_{\text{CV}} = \int_{\text{CV}} \rho \,
+dV\)</span> and separating inflows (<span
+class="math inline">\(\vec{\mathcal{V}} \cdot \hat{n} &lt; 0\)</span>)
+from outflows (<span class="math inline">\(\vec{\mathcal{V}} \cdot
+\hat{n} &gt; 0\)</span>):</p>
+<p><span class="math display">\[ \frac{dm_{\text{CV}}}{dt} =
+\sum_{\text{in}} \dot{m}_i - \sum_{\text{out}} \dot{m}_e \tag{13.3}
+\]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Conservation of Mass Rate Equation</strong></p>
+<p>The time rate of change of mass contained within a control volume
+equals the total rate of mass inflow minus the total rate of mass
+outflow: <span class="math inline">\(\frac{dm_{\text{CV}}}{dt} = \sum
+\dot{m}_{\text{in}} - \sum \dot{m}_{\text{out}}\)</span>.</p>
+</div>
+<h2 id="mass-flow-rate-and-velocity-profiles">13.2 Mass Flow Rate and
+Velocity Profiles</h2>
+<p>The differential mass flow rate through an infinitesimal area element
+<span class="math inline">\(dA\)</span> on the control surface is <span
+class="math inline">\(d\dot{m} = \rho (\vec{\mathcal{V}} \cdot \hat{n})
+dA\)</span>. Integrating over the entire flow cross-sectional area <span
+class="math inline">\(A\)</span> <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>:</p>
+<p><span class="math display">\[ \dot{m} = \int_A \rho
+(\vec{\mathcal{V}} \cdot \hat{n}) \, dA \tag{13.4} \]</span></p>
+<h3 id="one-dimensional-flow-approximation">13.2.1 One-Dimensional Flow
+Approximation</h3>
+<p>When fluid density <span class="math inline">\(\rho\)</span> and
+normal velocity <span class="math inline">\(\mathcal{V}\)</span> are
+uniform across cross-section <span class="math inline">\(A\)</span>, or
+when using the area-averaged velocity <span
+class="math inline">\(\mathcal{V}_{\text{avg}}\)</span>:</p>
+<p><span class="math display">\[ \dot{m} = \rho \mathcal{V}_{\text{avg}}
+A = \frac{\mathcal{V}_{\text{avg}} A}{v} \tag{13.5} \]</span></p>
+<p>where <span class="math inline">\(v = 1/\rho\)</span> is the specific
+volume. The <strong>volumetric flow rate</strong> <span
+class="math inline">\(\dot{V}\)</span> (or <span
+class="math inline">\(Q\)</span>) is:</p>
+<p><span class="math display">\[ \dot{V} = \mathcal{V}_{\text{avg}} A
+\quad \implies \quad \dot{m} = \rho \dot{V} = \frac{\dot{V}}{v}
+\tag{13.6} \]</span></p>
+<h3
+id="integration-of-laminar-parabolic-velocity-profile-com-09-com-16">13.2.2
+Integration of Laminar Parabolic Velocity Profile (COM 09 / COM 16)</h3>
+<p>In laminar pipe flow through a tube of radius <span
+class="math inline">\(R\)</span>, fluid friction creates a parabolic
+velocity profile:</p>
+<p><span class="math display">\[ \mathcal{V}(r) = \mathcal{V}_{\max}
+\left( 1 - \frac{r^2}{R^2} \right) \tag{13.7} \]</span></p>
+<p>The total mass flow rate for constant density is obtained by
+integrating over annular rings <span class="math inline">\(dA = 2\pi r
+dr\)</span>:</p>
+<p><span class="math display">\[ \dot{m} = \int_0^R \rho \mathcal{V}(r)
+(2\pi r \, dr) = 2\pi \rho \mathcal{V}_{\max} \int_0^R \left( r -
+\frac{r^3}{R^2} \right) dr = 2\pi \rho \mathcal{V}_{\max} \left[
+\frac{R^2}{2} - \frac{R^2}{4} \right] = \rho \left(
+\frac{\mathcal{V}_{\max}}{2} \right) (\pi R^2) \tag{13.8} \]</span></p>
+<p>Hence, the average velocity in laminar pipe flow is exactly half the
+centerline maximum velocity:</p>
+<p><span class="math display">\[ \mathcal{V}_{\text{avg}} = \frac{1}{2}
+\mathcal{V}_{\max} \tag{13.9} \]</span></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Laminar pipe flow of liquid water</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> Quantity(<span class="fl">0.05</span>, <span class="st">&#39;m&#39;</span>)      <span class="co"># 5 cm radius</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.pi <span class="op">*</span> R<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>rho <span class="op">=</span> Quantity(<span class="fl">998.0</span>, <span class="st">&#39;kg/m^3&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>V_max <span class="op">=</span> Quantity(<span class="fl">2.0</span>, <span class="st">&#39;m/s&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Numerical integration over 1000 concentric rings</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.linspace(<span class="dv">0</span>, R.magnitude, <span class="dv">1000</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>dr <span class="op">=</span> r[<span class="dv">1</span>] <span class="op">-</span> r[<span class="dv">0</span>]</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>V_r <span class="op">=</span> V_max.magnitude <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> (r <span class="op">/</span> R.magnitude)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>dA <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> r <span class="op">*</span> dr</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>m_dot_num <span class="op">=</span> np.<span class="bu">sum</span>(rho.magnitude <span class="op">*</span> V_r <span class="op">*</span> dA)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Analytical formula</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>V_avg <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> V_max</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>m_dot_analytical <span class="op">=</span> (rho <span class="op">*</span> V_avg <span class="op">*</span> A).to(<span class="st">&#39;kg/s&#39;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>V_dot <span class="op">=</span> (V_avg <span class="op">*</span> A).to(<span class="st">&#39;m^3/s&#39;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;--- COM 09 Laminar Velocity Profile Integration ---&quot;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Pipe Cross-Sectional Area A : </span><span class="sc">{</span>A<span class="sc">.</span>to(<span class="st">&#39;m^2&#39;</span>)<span class="sc">:.5f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Average Velocity V_avg      : </span><span class="sc">{</span>V_avg<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Volumetric Flow Rate V_dot  : </span><span class="sc">{</span>V_dot<span class="sc">:.5f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Analytical Mass Flow Rate   : </span><span class="sc">{</span>m_dot_analytical<span class="sc">:.3f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Numerical Integral m_dot    : </span><span class="sc">{</span>m_dot_num<span class="sc">:.3f}</span><span class="ss"> kg/s&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>--- COM 09 Laminar Velocity Profile Integration ---
+Pipe Cross-Sectional Area A : 0.00785 m^2
+Average Velocity V_avg      : 1.00 m / s
+Volumetric Flow Rate V_dot  : 0.00785 m^3 / s
+Analytical Mass Flow Rate   : 7.838 kg / s
+Numerical Integral m_dot    : 7.838 kg/s</code></pre>
+<h2 id="steady-state-form-of-mass-conservation">13.3 Steady-State Form
+of Mass Conservation</h2>
+<p>For a control volume operating at <strong>steady state</strong>,
+thermodynamic properties and mass inside the control volume do not
+change with time: <span class="math inline">\(\frac{dm_{\text{CV}}}{dt}
+= 0\)</span>. Eq. (13.3) reduces to <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>:</p>
+<p><span class="math display">\[ \sum_{\text{in}} \dot{m}_i =
+\sum_{\text{out}} \dot{m}_e \tag{13.10} \]</span></p>
+<p>For a single-inlet, single-outlet device:</p>
+<p><span class="math display">\[ \dot{m}_1 = \dot{m}_2 \quad \iff \quad
+\rho_1 \mathcal{V}_1 A_1 = \rho_2 \mathcal{V}_2 A_2 \quad \iff \quad
+\frac{\mathcal{V}_1 A_1}{v_1} = \frac{\mathcal{V}_2 A_2}{v_2}
+\tag{13.11} \]</span></p>
+<div class="callout callout-caution">
+<p><strong>Caution: Mass is Conserved, NOT Volume</strong></p>
+<p>Volumetric flow rate is conserved (<span class="math inline">\(\sum
+\dot{V}_{\text{in}} = \sum \dot{V}_{\text{out}}\)</span>)
+<strong>only</strong> if the fluid is incompressible (<span
+class="math inline">\(\rho = \text{const}\)</span>). For compressible
+gases or boiling/condensing liquids, specific volume <span
+class="math inline">\(v\)</span> changes drastically, so <span
+class="math inline">\(\dot{V}_1 \ne \dot{V}_2\)</span>.</p>
+</div>
+<h2 id="worked-example-unsteady-tank-draining-com-20-com-22">13.4 Worked
+Example: Unsteady Tank Draining (COM 20 / COM 22)</h2>
+<div class="callout callout-example">
+<p><strong>Example 13.1: Draining of a Cylindrical Water Tank (COM
+20)</strong></p>
+<p>A cylindrical water tank of cross-sectional area <span
+class="math inline">\(A_{\text{tank}} = 1.5 \text{ m}^2\)</span>
+initially contains water at depth <span class="math inline">\(h_0 = 3.0
+\text{ m}\)</span>. A drain hole at the bottom has an area <span
+class="math inline">\(A_{\text{orifice}} = 0.005 \text{ m}^2\)</span>.
+The discharge velocity from the orifice is given by Torricelli’s law:
+<span class="math inline">\(\mathcal{V}_{\text{out}}(t) = \sqrt{2 g
+h(t)}\)</span>. Assuming water is incompressible (<span
+class="math inline">\(\rho = 1000 \text{ kg/m}^3\)</span>):</p>
+<ol type="1">
+<li>Set up the differential equation for water level <span
+class="math inline">\(h(t)\)</span>.</li>
+<li>Analytically integrate to find the time <span
+class="math inline">\(t_{\text{drain}}\)</span> required to completely
+empty the tank.</li>
+<li>Verify the solution with numerical integration in Python.</li>
+</ol>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<p>Mass in CV: <span class="math inline">\(m_{\text{CV}}(t) = \rho
+A_{\text{tank}} h(t)\)</span>. Mass conservation: <span
+class="math inline">\(\frac{dm_{\text{CV}}}{dt} = -
+\dot{m}_{\text{out}}(t) = - \rho A_{\text{orifice}} \sqrt{2 g
+h(t)}\)</span>. Cancelling <span class="math inline">\(\rho\)</span>:
+<span class="math inline">\(\displaystyle A_{\text{tank}} \frac{dh}{dt}
+= - A_{\text{orifice}} \sqrt{2g} h^{1/2}\)</span> Separating variables:
+<span class="math inline">\(\displaystyle h^{-1/2} dh = -
+\frac{A_{\text{orifice}}}{A_{\text{tank}}} \sqrt{2g} \, dt\)</span>
+Integrating from <span class="math inline">\(h = h_0\)</span> at <span
+class="math inline">\(t = 0\)</span> to <span class="math inline">\(h =
+0\)</span> at <span class="math inline">\(t = t_{\text{drain}}\)</span>:
+<span class="math inline">\(\displaystyle [2 h^{1/2}]_{h_0}^0 = -
+\frac{A_{\text{orifice}}}{A_{\text{tank}}} \sqrt{2g} \, t_{\text{drain}}
+\implies t_{\text{drain}} = \frac{2 A_{\text{tank}}
+\sqrt{h_0}}{A_{\text{orifice}} \sqrt{2g}} =
+\frac{A_{\text{tank}}}{A_{\text{orifice}}} \sqrt{\frac{2
+h_0}{g}}\)</span></p>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>A_tank <span class="op">=</span> Quantity(<span class="fl">1.5</span>, <span class="st">&#39;m^2&#39;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>A_orif <span class="op">=</span> Quantity(<span class="fl">0.005</span>, <span class="st">&#39;m^2&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>h0 <span class="op">=</span> Quantity(<span class="fl">3.0</span>, <span class="st">&#39;m&#39;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> Quantity(<span class="fl">9.80665</span>, <span class="st">&#39;m/s^2&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Analytical drain time</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>t_drain <span class="op">=</span> (A_tank <span class="op">/</span> A_orif <span class="op">*</span> math.sqrt(<span class="dv">2</span> <span class="op">*</span> h0.magnitude <span class="op">/</span> g.magnitude))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Numerical Euler integration</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>dt <span class="op">=</span> <span class="fl">0.1</span>  <span class="co"># seconds</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> h0.magnitude</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> h <span class="op">&gt;</span> <span class="fl">0.0001</span>:</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    v_out <span class="op">=</span> math.sqrt(<span class="dv">2</span> <span class="op">*</span> g.magnitude <span class="op">*</span> h)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    dh_dt <span class="op">=</span> <span class="op">-</span> (A_orif.magnitude <span class="op">/</span> A_tank.magnitude) <span class="op">*</span> v_out</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    h <span class="op">+=</span> dh_dt <span class="op">*</span> dt</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    t <span class="op">+=</span> dt</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;--- COM 20 Unsteady Tank Drain Results ---&quot;</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Analytical Drain Time : </span><span class="sc">{</span>t_drain<span class="sc">:.2f}</span><span class="ss"> seconds (</span><span class="sc">{</span>t_drain<span class="op">/</span><span class="dv">60</span><span class="sc">:.2f}</span><span class="ss"> minutes)&quot;</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Numerical Drain Time  : </span><span class="sc">{</span>t<span class="sc">:.2f}</span><span class="ss"> seconds (</span><span class="sc">{</span>t<span class="op">/</span><span class="dv">60</span><span class="sc">:.2f}</span><span class="ss"> minutes)&quot;</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Error                 : </span><span class="sc">{</span><span class="bu">abs</span>(t <span class="op">-</span> t_drain)<span class="sc">:.3f}</span><span class="ss"> seconds&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>--- COM 20 Unsteady Tank Drain Results ---
+Analytical Drain Time : 234.62 seconds (3.91 minutes)
+Numerical Drain Time  : 234.70 seconds (3.91 minutes)
+Error                 : 0.082 seconds</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-compressible-density-drop-exit-velocity-in-a-steady-heated-gas-duct">Practice
+Problem 1 — Compressible Density Drop &amp; Exit Velocity in a Steady
+Heated Gas Duct</h3>
+<p>Air enters a constant-diameter (<span class="math inline">\(D =
+16.0\text{ cm}\)</span>) combustor preheater tube at <span
+class="math inline">\(P_1 = 150\text{ kPa}\)</span>, <span
+class="math inline">\(T_1 = 290\text{ K}\)</span>, and average axial
+velocity <span class="math inline">\(\mathcal{V}_1 = 22.0\text{
+m/s}\)</span> (<span class="math inline">\(R = 0.287\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). Due to heating and slight
+frictional drop, air exits at <span class="math inline">\(P_2 =
+142\text{ kPa}\)</span> and <span class="math inline">\(T_2 = 640\text{
+K}\)</span>. Find: (a) the steady mass flow rate <span
+class="math inline">\(\dot{m}\)</span> in <span
+class="math inline">\(\text{kg/s}\)</span>, (b) the exit volumetric flow
+rate <span class="math inline">\(\dot{V}_2\)</span> in <span
+class="math inline">\(\text{m}^3/\text{s}\)</span>, and (c) the exit gas
+velocity <span class="math inline">\(\mathcal{V}_2\)</span> in <span
+class="math inline">\(\text{m/s}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Inlet Density &amp; Mass Flow Rate:</strong> Compute
+<span class="math inline">\(A = \pi D^2/4 = 0.02011\text{ m}^2\)</span>
+and ideal-gas density <span class="math inline">\(\rho =
+P/(RT)\)</span>: <span class="math display">\[\rho_1 =
+\frac{150}{(0.287)(290)} = 1.8022\text{ kg/m}^3 \implies \dot{m} =
+\rho_1 A \mathcal{V}_1 = (1.8022)(0.02011)(22.0) = 0.7972\text{
+kg/s}\]</span></p></li>
+<li><p><strong>Exit Density &amp; Continuity (<span
+class="math inline">\(\dot{m}_2 = \dot{m}_1\)</span>):</strong> <span
+class="math display">\[\rho_2 = \frac{142}{(0.287)(640)} = 0.7731\text{
+kg/m}^3\]</span> <span class="math display">\[\dot{V}_2 =
+\frac{\dot{m}}{\rho_2} = \frac{0.7972}{0.7731} = 1.0312\text{
+m}^3/\text{s}\]</span></p></li>
+<li><p><strong>Exit Velocity:</strong> <span
+class="math display">\[\mathcal{V}_2 = \frac{\dot{V}_2}{A} =
+\frac{1.0312}{0.02011} = 51.29\text{ m/s}\]</span> Notice thermal
+expansion more than doubles velocity even though area is constant! Final
+Result: <strong><span class="math inline">\(\dot{m} = 0.7972\text{
+kg/s}\)</span>, <span class="math inline">\(\dot{V}_2 = 1.0312\text{
+m}^3/\text{s}\)</span>, <span class="math inline">\(\mathcal{V}_2 =
+51.29\text{ m/s}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-multi-port-steady-mixing-manifold-for-desalination-brine-blending">Practice
+Problem 2 — Multi-Port Steady Mixing Manifold for Desalination Brine
+Blending</h3>
+<p>A steady-flow mixing header receives two liquid water streams (<span
+class="math inline">\(\rho = 990\text{ kg/m}^3\)</span>) at <span
+class="math inline">\(\dot{m}_1 = 3.2\text{ kg/s}\)</span> and <span
+class="math inline">\(\dot{m}_2 = 1.8\text{ kg/s}\)</span>, and
+discharges through two outlet branches (Ports 3 and 4). Port 3 carries
+<span class="math inline">\(65\%\)</span> of the total mass flow at an
+average velocity of <span class="math inline">\(\mathcal{V}_3 =
+4.5\text{ m/s}\)</span>, while Port 4 exits through a circular pipe of
+diameter <span class="math inline">\(D_4 = 4.0\text{ cm}\)</span>.
+Calculate the mass flow rates <span class="math inline">\(\dot{m}_3,
+\dot{m}_4\)</span>, required circular diameter <span
+class="math inline">\(D_3\)</span> in <span
+class="math inline">\(\text{cm}\)</span>, and exit velocity <span
+class="math inline">\(\mathcal{V}_4\)</span> in <span
+class="math inline">\(\text{m/s}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Steady Mass Conservation (<span
+class="math inline">\(\sum \dot{m}_{\text{in}} = \sum
+\dot{m}_{\text{out}}\)</span>):</strong> Total mass flow is <span
+class="math inline">\(\dot{m}_{\text{tot}} = 3.2 + 1.8 = 5.0\text{
+kg/s}\)</span>: <span class="math display">\[\dot{m}_3 = 0.65(5.0) =
+3.25\text{ kg/s}, \qquad \dot{m}_4 = 0.35(5.0) = 1.75\text{
+kg/s}\]</span></p></li>
+<li><p><strong>Size Pipe Diameter <span
+class="math inline">\(D_3\)</span>:</strong> <span
+class="math display">\[A_3 = \frac{\dot{m}_3}{\rho \mathcal{V}_3} =
+\frac{3.25}{(990)(4.5)} = 7.295174e-04\text{ m}^2 \implies D_3 =
+\sqrt{\frac{4 A_3}{\pi}} = 3.05\text{ cm}\]</span></p></li>
+<li><p><strong>Find Port 4 Velocity:</strong> With <span
+class="math inline">\(A_4 = \pi (0.040)^2 / 4 = 1.256637e-03\text{
+m}^2\)</span>: <span class="math display">\[\mathcal{V}_4 =
+\frac{\dot{m}_4}{\rho A_4} = \frac{1.75}{(990)(1.256637e-03)} =
+1.41\text{ m/s}\]</span> Final Result: <strong><span
+class="math inline">\(\dot{m}_3 = 3.25\text{ kg/s}\)</span>, <span
+class="math inline">\(\dot{m}_4 = 1.75\text{ kg/s}\)</span>, <span
+class="math inline">\(D_3 = 3.05\text{ cm}\)</span>, <span
+class="math inline">\(\mathcal{V}_4 = 1.41\text{
+m/s}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-unsteady-level-rise-in-a-fuel-depot-storage-tank">Practice
+Problem 3 — Unsteady Level Rise in a Fuel Depot Storage Tank</h3>
+<p>A vertical cylindrical tank of diameter <span class="math inline">\(D
+= 1.80\text{ m}\)</span> and height <span class="math inline">\(H_{\max}
+= 3.00\text{ m}\)</span> contains diesel fuel (<span
+class="math inline">\(\rho = 850\text{ kg/m}^3\)</span>) at an initial
+depth of <span class="math inline">\(h_0 = 1.20\text{ m}\)</span>. A
+transfer pump feeds fuel in at <span
+class="math inline">\(\dot{m}_{\text{in}} = 14.5\text{ kg/s}\)</span>
+while a generator manifold draws fuel out at <span
+class="math inline">\(\dot{m}_{\text{out}} = 6.2\text{ kg/s}\)</span>.
+Determine: (a) the rate of mass accumulation <span
+class="math inline">\(dm_{\text{cv}}/dt\)</span>, (b) the fuel surface
+rise speed <span class="math inline">\(dh/dt\)</span> in <span
+class="math inline">\(\text{mm/s}\)</span>, and (c) how many minutes it
+takes to reach <span class="math inline">\(H_{\max} = 3.00\text{
+m}\)</span> before high-level shutoff.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Unsteady Control Volume Mass Balance:</strong> <span
+class="math display">\[\frac{dm_{\text{cv}}}{dt} = \dot{m}_{\text{in}} -
+\dot{m}_{\text{out}} = 14.5 - 6.2 = +8.3\text{ kg/s}\]</span></p></li>
+<li><p><strong>Surface Rise Speed (<span
+class="math inline">\(m_{\text{cv}} = \rho A_{\text{tank}}
+h\)</span>):</strong> With <span class="math inline">\(A_{\text{tank}} =
+\pi(1.80)^2/4 = 2.5447\text{ m}^2\)</span>: <span
+class="math display">\[\frac{dh}{dt} = \frac{dm_{\text{cv}}/dt}{\rho
+A_{\text{tank}}} = \frac{8.3}{(850)(2.5447)} = 0.003837\text{ m/s} =
+3.84\text{ mm/s}\]</span></p></li>
+<li><p><strong>Time to Reach <span class="math inline">\(H_{\max} =
+3.00\text{ m}\)</span>:</strong> <span class="math display">\[\Delta t =
+\frac{3.00 - 1.20}{0.003837} = 469.1\text{ s} = 7.82\text{ min}\]</span>
+Final Result: <strong><span class="math inline">\(dm_{\text{cv}}/dt =
++8.3\text{ kg/s}\)</span>, <span class="math inline">\(dh/dt =
+3.84\text{ mm/s}\)</span>, <span class="math inline">\(\Delta t =
+7.82\text{ min}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-transient-mass-depletion-and-average-bleed-rate-from-an-air-receiver">Practice
+Problem 4 — Transient Mass Depletion and Average Bleed Rate from an Air
+Receiver</h3>
+<p>A pneumatic wind-tunnel blowdown vessel (<span
+class="math inline">\(V = 2.40\text{ m}^3\)</span>) holds air initially
+at <span class="math inline">\(P_1 = 1.20\text{ MPa}\)</span> and <span
+class="math inline">\(T_1 = 300\text{ K}\)</span>. After a <span
+class="math inline">\(90\text{-s}\)</span> test run with no inflow, tank
+instruments measure <span class="math inline">\(P_2 = 450\text{
+kPa}\)</span> and <span class="math inline">\(T_2 = 275\text{
+K}\)</span>. Using <span class="math inline">\(R = 0.287\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>, compute the mass discharged <span
+class="math inline">\(\Delta m_{\text{out}}\)</span> and the
+time-averaged discharge mass flow rate <span
+class="math inline">\(\dot{m}_{\text{avg}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Initial and Final Control-Volume Air Masses:</strong>
+<span class="math display">\[m_1 = \frac{(1200)(2.40)}{(0.287)(300)} =
+33.45\text{ kg}, \qquad m_2 = \frac{(450)(2.40)}{(0.287)(275)} =
+13.68\text{ kg}\]</span></p></li>
+<li><p><strong>Control Volume Continuity (<span
+class="math inline">\(\dot{m}_{\text{in}} = 0\)</span>):</strong>
+Integrating <span class="math inline">\(\frac{dm_{\text{cv}}}{dt} =
+-\dot{m}_{\text{out}}\)</span> over <span class="math inline">\(\Delta t
+= 90\text{ s}\)</span>: <span class="math display">\[m_{\text{out}} =
+m_1 - m_2 = 33.45 - 13.68 = 19.77\text{ kg}\]</span></p></li>
+<li><p><strong>Time-Averaged Discharge Mass Flow Rate:</strong> <span
+class="math display">\[\dot{m}_{\text{avg}} =
+\frac{m_{\text{out}}}{\Delta t} = \frac{19.77}{90} = 0.2196\text{
+kg/s}\]</span> Final Result: <strong><span
+class="math inline">\(m_{\text{out}} = 19.77\text{ kg}\)</span>, <span
+class="math inline">\(\dot{m}_{\text{avg}} = 0.2196\text{
+kg/s}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>A control volume (open system) is a designated volume in space
+bounded by a control surface through which mass flows.</li>
+<li>The general mass conservation equation is <span
+class="math inline">\(\frac{dm_{\text{CV}}}{dt} = \sum_{\text{in}}
+\dot{m}_i - \sum_{\text{out}} \dot{m}_e\)</span>.</li>
+<li>Mass flow rate is the area integral <span
+class="math inline">\(\dot{m} = \int_A \rho (\vec{\mathcal{V}} \cdot
+\hat{n}) dA = \rho \mathcal{V}_{\text{avg}} A = \mathcal{V}_{\text{avg}}
+A / v\)</span>.</li>
+<li>For steady state, mass inflow equals mass outflow (<span
+class="math inline">\(\sum \dot{m}_i = \sum \dot{m}_e\)</span>).
+Volumetric flow is conserved ONLY for incompressible fluids.</li>
+<li>Unsteady mass accumulation relates rate of mass change to geometry
+and flow equations, yielding differential equations for liquid level or
+gas pressure.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li><strong>Moran &amp; Shapiro (8th ed.):</strong> Sections 4.1–4.3
+(Conservation of Mass for a Control Volume).</li>
+<li><strong>Wassgren Notes:</strong> Chapter 4, Sections 4.1–4.3
+(Control Volume Mass Conservation).</li>
+<li><strong>Claire Yu Yan:</strong> Chapter 5, Section 5.2 (Control
+Volume Mass Analysis).</li>
+<li><strong>Prof. Carl Wassgren YouTube Playlist
+(<code>@cw2306</code>):</strong>
+<ul>
+<li>Video 66: <em>Conservation of Mass</em>
+(<code>E1BFzwXI134</code>)</li>
+<li>Video 67: <em>COM 28 - Mixing Chamber Mass Balance</em></li>
+<li>Video 68: <em>COM 04 - Multiple Inlets and Outlets</em></li>
+<li>Video 69: <em>COM 05 - Compressible Gas Flow Through
+Nozzle</em></li>
+<li>Video 70: <em>COM 09 - Laminar Pipe Flow Profile
+Integration</em></li>
+<li>Video 71: <em>COM 16 - Velocity Profile Integration</em></li>
+<li>Video 72: <em>COM 20 - Unsteady Tank Draining</em></li>
+<li>Video 73: <em>COM 22 - Tank Level ODE</em></li>
+</ul></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_12.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">12. The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_14.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">14. Conservation of Energy for Control Volumes and Flow Work</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

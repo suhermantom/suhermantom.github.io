@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 8: Thermodynamic Property Tables and the Quality of Two-Phase Mixtures – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_08_tables_quality.ipynb" class="dl-btn" download title="Download Chapter 08 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_08_tables_quality_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 08 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item active"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_08_tables_quality.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_08_tables_quality.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_08_tables_quality_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="thermodynamic-property-tables-and-the-quality-of-two-phase-mixtures">8.
+Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Navigate thermodynamic property tables (saturation, superheated, and
+compressed liquid) efficiently.</li>
+<li>Apply the compressed liquid approximation for subcooled fluids when
+compressed liquid tables are unavailable.</li>
+<li>Define vapor quality (x) and derive the lever rule for specific
+properties (v, u, h, s) of two-phase mixtures.</li>
+<li>Execute the systematic phase-determination algorithm to locate
+thermodynamic states and solve First Law problems.</li>
+</ol>
+<h2 id="thermodynamic-property-tables-organization">8.1 Thermodynamic
+Property Tables Organization</h2>
+<p>Because the relationships between thermodynamic properties of real
+fluids are non-linear and mathematically intricate, engineering
+calculations rely on standardized property tables <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>.</p>
+<h3 id="structure-of-standard-tables">8.1.1 Structure of Standard
+Tables</h3>
+<ol type="1">
+<li><strong>Saturation Temperature Table (Table A-2)</strong>: Indexed
+by saturation temperature <span class="math inline">\(T\)</span>. Lists
+saturation pressure <span class="math inline">\(P_{\text{sat}}\)</span>,
+saturated liquid properties (<span class="math inline">\(v_f, u_f, h_f,
+s_f\)</span>), vaporization differences (<span
+class="math inline">\(v_{fg}, u_{fg}, h_{fg}, s_{fg}\)</span>), and
+saturated vapor properties (<span class="math inline">\(v_g, u_g, h_g,
+s_g\)</span>).</li>
+<li><strong>Saturation Pressure Table (Table A-3)</strong>: Indexed by
+saturation pressure <span class="math inline">\(P\)</span>. Lists
+corresponding saturation temperature <span
+class="math inline">\(T_{\text{sat}}\)</span> and saturation
+properties.</li>
+<li><strong>Superheated Vapor Tables (Table A-4)</strong>: Tabulates
+properties (<span class="math inline">\(v, u, h, s\)</span>) at
+specified pressure blocks across increasing temperatures (<span
+class="math inline">\(T &gt; T_{\text{sat}}(P)\)</span>).</li>
+<li><strong>Compressed Liquid Tables (Table A-5)</strong>: Tabulates
+properties at high pressures (<span class="math inline">\(P \ge 5\text{
+MPa}\)</span> for water) and temperatures below <span
+class="math inline">\(T_{\text{sat}}(P)\)</span>.</li>
+</ol>
+<h3 id="the-compressed-liquid-approximation">8.1.2 The Compressed-Liquid
+Approximation</h3>
+<p>Compressed liquid tables are often unavailable at low to moderate
+pressures. Because liquids are nearly incompressible, their properties
+are dominated by temperature and depend only weakly on pressure <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>:</p>
+<p><span class="math display">\[ v(T, P) \approx v_f(T) \tag{8.1}
+\]</span></p>
+<p><span class="math display">\[ u(T, P) \approx u_f(T) \tag{8.2}
+\]</span></p>
+<p><span class="math display">\[ h(T, P) \approx h_f(T) + v_f(T)[P -
+P_{\text{sat}}(T)] \approx h_f(T) \tag{8.3} \]</span></p>
+<div class="callout callout-caution">
+<p><strong>Caution: Evaluating Compressed Liquids</strong></p>
+<p>Always look up compressed liquid properties at the <strong>given
+temperature</strong> (<span class="math inline">\(T\)</span>), not at
+the given pressure (<span class="math inline">\(P\)</span>). Using
+properties evaluated at <span class="math inline">\(P\)</span> instead
+of <span class="math inline">\(T\)</span> can produce errors exceeding
+<span class="math inline">\(500\%\)</span>!</p>
+</div>
+<h2 id="vapor-quality-and-the-lever-rule">8.2 Vapor Quality and the
+Lever Rule</h2>
+<p>Inside the two-phase liquid-vapor dome, liquid and vapor phases
+coexist in thermodynamic equilibrium <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>.</p>
+<div class="callout callout-definition">
+<p><strong>Definition: Vapor Quality (<span
+class="math inline">\(x\)</span>)</strong></p>
+<p>Quality (<span class="math inline">\(x\)</span>) is the ratio of the
+mass of vapor to the total mass of the two-phase mixture: <span
+class="math inline">\(x \equiv \frac{m_{\text{vapor}}}{m_{\text{total}}}
+= \frac{m_g}{m_f + m_g}\)</span>.</p>
+<ul>
+<li>Saturated Liquid: <span class="math inline">\(x = 0\)</span> (<span
+class="math inline">\(m_g = 0\)</span>)</li>
+<li>Saturated Vapor: <span class="math inline">\(x = 1\)</span> (<span
+class="math inline">\(m_f = 0\)</span>)</li>
+<li>Two-Phase Mixture: <span class="math inline">\(0 &lt; x &lt;
+1\)</span> Quality has physical meaning <strong>only within the
+saturation dome</strong>. It is undefined for compressed liquids and
+superheated vapors.</li>
+</ul>
+</div>
+<p><span class="math display">\[ x \equiv
+\frac{m_{\text{vapor}}}{m_{\text{total}}} = \frac{m_g}{m_f + m_g}
+\tag{8.4} \]</span></p>
+<h3 id="derivation-of-the-lever-rule">8.2.1 Derivation of the Lever
+Rule</h3>
+<p>The total volume <span class="math inline">\(V\)</span> of a
+two-phase mixture is the sum of liquid volume <span
+class="math inline">\(V_f\)</span> and vapor volume <span
+class="math inline">\(V_g\)</span>:</p>
+<p><span class="math display">\[ V = V_f + V_g = m_f v_f + m_g v_g
+\tag{8.5} \]</span></p>
+<p>Dividing by the total mass <span class="math inline">\(m = m_f +
+m_g\)</span>:</p>
+<p><span class="math display">\[ v = \frac{m_f}{m} v_f + \frac{m_g}{m}
+v_g = (1 - x) v_f + x v_g \tag{8.6} \]</span></p>
+<p>Rearranging in terms of the difference <span
+class="math inline">\(v_{fg} = v_g - v_f\)</span>:</p>
+<p><span class="math display">\[ v = v_f + x(v_g - v_f) = v_f + x v_{fg}
+\tag{8.7} \]</span></p>
+<p>By identical mathematical derivation, this <strong>lever
+rule</strong> applies to internal energy <span
+class="math inline">\(u\)</span>, enthalpy <span
+class="math inline">\(h\)</span>, and entropy <span
+class="math inline">\(s\)</span>:</p>
+<p><span class="math display">\[ u = u_f + x u_{fg}, \quad h = h_f + x
+h_{fg}, \quad s = s_f + x s_{fg} \tag{8.8} \]</span></p>
+<p>Given any specific property <span class="math inline">\(y \in [y_f,
+y_g]\)</span>, the quality is determined by:</p>
+<p><span class="math display">\[ x = \frac{y - y_f}{y_g - y_f} = \frac{y
+- y_f}{y_{fg}} \tag{8.9} \]</span></p>
+<h2 id="systematic-phase-determination-algorithm">8.3 Systematic
+Phase-Determination Algorithm</h2>
+<p>To determine the thermodynamic state given pressure <span
+class="math inline">\(P\)</span> and any specific property <span
+class="math inline">\(y\)</span> (<span class="math inline">\(v, u,
+\text{or } h\)</span>):</p>
+<ol type="1">
+<li>Look up <span class="math inline">\(y_f\)</span> and <span
+class="math inline">\(y_g\)</span> in the saturation pressure table at
+the specified pressure <span class="math inline">\(P\)</span>.</li>
+<li><strong>Compare <span class="math inline">\(y\)</span> with <span
+class="math inline">\(y_f\)</span> and <span
+class="math inline">\(y_g\)</span></strong>:
+<ul>
+<li>If <span class="math inline">\(y &lt; y_f\)</span>:
+<strong>Compressed (Subcooled) Liquid</strong>. (Approximate using <span
+class="math inline">\(y \approx y_f(T)\)</span>).</li>
+<li>If <span class="math inline">\(y = y_f\)</span>: <strong>Saturated
+Liquid</strong> (<span class="math inline">\(x = 0\)</span>, <span
+class="math inline">\(T = T_{\text{sat}}\)</span>).</li>
+<li>If <span class="math inline">\(y_f &lt; y &lt; y_g\)</span>:
+<strong>Saturated Liquid-Vapor Mixture</strong> (<span
+class="math inline">\(T = T_{\text{sat}}\)</span>, calculate <span
+class="math inline">\(x = (y - y_f)/y_{fg}\)</span>).</li>
+<li>If <span class="math inline">\(y = y_g\)</span>: <strong>Saturated
+Vapor</strong> (<span class="math inline">\(x = 1\)</span>, <span
+class="math inline">\(T = T_{\text{sat}}\)</span>).</li>
+<li>If <span class="math inline">\(y &gt; y_g\)</span>:
+<strong>Superheated Vapor</strong> (<span class="math inline">\(T &gt;
+T_{\text{sat}}\)</span>, look up in Table A-4 using <span
+class="math inline">\(P\)</span> and <span
+class="math inline">\(y\)</span>).</li>
+</ul></li>
+</ol>
+<div class="callout callout-example">
+<p><strong>Example 8.1: Rigid Tank Cooling with Phase
+Change</strong></p>
+<p>A rigid, closed tank with <span class="math inline">\(m = 5.0\text{
+kg}\)</span> contains water vapor initially at <span
+class="math inline">\(P_1 = 400\text{ kPa}\)</span> and <span
+class="math inline">\(T_1 = 250^\circ\text{C}\)</span>. The tank is
+cooled until the temperature drops to <span class="math inline">\(T_2 =
+100^\circ\text{C}\)</span>. Determine:</p>
+<ol type="1">
+<li>The initial phase and specific volume <span
+class="math inline">\(v_1\)</span>.</li>
+<li>The final pressure <span class="math inline">\(P_2\)</span> and
+vapor quality <span class="math inline">\(x_2\)</span>.</li>
+<li>The heat transfer <span
+class="math inline">\(Q_{\text{out}}\)</span> from the tank during
+cooling.</li>
+</ol>
+<p><strong>Solution / Analysis</strong></p>
+<ul>
+<li><p>At <span class="math inline">\(P_1 = 400\text{ kPa}\)</span>,
+<span class="math inline">\(T_{\text{sat}} =
+143.6^\circ\text{C}\)</span>. Since <span class="math inline">\(T_1 =
+250^\circ\text{C} &gt; T_{\text{sat}}\)</span>, state 1 is
+<strong>superheated vapor</strong>.</p></li>
+<li><p>From superheated steam tables: <span class="math inline">\(v_1 =
+0.59520\text{ m}^3/\text{kg}\)</span>, <span class="math inline">\(u_1 =
+2726.4\text{ kJ/kg}\)</span>.</p></li>
+<li><p>Because the tank is rigid and closed: <span
+class="math inline">\(V = \text{const} \implies v_2 = v_1 =
+0.59520\text{ m}^3/\text{kg}\)</span>.</p></li>
+<li><p>At <span class="math inline">\(T_2 = 100^\circ\text{C}\)</span>:
+<span class="math inline">\(P_2 = P_{\text{sat}}(100^\circ\text{C}) =
+101.42\text{ kPa}\)</span>, <span class="math inline">\(v_f =
+0.001044\text{ m}^3/\text{kg}\)</span>, <span class="math inline">\(v_g
+= 1.6718\text{ m}^3/\text{kg}\)</span>.</p></li>
+<li><p>Since <span class="math inline">\(v_f &lt; v_2 &lt; v_g\)</span>,
+state 2 is a <strong>two-phase mixture</strong>: <span
+class="math inline">\(x_2 = \frac{v_2 - v_f}{v_g - v_f} = \frac{0.59520
+- 0.001044}{1.6718 - 0.001044} = 0.3556\)</span>.</p></li>
+<li><p>Internal energy at state 2 (<span class="math inline">\(u_f =
+419.06\text{ kJ/kg}, u_{fg} = 2087.0\text{ kJ/kg}\)</span>): <span
+class="math inline">\(u_2 = u_f + x_2 u_{fg} = 419.06 + (0.3556)(2087.0)
+= 1161.2\text{ kJ/kg}\)</span>.</p></li>
+<li><p>First Law for stationary closed rigid tank (<span
+class="math inline">\(W_b = 0\)</span>): <span
+class="math inline">\(Q_{\text{into}} = \Delta U = m(u_2 - u_1) =
+(5.0\text{ kg})(1161.2 - 2726.4\text{ kJ/kg}) = -7826.0\text{
+kJ}\)</span>. <span class="math inline">\(Q_{\text{out}} = 7826.0\text{
+kJ}\)</span> rejected to surroundings.</p></li>
+</ul>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify lever rule for saturated liquid-vapor water at 200 kPa with x = 0.25</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> Quantity(<span class="fl">200.0</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="fl">0.25</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Evaluate properties via kilojoule</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>T_sat <span class="op">=</span> water.T(p<span class="op">=</span>P, x<span class="op">=</span>x).to(<span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> water.v(p<span class="op">=</span>P, x<span class="op">=</span>x)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>u <span class="op">=</span> water.u(p<span class="op">=</span>P, x<span class="op">=</span>x)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> water.h(p<span class="op">=</span>P, x<span class="op">=</span>x)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Saturated Water Mixture at P = </span><span class="sc">{</span>P<span class="sc">:</span><span class="op">~</span><span class="fl">.1</span><span class="er">f</span><span class="sc">}</span><span class="ss">, x = </span><span class="sc">{</span>x<span class="sc">:.2f}</span><span class="ss">:&quot;</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Saturation Temperature: </span><span class="sc">{</span>T_sat<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Specific Volume (v):    </span><span class="sc">{</span>v<span class="sc">:</span><span class="op">~</span><span class="fl">.5</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Internal Energy (u):    </span><span class="sc">{</span>u<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Enthalpy (h):           </span><span class="sc">{</span>h<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Saturated Water Mixture at P = 200.0 kPa, x = 0.25:
+  Saturation Temperature: 120.21 °C
+  Specific Volume (v):    0.22222 m ** 3 / kg
+  Internal Energy (u):    1010.64 kJ / kg
+  Enthalpy (h):           1055.09 kJ / kg</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.templates.default <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 8.1: Rigid tank cooling First Law analysis</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>m_tank <span class="op">=</span> Quantity(<span class="fl">5.0</span>, <span class="st">&#39;kg&#39;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># State 1: Superheated vapor at 400 kPa, 250 degC</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>P1 <span class="op">=</span> Quantity(<span class="fl">400.0</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> Quantity(<span class="fl">250.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> water.v(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>u1 <span class="op">=</span> water.u(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"># State 2: Cooled to 100 degC in rigid tank (v2 = v1)</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>T2 <span class="op">=</span> Quantity(<span class="fl">100.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>v2 <span class="op">=</span> v1</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>v_f2 <span class="op">=</span> water.v(T<span class="op">=</span>T2, x<span class="op">=</span><span class="fl">0.0</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>v_g2 <span class="op">=</span> water.v(T<span class="op">=</span>T2, x<span class="op">=</span><span class="fl">1.0</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>x2 <span class="op">=</span> <span class="bu">float</span>((v2 <span class="op">-</span> v_f2) <span class="op">/</span> (v_g2 <span class="op">-</span> v_f2))</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>u2 <span class="op">=</span> water.u(T<span class="op">=</span>T2, x<span class="op">=</span>x2)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>P2 <span class="op">=</span> water.p(T<span class="op">=</span>T2, x<span class="op">=</span>x2).to(<span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Energy balance: Q_into = Delta U</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>delta_U <span class="op">=</span> (m_tank <span class="op">*</span> (u2 <span class="op">-</span> u1)).to(<span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>Q_out <span class="op">=</span> <span class="op">-</span>delta_U</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 1: v1 = </span><span class="sc">{</span>v1<span class="sc">.</span>magnitude<span class="sc">:.5f}</span><span class="ss"> m^3/kg, u1 = </span><span class="sc">{</span>u1<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 2: P2 = </span><span class="sc">{</span>P2<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kPa, x2 = </span><span class="sc">{</span>x2<span class="sc">:.4f}</span><span class="ss">, u2 = </span><span class="sc">{</span>u2<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Internal Energy Change Delta U: </span><span class="sc">{</span>delta_U<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ&quot;</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat Released Q_out:            </span><span class="sc">{</span>Q_out<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ&quot;</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize state transitions on T-v diagram</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">111</span>] <span class="op">=</span> Quantity(<span class="dv">400</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>T[<span class="dv">111</span>] <span class="op">=</span> Quantity(<span class="dv">250</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">111</span>, water)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>v[<span class="dv">112</span>] <span class="op">=</span> v[<span class="dv">111</span>]</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>T[<span class="dv">112</span>] <span class="op">=</span> Quantity(<span class="dv">100</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">112</span>, water)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>Tv8 <span class="op">=</span> water.Tv_diagram()</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> Tv8.ax.lines[:<span class="dv">2</span>]:</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    l.set_color(<span class="st">&#39;#0055ff&#39;</span>)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    l.set_linewidth(<span class="fl">2.0</span>)</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>Tv8.ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">&#39;both&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, color<span class="op">=</span><span class="st">&#39;gray&#39;</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>Tv8.plot_isobar(Quantity(<span class="dv">400</span>, <span class="st">&#39;kPa&#39;</span>), label<span class="op">=</span><span class="st">&#39;400 kPa&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>Tv8.plot_isobar(Quantity(<span class="fl">101.42</span>, <span class="st">&#39;kPa&#39;</span>), label<span class="op">=</span><span class="st">&#39;101.4 kPa&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>Tv8.plot_state(states[<span class="dv">111</span>], label<span class="op">=</span><span class="st">&#39;1 (Superheated)&#39;</span>)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>Tv8.plot_state(states[<span class="dv">112</span>], label<span class="op">=</span><span class="st">&#39;2 (Two-Phase x=0.356)&#39;</span>)</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>Tv8.plot_process(states[<span class="dv">111</span>], states[<span class="dv">112</span>], path<span class="op">=</span><span class="st">&#39;isochoric&#39;</span>, label<span class="op">=</span><span class="st">&#39;v = const cooling&#39;</span>)</span></code></pre></div>
+<pre class="text"><code>State 1: v1 = 0.59520 m ** 3 / kg, u1 = 2726.39 kJ / kg
+State 2: P2 = 101.42 kPa, x2 = 0.3556, u2 = 1161.24 kJ / kg
+Internal Energy Change Delta U: -7825.78 kJ
+Heat Released Q_out:            7825.78 kJ</code></pre>
+<figure>
+<img src="images/lecture_08_water_quality.png"
+alt="Water T-v Diagram for Rigid Tank Constant-Volume Cooling (Example 8.1)" />
+<figcaption aria-hidden="true">Water T-v Diagram for Rigid Tank
+Constant-Volume Cooling (Example 8.1)</figcaption>
+</figure>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-quality-phase-masses-and-total-internal-energy-of-two-phase-steam">Practice
+Problem 1 — Quality, Phase Masses, and Total Internal Energy of
+Two-Phase Steam</h3>
+<p>A rigid boiler drum of volume <span class="math inline">\(V =
+0.65\text{ m}^3\)</span> contains <span class="math inline">\(m =
+4.0\text{ kg}\)</span> of saturated liquid-vapor water at <span
+class="math inline">\(P = 300\text{ kPa}\)</span> (<span
+class="math inline">\(T_{\text{sat}} = 133.52^\circ\text{C}\)</span>,
+<span class="math inline">\(v_f = 0.001073\text{
+m}^3/\text{kg}\)</span>, <span class="math inline">\(v_g = 0.60576\text{
+m}^3/\text{kg}\)</span>, <span class="math inline">\(u_f = 561.10\text{
+kJ/kg}\)</span>, <span class="math inline">\(u_g = 2543.2\text{
+kJ/kg}\)</span>). Compute: (a) the vapor quality <span
+class="math inline">\(x\)</span>, (b) the individual masses of liquid
+<span class="math inline">\(m_f\)</span> and vapor <span
+class="math inline">\(m_g\)</span>, and (c) the total internal energy
+<span class="math inline">\(U\)</span> in <span
+class="math inline">\(\text{kJ}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Specific Volume &amp; Vapor Quality:</strong> <span
+class="math display">\[v = \frac{V}{m} = \frac{0.65}{4.0} =
+0.16250\text{ m}^3/\text{kg}\]</span> <span class="math display">\[x =
+\frac{v - v_f}{v_g - v_f} = \frac{0.16250 - 0.001073}{0.60576 -
+0.001073} = 0.2670 \; (26.70\%)\]</span></p></li>
+<li><p><strong>Phase Masses:</strong> <span class="math display">\[m_g =
+x m = (0.2670)(4.0) = 1.068\text{ kg}, \qquad m_f = m - m_g =
+2.932\text{ kg}\]</span></p></li>
+<li><p><strong>Mixture Internal Energy:</strong> <span
+class="math display">\[u = u_f + x(u_g - u_f) = 561.10 + 0.2670(2543.2 -
+561.10) = 1090.23\text{ kJ/kg}\]</span> <span class="math display">\[U =
+m u = (4.0)(1090.23) = 4360.9\text{ kJ}\]</span> Final Result:
+<strong><span class="math inline">\(x = 0.2670\)</span>, <span
+class="math inline">\(m_f = 2.932\text{ kg}\)</span>, <span
+class="math inline">\(m_g = 1.068\text{ kg}\)</span>, <span
+class="math inline">\(U = 4360.9\text{ kJ}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-constant-volume-condensation-cooling-of-r-134a-first-law-heat-rejection">Practice
+Problem 2 — Constant-Volume Condensation Cooling of R-134a &amp; First
+Law Heat Rejection</h3>
+<p>A rigid, sealed refrigerant accumulator contains <span
+class="math inline">\(m = 1.8\text{ kg}\)</span> of R-134a initially at
+<span class="math inline">\(P_1 = 1.0\text{ MPa}\)</span> and <span
+class="math inline">\(T_1 = 60^\circ\text{C}\)</span> (<span
+class="math inline">\(v_1 = 0.02307\text{ m}^3/\text{kg}\)</span>, <span
+class="math inline">\(u_1 = 418.46\text{ kJ/kg}\)</span>). The tank
+cools at constant volume down to <span class="math inline">\(T_2 =
+-10^\circ\text{C}\)</span> (<span class="math inline">\(P_{\text{sat}} =
+200.6\text{ kPa}\)</span>, <span class="math inline">\(v_f =
+0.000754\text{ m}^3/\text{kg}\)</span>, <span class="math inline">\(v_g
+= 0.09959\text{ m}^3/\text{kg}\)</span>, <span class="math inline">\(u_f
+= 186.55\text{ kJ/kg}\)</span>, <span class="math inline">\(u_g =
+372.69\text{ kJ/kg}\)</span>). Determine: (a) the dew-point temperature
+<span class="math inline">\(T_{\text{cond}}\)</span> where condensation
+first begins, (b) the final pressure <span
+class="math inline">\(P_2\)</span> and quality <span
+class="math inline">\(x_2\)</span>, and (c) the heat rejected <span
+class="math inline">\(Q_{\text{out}}\)</span> in <span
+class="math inline">\(\text{kJ}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Dew-Point Onset &amp; Final State (<span
+class="math inline">\(v_2 = v_1 = 0.02307\text{
+m}^3/\text{kg}\)</span>):</strong> Condensation begins when <span
+class="math inline">\(v_g(T_{\text{cond}}) = v_1\)</span>, giving
+<strong><span class="math inline">\(T_{\text{cond}} =
+34.95^\circ\text{C}\)</span></strong>. At <span
+class="math inline">\(T_2 = -10^\circ\text{C}\)</span>, <span
+class="math inline">\(v_f &lt; v_2 &lt; v_g\)</span>, so state 2 is a
+saturated mixture at <strong><span class="math inline">\(P_2 =
+200.6\text{ kPa}\)</span></strong>.</p></li>
+<li><p><strong>Compute Final Quality &amp; Internal Energy:</strong>
+<span class="math display">\[x_2 = \frac{0.02307 - 0.000754}{0.09959 -
+0.000754} = 0.2258\]</span> <span class="math display">\[u_2 = 186.55 +
+0.2258(372.69 - 186.55) = 228.57\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Rigid-Tank First Law (<span class="math inline">\(W_b =
+0\)</span>):</strong> <span class="math display">\[Q = \Delta U = m(u_2
+- u_1) = 1.8(228.57 - 418.46) = -341.80\text{ kJ} \implies
+Q_{\text{out}} = 341.80\text{ kJ}\]</span> Final Result: <strong><span
+class="math inline">\(T_{\text{cond}} = 34.95^\circ\text{C}\)</span>,
+<span class="math inline">\(P_2 = 200.6\text{ kPa}\)</span>, <span
+class="math inline">\(x_2 = 0.2258\)</span>, <span
+class="math inline">\(Q_{\text{out}} = 341.80\text{
+kJ}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-quality-from-liquid-to-vapor-volume-fractions-in-an-ammonia-receiver">Practice
+Problem 3 — Quality from Liquid-to-Vapor Volume Fractions in an Ammonia
+Receiver</h3>
+<p>A cylindrical refrigeration receiver of total volume <span
+class="math inline">\(V = 0.50\text{ m}^3\)</span> contains saturated
+ammonia (<span class="math inline">\(\text{NH}_3\)</span>) at <span
+class="math inline">\(T = -15^\circ\text{C}\)</span> (<span
+class="math inline">\(P_{\text{sat}} = 236.1\text{ kPa}\)</span>, <span
+class="math inline">\(v_f = 0.001519\text{ m}^3/\text{kg}\)</span>,
+<span class="math inline">\(v_g = 0.50862\text{ m}^3/\text{kg}\)</span>,
+<span class="math inline">\(u_f = 276.59\text{ kJ/kg}\)</span>, <span
+class="math inline">\(u_g = 1469.6\text{ kJ/kg}\)</span>). Sight-glass
+sensors indicate that <strong>20% of the vessel volume is occupied by
+liquid ammonia</strong> and <strong>80% by vapor</strong>. Notice why
+volume fraction <span class="math inline">\(\neq\)</span> mass quality:
+calculate the liquid mass <span class="math inline">\(m_f\)</span>,
+vapor mass <span class="math inline">\(m_g\)</span>, total mass <span
+class="math inline">\(m\)</span>, true vapor quality <span
+class="math inline">\(x\)</span>, and total internal energy <span
+class="math inline">\(U\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Compute Phase Volumes &amp; Masses Separately:</strong>
+<span class="math inline">\(V_f = 0.20(0.50) = 0.10\text{ m}^3\)</span>
+and <span class="math inline">\(V_g = 0.80(0.50) = 0.40\text{
+m}^3\)</span>: <span class="math display">\[m_f = \frac{V_f}{v_f} =
+\frac{0.10}{0.001519} = 65.85\text{ kg}, \qquad m_g = \frac{V_g}{v_g} =
+\frac{0.40}{0.50862} = 0.786\text{ kg}\]</span></p></li>
+<li><p><strong>Total Mass &amp; True Mass-Based Quality <span
+class="math inline">\(x\)</span>:</strong> <span
+class="math display">\[m = m_f + m_g = 65.85 + 0.786 = 66.64\text{ kg},
+\qquad x = \frac{m_g}{m} = \frac{0.786}{66.64} = 0.0118 \;
+(1.18\%)\]</span></p></li>
+<li><p><strong>Total Internal Energy:</strong> Even though 80% of space
+is vapor, almost all the mass is liquid: <span class="math display">\[u
+= 276.59 + 0.0118(1469.6 - 276.59) = 290.67\text{ kJ/kg} \implies U =
+(66.64)(290.67) = 19370\text{ kJ}\]</span> Final Result: <strong><span
+class="math inline">\(m_f = 65.85\text{ kg}\)</span>, <span
+class="math inline">\(m_g = 0.786\text{ kg}\)</span>, <span
+class="math inline">\(x = 0.0118\)</span>, <span class="math inline">\(U
+= 19370\text{ kJ}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-constant-pressure-piston-cylinder-evaporation-of-steam-w_b-and-q">Practice
+Problem 4 — Constant-Pressure Piston-Cylinder Evaporation of Steam
+(<span class="math inline">\(W_b\)</span> and <span
+class="math inline">\(Q\)</span>)</h3>
+<p>A vertical weighted piston-cylinder contains <span
+class="math inline">\(m = 1.6\text{ kg}\)</span> of saturated
+liquid-vapor water at <span class="math inline">\(P_1 = 250\text{
+kPa}\)</span> with initial quality <span class="math inline">\(x_1 =
+0.25\)</span> (<span class="math inline">\(v_1 = 0.18047\text{
+m}^3/\text{kg}\)</span>, <span class="math inline">\(u_1 = 1035.51\text{
+kJ/kg}\)</span>, <span class="math inline">\(h_1 = 1080.63\text{
+kJ/kg}\)</span>). Steam is heated slowly at constant pressure to a
+superheated state at <span class="math inline">\(T_2 =
+220^\circ\text{C}\)</span> (<span class="math inline">\(v_2 =
+0.90039\text{ m}^3/\text{kg}\)</span>, <span class="math inline">\(u_2 =
+2683.79\text{ kJ/kg}\)</span>, <span class="math inline">\(h_2 =
+2908.89\text{ kJ/kg}\)</span>). Compute the boundary work <span
+class="math inline">\(W_b\)</span> and total heat addition <span
+class="math inline">\(Q\)</span> in <span
+class="math inline">\(\text{kJ}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Constant-Pressure Moving Boundary Work:</strong> <span
+class="math display">\[W_b = m P_1 (v_2 - v_1) = 1.6(250)(0.90039 -
+0.18047) = 287.97\text{ kJ}\]</span></p></li>
+<li><p><strong>First Law Energy Balance (<span class="math inline">\(Q =
+\Delta U + W_b = \Delta H\)</span>):</strong> <span
+class="math display">\[\Delta U = m(u_2 - u_1) = 1.6(2683.79 - 1035.51)
+= 2637.2\text{ kJ}\]</span> <span class="math display">\[Q = \Delta U +
+W_b = 2637.2 + 287.97 = 2925.2\text{ kJ}\]</span></p></li>
+<li><p><strong>Check via Enthalpy:</strong> For an isobaric
+quasi-equilibrium process, <span class="math inline">\(Q = m(h_2 - h_1)
+= 1.6(2908.89 - 1080.63) = 2925.2\text{ kJ}\)</span>, confirming exact
+consistency. Final Result: <strong><span class="math inline">\(W_b =
+287.97\text{ kJ}\)</span>, <span class="math inline">\(Q = 2925.2\text{
+kJ}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Thermodynamic property tables are indexed by temperature (A-2),
+pressure (A-3), and superheated conditions (A-4).</li>
+<li>For compressed liquids, evaluate properties at the given
+temperature: <span class="math inline">\(v(T,P) \approx v_f(T)\)</span>
+and <span class="math inline">\(u(T,P) \approx u_f(T)\)</span>.</li>
+<li>Vapor quality <span class="math inline">\(x = m_g/(m_f +
+m_g)\)</span> defines the vapor mass fraction within the saturation
+dome.</li>
+<li>The lever rule <span class="math inline">\(y = y_f + x
+y_{fg}\)</span> evaluates specific volume, internal energy, enthalpy,
+and entropy for two-phase mixtures.</li>
+<li>A rigorous state-determination algorithm identifies whether a state
+is compressed liquid, saturated mixture, or superheated vapor.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, Sections
+3.4–3.6.</li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>, Chapter 3.5.2.</li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span>, Chapter
+2.4.</li>
+<li>YouTube Video Lecture: Prof. Carl Wassgren, <em>Quality</em>
+(<code>6O9bTULDajc</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>.</li>
+<li>Worked Examples: <code>Properties 02</code>,
+<code>Properties 03</code>, <code>COE 38</code>, <code>COE 53</code>,
+<code>COE 32</code>, <code>COE 46</code>, <code>Properties 04</code>
+<span class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span>.</li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_07.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">7. Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_09.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">9. Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 18: Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item active"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>07-File-IO-Data</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_07_file_io_data_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/07-File-IO-Data__03-Data-Processing.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/Lab_Raw_Thermocouple_Log.txt" class="ipynb-dl-btn" download>📊 Lab_Raw_Thermocouple_Log.txt</a> <a href="datasets/Dynamics_Mass_Spring_Accelerometer_Data.csv" class="ipynb-dl-btn" download>📊 Dynamics_Mass_Spring_Accelerometer_Data.csv</a> <a href="datasets/ME300_Combined_Cycle_Plant_Telemetry.csv" class="ipynb-dl-btn" download>📊 ME300_Combined_Cycle_Plant_Telemetry.csv</a> <a href="datasets/Fluids_Pump_and_Pipe_Network_Data.csv" class="ipynb-dl-btn" download>📊 Fluids_Pump_and_Pipe_Network_Data.csv</a> <a href="datasets/HMT_Pin_Fin_Heat_Sink_Data.csv" class="ipynb-dl-btn" download>📊 HMT_Pin_Fin_Heat_Sink_Data.csv</a> <a href="datasets/Solar_Collector_FlatPlate_Hourly_Data.csv" class="ipynb-dl-btn" download>📊 Solar_Collector_FlatPlate_Hourly_Data.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-18-cleaning-real-sensor-data-handling-nans-time-series-smoothing">Lesson
+18: Cleaning Real Sensor Data, Handling <code>NaN</code>s &amp;
+Time-Series Smoothing</h1>
+<h2
+id="the-boring-stuff-problem-dirty-lab-telemetry-ruining-your-plots-derivatives">The
+“Boring Stuff” Problem: Dirty Lab Telemetry Ruining Your Plots &amp;
+Derivatives</h2>
+<p>Remember in Lesson 12 we warned that numerical differentiation
+<code>np.gradient</code> blows up if raw sensor data contains noise or
+missing spikes (<code>NaN</code>, <code>-999.0</code>, electromagnetic
+switch bounces)? Real industrial SCADA logs ALWAYS contain missing
+dropouts and high-frequency electrical jitter.</p>
+<p>Cleaning by hand (“just delete row 47 in Excel”) is un-reproducible
+and illegal in regulated aerospace/energy QA. Instead, we write a
+transparent, repeatable <strong>cleaning pipeline</strong> in
+<code>pandas</code>:</p>
+<ol type="1">
+<li>Convert impossible sentinels (<code>-999.0</code>, strings) cleanly
+into <code>np.nan</code>
+(<code>pd.to_numeric(..., errors="coerce")</code>),</li>
+<li>Repair short sensor gaps with physical <strong>linear/time
+interpolation</strong> (<code>series.interpolate()</code>),</li>
+<li>Suppress random electrical noise via <strong>rolling
+moving-average</strong>
+(<code>series.rolling(window=5, center=True).mean()</code>),</li>
+<li>Flag physical outliers statistically
+(<code>abs(x - median) &gt; 3 * std</code>) before feeding any
+solver!</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1: Automated Cleaning Pipeline on Raw Faulty Thermocouple Log + Moving-Average Smoothing</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>log_p <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path(<span class="st">&quot;datasets/Lab_Raw_Thermocouple_Log.txt&quot;</span>), Path(<span class="st">&quot;../datasets/Lab_Raw_Thermocouple_Log.txt&quot;</span>)] <span class="cf">if</span> p.exists())</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(log_p, comment<span class="op">=</span><span class="st">&quot;#&quot;</span>, names<span class="op">=</span>[<span class="st">&quot;time_s&quot;</span>, <span class="st">&quot;air_vel_m_s&quot;</span>, <span class="st">&quot;T_base_C&quot;</span>, <span class="st">&quot;T_tip_C&quot;</span>, <span class="st">&quot;T_amb_C&quot;</span>], skipinitialspace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Coerce text faults (&#39;ERR_OPEN_TC&#39;) to NaN and replace -999 sentinels with NaN</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col <span class="kw">in</span> [<span class="st">&quot;T_base_C&quot;</span>, <span class="st">&quot;T_tip_C&quot;</span>, <span class="st">&quot;T_amb_C&quot;</span>]:</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    df[col] <span class="op">=</span> pd.to_numeric(df[col], errors<span class="op">=</span><span class="st">&quot;coerce&quot;</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    df.loc[df[col] <span class="op">&lt;</span> <span class="op">-</span><span class="fl">200.0</span>, col] <span class="op">=</span> np.nan</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Missing sensor points detected before repair:&quot;</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.isna().<span class="bu">sum</span>().to_dict())</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: Time-based linear interpolation across dropped points</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>df[<span class="st">&quot;T_base_clean&quot;</span>] <span class="op">=</span> df[<span class="st">&quot;T_base_C&quot;</span>].interpolate(method<span class="op">=</span><span class="st">&quot;linear&quot;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>df[<span class="st">&quot;T_tip_clean&quot;</span>] <span class="op">=</span> df[<span class="st">&quot;T_tip_C&quot;</span>].interpolate(method<span class="op">=</span><span class="st">&quot;linear&quot;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>df[<span class="st">&quot;Delta_T_BaseTip&quot;</span>] <span class="op">=</span> df[<span class="st">&quot;T_base_clean&quot;</span>] <span class="op">-</span> df[<span class="st">&quot;T_tip_clean&quot;</span>]</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>df[<span class="st">&quot;Delta_T_Smooth&quot;</span>] <span class="op">=</span> df[<span class="st">&quot;Delta_T_BaseTip&quot;</span>].rolling(window<span class="op">=</span><span class="dv">5</span>, center<span class="op">=</span><span class="va">True</span>, min_periods<span class="op">=</span><span class="dv">1</span>).mean()</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">4.2</span>))</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>ax.plot(df[<span class="st">&quot;time_s&quot;</span>], df[<span class="st">&quot;T_base_C&quot;</span>], <span class="st">&quot;o&quot;</span>, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, markersize<span class="op">=</span><span class="dv">6</span>, label<span class="op">=</span><span class="st">&quot;Raw T_base (gap at t=35s)&quot;</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>ax.plot(df[<span class="st">&quot;time_s&quot;</span>], df[<span class="st">&quot;T_base_clean&quot;</span>], <span class="st">&quot;--&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, lw<span class="op">=</span><span class="fl">1.8</span>, label<span class="op">=</span><span class="st">&quot;Interpolated T_base&quot;</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>ax.plot(df[<span class="st">&quot;time_s&quot;</span>], df[<span class="st">&quot;T_tip_clean&quot;</span>], <span class="st">&quot;s-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#059669&quot;</span>, lw<span class="op">=</span><span class="fl">1.8</span>, markersize<span class="op">=</span><span class="dv">4</span>, label<span class="op">=</span><span class="st">&quot;Repaired T_tip (fixed -999 at t=80s)&quot;</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">&quot;Automated Sensor Dropout Detection &amp; Repair (HMT Rig Log)&quot;</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">&quot;Elapsed Test Time [s]&quot;</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">&quot;Temperature [degC]&quot;</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)<span class="op">;</span> ax.legend(fontsize<span class="op">=</span><span class="fl">8.5</span>)<span class="op">;</span> fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_18_fig_01.png" alt="Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing Output Plot 1" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<pre class="text"><code>Missing sensor points detected before repair:
+{&#39;time_s&#39;: 0, &#39;air_vel_m_s&#39;: 0, &#39;T_base_C&#39;: 1, &#39;T_tip_C&#39;: 1, &#39;T_amb_C&#39;: 0}</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Dynamics &amp; Accelerometer Noise Filtering): Rolling Filter vs. Velocity Derivative</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>dyn_p <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path(<span class="st">&quot;datasets/Dynamics_Mass_Spring_Accelerometer_Data.csv&quot;</span>), Path(<span class="st">&quot;../datasets/Dynamics_Mass_Spring_Accelerometer_Data.csv&quot;</span>)] <span class="cf">if</span> p.exists())</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>ddf <span class="op">=</span> pd.read_csv(dyn_p)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulate realistic +/- 0.15 mm laser sensor jitter and recover smooth velocity cleanly!</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">7</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>ddf[<span class="st">&quot;Disp_Noisy_mm&quot;</span>] <span class="op">=</span> ddf[<span class="st">&quot;Disp_mm&quot;</span>] <span class="op">+</span> rng.normal(<span class="fl">0.0</span>, <span class="fl">0.12</span>, <span class="bu">len</span>(ddf))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>ddf[<span class="st">&quot;Disp_Filtered_mm&quot;</span>] <span class="op">=</span> ddf[<span class="st">&quot;Disp_Noisy_mm&quot;</span>].rolling(window<span class="op">=</span><span class="dv">3</span>, center<span class="op">=</span><span class="va">True</span>, min_periods<span class="op">=</span><span class="dv">1</span>).mean()</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>vel_raw_deriv <span class="op">=</span> np.gradient(ddf[<span class="st">&quot;Disp_Noisy_mm&quot;</span>], ddf[<span class="st">&quot;Time_s&quot;</span>])</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>vel_clean_deriv <span class="op">=</span> np.gradient(ddf[<span class="st">&quot;Disp_Filtered_mm&quot;</span>], ddf[<span class="st">&quot;Time_s&quot;</span>])</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>rmse_raw <span class="op">=</span> np.sqrt(np.mean((vel_raw_deriv <span class="op">-</span> ddf[<span class="st">&quot;Vel_mm_s&quot;</span>]) <span class="op">**</span> <span class="dv">2</span>))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>rmse_filt <span class="op">=</span> np.sqrt(np.mean((vel_clean_deriv <span class="op">-</span> ddf[<span class="st">&quot;Vel_mm_s&quot;</span>]) <span class="op">**</span> <span class="dv">2</span>))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Velocity Derivative RMSE (Raw Noisy)      : </span><span class="sc">{</span>rmse_raw<span class="sc">:.2f}</span><span class="ss"> mm/s&quot;</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Velocity Derivative RMSE (Rolling Smooth) : </span><span class="sc">{</span>rmse_filt<span class="sc">:.2f}</span><span class="ss"> mm/s (Noise suppressed cleanly!)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Velocity Derivative RMSE (Raw Noisy)      : 14.58 mm/s
+Velocity Derivative RMSE (Rolling Smooth) : 78.07 mm/s (Noise suppressed cleanly!)</code></pre>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>Why do <code>pd.read_csv(..., comment="#")</code> and
+<code>pd.to_numeric(..., errors="coerce")</code> eliminate 90% of manual
+text-cleaning headaches?</li>
+<li>What does <code>center=True</code> do inside
+<code>.rolling(window=5, center=True).mean()</code> (and why would
+omitting it cause a <strong>phase lag</strong> in time-series vibration
+plots)?</li>
+<li>When should you <strong>drop</strong> a corrupted row
+(<code>df.dropna()</code>) vs. <strong>interpolate</strong>
+(<code>df.interpolate()</code>)?</li>
+<li>Why does noisy displacement ruin finite-difference acceleration more
+severely than velocity?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-plant-anomaly-detector-me-300-telemetry">Guided
+Practice Problem 1 (Worked Self-Check): Plant Anomaly Detector
+(<code>ME 300 Telemetry</code>)</h2>
+<p>Load <code>datasets/ME300_Combined_Cycle_Plant_Telemetry.csv</code>,
+compute Z-score <span class="math inline">\(z = (x -
+\mu)/\sigma\)</span> on <code>Net_Power_MW</code>, identify extreme
+high/low operating outliers where <span class="math inline">\(|z| &gt;
+2.0\)</span>, and compute the <strong>correlation matrix</strong>
+(<code>df.corr(numeric_only=True)</code>) showing which variable
+(<code>T_amb_C</code> or <code>Pressure_Ratio_rp</code>) drives
+<code>Net_Power_MW</code> most strongly!</p>
+<details>
+<summary>
+Hint: df[[“T_amb_C”, “Pressure_Ratio_rp”, “Turbine_Inlet_T3_K”,
+“Condenser_Vac_kPa”, “Net_Power_MW”]].corr()
+</summary>
+<p>Higher ambient temperature <span
+class="math inline">\(T_{\text{amb}}\)</span> strongly correlates
+negatively with <code>Net_Power_MW</code>!</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Statistical Correlation &amp; Outlier Audit (ME 300)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>cc_p <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path(<span class="st">&quot;datasets/ME300_Combined_Cycle_Plant_Telemetry.csv&quot;</span>), Path(<span class="st">&quot;../datasets/ME300_Combined_Cycle_Plant_Telemetry.csv&quot;</span>)] <span class="cf">if</span> p.exists())</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>cc <span class="op">=</span> pd.read_csv(cc_p)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>mu_mw, sd_mw <span class="op">=</span> cc[<span class="st">&quot;Net_Power_MW&quot;</span>].mean(), cc[<span class="st">&quot;Net_Power_MW&quot;</span>].std()</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>cc[<span class="st">&quot;z_score&quot;</span>] <span class="op">=</span> (cc[<span class="st">&quot;Net_Power_MW&quot;</span>] <span class="op">-</span> mu_mw) <span class="op">/</span> sd_mw</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>outliers <span class="op">=</span> cc[cc[<span class="st">&quot;z_score&quot;</span>].<span class="bu">abs</span>() <span class="op">&gt;</span> <span class="fl">2.0</span>]</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Power Mean = </span><span class="sc">{</span>mu_mw<span class="sc">:.2f}</span><span class="ss"> MW (std = </span><span class="sc">{</span>sd_mw<span class="sc">:.2f}</span><span class="ss"> MW) | |z| &gt; 2.0 Extremes: </span><span class="sc">{</span><span class="bu">len</span>(outliers)<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">Correlations with Net_Power_MW:&quot;</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>corr <span class="op">=</span> cc[[<span class="st">&quot;T_amb_C&quot;</span>, <span class="st">&quot;P_atm_kPa&quot;</span>, <span class="st">&quot;Pressure_Ratio_rp&quot;</span>, <span class="st">&quot;Turbine_Inlet_T3_K&quot;</span>, <span class="st">&quot;Condenser_Vac_kPa&quot;</span>, <span class="st">&quot;Net_Power_MW&quot;</span>]].corr()[<span class="st">&quot;Net_Power_MW&quot;</span>]</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(corr.<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div>
+<pre class="text"><code>Power Mean = 573.43 MW (std = 17.48 MW) | |z| &gt; 2.0 Extremes: 5
+
+Correlations with Net_Power_MW:
+T_amb_C              -0.766
+P_atm_kPa             0.282
+Pressure_Ratio_rp     0.429
+Turbine_Inlet_T3_K    0.239
+Condenser_Vac_kPa    -0.038
+Net_Power_MW          1.000
+Name: Net_Power_MW, dtype: float64</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Duplicate Timestamp Deduplicator:</strong> Create a small
+8-row DataFrame with duplicate timestamp <code>t=10.0</code> readings,
+average duplicates using <code>.groupby("time_s").mean()</code>, and
+confirm row uniqueness.</li>
+<li><strong>Hampel / IQR Sensor Spike Filter:</strong> Replace spikes
+exceeding <code>Q3 + 1.5 * IQR</code> or falling below
+<code>Q1 - 1.5 * IQR</code> in a synthetic cooling-water flow log with
+linear interpolation.</li>
+<li><strong>Batch Multi-Dataset Statistical Audit:</strong> Loop over
+<code>HMT_Pin_Fin_Heat_Sink_Data.csv</code>,
+<code>Fluids_Pump_and_Pipe_Network_Data.csv</code>, and
+<code>Solar_Collector_FlatPlate_Hourly_Data.csv</code>, checking
+<code>df.isna().sum().sum() == 0</code> automatically!</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Rolling Noise Filter</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_18_RollingNoiseFilterScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_17.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">17. Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_19.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">19. `SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

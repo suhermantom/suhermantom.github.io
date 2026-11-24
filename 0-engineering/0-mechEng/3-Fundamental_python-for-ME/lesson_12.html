@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 12: Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item active"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>05-NumPy-Numerical</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_05_numpy_numerical_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/05-NumPy-Numerical__03-Engineering-Calculations.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/Dynamics_Mass_Spring_Accelerometer_Data.csv" class="ipynb-dl-btn" download>📊 Dynamics_Mass_Spring_Accelerometer_Data.csv</a> <a href="datasets/Solar_Collector_FlatPlate_Hourly_Data.csv" class="ipynb-dl-btn" download>📊 Solar_Collector_FlatPlate_Hourly_Data.csv</a> <a href="datasets/Solids_Cantilever_Beam_Deflection_Data.csv" class="ipynb-dl-btn" download>📊 Solids_Cantilever_Beam_Deflection_Data.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-12-vectorized-engineering-calculus-numerical-derivatives-work-integrals-2d-conduction">Lesson
+12: Vectorized Engineering Calculus — Numerical Derivatives, Work
+Integrals &amp; 2D Conduction</h1>
+<h2
+id="the-boring-stuff-problem-differentiating-integrating-experimental-curves-without-analytical-formulas">The
+“Boring Stuff” Problem: Differentiating &amp; Integrating Experimental
+Curves Without Analytical Formulas</h2>
+<p>In textbooks, deflection is always a neat polynomial <span
+class="math inline">\(w(x) = ax^4 + bx^3 + cx^2\)</span>. On a real
+dynamometer, wind tunnel, or laser displacement rig, all you have are
+<strong>discrete noisy <code>(x, y)</code> columns inside a CSV
+file</strong>! There is no closed-form derivative to take by hand.</p>
+<p>In this lesson, you will use <code>NumPy</code>’s vectorized
+numerical calculus tools:</p>
+<ol type="1">
+<li><strong><code>np.gradient(y, x)</code></strong> — computes accurate
+central-difference <span class="math inline">\(dy/dx\)</span>
+derivatives across entire experimental arrays in 1 line (turning
+displacement into velocity/acceleration, or beam deflection into slope
+&amp; bending moment!).</li>
+<li><strong><code>np.trapz(y, x)</code></strong> (trapezoidal
+quadrature) — integrates pressure-volume work <span
+class="math inline">\(\oint P\,dV\)</span>, impulse <span
+class="math inline">\(\int F\,dt\)</span>, or daily energy without hand
+rectangles.</li>
+<li><strong>Vectorized Array Slicing
+(<code>T[1:-1, 1:-1]</code>)</strong> — relaxes a 2D steady heat
+conduction PDE <span class="math inline">\(\nabla^2 T = 0\)</span>
+across a turbine-blade cooling fin <strong>50x faster</strong> than
+nested Python loops!</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Calculus I + Solids + Dynamics): Numerical Velocity/Accel &amp; Indicator Work</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>dyn_path <span class="op">=</span> <span class="bu">next</span>(</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    p <span class="cf">for</span> p <span class="kw">in</span> [</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;datasets/Dynamics_Mass_Spring_Accelerometer_Data.csv&quot;</span>),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../datasets/Dynamics_Mass_Spring_Accelerometer_Data.csv&quot;</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    ] <span class="cf">if</span> p.exists()</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>d_arr <span class="op">=</span> np.loadtxt(dyn_path, delimiter<span class="op">=</span><span class="st">&quot;,&quot;</span>, skiprows<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>t_s, disp_mm, vel_meas_mms, acc_meas_ms2 <span class="op">=</span> d_arr.T</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Finite-difference differentiation directly on measured displacement</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>vel_num_mms <span class="op">=</span> np.gradient(disp_mm, t_s)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>acc_num_ms2 <span class="op">=</span> np.gradient(vel_num_mms <span class="op">/</span> <span class="fl">1000.0</span>, t_s)  <span class="co"># m/s^2</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Trapezoidal integration check: velocity integrated back over time ~ displacement!</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>disp_reconstructed_mm <span class="op">=</span> np.trapz(vel_meas_mms, t_s)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Experimental Seismometer Vectorized Calculus Check ===&quot;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Peak Measured Vel  : </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">max</span>(np.<span class="bu">abs</span>(vel_meas_mms))<span class="sc">:6.2f}</span><span class="ss"> mm/s | Peak Gradient Vel : </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">max</span>(np.<span class="bu">abs</span>(vel_num_mms))<span class="sc">:6.2f}</span><span class="ss"> mm/s&quot;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Net Disp via trapz : </span><span class="sc">{</span>disp_reconstructed_mm<span class="sc">:6.3f}</span><span class="ss"> mm   | True Net Disp (end-start): </span><span class="sc">{</span>disp_mm[<span class="op">-</span><span class="dv">1</span>] <span class="op">-</span> disp_mm[<span class="dv">0</span>]<span class="sc">:6.3f}</span><span class="ss"> mm&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Experimental Seismometer Vectorized Calculus Check ===
+Peak Measured Vel  : 301.59 mm/s | Peak Gradient Vel : 282.12 mm/s
+Net Disp via trapz : -0.000 mm   | True Net Disp (end-start): -0.000 mm</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Heat &amp; Mass Transfer Module 1): Vectorized 2D Steady Plate Conduction + Contour Plot</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>Nx, Ny <span class="op">=</span> <span class="dv">31</span>, <span class="dv">31</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> np.full((Ny, Nx), <span class="fl">40.0</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Boundary Conditions: Top = 220 degC (hot gas face), Left/Right/Bottom = 40 degC (coolant channels)</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>T[<span class="op">-</span><span class="dv">1</span>, :] <span class="op">=</span> <span class="fl">220.0</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>T[<span class="dv">0</span>, :] <span class="op">=</span> <span class="fl">40.0</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>T[:, <span class="dv">0</span>] <span class="op">=</span> <span class="fl">40.0</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>T[:, <span class="op">-</span><span class="dv">1</span>] <span class="op">=</span> <span class="fl">40.0</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Vectorized Jacobi / vectorized slice relaxation (ZERO inner pixel loops!)</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sweep <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">600</span>):</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    T_old <span class="op">=</span> T.copy()</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    T[<span class="dv">1</span>:<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>:<span class="op">-</span><span class="dv">1</span>] <span class="op">=</span> <span class="fl">0.25</span> <span class="op">*</span> (</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        T_old[<span class="dv">2</span>:, <span class="dv">1</span>:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> T_old[:<span class="op">-</span><span class="dv">2</span>, <span class="dv">1</span>:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> T_old[<span class="dv">1</span>:<span class="op">-</span><span class="dv">1</span>, <span class="dv">2</span>:] <span class="op">+</span> T_old[<span class="dv">1</span>:<span class="op">-</span><span class="dv">1</span>, :<span class="op">-</span><span class="dv">2</span>]</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> sweep <span class="op">&gt;</span> <span class="dv">10</span> <span class="kw">and</span> np.<span class="bu">max</span>(np.<span class="bu">abs</span>(T <span class="op">-</span> T_old)) <span class="op">&lt;</span> <span class="fl">1e-4</span>:</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;2D Conduction converged in </span><span class="sc">{</span>sweep<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss"> vectorized sweeps | Center T = </span><span class="sc">{</span>T[Ny<span class="op">//</span><span class="dv">2</span>, Nx<span class="op">//</span><span class="dv">2</span>]<span class="sc">:.2f}</span><span class="ss"> degC&quot;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.2</span>, <span class="fl">4.4</span>))</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="fl">1.0</span>, Nx)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="fl">1.0</span>, Ny)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>cf <span class="op">=</span> ax.contourf(x, y, T, levels<span class="op">=</span><span class="dv">20</span>, cmap<span class="op">=</span><span class="st">&quot;inferno&quot;</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>fig.colorbar(cf, ax<span class="op">=</span>ax, label<span class="op">=</span><span class="st">&quot;Temperature [degC]&quot;</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">&quot;2D Steady Conduction in Cooled Plate (Vectorized NumPy)&quot;</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">&quot;Dimensionless Width x/L&quot;</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">&quot;Dimensionless Height y/H&quot;</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_12_fig_01.png" alt="Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction Output Plot 1" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<pre class="text"><code>2D Conduction converged in 600 vectorized sweeps | Center T = 82.30 degC</code></pre>
+<p>Look at that <code>T[1:-1, 1:-1]</code> expression! Because we sliced
+<code>T_old[2:, 1:-1]</code> (top neighbors),
+<code>T_old[:-2, 1:-1]</code> (bottom neighbors),
+<code>T_old[1:-1, 2:]</code> (right), and <code>T_old[1:-1, :-2]</code>
+(left), NumPy updates all 841 interior mesh points simultaneously in
+pure C!</p>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>What does <code>np.gradient(y, x)</code> return compared to
+<code>np.diff(y) / np.diff(x)</code>? <em>(Hint: check the array
+length!)</em></li>
+<li>In a closed thermodynamic cycle on a <span
+class="math inline">\(P\)</span>-<span class="math inline">\(V\)</span>
+diagram, why does <code>np.trapz(P, V)</code> across expansion +
+compression automatically compute net cyclic work?</li>
+<li>Why did the 2D conduction relaxation keep
+<code>T_old = T.copy()</code> before updating
+<code>T[1:-1, 1:-1]</code>?</li>
+<li>When using <code>np.gradient</code> on noisy experimental
+displacement measurements to compute <em>second</em> derivatives (like
+beam bending moment <span class="math inline">\(M = E I
+w&#39;&#39;\)</span>), why can raw sensor noise spike wildly?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-solar-collector-hourly-thermal-energy-via-np.trapz-solar-thermal">Guided
+Practice Problem 1 (Worked Self-Check): Solar Collector Hourly Thermal
+Energy via <code>np.trapz</code> (<code>Solar Thermal</code>)</h2>
+<p>Load <code>hour</code> and <code>G_T_W_m2</code> and
+<code>efficiency_percent</code> from
+<code>datasets/Solar_Collector_FlatPlate_Hourly_Data.csv</code>, compute
+instantaneous thermal rate <span class="math inline">\(\dot{Q}_u(t) =
+A_c G_T (\eta/100)\)</span> (<span class="math inline">\(A_c = 4.0\text{
+m}^2\)</span>) as a single NumPy array, and integrate daily thermal
+output <span class="math inline">\(\text{kWh}\)</span> using
+<code>np.trapz</code>.</p>
+<details>
+<summary>
+Hint: Compare np.trapz(q_kw, hours) against simple sum(q_kw)
+</summary>
+<p>Because endpoints at midnight are <span class="math inline">\(0\text{
+W}\)</span>, trapezoidal quadrature matches hourly rectangle sums
+closely while remaining accurate even on uneven sensor timestamps!</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Vectorized Solar Collector Energy Integration</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>sol_path <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path(<span class="st">&quot;datasets/Solar_Collector_FlatPlate_Hourly_Data.csv&quot;</span>), Path(<span class="st">&quot;../datasets/Solar_Collector_FlatPlate_Hourly_Data.csv&quot;</span>)] <span class="cf">if</span> p.exists())</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>s_arr <span class="op">=</span> np.loadtxt(sol_path, delimiter<span class="op">=</span><span class="st">&quot;,&quot;</span>, skiprows<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>hours, G_T, _, _, eff_pct <span class="op">=</span> s_arr.T</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>q_kw <span class="op">=</span> (<span class="fl">4.0</span> <span class="op">*</span> G_T <span class="op">*</span> (eff_pct <span class="op">/</span> <span class="fl">100.0</span>)) <span class="op">/</span> <span class="fl">1000.0</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>daily_kwh <span class="op">=</span> np.trapz(q_kw, hours)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Peak Collector Output : </span><span class="sc">{</span>q_kw<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.3f}</span><span class="ss"> kW&quot;</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Integrated Yield      : </span><span class="sc">{</span>daily_kwh<span class="sc">:.3f}</span><span class="ss"> kWh/day via np.trapz&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Peak Collector Output : 2.383 kW
+Integrated Yield      : 18.203 kWh/day via np.trapz</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Gas Turbine Expansion Work via <code>np.trapz</code>
+(<code>ME 200</code>):</strong> Integrate <span class="math inline">\(W
+= \int_{V_1}^{V_2} P\,dV\)</span> across 500 points along <span
+class="math inline">\(P V^{1.35} = P_1 V_1^{1.35}\)</span> (<span
+class="math inline">\(P_1 = 900\text{ kPa}, V_1 = 0.05\text{ m}^3, V_2 =
+0.30\text{ m}^3\)</span>) using <code>np.trapz</code> and check error
+vs. analytical formula.</li>
+<li><strong>Beam Slope &amp; Curvature Check
+(<code>Solids</code>):</strong> Load
+<code>datasets/Solids_Cantilever_Beam_Deflection_Data.csv</code> (<span
+class="math inline">\(x\)</span> in <span
+class="math inline">\(\text{m}\)</span>, <span
+class="math inline">\(w\)</span> in <span
+class="math inline">\(\text{mm}\)</span>), compute beam slope <span
+class="math inline">\(\theta(x) = dw/dx\)</span> (<span
+class="math inline">\(\text{mrad}\)</span>) using
+<code>np.gradient</code>, and print maximum slope at the free end.</li>
+<li><strong>2D Conduction Heat Sink Check:</strong> Modify Example 2 to
+include a constant uniform heat generation term <span
+class="math inline">\(\dot{q}\Delta x^2 / k = 2.0\text{ K}\)</span>
+inside <code>T[1:-1, 1:-1]</code> and observe how much hotter the center
+node becomes!</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Finite Difference Stencil2 D</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_12_FiniteDifferenceStencil2DScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_11.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">11. `NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_13.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">13. `Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

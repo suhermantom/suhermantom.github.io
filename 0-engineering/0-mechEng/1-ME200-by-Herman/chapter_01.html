@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 1: Syllabus, Systems, and Fundamental Definitions – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_01_syllabus_systems_definitions.ipynb" class="dl-btn" download title="Download Chapter 01 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_01_syllabus_systems_definitions_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 01 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item active"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_01_syllabus_systems_definitions.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_01_syllabus_systems_definitions.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_01_syllabus_systems_definitions_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1 id="syllabus-systems-and-fundamental-definitions">1. Syllabus,
+Systems, and Fundamental Definitions</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Explain the scope of engineering thermodynamics and contrast
+classical continuum vs. statistical approaches.</li>
+<li>Evaluate the continuum hypothesis using the Knudsen number (Kn)
+across different flow regimes.</li>
+<li>Classify systems as closed, isolated, or open, identifying system
+boundaries and surroundings.</li>
+<li>Differentiate intensive, extensive, and specific properties, and
+apply the State Postulate.</li>
+<li>Define thermodynamic equilibrium, quasi-equilibrium processes, and
+thermodynamic cycles.</li>
+</ol>
+<h2 id="introduction-to-thermodynamics-the-continuum-hypothesis">1.1
+Introduction to Thermodynamics &amp; the Continuum Hypothesis</h2>
+<p>Thermodynamics is the branch of physical science that governs energy
+transformation, energy storage, and the relationships between heat,
+work, and material properties <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>. In
+aerospace and mechanical engineering, thermodynamic principles dictate
+the performance limits of heat engines, gas turbines, rocket propulsion,
+refrigeration systems, and energy-harvesting technologies <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>, <span
+class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>.</p>
+<figure>
+<img src="images/course_structure_flowchart.svg" alt="Course Roadmap" />
+<figcaption aria-hidden="true">Course Roadmap</figcaption>
+</figure>
+<h3 id="statistical-vs.-classical-continuum-viewpoints">1.1.1
+Statistical vs. Classical Continuum Viewpoints</h3>
+<ol type="1">
+<li><strong>Statistical (Microscopic) Thermodynamics</strong>: Analyzes
+the average behavior of enormous numbers of individual molecules or
+atoms, applying statistical mechanics to relate quantum states and
+molecular velocity distributions to macroscopic observations <span
+class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>.</li>
+<li><strong>Classical (Macroscopic) Thermodynamics</strong>: Treats
+matter as a continuous, distributed medium—a
+<strong>continuum</strong>—without considering individual atomic or
+molecular events <span class="citation" data-cites="moran2014">(Moran et
+al. 2014)</span>, <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>.</li>
+</ol>
+<h3 id="continuum-criterion-the-knudsen-number">1.1.2 Continuum
+Criterion &amp; The Knudsen Number</h3>
+<p>The continuum hypothesis assumes that fluid properties (such as
+density, pressure, and temperature) vary continuously throughout space.
+This holds when the characteristic length scale of the physical system,
+<span class="math inline">\(L\)</span>, is much larger than the
+<strong>mean free path</strong> <span
+class="math inline">\(\lambda\)</span> of the fluid particles <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>:</p>
+<p><span class="math display">\[ \lambda = \frac{k_B T}{\sqrt{2} \pi
+d_m^2 P} \tag{1.1} \]</span></p>
+<p>where <span class="math inline">\(k_B = 1.3806 \times 10^{-23} \text{
+J/K}\)</span> is Boltzmann’s constant, <span
+class="math inline">\(d_m\)</span> is the effective molecular collision
+diameter, <span class="math inline">\(T\)</span> is absolute
+temperature, and <span class="math inline">\(P\)</span> is pressure. The
+dimensionless ratio governing continuum validity is the <strong>Knudsen
+number</strong> <span class="math inline">\(\text{Kn}\)</span>:</p>
+<p><span class="math display">\[ \text{Kn} = \frac{\lambda}{L} \tag{1.2}
+\]</span></p>
+<p>Flow regimes are classified based on <span
+class="math inline">\(\text{Kn}\)</span>:</p>
+<ul>
+<li><strong>Continuum Flow</strong> (<span
+class="math inline">\(\text{Kn} &lt; 0.01\)</span>): The continuum
+assumption is valid; standard thermodynamic and Navier-Stokes equations
+hold.</li>
+<li><strong>Slip Flow</strong> (<span class="math inline">\(0.01 \le
+\text{Kn} &lt; 0.1\)</span>): Continuum equations apply in the bulk
+fluid, but non-zero slip velocity and temperature jump conditions occur
+at solid boundaries.</li>
+<li><strong>Transitional Flow</strong> (<span class="math inline">\(0.1
+\le \text{Kn} &lt; 10\)</span>): Rarefaction effects become significant;
+statistical or Boltzmann equation methods are required.</li>
+<li><strong>Free Molecular Flow</strong> (<span
+class="math inline">\(\text{Kn} \ge 10\)</span>): Inter-molecular
+collisions are negligible compared to collisions with system surfaces
+(e.g., satellites in low Earth orbit).</li>
+</ul>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Continuum Approximation</strong></p>
+<p>For standard engineering applications at atmospheric pressures and
+macroscopic scales (<span class="math inline">\(L &gt; 1\text{
+mm}\)</span>), <span class="math inline">\(\lambda \approx 68\text{
+nm}\)</span>, yielding <span class="math inline">\(\text{Kn} \approx
+10^{-5} \ll 0.01\)</span>. Thus, the continuum assumption is
+exceptionally accurate across standard mechanical and thermal
+systems.</p>
+</div>
+<h2 id="thermodynamic-systems-boundaries-and-surroundings">1.2
+Thermodynamic Systems, Boundaries, and Surroundings</h2>
+<p>To analyze any physical problem, we must carefully define the domain
+of interest <span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>, <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</p>
+<div class="callout callout-definition">
+<p><strong>Definition: System Terminology</strong></p>
+<ul>
+<li><strong>System</strong>: A specified quantity of matter or a
+designated region in space selected for thermodynamic
+investigation.</li>
+<li><strong>Surroundings</strong>: Everything external to the
+thermodynamic system.</li>
+<li><strong>Boundary</strong>: The real or imaginary, fixed or movable
+surface that encloses the system and separates it from the
+surroundings.</li>
+</ul>
+</div>
+<p><img src="images/fig1SystemCtrlMass_web.png" alt="Closed System" />
+<em>Figure 1.2: Schematic of a closed system (control mass) with fixed
+mass (<span class="math inline">\(dm/dt = 0\)</span>) enclosed by a
+system boundary, illustrating heat and electrical work boundary
+interactions.</em></p>
+<h3 id="system-classifications">1.2.1 System Classifications</h3>
+<ol type="1">
+<li><strong>Closed System (Control Mass)</strong>:
+<ul>
+<li>Contains a fixed quantity of mass; no mass crosses the system
+boundary (<span class="math inline">\(m = \text{const}\)</span>, <span
+class="math inline">\(dm/dt = 0\)</span>).</li>
+<li>Energy can cross the boundary in the form of heat transfer (<span
+class="math inline">\(Q\)</span>) and work interactions (<span
+class="math inline">\(W\)</span>).</li>
+<li>The boundary may expand or contract (e.g., gas compressed inside a
+piston-cylinder device).</li>
+</ul></li>
+<li><strong>Isolated System</strong>:
+<ul>
+<li>A rigid, adiabatic closed system where neither mass nor energy (heat
+or work) crosses the boundary (<span class="math inline">\(dm/dt =
+0\)</span>, <span class="math inline">\(Q = 0\)</span>, <span
+class="math inline">\(W = 0\)</span>).</li>
+</ul></li>
+</ol>
+<p><img src="images/fig1SystemCtrlVol_web.png" alt="Control Volume" />
+<em>Figure 1.3: Schematic of an open system (control volume) defined by
+a control surface through which mass and energy simultaneously flow
+across multiple fluid ports.</em></p>
+<ol start="3" type="1">
+<li><strong>Open System (Control Volume)</strong>:
+<ul>
+<li>A specified geometric volume in space through which mass flows.</li>
+<li>Mass and energy simultaneously cross the <strong>control
+surface</strong> (the boundary of the control volume).</li>
+<li>Examples include nozzles, turbines, compressors, heat exchangers,
+and rocket combustion chambers <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span>.</li>
+</ul></li>
+</ol>
+<h2 id="properties-state-and-the-state-postulate">1.3 Properties, State,
+and the State Postulate</h2>
+<p>A <strong>property</strong> is any macroscopic characteristic of a
+system whose value depends solely on the system’s condition at that
+instant, independent of how that condition was achieved <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>.</p>
+<h3 id="classification-of-properties">1.3.1 Classification of
+Properties</h3>
+<ul>
+<li><strong>Intensive Properties</strong>: Independent of the size,
+extent, or total mass of the system (e.g., Temperature <span
+class="math inline">\(T\)</span>, Pressure <span
+class="math inline">\(P\)</span>, Density <span
+class="math inline">\(\rho\)</span>).</li>
+<li><strong>Extensive Properties</strong>: Directly proportional to the
+total mass or size of the system (e.g., Total Mass <span
+class="math inline">\(m\)</span>, Volume <span
+class="math inline">\(V\)</span>, Internal Energy <span
+class="math inline">\(U\)</span>, Enthalpy <span
+class="math inline">\(H\)</span>, Entropy <span
+class="math inline">\(S\)</span>). If a system is split into two equal
+halves, each half possesses half the extensive property value.</li>
+<li><strong>Specific Properties</strong>: Extensive properties divided
+by total mass, converting them into intensive properties:</li>
+</ul>
+<p><span class="math display">\[ v = \frac{V}{m}, \quad u = \frac{U}{m},
+\quad h = \frac{H}{m}, \quad s = \frac{S}{m} \tag{1.3} \]</span></p>
+<h3 id="the-state-postulate">1.3.2 The State Postulate</h3>
+<p>The condition of a thermodynamic system at any specified time is
+described by its <strong>state</strong>. The state is fixed when a
+sufficient number of independent intensive properties are specified
+<span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>, <span class="citation" data-cites="yan2020">(Yan
+2022)</span>.</p>
+<div class="callout callout-definition">
+<p><strong>Definition: The State Postulate</strong></p>
+<p>The thermodynamic state of a <strong>simple compressible
+system</strong> (a system in the absence of electrical, magnetic,
+gravitational, motion, and surface tension effects) is completely
+specified by <strong>two independent intensive properties</strong>:
+<span class="math inline">\(N = M + 1 = 1 + 1 = 2\)</span>, where <span
+class="math inline">\(M\)</span> is the number of reversible
+quasi-equilibrium work modes (<span class="math inline">\(M=1\)</span>
+for <span class="math inline">\(P\,dV\)</span> moving boundary
+work).</p>
+</div>
+<p>Two properties are independent if one can be varied while the other
+remains constant. For example, temperature and specific volume (<span
+class="math inline">\(T, v\)</span>) are always independent in
+single-phase regions.</p>
+<h2 id="thermodynamic-equilibrium-processes-and-cycles">1.4
+Thermodynamic Equilibrium, Processes, and Cycles</h2>
+<p>A system is in <strong>thermodynamic equilibrium</strong> when it
+experiences no spontaneous changes in macroscopic properties and no
+unbalanced driving potentials exist across the system or with its
+surroundings <span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>, <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</p>
+<p><img src="images/fig0EquilibriumThermal_web.png" alt="Equilibrium" />
+<em>Figure 1.4: Thermal equilibrium across a diathermal partition
+separating two subsystems <span class="math inline">\(A\)</span> and
+<span class="math inline">\(B\)</span>, showing the cessation of heat
+transfer when temperatures equalize (<span class="math inline">\(T_A =
+T_B\)</span>).</em></p>
+<h3 id="equilibrium-requirements">1.4.1 Equilibrium Requirements</h3>
+<ol type="1">
+<li><strong>Thermal Equilibrium</strong>: Uniform temperature throughout
+the system (<span class="math inline">\(dT/dx = 0\)</span>) and equality
+of temperature with the surroundings.</li>
+<li><strong>Mechanical Equilibrium</strong>: No unbalanced pressure
+forces within the system or at the boundary (<span
+class="math inline">\(dP/dx = 0\)</span>, except for hydrostatic
+variation).</li>
+<li><strong>Phase Equilibrium</strong>: Equal chemical potentials and
+zero net mass transfer between phases.</li>
+<li><strong>Chemical Equilibrium</strong>: Chemical reaction rates in
+forward and reverse directions are balanced.</li>
+</ol>
+<h3 id="processes-and-quasi-equilibrium-idealization">1.4.2 Processes
+and Quasi-Equilibrium Idealization</h3>
+<p>A <strong>process</strong> is the transformation of a system from an
+initial equilibrium state to a final equilibrium state. The sequence of
+intermediate states traversed during the process constitutes the
+<strong>path</strong>.</p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Quasi-Equilibrium (Quasi-Static)
+Process</strong></p>
+<p>A process executed such that the system remains infinitesimally close
+to an equilibrium state at every instant. In quasi-equilibrium
+processes, intensive properties like <span
+class="math inline">\(P\)</span> and <span
+class="math inline">\(T\)</span> are spatially uniform and well-defined
+throughout the system, allowing the process path to be drawn as a
+continuous curve on property diagrams.</p>
+</div>
+<h3 id="thermodynamic-cycles">1.4.3 Thermodynamic Cycles</h3>
+<p>A <strong>cycle</strong> is a sequence of processes that starts and
+terminates at the exact same thermodynamic state. Because internal
+energy <span class="math inline">\(U\)</span> is a property, the net
+change in internal energy over any complete cycle is strictly zero:</p>
+<p><span class="math display">\[ \oint dU = \Delta U_{\text{cycle}} = 0
+\tag{1.5} \]</span></p>
+<div class="callout callout-example">
+<p><strong>Example 1.1: Verification of Continuum Hypothesis in a Vacuum
+Chamber</strong></p>
+<p>A high-vacuum test chamber has a characteristic dimension of <span
+class="math inline">\(L = 0.5\text{ m}\)</span> and operates at <span
+class="math inline">\(T = 300\text{ K}\)</span> and <span
+class="math inline">\(P = 1.0 \times 10^{-4}\text{ torr}\)</span> (<span
+class="math inline">\(0.01333\text{ Pa}\)</span>). For nitrogen
+molecules with collision diameter <span class="math inline">\(d_m =
+0.375\text{ nm}\)</span>, determine the Knudsen number and classify the
+flow regime.</p>
+<p><strong>Solution / Analysis</strong></p>
+<p>Using Eq. (1.1), the mean free path is:<br> <span
+class="math inline">\(\lambda = \frac{(1.3806 \times 10^{-23}\text{
+J/K})(300\text{ K})}{\sqrt{2} \pi (0.375 \times 10^{-9}\text{ m})^2
+(0.01333\text{ Pa})} \approx 0.524\text{ m}\)</span>.<br> Computing the
+Knudsen number via Eq. (1.2):<br> <span class="math inline">\(\text{Kn}
+= \frac{\lambda}{L} = \frac{0.524\text{ m}}{0.5\text{ m}} =
+1.05\)</span>.<br> Since <span class="math inline">\(0.1 \le \text{Kn}
+&lt; 10\)</span>, the chamber is in the <strong>transitional flow
+regime</strong>. Classical continuum thermodynamics and Navier-Stokes
+equations cannot be used without rarefaction corrections!</p>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Image</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.templates.default <span class="im">import</span> <span class="op">*</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>showcalc</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">&quot;### Example 1.1: Verification of Continuum Hypothesis&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">&quot;Given Parameters&quot;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> Quantity(<span class="fl">0.5</span>, <span class="st">&#39;m&#39;</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> Quantity(<span class="dv">300</span>, <span class="st">&#39;K&#39;</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> Quantity(<span class="fl">0.01333</span>, <span class="st">&#39;Pa&#39;</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>d_m <span class="op">=</span> Quantity(<span class="fl">0.375e-9</span>, <span class="st">&#39;m&#39;</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>k_B <span class="op">=</span> Quantity(<span class="fl">1.3806e-23</span>, <span class="st">&#39;J/K&#39;</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">&quot;Step 1: Mean Free Path (Eq. 1.1)&quot;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>lambda_mfp <span class="op">=</span> (k_B <span class="op">*</span> T) <span class="op">/</span> (sqrt(<span class="dv">2</span>) <span class="op">*</span> pi <span class="op">*</span> d_m<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> P)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">&quot;Step 2: Knudsen Number (Eq. 1.2)&quot;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>Kn <span class="op">=</span> lambda_mfp <span class="op">/</span> L</span></code></pre></div>
+<pre class="text"><code>&lt;IPython.core.display.Markdown object&gt;</code></pre>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>regime <span class="op">=</span> <span class="st">&quot;Transitional flow regime&quot;</span> <span class="cf">if</span> <span class="fl">0.1</span> <span class="op">&lt;=</span> Kn <span class="op">&lt;</span> <span class="dv">10</span> <span class="cf">else</span> <span class="st">&quot;Other&quot;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Kn = </span><span class="sc">{</span>Kn<span class="sc">:.3f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Flow regime: </span><span class="sc">{</span>regime<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Conclusion: Classical continuum thermodynamics and Navier-Stokes equations &quot;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;cannot be used without rarefaction corrections.&quot;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<pre class="text"><code>Kn = 0.995 joule / meter ** 3 / pascal
+Flow regime: Transitional flow regime
+Conclusion: Classical continuum thermodynamics and Navier-Stokes equations cannot be used without rarefaction corrections.</code></pre>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify thermodynamic properties of Water at 1 atm, 25 degC</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> Quantity(<span class="fl">101.325</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> Quantity(<span class="fl">25.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>rho <span class="op">=</span> water.rho(p<span class="op">=</span>P, T<span class="op">=</span>T)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> water.v(p<span class="op">=</span>P, T<span class="op">=</span>T)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Substance: Water&quot;</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State: P = </span><span class="sc">{</span>P<span class="sc">:</span><span class="op">~</span><span class="fl">.3</span><span class="er">f</span><span class="sc">}</span><span class="ss">, T = </span><span class="sc">{</span>T<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Density (rho): </span><span class="sc">{</span>rho<span class="sc">:</span><span class="op">~</span><span class="fl">.3</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Specific Volume (v): </span><span class="sc">{</span>v<span class="sc">:</span><span class="op">~</span><span class="fl">.6</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Substance: Water
+State: P = 101.325 kPa, T = 25.00 °C
+Density (rho): 997.048 kg / m ** 3
+Specific Volume (v): 0.001003 m ** 3 / kg</code></pre>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.idealgas <span class="im">as</span> idealgas</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Model Air at standard room temperature and pressure</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>air <span class="op">=</span> idealgas.Properties(<span class="st">&#39;Air&#39;</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>P_air <span class="op">=</span> Quantity(<span class="fl">100.0</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>T_air <span class="op">=</span> Quantity(<span class="fl">300.0</span>, <span class="st">&#39;K&#39;</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Evaluate specific volume and compute density</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>v_air <span class="op">=</span> air.v(p<span class="op">=</span>P_air, T<span class="op">=</span>T_air)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>rho_air <span class="op">=</span> (<span class="fl">1.0</span> <span class="op">/</span> v_air).to(<span class="st">&#39;kg/m^3&#39;</span>)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Substance: Ideal Gas Air&quot;</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State: P = </span><span class="sc">{</span>P_air<span class="sc">:</span><span class="op">~</span><span class="fl">.1</span><span class="er">f</span><span class="sc">}</span><span class="ss">, T = </span><span class="sc">{</span>T_air<span class="sc">:</span><span class="op">~</span><span class="fl">.1</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Specific Volume (v): </span><span class="sc">{</span>v_air<span class="sc">:</span><span class="op">~</span><span class="fl">.4</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Density (rho): </span><span class="sc">{</span>rho_air<span class="sc">:</span><span class="op">~</span><span class="fl">.4</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Substance: Ideal Gas Air
+State: P = 100.0 kPa, T = 300.0 K
+Specific Volume (v): 0.8612 m ** 3 / kg
+Density (rho): 1.1612 kg / m ** 3</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-system-boundary-selection-extensive-vs.-intensive-scaling-in-a-battery-cooling-loop">Practice
+Problem 1 — System Boundary Selection &amp; Extensive vs. Intensive
+Scaling in a Battery Cooling Loop</h3>
+<p>An electric-vehicle battery thermal management test rig contains two
+identical, electrically isolated cold-plate modules. Each module
+encloses <span class="math inline">\(V_1 = 0.018\text{ m}^3\)</span> of
+liquid coolant at uniform temperature <span class="math inline">\(T =
+295\text{ K}\)</span>, density <span class="math inline">\(\rho =
+995\text{ kg/m}^3\)</span>, and specific internal energy <span
+class="math inline">\(u = 91.5\text{ kJ/kg}\)</span>. (a) Classify three
+candidate control boundaries: (i) the sealed coolant inside one cold
+plate (no leaks), (ii) a single plate together with an active bypass
+pump and reservoir whose vent is open to ambient air, and (iii) both
+cold plates enclosed inside a perfectly rigid, perfectly adiabatic
+vacuum calorimeter. (b) If the two modules are mathematically lumped
+into a single composite system without changing their thermodynamic
+state, determine the total mass <span
+class="math inline">\(m_{\text{tot}}\)</span>, total volume <span
+class="math inline">\(V_{\text{tot}}\)</span>, total internal energy
+<span class="math inline">\(U_{\text{tot}}\)</span>, specific internal
+energy <span class="math inline">\(u_{\text{tot}}\)</span>, and
+temperature <span class="math inline">\(T_{\text{tot}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>System Classification by Boundary Fluxes:</strong> Case
+(i) allows heat or electrical work across the walls while preventing
+mass flow, so it is a <strong>closed system (control mass)</strong>.
+Case (ii) permits air/coolant vapor exchange with the surroundings
+through the vent, making it an <strong>open system (control
+volume)</strong>. Case (iii) permits neither mass nor work nor heat
+transfer across its rigid adiabatic vacuum boundary, making it an
+<strong>isolated system</strong>.</p></li>
+<li><p><strong>Mass and Extensive Properties Double Upon
+Merging:</strong> Mass <span class="math inline">\(m\)</span>, volume
+<span class="math inline">\(V\)</span>, and total internal energy <span
+class="math inline">\(U\)</span> scale linearly with system size: <span
+class="math display">\[m_1 = \rho V_1 = (995)(0.018) = 17.91\text{ kg}
+\implies m_{\text{tot}} = 2m_1 = 35.82\text{ kg}, \quad V_{\text{tot}} =
+2V_1 = 0.036\text{ m}^3\]</span> <span class="math display">\[U_1 = m_1
+u = (17.91)(91.5) = 1638.77\text{ kJ} \implies U_{\text{tot}} = 2U_1 =
+3277.5\text{ kJ}\]</span></p></li>
+<li><p><strong>Intensive Properties Remain Unchanged:</strong> Specific
+internal energy <span class="math inline">\(u = U/m\)</span> and
+temperature <span class="math inline">\(T\)</span> are independent of
+mass: <strong><span class="math inline">\(m_{\text{tot}} = 35.82\text{
+kg}\)</span>, <span class="math inline">\(V_{\text{tot}} = 0.036\text{
+m}^3\)</span>, <span class="math inline">\(U_{\text{tot}} = 3277.5\text{
+kJ}\)</span>, <span class="math inline">\(u_{\text{tot}} = 91.5\text{
+kJ/kg}\)</span>, <span class="math inline">\(T_{\text{tot}} = 295\text{
+K}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-continuum-hypothesis-check-via-knudsen-number-in-a-micro-propulsion-nozzle">Practice
+Problem 2 — Continuum Hypothesis Check via Knudsen Number in a
+Micro-Propulsion Nozzle</h3>
+<p>A micro-electromechanical (MEMS) cold-gas thruster channels nitrogen
+through a nozzle throat of characteristic width <span
+class="math inline">\(L_c = 2.5\,\mu\text{m}\)</span>. Under sea-level
+ground testing (<span class="math inline">\(P_1 = 101.325\text{
+kPa}\)</span>, <span class="math inline">\(T_1 = 300\text{ K}\)</span>),
+the mean free path of nitrogen molecules is <span
+class="math inline">\(\lambda_1 = 68\text{ nm}\)</span>. During orbital
+vacuum deployment, ambient chamber pressure drops such that mean free
+path scales inversely with pressure (<span class="math inline">\(\lambda
+\propto 1/P\)</span> at fixed temperature), reaching <span
+class="math inline">\(P_2 = 15\text{ Pa}\)</span> inside the plume
+expansion collar. Compute the Knudsen number <span
+class="math inline">\(\text{Kn} = \lambda / L_c\)</span> at both
+conditions and evaluate whether the standard continuum assumption (<span
+class="math inline">\(\text{Kn} \le 0.01\)</span>) holds.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Sea-Level Ground Condition:</strong> Compute <span
+class="math inline">\(\text{Kn}_1\)</span> directly from <span
+class="math inline">\(\lambda_1 = 68 \times 10^{-9}\text{ m}\)</span>
+and <span class="math inline">\(L_c = 2.5 \times 10^{-6}\text{
+m}\)</span>: <span class="math display">\[\text{Kn}_1 =
+\frac{\lambda_1}{L_c} = \frac{68 \times 10^{-9}}{2.5 \times 10^{-6}} =
+0.0272\]</span></p></li>
+<li><p><strong>Vacuum Plume Condition:</strong> Since mean free path
+scales as <span class="math inline">\(1/P\)</span> at constant <span
+class="math inline">\(T\)</span>: <span class="math display">\[\lambda_2
+= \lambda_1 \frac{P_1}{P_2} = (68 \times 10^{-9})\frac{101325}{15} =
+0.4593\text{ mm}\]</span> <span class="math display">\[\text{Kn}_2 =
+\frac{\lambda_2}{L_c} = \frac{4.593400e-04}{2.5 \times 10^{-6}} =
+183.7\]</span></p></li>
+<li><p><strong>Physical Interpretation:</strong> At sea level (<span
+class="math inline">\(\text{Kn}_1 = 0.0272\)</span>), the flow already
+sits just above the strict continuum threshold (<span
+class="math inline">\(0.01 &lt; \text{Kn}_1 &lt; 0.1\)</span>, slip-flow
+regime), whereas at <span class="math inline">\(15\text{ Pa}\)</span>
+(<strong><span class="math inline">\(\text{Kn}_2 =
+183.7\)</span></strong> <span class="math inline">\(\gg 10\)</span>), it
+is deep in the <strong>free-molecular regime</strong> where kinetic/DSMC
+methods must replace continuum Navier–Stokes equations.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-state-postulate-independent-intensive-property-pairs">Practice
+Problem 3 — State Postulate &amp; Independent Intensive Property
+Pairs</h3>
+<p>An engineer records measurements on two simple compressible
+substances inside a calibration bench: (a) Saturated liquid-vapor water
+at <span class="math inline">\(P = 350\text{ kPa}\)</span> (<span
+class="math inline">\(T_{\text{sat}} = 138.86^\circ\text{C}\)</span>),
+and (b) Pure nitrogen gas at <span class="math inline">\(P = 500\text{
+kPa}\)</span> and <span class="math inline">\(T = 300.15\text{
+K}\)</span>, where specific volume is <span class="math inline">\(v =
+0.1780\text{ m}^3/\text{kg}\)</span>. Using the <strong>State
+Postulate</strong>, explain why <span class="math inline">\((P,
+T)\)</span> fails to fix the thermodynamic state in Case (a) whereas
+<span class="math inline">\((P, v)\)</span> succeeds, and verify how
+many moles of <span class="math inline">\(\text{N}_2\)</span> (<span
+class="math inline">\(M = 28.013\text{ kg/kmol}\)</span>) occupy a <span
+class="math inline">\(V = 0.24\text{ m}^3\)</span> calibration cylinder
+in Case (b).</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Independent vs. Dependent Properties Under the State
+Postulate:</strong> A simple compressible system requires <strong>two
+independent, intensive</strong> properties to fix its equilibrium state.
+Inside the two-phase dome (Case a), pressure and temperature are
+uniquely coupled via <span class="math inline">\(T =
+T_{\text{sat}}(P)\)</span>, so knowing both <span
+class="math inline">\(P = 350\text{ kPa}\)</span> and <span
+class="math inline">\(T = 138.86^\circ\text{C}\)</span> yields no
+additional information beyond a single property (vapor quality <span
+class="math inline">\(x\)</span> remains undetermined). However, <span
+class="math inline">\(v\)</span> varies monotonically from <span
+class="math inline">\(v_f\)</span> to <span
+class="math inline">\(v_g\)</span> across the dome, so <strong><span
+class="math inline">\((P, v)\)</span> are independent</strong> and
+uniquely fix the state.</p></li>
+<li><p><strong>Nitrogen Mass and Moles in Case (b):</strong> Here <span
+class="math inline">\(P\)</span> and <span
+class="math inline">\(T\)</span> are independent in the single-phase gas
+region. From total volume <span class="math inline">\(V = 0.24\text{
+m}^3\)</span> and specific volume: <span class="math display">\[m =
+\frac{V}{v} = \frac{0.24}{ 0.1780 } = 1.348\text{ kg}\]</span></p></li>
+<li><p><strong>Molar Quantity:</strong> Dividing mass by molar mass
+<span class="math inline">\(M = 28.013\text{ kg/kmol}\)</span>: <span
+class="math display">\[N = \frac{m}{M} = \frac{ 1.348 }{28.013} =
+0.0481\text{ kmol} = 48.13\text{ mol}\]</span> Final Result: <strong>(a)
+<span class="math inline">\((P, T)\)</span> dependent under the dome,
+<span class="math inline">\((P, v)\)</span> independent; (b) <span
+class="math inline">\(N = 48.1\text{ mol}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-quasi-equilibrium-processes-closed-thermodynamic-cycles-and-point-functions">Practice
+Problem 4 — Quasi-Equilibrium Processes, Closed Thermodynamic Cycles,
+and Point Functions</h3>
+<p>A closed Stirling-like regenerator test module undergoes a
+four-process thermodynamic cycle <span class="math inline">\(1 \to 2 \to
+3 \to 4 \to 1\)</span> passing through well-defined equilibrium end
+states. Measured heat and net work transfers along three processes are:
+<span class="math inline">\(Q_{12} = +85.0\text{ kJ}\)</span>, <span
+class="math inline">\(W_{12} = +30.0\text{ kJ}\)</span>; <span
+class="math inline">\(Q_{23} = -25.0\text{ kJ}\)</span>, <span
+class="math inline">\(W_{23} = 0\text{ kJ}\)</span>; <span
+class="math inline">\(Q_{34} = -48.0\text{ kJ}\)</span>, <span
+class="math inline">\(W_{34} = -18.0\text{ kJ}\)</span>. On the return
+stroke <span class="math inline">\(4 \to 1\)</span>, the measured work
+is <span class="math inline">\(W_{41} = -6.0\text{ kJ}\)</span>. (a)
+Determine the net cycle work <span
+class="math inline">\(W_{\text{cycle}}\)</span>, the cyclic change in
+internal energy <span class="math inline">\(\Delta
+U_{\text{cycle}}\)</span>, and the missing heat transfer <span
+class="math inline">\(Q_{41}\)</span>. (b) Explain why <span
+class="math inline">\(\oint dU = 0\)</span> holds even if <span
+class="math inline">\(2 \to 3\)</span> contains rapid
+non-quasi-equilibrium fluid mixing inside the boundary.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Cyclic Property Identity &amp; Net Work:</strong> Any
+thermodynamic property depends solely on the state (exact differential),
+so over a complete cycle returning to state 1: <span
+class="math display">\[\Delta U_{\text{cycle}} = \oint dU = 0\]</span>
+Summing net boundary/shaft work over all four strokes: <span
+class="math display">\[W_{\text{cycle}} = W_{12} + W_{23} + W_{34} +
+W_{41} = 30.0 + 0 - 18.0 - 6.0 = 6.0\text{ kJ}\]</span></p></li>
+<li><p><strong>First Law Cycle Balance for <span
+class="math inline">\(Q_{41}\)</span>:</strong> Since <span
+class="math inline">\(\oint \delta Q = \oint \delta W\)</span> for a
+stationary closed cycle: <span class="math display">\[Q_{12} + Q_{23} +
+Q_{34} + Q_{41} = W_{\text{cycle}}\]</span> <span
+class="math display">\[85.0 - 25.0 - 48.0 + Q_{41} = 6.0 \implies Q_{41}
+= 6.0 - 12.0 = -6.0\text{ kJ}\]</span></p></li>
+<li><p><strong>Equilibrium End States vs. Interior
+Irreversibility:</strong> Because internal energy <span
+class="math inline">\(U\)</span> is a point function, its change between
+states 2 and 3 depends <strong>only on equilibrium end states 2 and
+3</strong>, not on intermediate pressure/temperature gradients. Final
+Answers: <strong><span class="math inline">\(W_{\text{cycle}} =
+6.0\text{ kJ}\)</span>, <span class="math inline">\(\Delta
+U_{\text{cycle}} = 0\text{ kJ}\)</span>, <span
+class="math inline">\(Q_{41} = -6.0\text{ kJ}\)</span> (heat
+rejected)</strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Thermodynamics analyzes energy transformations using the macroscopic
+continuum hypothesis when <span class="math inline">\(\text{Kn} =
+\lambda/L &lt; 0.01\)</span>.</li>
+<li>Systems are classified as closed (fixed mass, energy crosses
+boundary), isolated (no mass or energy transfer), or open (mass and
+energy flow across control surface).</li>
+<li>Properties are intensive (scale-independent) or extensive
+(scale-dependent). Specific properties represent extensive properties
+normalized by mass.</li>
+<li>The State Postulate dictates that two independent intensive
+properties completely specify the thermodynamic state of a simple
+compressible system.</li>
+<li>Thermodynamic equilibrium requires thermal, mechanical, phase, and
+chemical balance. Quasi-equilibrium processes serve as the benchmark
+idealization for real processes.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, Sections
+1.2–1.3.</li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>, Chapters 1.6, 1.9, 3.1.</li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span>, Chapters
+1.1–1.4.</li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span>, Chapters 1.1–1.2.</li>
+<li>YouTube Video Lecture: Prof. Carl Wassgren, <em>Thermodynamics I -
+Introduction</em> (<code>KdrIbZo9E_c</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>.</li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="index.html" class="nav-card prev"><span class="nav-card-label">← Course Home</span><span class="nav-card-title">Overview & Syllabus</span></a>
+<a href="chapter_02.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">2. Specific Volume, Pressure, and Temperature</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

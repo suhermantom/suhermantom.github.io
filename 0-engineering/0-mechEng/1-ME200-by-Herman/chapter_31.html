@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 31: Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles) – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_31_isentropic_efficiency.ipynb" class="dl-btn" download title="Download Chapter 31 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_31_isentropic_efficiency_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 31 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item active"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_31_isentropic_efficiency.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_31_isentropic_efficiency.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_31_isentropic_efficiency_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="isentropic-efficiencies-of-steady-flow-devices-turbines-compressors-pumps-and-nozzles">31.
+Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors,
+Pumps, and Nozzles)</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Define isentropic efficiency for steady-flow devices (turbines,
+compressors, pumps, nozzles) as performance benchmarks <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>.</li>
+<li>Construct and interpret actual versus isentropic expansion and
+compression processes on h-s and T-s diagrams <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span>.</li>
+<li>Formulate turbine efficiency <span class="math inline">\(\eta_t =
+(h_1 - h_{2a})/(h_1 - h_{2s})\)</span> and compressor efficiency <span
+class="math inline">\(\eta_c = (h_{2s} - h_1)/(h_{2a} - h_1)\)</span>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span>.</li>
+<li>Relate device isentropic efficiency directly to the entropy
+generation rate <span class="math inline">\(\dot{\sigma} \ge 0\)</span>
+<span class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>.</li>
+<li>Evaluate actual work, state properties, and entropy generation for
+power and propulsion machinery (Purdue ME 200 Examples
+<code>SecondLaw_34</code> &amp; 35 <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>).</li>
+</ol>
+<h2 id="concept-of-isentropic-efficiency">31.1 Concept of Isentropic
+Efficiency</h2>
+<p>Real engineering steady-flow components—turbines, compressors, pumps,
+and nozzles—suffer from internal irreversibilities caused by fluid
+friction, boundary layer separation, turbulence, and shock waves <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.<br />
+To establish a rigorous standard of performance, we compare the
+<strong>actual device</strong> operating between specified inlet state 1
+and exit pressure <span class="math inline">\(P_2\)</span> against an
+idealized <strong>internally reversible, adiabatic (isentropic)</strong>
+device operating between the exact same inlet state 1 and exit pressure
+<span class="math inline">\(P_2\)</span> <span class="citation"
+data-cites="yan2020">(Yan 2022)</span>.</p>
+<div class="callout callout-definition">
+<p><strong>Definition: Isentropic State <span
+class="math inline">\(2s\)</span></strong></p>
+<p>State <span class="math inline">\(2s\)</span> is the exit state that
+would be achieved if the fluid expanded or compressed reversibly and
+adiabatically (<span class="math inline">\(s_{2s} = s_1\)</span>) to the
+actual exit pressure <span class="math inline">\(P_2\)</span>. State
+<span class="math inline">\(2a\)</span> is the actual exit state at
+<span class="math inline">\(P_2\)</span>. By the Second Law for an
+adiabatic device, <span class="math inline">\(\dot{\sigma} \ge 0
+\implies s_{2a} \ge s_1 = s_{2s}\)</span>.</p>
+</div>
+<h2 id="mathematical-definitions-for-common-steady-flow-devices">31.2
+Mathematical Definitions for Common Steady-Flow Devices</h2>
+<h3 id="turbines-work-producing-devices">31.2.1 Turbines (Work-Producing
+Devices)</h3>
+<p>A turbine converts fluid flow energy into shaft work (<span
+class="math inline">\(w_t = h_1 - h_2\)</span>). Due to
+irreversibilities, the actual work produced is strictly <em>less</em>
+than the maximum possible isentropic work <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>:</p>
+<p><span class="math display">\[ \eta_t \equiv \frac{\text{Actual Work
+Output}}{\text{Isentropic Work Output}} = \frac{w_a}{w_s} = \frac{h_1 -
+h_{2a}}{h_1 - h_{2s}} \tag{31.1} \]</span></p>
+<p>On an <span class="math inline">\(h\)</span>-<span
+class="math inline">\(s\)</span> (Mollier) diagram, the isentropic
+expansion <span class="math inline">\(1 \to 2s\)</span> is a vertical
+line downward, whereas the actual expansion <span
+class="math inline">\(1 \to 2a\)</span> veers to the right (<span
+class="math inline">\(s_{2a} &gt; s_1\)</span>), resulting in a smaller
+vertical enthalpy drop.</p>
+<h3 id="compressors-and-pumps-work-consuming-devices">31.2.2 Compressors
+and Pumps (Work-Consuming Devices)</h3>
+<p>Compressors and pumps require work input to raise fluid pressure
+(<span class="math inline">\(w_c = h_2 - h_1\)</span>).
+Irreversibilities demand <em>more</em> work than the minimum isentropic
+work:</p>
+<p><span class="math display">\[ \eta_c \equiv \frac{\text{Isentropic
+Work Input}}{\text{Actual Work Input}} = \frac{w_s}{w_a} = \frac{h_{2s}
+- h_1}{h_{2a} - h_1} \tag{31.2} \]</span></p>
+<p>For <strong>liquid pumps</strong>, liquid is nearly incompressible
+(<span class="math inline">\(v \approx \text{constant}\)</span>), so the
+isentropic work is <span class="math inline">\(w_s \approx v_1(P_2 -
+P_1)\)</span> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>:</p>
+<p><span class="math display">\[ \eta_p = \frac{w_s}{w_a} = \frac{v_1
+(P_2 - P_1)}{h_{2a} - h_1} \tag{31.3} \]</span></p>
+<h3 id="nozzles-kinetic-energy-producing-devices">31.2.3 Nozzles
+(Kinetic Energy Producing Devices)</h3>
+<p>Nozzles accelerate fluids to high velocity (<span
+class="math inline">\(h_1 - h_2 = \mathcal{V}_2^2 / 2 - \mathcal{V}_1^2
+/ 2\)</span>). For an adiabatic nozzle with <span
+class="math inline">\(\mathcal{V}_1^2 \ll \mathcal{V}_2^2\)</span> <span
+class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>:</p>
+<p><span class="math display">\[ \eta_n \equiv \frac{\text{Actual Exit
+Kinetic Energy}}{\text{Isentropic Exit Kinetic Energy}} =
+\frac{\mathcal{V}_{2a}^2 / 2}{\mathcal{V}_{2s}^2 / 2} = \frac{h_1 -
+h_{2a}}{h_1 - h_{2s}} \tag{31.4} \]</span></p>
+<h2 id="worked-examples-purdue-me-200">31.3 Worked Examples (Purdue ME
+200)</h2>
+<div class="callout callout-example">
+<p><strong>Example 31.1: Steam Turbine with Isentropic Efficiency
+(<code>SecondLaw_34</code>)</strong></p>
+<p>Superheated steam enters an adiabatic turbine at <span
+class="math inline">\(P_1 = 30.0\text{ bar}\)</span> and <span
+class="math inline">\(T_1 = 400^\circ\text{C}\)</span> with a mass flow
+rate <span class="math inline">\(\dot{m} = 10.0\text{ kg/s}\)</span>. It
+expands to an exhaust pressure <span class="math inline">\(P_2 =
+0.10\text{ bar}\)</span>. The isentropic efficiency of the turbine is
+<span class="math inline">\(\eta_t = 0.85\)</span> (<span
+class="math inline">\(85\%\)</span>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>. Determine:</p>
+<ol type="1">
+<li>The inlet enthalpy <span class="math inline">\(h_1\)</span> and
+entropy <span class="math inline">\(s_1\)</span>.</li>
+<li>The isentropic exit state <span class="math inline">\(2s\)</span>
+(quality <span class="math inline">\(x_{2s}\)</span>, enthalpy <span
+class="math inline">\(h_{2s}\)</span>, and ideal power <span
+class="math inline">\(\dot{W}_s\)</span>).</li>
+<li>The actual exit state <span class="math inline">\(2a\)</span>
+(actual enthalpy <span class="math inline">\(h_{2a}\)</span>, actual
+power <span class="math inline">\(\dot{W}_a\)</span>, quality <span
+class="math inline">\(x_{2a}\)</span>, and entropy <span
+class="math inline">\(s_{2a}\)</span>).</li>
+<li>The rate of entropy generation <span
+class="math inline">\(\dot{\sigma}\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<p><strong>State 1:</strong></p>
+<p>At <span class="math inline">\(30\text{ bar},
+400^\circ\text{C}\)</span>: <span class="math inline">\(h_1 =
+3230.9\text{ kJ/kg}\)</span>, <span class="math inline">\(s_1 =
+6.9212\text{ kJ/(kg}\cdot\text{K)}\)</span>.</p>
+<p><strong>State 2s:</strong></p>
+<p>At <span class="math inline">\(P_2 = 0.10\text{ bar}\)</span>, <span
+class="math inline">\(s_f = 0.6493\)</span>, <span
+class="math inline">\(s_g = 8.1502\text{ kJ/(kg}\cdot\text{K)}\)</span>.
+Quality: <span class="math inline">\(x_{2s} = (6.9212 - 0.6493) /
+(8.1502 - 0.6493) = 6.2719 / 7.5009 = 0.8362\)</span>. <span
+class="math inline">\(h_{2s} = h_f + x_{2s} h_{fg} = 191.83 + 0.8362
+\times 2392.8 = 2192.6\text{ kJ/kg}\)</span>. Isentropic work: <span
+class="math inline">\(w_s = h_1 - h_{2s} = 3230.9 - 2192.6 =
+1038.3\text{ kJ/kg}\)</span>.</p>
+<p><strong>State 2a:</strong></p>
+<p><span class="math inline">\(w_a = \eta_t w_s = 0.85 \times 1038.3 =
+882.6\text{ kJ/kg}\)</span>. <span class="math inline">\(h_{2a} = h_1 -
+w_a = 3230.9 - 882.6 = 2348.3\text{ kJ/kg}\)</span>. Actual quality:
+<span class="math inline">\(x_{2a} = (2348.3 - 191.83)/2392.8 =
+0.9012\)</span>. Actual entropy: <span class="math inline">\(s_{2a} =
+s_f + x_{2a} s_{fg} = 0.6493 + 0.9012 \times 7.5009 = 7.4089\text{
+kJ/(kg}\cdot\text{K)}\)</span>. Actual power: <span
+class="math inline">\(\dot{W}_a = \dot{m} w_a = 10.0 \times 882.6 =
+8826\text{ kW} = 8.83\text{ MW}\)</span>. Entropy generation rate: <span
+class="math inline">\(\dot{\sigma} = \dot{m}(s_{2a} - s_1) = 10.0 \times
+(7.4089 - 6.9212) = +4.877\text{ kW/K} &gt; 0\)</span>.</p>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.templates.default <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>m_dot <span class="op">=</span> Quantity(<span class="fl">10.0</span>, <span class="st">&#39;kg/s&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>eta_t <span class="op">=</span> <span class="fl">0.85</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># State 1: 30 bar, 400 C</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>P1 <span class="op">=</span> Quantity(<span class="fl">30.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> Quantity(<span class="fl">400.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> water.h(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> water.s(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># State 2s: Isentropic expansion to P2 = 0.1 bar</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>P2 <span class="op">=</span> Quantity(<span class="fl">0.1</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>s2s <span class="op">=</span> s1</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>h2s <span class="op">=</span> water.h(p<span class="op">=</span>P2, s<span class="op">=</span>s2s)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>x2s <span class="op">=</span> water.x(p<span class="op">=</span>P2, s<span class="op">=</span>s2s)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>w_s <span class="op">=</span> (h1 <span class="op">-</span> h2s).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># State 2a: Actual exit with isentropic efficiency eta_t</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>w_a <span class="op">=</span> eta_t <span class="op">*</span> w_s</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>h2a <span class="op">=</span> h1 <span class="op">-</span> w_a</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>s2a <span class="op">=</span> water.s(p<span class="op">=</span>P2, h<span class="op">=</span>h2a)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>x2a <span class="op">=</span> water.x(p<span class="op">=</span>P2, h<span class="op">=</span>h2a)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>W_dot_a <span class="op">=</span> (m_dot <span class="op">*</span> w_a).to(<span class="st">&#39;MW&#39;</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>sigma_dot <span class="op">=</span> (m_dot <span class="op">*</span> (s2a <span class="op">-</span> s1)).to(<span class="st">&#39;kW/K&#39;</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;--- Turbine Inlet (State 1) ---&quot;</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;P1 = </span><span class="sc">{</span>P1<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> bar, T1 = </span><span class="sc">{</span>T1<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> degC, h1 = </span><span class="sc">{</span>h1<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;--- Isentropic Exit (State 2s) ---&quot;</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;x2s = </span><span class="sc">{</span><span class="bu">float</span>(x2s)<span class="sc">:.4f}</span><span class="ss">, h2s = </span><span class="sc">{</span>h2s<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, w_s = </span><span class="sc">{</span>w_s<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;--- Actual Exit (State 2a, eta_t = 85%) ---&quot;</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;x2a = </span><span class="sc">{</span><span class="bu">float</span>(x2a)<span class="sc">:.4f}</span><span class="ss">, h2a = </span><span class="sc">{</span>h2a<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, w_a = </span><span class="sc">{</span>w_a<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Actual Power Output: </span><span class="sc">{</span>W_dot_a<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> MW&quot;</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Entropy Gen Rate:    </span><span class="sc">{</span>sigma_dot<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kW/K&quot;</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize turbine isentropic efficiency on h-s Mollier diagram</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">191</span>] <span class="op">=</span> Quantity(<span class="fl">30.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>T[<span class="dv">191</span>] <span class="op">=</span> Quantity(<span class="fl">400.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">191</span>, water)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">192</span>] <span class="op">=</span> Quantity(<span class="fl">0.1</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">192</span>] <span class="op">=</span> s[<span class="dv">191</span>]</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">192</span>, water)</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>p[<span class="st">&#39;192a&#39;</span>] <span class="op">=</span> Quantity(<span class="fl">0.1</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>h[<span class="st">&#39;192a&#39;</span>] <span class="op">=</span> h2a</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="st">&#39;192a&#39;</span>, water)</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>hs31 <span class="op">=</span> water.hs_diagram()</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> hs31.ax.lines[:<span class="dv">2</span>]:</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    l.set_color(<span class="st">&#39;#0055ff&#39;</span>)</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    l.set_linewidth(<span class="fl">2.0</span>)</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>hs31.ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">&#39;both&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, color<span class="op">=</span><span class="st">&#39;gray&#39;</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>hs31.plot_isobar(Quantity(<span class="dv">30</span>, <span class="st">&#39;bar&#39;</span>), label<span class="op">=</span><span class="st">&#39;30 bar&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>hs31.plot_isobar(Quantity(<span class="fl">0.1</span>, <span class="st">&#39;bar&#39;</span>), label<span class="op">=</span><span class="st">&#39;0.1 bar&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>hs31.plot_state(states[<span class="dv">191</span>], label<span class="op">=</span><span class="st">&#39;1&#39;</span>)</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>hs31.plot_state(states[<span class="dv">192</span>], label<span class="op">=</span><span class="st">&#39;2s (Ideal)&#39;</span>)</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>hs31.plot_state(states[<span class="st">&#39;192a&#39;</span>], label<span class="op">=</span><span class="st">&#39;2a (Actual)&#39;</span>, label_loc<span class="op">=</span><span class="st">&#39;east&#39;</span>)</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>hs31.plot_process(states[<span class="dv">191</span>], states[<span class="dv">192</span>], path<span class="op">=</span><span class="st">&#39;isentropic&#39;</span>, label<span class="op">=</span><span class="st">&#39;Ideal&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>)</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>hs31.plot_process(states[<span class="dv">191</span>], states[<span class="st">&#39;192a&#39;</span>], path<span class="op">=</span><span class="st">&#39;nonideal&#39;</span>, label<span class="op">=</span><span class="st">&#39;Actual&#39;</span>, color<span class="op">=</span><span class="st">&#39;red&#39;</span>)</span></code></pre></div>
+<pre class="text"><code>--- State 1 (Turbine Inlet) ---
+h1 = 3230.90 kJ/kg, s1 = 6.9212 kJ/(kg·K)
+
+--- State 2s (Isentropic Exit) ---
+x2s = 0.8362, h2s = 2192.60 kJ/kg, w_s = 1038.30 kJ/kg
+
+--- State 2a (Actual Exit) ---
+x2a = 0.9012, h2a = 2348.34 kJ/kg, w_a = 882.56 kJ/kg
+Actual Power Output: 8.83 MW
+Entropy Gen Rate:    4.8767 kW/K</code></pre>
+<h3 id="gas-turbine-compressor-efficiency">31.3.2 Gas Turbine Compressor
+Efficiency</h3>
+<div class="callout callout-example">
+<p><strong>Example 31.2: Air Compressor Isentropic Efficiency
+(<code>SecondLaw_35</code>)</strong></p>
+<p>Air enters an adiabatic compressor at <span class="math inline">\(P_1
+= 1.0\text{ bar}\)</span> and <span class="math inline">\(T_1 =
+300\text{ K}\)</span> with <span class="math inline">\(\dot{m} =
+2.0\text{ kg/s}\)</span>. It is compressed to <span
+class="math inline">\(P_2 = 8.0\text{ bar}\)</span>. The compressor
+isentropic efficiency is <span class="math inline">\(\eta_c =
+0.82\)</span> (<span class="math inline">\(82\%\)</span>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren 2021)</span>.
+Treat air as an ideal gas with variable specific heats (Table A-22).
+Determine:</p>
+<ol type="1">
+<li>The ideal isentropic work input <span
+class="math inline">\(w_s\)</span> and exit temperature <span
+class="math inline">\(T_{2s}\)</span>.</li>
+<li>The actual work input <span class="math inline">\(w_a\)</span>,
+actual exit enthalpy <span class="math inline">\(h_{2a}\)</span>, and
+actual exit temperature <span
+class="math inline">\(T_{2a}\)</span>.</li>
+<li>The shaft power required <span
+class="math inline">\(\dot{W}_{c,\text{in}}\)</span>.</li>
+<li>The rate of entropy generation <span
+class="math inline">\(\dot{\sigma}\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<p>At <span class="math inline">\(T_1 = 300\text{ K}\)</span>: <span
+class="math inline">\(h_1 = 300.19\text{ kJ/kg}\)</span>, <span
+class="math inline">\(p_{r1} = 1.3860\)</span>. Isentropic state <span
+class="math inline">\(2s\)</span>: <span class="math inline">\(p_{r2} =
+p_{r1} \times (P_2 / P_1) = 1.3860 \times 8.0 = 11.088\)</span>. From
+Table A-22: <span class="math inline">\(h_{2s} = 544.35\text{
+kJ/kg}\)</span>, <span class="math inline">\(T_{2s} = 540.0\text{
+K}\)</span>. <span class="math inline">\(w_s = h_{2s} - h_1 = 544.35 -
+300.19 = 244.16\text{ kJ/kg}\)</span>. Actual work: <span
+class="math inline">\(w_a = w_s / \eta_c = 244.16 / 0.82 = 297.76\text{
+kJ/kg}\)</span>. Actual enthalpy: <span class="math inline">\(h_{2a} =
+h_1 + w_a = 300.19 + 297.76 = 597.95\text{ kJ/kg}\)</span>.
+Interpolating in Table A-22: <span class="math inline">\(T_{2a} =
+590.8\text{ K}\)</span>. Power required: <span
+class="math inline">\(\dot{W}_{c,\text{in}} = \dot{m} w_a = 2.0 \times
+297.76 = 595.5\text{ kW}\)</span>. Entropy generation: <span
+class="math inline">\(\dot{\sigma} = \dot{m}[s^\circ(T_{2a}) -
+s^\circ(T_1) - R\ln(P_2/P_1)] = 2.0 \times [2.3946 - 1.7020 -
+0.287\ln(8.0)] = 2.0 \times (0.6926 - 0.5968) = +0.1916\text{ kW/K} &gt;
+0\)</span>.</p>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.idealgas <span class="im">as</span> idealgas</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>air <span class="op">=</span> idealgas.Properties(<span class="st">&#39;Air&#39;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>m_dot <span class="op">=</span> Quantity(<span class="fl">2.0</span>, <span class="st">&#39;kg/s&#39;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>P1 <span class="op">=</span> Quantity(<span class="fl">1.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> Quantity(<span class="fl">300.0</span>, <span class="st">&#39;K&#39;</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>P2 <span class="op">=</span> Quantity(<span class="fl">8.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>eta_c <span class="op">=</span> <span class="fl">0.82</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> air.h(T<span class="op">=</span>T1)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> air.s(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>T2s <span class="op">=</span> air.T(p<span class="op">=</span>P2, s<span class="op">=</span>s1)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>h2s <span class="op">=</span> air.h(T<span class="op">=</span>T2s)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>w_s <span class="op">=</span> (h2s <span class="op">-</span> h1).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>w_a <span class="op">=</span> w_s <span class="op">/</span> eta_c</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>h2a <span class="op">=</span> h1 <span class="op">+</span> w_a</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>T2a <span class="op">=</span> air.T(h<span class="op">=</span>h2a)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>s2a <span class="op">=</span> air.s(p<span class="op">=</span>P2, T<span class="op">=</span>T2a)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>W_dot_in <span class="op">=</span> (m_dot <span class="op">*</span> w_a).to(<span class="st">&#39;kW&#39;</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>sigma_dot <span class="op">=</span> (m_dot <span class="op">*</span> (s2a <span class="op">-</span> s1)).to(<span class="st">&#39;kW/K&#39;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;--- Inlet State 1 ---&quot;</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;T1 = </span><span class="sc">{</span>T1<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> K, h1 = </span><span class="sc">{</span>h1<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;--- Isentropic State 2s ---&quot;</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;T2s = </span><span class="sc">{</span>T2s<span class="sc">.</span>to(<span class="st">&#39;K&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> K, h2s = </span><span class="sc">{</span>h2s<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, w_s = </span><span class="sc">{</span>w_s<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;--- Actual State 2a ---&quot;</span>)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;T2a = </span><span class="sc">{</span>T2a<span class="sc">.</span>to(<span class="st">&#39;K&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> K, h2a = </span><span class="sc">{</span>h2a<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, w_a = </span><span class="sc">{</span>w_a<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Compressor Power: </span><span class="sc">{</span>W_dot_in<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kW&quot;</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Entropy Gen Rate: </span><span class="sc">{</span>sigma_dot<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kW/K&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>--- Inlet State 1 ---
+T1 = 300.00 K, h1 = 300.19 kJ/kg
+
+--- Isentropic State 2s ---
+T2s = 539.95 K, h2s = 544.35 kJ/kg, w_s = 244.16 kJ/kg
+
+--- Actual State 2a ---
+T2a = 590.82 K, h2a = 597.95 kJ/kg, w_a = 297.76 kJ/kg
+Compressor Power: 595.51 kW
+Entropy Gen Rate: 0.1916 kW/K</code></pre>
+<figure>
+<img src="images/lecture_31_turbine_efficiency_hs.png"
+alt="Steam Turbine Expansion on h-s Mollier Diagram: Ideal (2s) vs. Actual (2a) (SecondLaw_34)" />
+<figcaption aria-hidden="true">Steam Turbine Expansion on h-s Mollier
+Diagram: Ideal (2s) vs. Actual (2a) (SecondLaw_34)</figcaption>
+</figure>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-adiabatic-steam-turbine-power-exit-quality-and-dots_textgen-given-eta_t">Practice
+Problem 1 — Adiabatic Steam Turbine Power, Exit Quality, and <span
+class="math inline">\(\dot{S}_{\text{gen}}\)</span> Given <span
+class="math inline">\(\eta_T\)</span></h3>
+<p>Steam enters an adiabatic turbine at <span
+class="math inline">\(\dot{m} = 16.0\text{ kg/s}\)</span>, <span
+class="math inline">\(P_1 = 5.0\text{ MPa}\)</span>, <span
+class="math inline">\(T_1 = 480^\circ\text{C}\)</span> (<span
+class="math inline">\(h_1 = 3387.9\text{ kJ/kg}\)</span>, <span
+class="math inline">\(s_1 = 6.9168\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) and expands to <span
+class="math inline">\(P_2 = 30\text{ kPa}\)</span> (<span
+class="math inline">\(h_f = 289.27\)</span>, <span
+class="math inline">\(h_g = 2624.5\text{ kJ/kg}\)</span>; <span
+class="math inline">\(s_f = 0.9441\)</span>, <span
+class="math inline">\(s_{fg} = 6.8234\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). Using isentropic exit enthalpy
+<span class="math inline">\(h_{2s} = 2333.4\text{ kJ/kg}\)</span> (<span
+class="math inline">\(x_{2s} = 0.8753\)</span>) and turbine isentropic
+efficiency <span class="math inline">\(\eta_T = 86.0\%\)</span>,
+calculate: (a) actual exit enthalpy <span
+class="math inline">\(h_{2a}\)</span> and quality <span
+class="math inline">\(x_{2a}\)</span>, (b) actual power <span
+class="math inline">\(\dot{W}_T\)</span> in <span
+class="math inline">\(\text{MW}\)</span>, and (c) <span
+class="math inline">\(\dot{S}_{\text{gen}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Actual Exit Enthalpy &amp; Moisture Quality:</strong>
+<span class="math display">\[h_{2a} = h_1 - \eta_T(h_1 - h_{2s}) =
+3387.9 - 0.86(3387.9 - 2333.4) = 2481.0\text{ kJ/kg}\]</span> <span
+class="math display">\[x_{2a} = \frac{2481.0 - 289.27}{2335.3} =
+0.9385\]</span></p></li>
+<li><p><strong>Actual Shaft Power Output:</strong> <span
+class="math display">\[\dot{W}_T = \dot{m}(h_1 - h_{2a}) = 16.0(3387.9 -
+2481.0) = 14510\text{ kW} = 14.51\text{ MW}\]</span></p></li>
+<li><p><strong>Turbine Entropy Generation Rate:</strong> Compute <span
+class="math inline">\(s_{2a}\)</span> from <span
+class="math inline">\(x_{2a}\)</span>: <span
+class="math display">\[s_{2a} = 0.9441 + 0.9385(6.8234) = 7.3482\text{
+kJ}/(\text{kg}\cdot\text{K})\]</span> <span
+class="math display">\[\dot{S}_{\text{gen}} = \dot{m}(s_{2a} - s_1) =
+16.0(7.3482 - 6.9168) = +6.902\text{ kW/K}\]</span> Final Result:
+<strong><span class="math inline">\(h_{2a} = 2481.0\text{
+kJ/kg}\)</span>, <span class="math inline">\(x_{2a} = 0.9385\)</span>,
+<span class="math inline">\(\dot{W}_T = 14.51\text{ MW}\)</span>, <span
+class="math inline">\(\dot{S}_{\text{gen}} = +6.902\text{
+kW/K}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-air-compressor-discharge-temperature-power-and-entropy-generation-for-eta_c-82">Practice
+Problem 2 — Air Compressor Discharge Temperature, Power, and Entropy
+Generation for <span class="math inline">\(\eta_C = 82\%\)</span></h3>
+<p>An adiabatic centrifugal compressor boosts <span
+class="math inline">\(\dot{m} = 3.50\text{ kg/s}\)</span> of air (<span
+class="math inline">\(k = 1.40\)</span>, <span class="math inline">\(R =
+0.287\)</span>, <span class="math inline">\(c_p = 1.005\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) from <span
+class="math inline">\(P_1 = 100\text{ kPa}\)</span>, <span
+class="math inline">\(T_1 = 295\text{ K}\)</span> to <span
+class="math inline">\(P_2 = 750\text{ kPa}\)</span> with isentropic
+efficiency <span class="math inline">\(\eta_C = 82.0\%\)</span>.
+Determine: (a) isentropic temperature <span
+class="math inline">\(T_{2s}\)</span>, (b) actual exit temperature <span
+class="math inline">\(T_{2a}\)</span>, (c) required shaft power <span
+class="math inline">\(\dot{W}_C\)</span>, and (d) specific entropy
+generation <span class="math inline">\(s_{\text{gen}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Isentropic &amp; Actual Discharge Temperatures:</strong>
+<span class="math display">\[T_{2s} =
+295\left(\frac{750}{100}\right)^{0.2857} = 524.61\text{ K}\]</span>
+<span class="math display">\[T_{2a} = T_1 + \frac{T_{2s} - T_1}{\eta_C}
+= 295 + \frac{524.61 - 295}{0.82} = 575.02\text{ K}\]</span></p></li>
+<li><p><strong>Required Compressor Power Input:</strong> <span
+class="math display">\[\dot{W}_C = \dot{m} c_p (T_{2a} - T_1) =
+(3.50)(1.005)(575.02 - 295) = 985.0\text{ kW}\]</span></p></li>
+<li><p><strong>Specific Entropy Generation (<span
+class="math inline">\(s_{\text{gen}} = s_{2a} - s_1\)</span>):</strong>
+Since <span class="math inline">\(s_{2s} = s_1\)</span>, irreversibility
+adds extra temperature rise from <span
+class="math inline">\(T_{2s}\)</span> to <span
+class="math inline">\(T_{2a}\)</span>: <span
+class="math display">\[s_{\text{gen}} =
+1.005\ln\left(\frac{575.02}{295}\right) -
+0.287\ln\left(\frac{750}{100}\right) = +0.0925\text{
+kJ}/(\text{kg}\cdot\text{K})\]</span> Final Result: <strong><span
+class="math inline">\(T_{2s} = 524.6\text{ K}\)</span>, <span
+class="math inline">\(T_{2a} = 575.0\text{ K}\)</span>, <span
+class="math inline">\(\dot{W}_C = 985.0\text{ kW}\)</span>, <span
+class="math inline">\(s_{\text{gen}} = +0.0925\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-boiler-feedwater-pump-actual-power-inefficiency-temperature-rise">Practice
+Problem 3 — Boiler Feedwater Pump Actual Power &amp; Inefficiency
+Temperature Rise</h3>
+<p>Saturated liquid water enters a feedwater pump at <span
+class="math inline">\(P_1 = 20\text{ kPa}\)</span> (<span
+class="math inline">\(v_1 = 0.001017\text{ m}^3/\text{kg}\)</span>,
+<span class="math inline">\(c_w = 4.184\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) with <span
+class="math inline">\(\dot{m} = 45.0\text{ kg/s}\)</span> and leaves at
+<span class="math inline">\(P_2 = 10.0\text{ MPa}\)</span>. For a pump
+isentropic efficiency of <span class="math inline">\(\eta_P =
+78.0\%\)</span>, compute: (a) the ideal isentropic specific work <span
+class="math inline">\(w_{p,s}\)</span>, (b) the actual pump power
+required <span class="math inline">\(\dot{W}_P\)</span> in <span
+class="math inline">\(\text{kW}\)</span>, and (c) the temperature rise
+<span class="math inline">\(\Delta T\)</span> caused solely by fluid
+friction inside the pump.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Isentropic &amp; Actual Specific Pump Work:</strong>
+<span class="math display">\[w_{p,s} \approx v_1(P_2 - P_1) =
+(0.001017)(10,000 - 20) = 10.15\text{ kJ/kg}\]</span> <span
+class="math display">\[w_{p,a} = \frac{w_{p,s}}{\eta_P} =
+\frac{10.15}{0.78} = 13.01\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Actual Pump Shaft Power:</strong> <span
+class="math display">\[\dot{W}_P = \dot{m} w_{p,a} = (45.0)(13.01) =
+585.6\text{ kW}\]</span></p></li>
+<li><p><strong>Frictional Temperature Rise (<span
+class="math inline">\(\Delta h_a = c_w \Delta T +
+w_{p,s}\)</span>):</strong> The wasted work <span
+class="math inline">\(w_{p,a} - w_{p,s} = 2.86\text{ kJ/kg}\)</span>
+warms the water: <span class="math display">\[\Delta T \approx
+\frac{w_{p,a} - w_{p,s}}{c_w} = \frac{2.86}{4.184} =
+0.68^\circ\text{C}\]</span> Final Result: <strong><span
+class="math inline">\(w_{p,s} = 10.15\text{ kJ/kg}\)</span>, <span
+class="math inline">\(\dot{W}_P = 585.6\text{ kW}\)</span>, <span
+class="math inline">\(\Delta T =
++0.68^\circ\text{C}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-nozzle-isentropic-efficiency-actual-exit-velocity-and-mach-number">Practice
+Problem 4 — Nozzle Isentropic Efficiency, Actual Exit Velocity, and Mach
+Number</h3>
+<p>Hot air (<span class="math inline">\(k = 1.40\)</span>, <span
+class="math inline">\(R = 0.287\)</span>, <span
+class="math inline">\(c_p = 1.005\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) enters a propulsion exhaust
+nozzle at <span class="math inline">\(P_1 = 420\text{ kPa}\)</span>,
+<span class="math inline">\(T_1 = 680\text{ K}\)</span> with negligible
+inlet velocity (<span class="math inline">\(\mathcal{V}_1 \approx
+0\)</span>), and expands adiabatically to <span
+class="math inline">\(P_2 = 140\text{ kPa}\)</span>. If the nozzle
+isentropic efficiency is <span class="math inline">\(\eta_N =
+91.0\%\)</span>, compute the isentropic exit speed <span
+class="math inline">\(\mathcal{V}_{2s}\)</span>, actual exit speed <span
+class="math inline">\(\mathcal{V}_{2a}\)</span>, actual exit static
+temperature <span class="math inline">\(T_{2a}\)</span>, and actual exit
+Mach number <span class="math inline">\(\text{Ma}_2 =
+\mathcal{V}_{2a}/\sqrt{k R T_{2a}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Isentropic Reference Expansion:</strong> <span
+class="math display">\[T_{2s} = 680\left(\frac{140}{420}\right)^{0.2857}
+= 496.81\text{ K}\]</span> <span class="math display">\[\mathcal{V}_{2s}
+= \sqrt{2000\,c_p(T_1 - T_{2s})} = \sqrt{2000(1.005)(680 - 496.81)} =
+606.8\text{ m/s}\]</span></p></li>
+<li><p><strong>Actual Exit Velocity &amp; Temperature (<span
+class="math inline">\(\eta_N = \mathcal{V}_{2a}^2 / \mathcal{V}_{2s}^2 =
+0.91\)</span>):</strong> <span class="math display">\[\mathcal{V}_{2a} =
+\sqrt{\eta_N}\,\mathcal{V}_{2s} = \sqrt{0.91}(606.8) = 578.9\text{
+m/s}\]</span> <span class="math display">\[T_{2a} = T_1 - \eta_N(T_1 -
+T_{2s}) = 680 - 0.91(680 - 496.81) = 513.30\text{ K}\]</span></p></li>
+<li><p><strong>Exit Speed of Sound &amp; Mach Number (<span
+class="math inline">\(R = 287\text{
+J}/(\text{kg}\cdot\text{K})\)</span>):</strong> <span
+class="math display">\[c_2 = \sqrt{k R T_{2a}} =
+\sqrt{(1.40)(287)(513.30)} = 454.1\text{ m/s} \implies \text{Ma}_2 =
+\frac{578.9}{454.1} = 1.275\]</span> Final Result: <strong><span
+class="math inline">\(\mathcal{V}_{2s} = 606.8\text{ m/s}\)</span>,
+<span class="math inline">\(\mathcal{V}_{2a} = 578.9\text{
+m/s}\)</span>, <span class="math inline">\(T_{2a} = 513.3\text{
+K}\)</span>, <span class="math inline">\(\text{Ma}_2 =
+1.275\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Isentropic efficiency compares real adiabatic devices to reversible
+adiabatic counterparts operating between the same inlet state and exit
+pressure <span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>.</li>
+<li>Turbine efficiency <span class="math inline">\(\eta_t = (h_1 -
+h_{2a})/(h_1 - h_{2s}) \le 1\)</span> measures work delivered vs ideal
+work <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</li>
+<li>Compressor and pump efficiency <span class="math inline">\(\eta_c =
+(h_{2s} - h_1)/(h_{2a} - h_1) \le 1\)</span> measures ideal work input
+vs actual work required <span class="citation" data-cites="yan2020">(Yan
+2022)</span>.</li>
+<li>Nozzle efficiency <span class="math inline">\(\eta_n =
+(\mathcal{V}_{2a}^2/2)/(\mathcal{V}_{2s}^2/2) = (h_1 - h_{2a})/(h_1 -
+h_{2s})\)</span> characterizes kinetic energy production <span
+class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>.</li>
+<li>Internal irreversibility inevitably manifests as positive entropy
+generation: <span class="math inline">\(\dot{\sigma} = \dot{m}(s_{2a} -
+s_1) &gt; 0\)</span>.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em> (8th Ed.): Section 6.12 <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>: Section 4.7.1 <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>:
+Section 6.10 <span class="citation" data-cites="yan2020">(Yan
+2022)</span></li>
+<li>Prof. Carl Wassgren YouTube Playlist (<code>@cw2306</code>): Video
+127 (<em>Device Isentropic Efficiencies</em> <code>q8YDt4kIES4</code>),
+Video 128 (<code>SecondLaw_34</code> <code>TyRRxf0dGfU</code>), Video
+129 (<code>SecondLaw_35</code> <code>QtRSVvBVCLs</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_30.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">30. Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_32.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">32. Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 6: Modes of Heat Transfer and the First Law for Closed Systems – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_06_first_law_closed.ipynb" class="dl-btn" download title="Download Chapter 06 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_06_first_law_closed_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 06 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item active"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_06_first_law_closed.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_06_first_law_closed.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_06_first_law_closed_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1 id="modes-of-heat-transfer-and-the-first-law-for-closed-systems">6.
+Modes of Heat Transfer and the First Law for Closed Systems</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Distinguish heat transfer from thermodynamic work and understand
+heat as a boundary phenomenon driven by temperature differences.</li>
+<li>Formulate rate equations for conduction (Fourier’s law), convection
+(Newton’s law of cooling), and radiation (Stefan-Boltzmann law).</li>
+<li>State the First Law of Thermodynamics for closed systems in
+integral, differential, and rate forms.</li>
+<li>Apply the conservation of energy principle to stationary and moving
+closed systems undergoing processes and cycles.</li>
+</ol>
+<h2 id="heat-transfer-mechanisms-and-distinction-from-work">6.1 Heat
+Transfer: Mechanisms and Distinction from Work</h2>
+<p>Energy can cross the boundary of a closed system in only two forms:
+<strong>Heat (<span class="math inline">\(Q\)</span>)</strong> and
+<strong>Work (<span class="math inline">\(W\)</span>)</strong> <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</p>
+<div class="callout callout-definition">
+<p><strong>Definition: Thermodynamic Heat Transfer</strong></p>
+<p>Heat is energy in transit across the boundary of a thermodynamic
+system solely by virtue of a temperature difference between the system
+and its surroundings.</p>
+</div>
+<p>A process during which there is no heat transfer across the boundary
+(<span class="math inline">\(Q = 0\)</span>) is called an
+<strong>adiabatic process</strong>. An adiabatic system is thermally
+insulated from its surroundings (<span class="math inline">\(dQ/dt =
+0\)</span>).</p>
+<h3 id="comparison-between-heat-and-work">6.1.1 Comparison Between Heat
+and Work</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Characteristic</th>
+<th style="text-align: left;">Heat Transfer (<span
+class="math inline">\(Q\)</span>)</th>
+<th style="text-align: left;">Thermodynamic Work (<span
+class="math inline">\(W\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Driving Potential</strong></td>
+<td style="text-align: left;">Temperature gradient (<span
+class="math inline">\(\Delta T \ne 0\)</span>)</td>
+<td style="text-align: left;">Mechanical force, pressure difference,
+voltage, or torque</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Nature of Quantity</strong></td>
+<td style="text-align: left;">Boundary interaction (energy in
+transit)</td>
+<td style="text-align: left;">Boundary interaction (energy in
+transit)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>System Property?</strong></td>
+<td style="text-align: left;">No! A system <em>contains</em> internal
+energy <span class="math inline">\(U\)</span>, never heat</td>
+<td style="text-align: left;">No! A system does not contain work</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Differential</strong></td>
+<td style="text-align: left;">Inexact (<span
+class="math inline">\(\delta Q\)</span>), path-dependent</td>
+<td style="text-align: left;">Inexact (<span
+class="math inline">\(\delta W\)</span>), path-dependent</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Integral</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\int_1^2
+\delta Q = Q_{12}\)</span> (net heat transferred)</td>
+<td style="text-align: left;"><span class="math inline">\(\int_1^2
+\delta W = W_{12}\)</span> (net work transferred)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="modes-of-heat-transfer">6.2 Modes of Heat Transfer</h2>
+<p>Heat transfer occurs via three fundamental physical mechanisms <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>:</p>
+<h3 id="conduction-fouriers-law">6.2.1 Conduction (Fourier’s Law)</h3>
+<p>Conduction is the transfer of energy from the more energetic
+particles of a substance to adjacent, less energetic ones as a result of
+inter-particle interactions. In one-dimensional Cartesian
+coordinates:</p>
+<p><span class="math display">\[ \dot{Q}_{\text{cond}} = -k A
+\frac{dT}{dx} \tag{6.1} \]</span></p>
+<p>where <span class="math inline">\(k\)</span> is thermal conductivity
+(<span class="math inline">\(\text{W/(m}\cdot\text{K)}\)</span>) and
+<span class="math inline">\(A\)</span> is the cross-sectional area
+normal to the heat flow direction. For a plane wall of thickness <span
+class="math inline">\(L\)</span> with constant <span
+class="math inline">\(k\)</span>:</p>
+<p><span class="math display">\[ \dot{Q}_{\text{cond}} = k A \frac{T_1 -
+T_2}{L} \tag{6.2} \]</span></p>
+<h3 id="convection-newtons-law-of-cooling">6.2.2 Convection (Newton’s
+Law of Cooling)</h3>
+<p>Convection is the mode of energy transfer between a solid surface and
+the adjacent moving gas or liquid. It encompasses both molecular
+conduction and bulk macroscopic fluid motion (advection):</p>
+<p><span class="math display">\[ \dot{Q}_{\text{conv}} = h A (T_s -
+T_\infty) \tag{6.3} \]</span></p>
+<p>where <span class="math inline">\(h\)</span> is the convection heat
+transfer coefficient (<span
+class="math inline">\(\text{W/(m}^2\cdot\text{K)}\)</span>), <span
+class="math inline">\(T_s\)</span> is the surface temperature, and <span
+class="math inline">\(T_\infty\)</span> is the bulk fluid
+temperature.</p>
+<h3 id="radiation-stefan-boltzmann-law">6.2.3 Radiation
+(Stefan-Boltzmann Law)</h3>
+<p>Thermal radiation is energy emitted by matter in the form of
+electromagnetic waves (photons) resulting from molecular and atomic
+electronic transitions. Unlike conduction and convection, radiation
+requires no intervening medium and propagates across a vacuum:</p>
+<p><span class="math display">\[ \dot{Q}_{\text{rad}} = \epsilon \sigma
+A (T_s^4 - T_{\text{surr}}^4) \tag{6.4} \]</span></p>
+<p>where <span class="math inline">\(\epsilon\)</span> is surface
+emissivity (<span class="math inline">\(0 \le \epsilon \le 1\)</span>),
+<span class="math inline">\(\sigma = 5.670 \times 10^{-8} \,
+\text{W/(m}^2\cdot\text{K}^4)\)</span> is the Stefan-Boltzmann constant,
+and <span class="math inline">\(T_s, T_{\text{surr}}\)</span> must be in
+<strong>absolute temperature (Kelvin)</strong>.</p>
+<h2 id="the-first-law-of-thermodynamics-for-closed-systems">6.3 The
+First Law of Thermodynamics for Closed Systems</h2>
+<p>The First Law is the principle of <strong>Conservation of
+Energy</strong>, stating that energy can neither be created nor
+destroyed, only transformed from one form into another <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</p>
+<h3 id="integral-form-of-the-first-law">6.3.1 Integral Form of the First
+Law</h3>
+<p>For a closed system undergoing a finite process from state 1 to state
+2:</p>
+<p><span class="math display">\[ \Delta E = E_2 - E_1 = Q_{\text{into}}
+- W_{\text{by}} \tag{6.5} \]</span></p>
+<p>Expanding total energy <span class="math inline">\(E = U + KE +
+PE\)</span>:</p>
+<p><span class="math display">\[ (U_2 - U_1) +
+\frac{1}{2}m(\mathcal{V}_2^2 - \mathcal{V}_1^2) + mg(z_2 - z_1) =
+Q_{\text{into}} - W_{\text{by}} \tag{6.6} \]</span></p>
+<p>For a <strong>stationary closed system</strong> (<span
+class="math inline">\(\Delta KE \approx 0, \Delta PE \approx
+0\)</span>):</p>
+<p><span class="math display">\[ \Delta U = U_2 - U_1 = Q_{\text{into}}
+- W_{\text{by}} \tag{6.7} \]</span></p>
+<h3 id="differential-and-rate-forms">6.3.2 Differential and Rate
+Forms</h3>
+<p>For an infinitesimal process:</p>
+<p><span class="math display">\[ dE = \delta Q - \delta W \tag{6.8}
+\]</span></p>
+<p>Dividing by the time increment <span
+class="math inline">\(dt\)</span> yields the instantaneous <strong>Rate
+Form of the First Law</strong>:</p>
+<p><span class="math display">\[ \frac{dE}{dt} = \dot{Q}_{\text{into}} -
+\dot{W}_{\text{by}} \tag{6.9} \]</span></p>
+<h3 id="cyclic-processes">6.3.3 Cyclic Processes</h3>
+<p>For any thermodynamic cycle, the initial and final states are
+identical (<span class="math inline">\(\Delta E_{\text{cycle}} \equiv
+0\)</span>):</p>
+<p><span class="math display">\[ \oint dE = 0 \implies W_{\text{net,by}}
+= Q_{\text{net,into}} \tag{6.10} \]</span></p>
+<p>The net work produced by a power cycle over a complete cycle equals
+the net heat absorbed by the cycle.</p>
+<div class="callout callout-caution">
+<p><strong>Caution: Energy Balance Sign Conventions</strong></p>
+<p>When using <span class="math inline">\(\Delta E = Q_{\text{into}} -
+W_{\text{by}}\)</span>, remember that <span
+class="math inline">\(Q_{\text{into}}\)</span> is positive for heat
+added to the system and negative for heat rejected. Conversely, <span
+class="math inline">\(W_{\text{by}}\)</span> is positive for work done
+by the system and negative for work done on the system.</p>
+</div>
+<h2 id="engineering-applications-worked-examples">6.4 Engineering
+Applications &amp; Worked Examples</h2>
+<div class="callout callout-example">
+<p><strong>Example 6.1: Closed System with Combined Work and Heat
+Interactions</strong></p>
+<p>A stationary closed cylinder containing <span class="math inline">\(m
+= 2.0\text{ kg}\)</span> of saturated liquid water at <span
+class="math inline">\(100^\circ\text{C}\)</span> is heated at constant
+pressure until it completely vaporizes into saturated vapor. The
+expansion does boundary work against the piston. Determine the boundary
+work <span class="math inline">\(W_b\)</span>, the change in internal
+energy <span class="math inline">\(\Delta U\)</span>, and the total heat
+transfer <span class="math inline">\(Q_{\text{into}}\)</span>.</p>
+<p><strong>Solution / Analysis</strong></p>
+<ul>
+<li><p>From saturated water tables at <span class="math inline">\(T_1 =
+100^\circ\text{C}\)</span>: <span class="math inline">\(P_{\text{sat}} =
+101.42\text{ kPa}\)</span>, <span class="math inline">\(v_f =
+0.001044\text{ m}^3/\text{kg}\)</span>, <span class="math inline">\(v_g
+= 1.6718\text{ m}^3/\text{kg}\)</span>, <span class="math inline">\(u_f
+= 419.06\text{ kJ/kg}\)</span>, <span class="math inline">\(u_g =
+2506.0\text{ kJ/kg}\)</span>.</p></li>
+<li><p>Constant-pressure boundary work: <span class="math inline">\(W_b
+= m P (v_g - v_f) = (2.0\text{ kg})(101.42\text{ kPa})(1.6718 -
+0.001044\text{ m}^3/\text{kg}) = 338.88\text{ kJ}\)</span>.</p></li>
+<li><p>Change in internal energy: <span class="math inline">\(\Delta U =
+m (u_g - u_f) = (2.0\text{ kg})(2506.0 - 419.06\text{ kJ/kg}) =
+4173.9\text{ kJ}\)</span>.</p></li>
+<li><p>Applying the First Law: <span
+class="math inline">\(Q_{\text{into}} = \Delta U + W_b = 4173.9\text{
+kJ} + 338.9\text{ kJ} = 4512.8\text{ kJ}\)</span>.</p></li>
+</ul>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Pipe heat loss analysis (combined convection and radiation)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> Quantity(<span class="fl">0.1</span>, <span class="st">&#39;m&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> Quantity(<span class="fl">25.0</span>, <span class="st">&#39;m&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> (np.pi <span class="op">*</span> D <span class="op">*</span> L).to(<span class="st">&#39;m^2&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>T_s_K <span class="op">=</span> Quantity(<span class="fl">150.0</span> <span class="op">+</span> <span class="fl">273.15</span>, <span class="st">&#39;K&#39;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>T_inf_K <span class="op">=</span> Quantity(<span class="fl">25.0</span> <span class="op">+</span> <span class="fl">273.15</span>, <span class="st">&#39;K&#39;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> Quantity(<span class="fl">12.0</span>, <span class="st">&#39;W/(m^2*K)&#39;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>eps <span class="op">=</span> <span class="fl">0.85</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> Quantity(<span class="fl">5.670374e-8</span>, <span class="st">&#39;W/(m^2*K^4)&#39;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate heat transfer rates</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>Q_conv <span class="op">=</span> (h <span class="op">*</span> A <span class="op">*</span> (T_s_K <span class="op">-</span> T_inf_K)).to(<span class="st">&#39;W&#39;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>Q_rad <span class="op">=</span> (eps <span class="op">*</span> sigma <span class="op">*</span> A <span class="op">*</span> (T_s_K<span class="op">**</span><span class="dv">4</span> <span class="op">-</span> T_inf_K<span class="op">**</span><span class="dv">4</span>)).to(<span class="st">&#39;W&#39;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>Q_total <span class="op">=</span> (Q_conv <span class="op">+</span> Q_rad).to(<span class="st">&#39;kW&#39;</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Surface Area:         </span><span class="sc">{</span>A<span class="sc">:</span><span class="op">~</span><span class="fl">.3</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Convection Heat Rate: </span><span class="sc">{</span>Q_conv<span class="sc">:</span><span class="op">~</span><span class="fl">.1</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Radiation Heat Rate:  </span><span class="sc">{</span>Q_rad<span class="sc">:</span><span class="op">~</span><span class="fl">.1</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Total Heat Loss Rate: </span><span class="sc">{</span>Q_total<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Surface Area:         7.854 m ** 2
+Convection Heat Rate: 11781.0 W
+Radiation Heat Rate:  9145.3 W
+Total Heat Loss Rate: 20.93 kW</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 6.1: Closed system First Law water vaporization</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> Quantity(<span class="fl">2.0</span>, <span class="st">&#39;kg&#39;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> Quantity(<span class="fl">100.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Saturated liquid (x = 0) and saturated vapor (x = 1)</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>u1 <span class="op">=</span> water.u(T<span class="op">=</span>T, x<span class="op">=</span><span class="fl">0.0</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>u2 <span class="op">=</span> water.u(T<span class="op">=</span>T, x<span class="op">=</span><span class="fl">1.0</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>P_sat <span class="op">=</span> water.p(T<span class="op">=</span>T, x<span class="op">=</span><span class="fl">0.0</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> water.v(T<span class="op">=</span>T, x<span class="op">=</span><span class="fl">0.0</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>v2 <span class="op">=</span> water.v(T<span class="op">=</span>T, x<span class="op">=</span><span class="fl">1.0</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate energy balance terms</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>W_b <span class="op">=</span> (m <span class="op">*</span> P_sat <span class="op">*</span> (v2 <span class="op">-</span> v1)).to(<span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>delta_U <span class="op">=</span> (m <span class="op">*</span> (u2 <span class="op">-</span> u1)).to(<span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>Q_into <span class="op">=</span> delta_U <span class="op">+</span> W_b</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Saturation Pressure: </span><span class="sc">{</span>P_sat<span class="sc">.</span>to(<span class="st">&#39;kPa&#39;</span>)<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Internal Energy Change Delta U: </span><span class="sc">{</span>delta_U<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Boundary Work Done W_b:         </span><span class="sc">{</span>W_b<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat Input Required Q_into:     </span><span class="sc">{</span>Q_into<span class="sc">:</span><span class="op">~</span><span class="fl">.2</span><span class="er">f</span><span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Saturation Pressure: 101.42 kPa
+Internal Energy Change Delta U: 4173.92 kJ
+Boundary Work Done W_b:         338.88 kJ
+Heat Input Required Q_into:     4512.81 kJ</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-conduction-convection-and-radiation-heat-loss-from-an-autoclave-jacket">Practice
+Problem 1 — Conduction, Convection, and Radiation Heat Loss from an
+Autoclave Jacket</h3>
+<p>A flat mineral-wool insulation panel (<span class="math inline">\(k =
+0.048\text{ W}/(\text{m}\cdot\text{K})\)</span>, thickness <span
+class="math inline">\(L = 6.0\text{ cm}\)</span>, area <span
+class="math inline">\(A = 3.2\text{ m}^2\)</span>) covers the wall of an
+industrial curing oven. Under steady operation, the outer surface stays
+at <span class="math inline">\(T_s = 38^\circ\text{C}\)</span> inside a
+<span class="math inline">\(T_\infty = T_{\text{surr}} =
+22^\circ\text{C}\)</span> factory bay, losing heat by free convection
+(<span class="math inline">\(h = 8.5\text{
+W}/(\text{m}^2\cdot\text{K})\)</span>) and thermal radiation (surface
+emissivity <span class="math inline">\(\varepsilon = 0.80\)</span>,
+<span class="math inline">\(\sigma = 5.67\times 10^{-8}\text{
+W}/(\text{m}^2\cdot\text{K}^4)\)</span>). Compute: (a) the convective
+and radiative heat loss rates <span
+class="math inline">\(\dot{Q}_{\text{conv}}\)</span> and <span
+class="math inline">\(\dot{Q}_{\text{rad}}\)</span> in <span
+class="math inline">\(\text{W}\)</span>, and (b) the steady inner wall
+temperature <span class="math inline">\(T_{\text{in}}\)</span> required
+to sustain this total heat flux by 1D conduction.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Convection and Radiation Heat Loss Rates from Outer
+Surface:</strong> <span class="math display">\[\dot{Q}_{\text{conv}} = h
+A (T_s - T_\infty) = (8.5)(3.2)(38 - 22) = 435.2\text{ W}\]</span> <span
+class="math display">\[\dot{Q}_{\text{rad}} = \varepsilon \sigma A
+(T_s^4 - T_{\text{surr}}^4) = (0.80)(5.67\times
+10^{-8})(3.2)\left[(311.15)^4 - (295.15)^4\right] = 259.0\text{
+W}\]</span></p></li>
+<li><p><strong>Total Heat Loss:</strong> <span
+class="math display">\[\dot{Q}_{\text{tot}} = 435.2 + 259.0 =
+694.2\text{ W}\]</span></p></li>
+<li><p><strong>Fourier’s Law Across Insulation Layer:</strong> At steady
+state <span class="math inline">\(\dot{Q}_{\text{cond}} =
+\dot{Q}_{\text{tot}}\)</span>: <span class="math display">\[\Delta
+T_{\text{wall}} = \frac{\dot{Q}_{\text{tot}} L}{k A} =
+\frac{(694.2)(0.06)}{(0.048)(3.2)} = 271.2^\circ\text{C} \implies
+T_{\text{in}} = 38 + 271.2 = 309.2^\circ\text{C}\]</span> Final Answers:
+<strong><span class="math inline">\(\dot{Q}_{\text{conv}} = 435.2\text{
+W}\)</span>, <span class="math inline">\(\dot{Q}_{\text{rad}} =
+259.0\text{ W}\)</span>, <span class="math inline">\(T_{\text{in}} =
+309.2^\circ\text{C}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-closed-system-first-law-with-combined-heating-and-boundaryelectrical-work">Practice
+Problem 2 — Closed-System First Law with Combined Heating and
+Boundary/Electrical Work</h3>
+<p>A closed vertical cylinder holds <span class="math inline">\(m =
+3.2\text{ kg}\)</span> of gas initially at <span
+class="math inline">\(u_1 = 210\text{ kJ/kg}\)</span> and negligible
+bulk kinetic or potential energy. An immersed electric coil consumes
+<span class="math inline">\(120\text{ kJ}\)</span> of electrical work
+while an external burner adds heat <span
+class="math inline">\(Q\)</span>, causing the gas to expand and deliver
+<span class="math inline">\(195\text{ kJ}\)</span> of boundary work to a
+load piston. At the end of the process, the specific internal energy is
+<span class="math inline">\(u_2 = 345\text{ kJ/kg}\)</span>. Determine
+the magnitude and direction of the heat transfer <span
+class="math inline">\(Q\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Closed-System Energy Balance:</strong> With <span
+class="math inline">\(\Delta KE = \Delta PE = 0\)</span>, the First Law
+is <span class="math inline">\(Q - W_{\text{net}} = \Delta U\)</span>,
+where <span class="math inline">\(W_{\text{net}} = W_b +
+W_{\text{elec}}\)</span>.</p></li>
+<li><p><strong>Compute <span class="math inline">\(\Delta U\)</span> and
+<span class="math inline">\(W_{\text{net}}\)</span>:</strong> Note <span
+class="math inline">\(W_b = +195\text{ kJ}\)</span> (out) and <span
+class="math inline">\(W_{\text{elec}} = -120\text{ kJ}\)</span> (in):
+<span class="math display">\[\Delta U = m(u_2 - u_1) = 3.2(345 - 210) =
+432.0\text{ kJ}\]</span> <span class="math display">\[W_{\text{net}} =
+W_b + W_{\text{elec}} = +195 + (-120) = +75.0\text{
+kJ}\]</span></p></li>
+<li><p><strong>Solve for Heat Transfer <span
+class="math inline">\(Q\)</span>:</strong> <span
+class="math display">\[Q = \Delta U + W_{\text{net}} = 432.0 + 75.0 =
++507.0\text{ kJ}\]</span> Final Result: <strong><span
+class="math inline">\(Q = +507.0\text{ kJ}\)</span></strong> (heat
+transferred <strong>INTO</strong> the gas).</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-complete-cycle-property-energy-ledger-for-a-closed-three-process-engine">Practice
+Problem 3 — Complete Cycle Property &amp; Energy Ledger for a Closed
+Three-Process Engine</h3>
+<p>A closed thermodynamic gas cycle <span class="math inline">\(1 \to 2
+\to 3 \to 1\)</span> has initial internal energy <span
+class="math inline">\(U_1 = 300\text{ kJ}\)</span> and undergoes three
+steps:</p>
+<ul>
+<li><strong>Process <span class="math inline">\(1 \to
+2\)</span>:</strong> Heat input <span class="math inline">\(Q_{12} =
++240\text{ kJ}\)</span> and expansion work <span
+class="math inline">\(W_{12} = +90\text{ kJ}\)</span>.</li>
+<li><strong>Process <span class="math inline">\(2 \to
+3\)</span>:</strong> Rigid cooling (<span class="math inline">\(W_{23} =
+0\)</span>) to internal energy <span class="math inline">\(U_3 =
+180\text{ kJ}\)</span>.</li>
+<li><strong>Process <span class="math inline">\(3 \to
+1\)</span>:</strong> Heat addition <span class="math inline">\(Q_{31} =
++75\text{ kJ}\)</span> returning to state 1. Compute <span
+class="math inline">\(U_2\)</span>, <span
+class="math inline">\(Q_{23}\)</span>, <span
+class="math inline">\(W_{31}\)</span>, and the net work output <span
+class="math inline">\(W_{\text{net}}\)</span> of the cycle, and
+calculate its thermal efficiency <span
+class="math inline">\(\eta_{\text{th}} =
+W_{\text{net}}/Q_{\text{in}}\)</span>.</li>
+</ul>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Process <span class="math inline">\(1 \to 2\)</span>
+(Find <span class="math inline">\(U_2\)</span>):</strong> <span
+class="math display">\[U_2 - U_1 = Q_{12} - W_{12} = 240 - 90 =
++150\text{ kJ} \implies U_2 = 300 + 150 = 450.0\text{
+kJ}\]</span></p></li>
+<li><p><strong>Process <span class="math inline">\(2 \to 3\)</span>
+(<span class="math inline">\(Q_{23}\)</span>) and Process <span
+class="math inline">\(3 \to 1\)</span> (<span
+class="math inline">\(W_{31}\)</span>):</strong> <span
+class="math display">\[Q_{23} = (U_3 - U_2) + W_{23} = (180 - 450) + 0 =
+-270.0\text{ kJ}\]</span> <span class="math display">\[W_{31} = Q_{31} -
+(U_1 - U_3) = 75 - (300 - 180) = -45.0\text{ kJ}\]</span></p></li>
+<li><p><strong>Cycle Net Work &amp; Thermal Efficiency:</strong> <span
+class="math display">\[W_{\text{net}} = W_{12} + W_{23} + W_{31} = 90 +
+0 - 45 = 45.0\text{ kJ} \quad (\text{check: } Q_{\text{net}} = 240 - 270
++ 75 = 45.0\text{ kJ})\]</span> <span
+class="math display">\[Q_{\text{in}} = Q_{12} + Q_{31} = 240 + 75 =
+315.0\text{ kJ} \implies \eta_{\text{th}} = \frac{45.0}{315.0} = 0.1429
+\; (14.29\%)\]</span> Final Result: <strong><span
+class="math inline">\(U_2 = 450\text{ kJ}\)</span>, <span
+class="math inline">\(Q_{23} = -270\text{ kJ}\)</span>, <span
+class="math inline">\(W_{31} = -45\text{ kJ}\)</span>, <span
+class="math inline">\(W_{\text{net}} = 45\text{ kJ}\)</span>, <span
+class="math inline">\(\eta_{\text{th}} =
+14.29\%\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-energy-balance-on-a-non-adiabatic-viscous-oil-stirring-bath">Practice
+Problem 4 — Energy Balance on a Non-Adiabatic Viscous Oil Stirring
+Bath</h3>
+<p>An insulated calibration tank contains <span class="math inline">\(m
+= 12.0\text{ kg}\)</span> of thermal oil (<span class="math inline">\(c
+= 2.10\text{ kJ}/(\text{kg}\cdot\text{K})\)</span>) initially at <span
+class="math inline">\(T_1 = 24.0^\circ\text{C}\)</span>. A mechanical
+mixer delivers <span class="math inline">\(0.65\text{ kW}\)</span> of
+continuous shaft work for <span class="math inline">\(20\text{
+min}\)</span>, during which imperfect insulation leaks <span
+class="math inline">\(140\text{ kJ}\)</span> of heat to the laboratory
+room. Calculate the net change in internal energy <span
+class="math inline">\(\Delta U\)</span> and the final oil temperature
+<span class="math inline">\(T_2\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Assign Signs to Heat and Work:</strong> Work into the
+fluid is negative (<span class="math inline">\(W = -\dot{W}\Delta
+t\)</span>), and heat leaving the tank is negative (<span
+class="math inline">\(Q = -140\text{ kJ}\)</span>): <span
+class="math display">\[W = -(0.65\text{ kW})(20 \times 60\text{ s}) =
+-780.0\text{ kJ}\]</span></p></li>
+<li><p><strong>Apply Closed-System First Law (<span
+class="math inline">\(\Delta U = Q - W\)</span>):</strong> <span
+class="math display">\[\Delta U = -140 - (-780.0) = +640.0\text{
+kJ}\]</span></p></li>
+<li><p><strong>Final Oil Temperature:</strong> For an incompressible
+liquid <span class="math inline">\(\Delta U = m c (T_2 - T_1)\)</span>:
+<span class="math display">\[\Delta T = \frac{640.0}{(12.0)(2.10)} =
+25.40^\circ\text{C} \implies T_2 = 24.0 + 25.40 =
+49.40^\circ\text{C}\]</span> Final Result: <strong><span
+class="math inline">\(\Delta U = +640.0\text{ kJ}\)</span>, <span
+class="math inline">\(T_2 =
+49.40^\circ\text{C}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Heat is energy in transit solely driven by temperature differences;
+adiabatic systems experience zero heat transfer (<span
+class="math inline">\(Q = 0\)</span>).</li>
+<li>Heat transfer occurs by conduction (Fourier’s law), convection
+(Newton’s cooling law), and radiation (Stefan-Boltzmann law).</li>
+<li>The First Law for a closed system asserts energy conservation: <span
+class="math inline">\(\Delta E = Q_{\text{into}} -
+W_{\text{by}}\)</span>.</li>
+<li>For stationary systems, <span class="math inline">\(\Delta U =
+Q_{\text{into}} - W_{\text{by}}\)</span>; for complete cycles, <span
+class="math inline">\(W_{\text{net,by}} =
+Q_{\text{net,into}}\)</span>.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, Sections
+2.3–2.5.</li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>, Chapters 3.2.3, 3.3.</li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span>, Chapters
+4.2, 4.4.</li>
+<li>YouTube Video Lecture: Prof. Carl Wassgren, <em>Types of Heat
+Transfer and the First Law with No Mass Transfer</em>
+(<code>DV5hFCNpvL4</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>.</li>
+<li>Worked Examples: <code>COE 06</code>, <code>Work 05</code>,
+<code>Work 06</code>, <code>COE 07</code>, <code>COE 23</code>,
+<code>COE 08</code>, <code>COE 43</code>, <code>COE 44</code>,
+<code>COE 55</code> <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>.</li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_05.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">5. Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_07.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">7. Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

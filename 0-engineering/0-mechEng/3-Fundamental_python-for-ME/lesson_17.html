@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 17: Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering) – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item active"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>07-File-IO-Data</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_07_file_io_data_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/07-File-IO-Data__02-CSV-Excel.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/ME200_Saturated_Water_Temp_Table.csv" class="ipynb-dl-btn" download>📊 ME200_Saturated_Water_Temp_Table.csv</a> <a href="datasets/ME300_Combined_Cycle_Plant_Telemetry.csv" class="ipynb-dl-btn" download>📊 ME300_Combined_Cycle_Plant_Telemetry.csv</a> <a href="datasets/Fluids_Pump_and_Pipe_Network_Data.csv" class="ipynb-dl-btn" download>📊 Fluids_Pump_and_Pipe_Network_Data.csv</a> <a href="datasets/Fluids_Property_and_Viscosity_Table.csv" class="ipynb-dl-btn" download>📊 Fluids_Property_and_Viscosity_Table.csv</a> <a href="datasets/HMT_Heat_Exchanger_NTU_Data.csv" class="ipynb-dl-btn" download>📊 HMT_Heat_Exchanger_NTU_Data.csv</a> <a href="datasets/Solar_Collector_FlatPlate_Hourly_Data.csv" class="ipynb-dl-btn" download>📊 Solar_Collector_FlatPlate_Hourly_Data.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-17-tabular-engineering-telemetry-with-pandas-csvs-tables-filtering">Lesson
+17: Tabular Engineering Telemetry with <code>pandas</code> (CSVs, Tables
+&amp; Filtering)</h1>
+<h2
+id="the-boring-stuff-problem-excel-breaks-when-columns-need-cleaning-formulas-across-120-rows">The
+“Boring Stuff” Problem: Excel Breaks When Columns Need Cleaning &amp;
+Formulas Across 120 Rows</h2>
+<p>Suppose you open a CSV file like
+<code>ME200_Saturated_Water_Temp_Table.csv</code> (76 rows, 10 columns,
+erratic spacing in column headers) or
+<code>ME300_Combined_Cycle_Plant_Telemetry.csv</code> (120 hourly
+gas-steam power plant records). Doing VLOOKUPs, filtering
+peak-efficiency rows, or computing new thermodynamic ratios by dragging
+Excel formulas across hundreds of cells gets messy fast.</p>
+<p><strong><code>pandas</code></strong> gives Python a high-speed
+programmable spreadsheet called a
+<strong><code>DataFrame</code></strong>:</p>
+<ul>
+<li><code>pd.read_csv(path)</code> reads entire CSVs into named columns
+in 1 line,</li>
+<li><code>df.columns = [" ".join(c.split()) for c in df.columns]</code>
+fixes messy headers instantaneously,</li>
+<li><code>df["new_col"] = ...</code> adds physics columns across all
+rows in microseconds,</li>
+<li><code>df[df["col"] &gt; thresh]</code> filters test points without
+mouse clicks!</li>
+</ul>
+<hr />
+<h2 id="core-pandas-operations-cheat-sheet">Core <code>pandas</code>
+Operations Cheat Sheet</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Operation</th>
+<th style="text-align: left;">Code Example</th>
+<th style="text-align: left;">Engineering Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Load CSV</td>
+<td style="text-align: left;"><code>df = pd.read_csv(path)</code></td>
+<td style="text-align: left;">Reads header + typed columns</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Inspect top/stats</td>
+<td style="text-align: left;"><code>df.head()</code>,
+<code>df.describe()</code></td>
+<td style="text-align: left;">First 5 rows; count/mean/min/max/std</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Select column(s)</td>
+<td style="text-align: left;"><code>df["Net_Power_MW"]</code>,
+<code>df[["T_amb_C", "Net_Power_MW"]]</code></td>
+<td style="text-align: left;">1D <code>Series</code> or
+sub-<code>DataFrame</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Filter rows</td>
+<td
+style="text-align: left;"><code>df[(df["T_amb_C"] &gt; 30) &amp; (df["Pressure_Ratio_rp"] &gt; 18)]</code></td>
+<td style="text-align: left;">Parentheses <code>&amp;</code> and
+<code>|</code> required!</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Group summary</td>
+<td
+style="text-align: left;"><code>df.groupby("Suction_Status")["Pump_Efficiency_eta"].mean()</code></td>
+<td style="text-align: left;">Instant summary by regime/category</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Export CSV</td>
+<td
+style="text-align: left;"><code>df.to_csv("clean.csv", index=False)</code></td>
+<td style="text-align: left;">Always pass <code>index=False</code> so
+row numbers don’t clutter!</td>
+</tr>
+</tbody>
+</table>
+<h3 id="watch-out-two-classic-pandas-bugs">Watch Out! Two Classic
+<code>pandas</code> Bugs</h3>
+<ol type="1">
+<li><strong>Use <code>&amp;</code> and <code>|</code>, NOT
+<code>and</code>/<code>or</code>, Inside Row Filters:</strong> Python’s
+<code>and</code> crashes on pandas boolean columns
+(<code>ValueError: The truth value of a Series is ambiguous</code>).
+Wrap each test in parentheses:
+<code>(df["A"] &gt; 1) &amp; (df["B"] &lt; 5)</code>.</li>
+<li><strong>Always Pass <code>index=False</code> on
+<code>df.to_csv(..., index=False)</code>:</strong> Otherwise pandas
+writes an ugly <code>Unnamed: 0</code> index column on every
+re-save!</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (ME 300 Combined-Cycle Plant Telemetry): Loading, Vector Physics Columns &amp; Group Summary</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>cc_path <span class="op">=</span> <span class="bu">next</span>(</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    p <span class="cf">for</span> p <span class="kw">in</span> [</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;datasets/ME300_Combined_Cycle_Plant_Telemetry.csv&quot;</span>),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../datasets/ME300_Combined_Cycle_Plant_Telemetry.csv&quot;</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    ] <span class="cf">if</span> p.exists()</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(cc_path)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Add theoretical Combined-Cycle Efficiency check right across all 120 rows!</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>eta_b <span class="op">=</span> df[<span class="st">&quot;Brayton_Eff_pct&quot;</span>] <span class="op">/</span> <span class="fl">100.0</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>eta_r <span class="op">=</span> df[<span class="st">&quot;Rankine_Eff_pct&quot;</span>] <span class="op">/</span> <span class="fl">100.0</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>df[<span class="st">&quot;Calc_CC_Eff_pct&quot;</span>] <span class="op">=</span> (eta_b <span class="op">+</span> eta_r <span class="op">-</span> eta_b <span class="op">*</span> eta_r) <span class="op">*</span> <span class="fl">100.0</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>df[<span class="st">&quot;Ambient_Bin&quot;</span>] <span class="op">=</span> pd.cut(df[<span class="st">&quot;T_amb_C&quot;</span>], bins<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">15</span>, <span class="dv">25</span>, <span class="dv">45</span>], labels<span class="op">=</span>[<span class="st">&quot;Cool (&lt;15C)&quot;</span>, <span class="st">&quot;Mild (15-25C)&quot;</span>, <span class="st">&quot;Hot (&gt;25C)&quot;</span>])</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Combined-Cycle Plant Summary (120 Operating Points) ===&quot;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[[<span class="st">&quot;T_amb_C&quot;</span>, <span class="st">&quot;Pressure_Ratio_rp&quot;</span>, <span class="st">&quot;Calc_CC_Eff_pct&quot;</span>, <span class="st">&quot;Net_Power_MW&quot;</span>]].describe().<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">=== Mean Power &amp; Efficiency by Ambient Temperature Bin ===&quot;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> df.groupby(<span class="st">&quot;Ambient_Bin&quot;</span>, observed<span class="op">=</span><span class="va">False</span>)[[<span class="st">&quot;Calc_CC_Eff_pct&quot;</span>, <span class="st">&quot;Net_Power_MW&quot;</span>]].agg([<span class="st">&quot;mean&quot;</span>, <span class="st">&quot;max&quot;</span>]).<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary)</span></code></pre></div>
+<pre class="text"><code>=== Combined-Cycle Plant Summary (120 Operating Points) ===
+       T_amb_C  Pressure_Ratio_rp  Calc_CC_Eff_pct  Net_Power_MW
+count   120.00             120.00           120.00        120.00
+mean     20.65              17.73            70.68        573.43
+std       8.14               2.33             1.45         17.48
+min       5.06              14.03            67.29        530.59
+25%      14.62              15.76            69.90        561.78
+50%      20.98              17.40            70.71        574.73
+75%      25.86              19.64            71.60        587.72
+max      35.68              21.95            73.67        606.18
+
+=== Mean Power &amp; Efficiency by Ambient Temperature Bin ===
+              Calc_CC_Eff_pct        Net_Power_MW        
+                         mean    max         mean     max
+Ambient_Bin                                              
+Cool (&lt;15C)             71.48  73.67       588.18  606.18
+Mild (15-25C)           70.97  73.65       575.82  599.43
+Hot (&gt;25C)              69.53  71.84       556.17  586.31</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Fluid Mechanics + ME 200 Messy Header Normalization): Clean Lookup &amp; Conditioned Filtering</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sat_path <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path(<span class="st">&quot;datasets/ME200_Saturated_Water_Temp_Table.csv&quot;</span>), Path(<span class="st">&quot;../datasets/ME200_Saturated_Water_Temp_Table.csv&quot;</span>)] <span class="cf">if</span> p.exists())</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>sat_df <span class="op">=</span> pd.read_csv(sat_path)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Before cleaning headers:&quot;</span>, <span class="bu">list</span>(sat_df.columns[:<span class="dv">4</span>]))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>sat_df.columns <span class="op">=</span> [<span class="st">&quot; &quot;</span>.join(c.strip().split()) <span class="cf">for</span> c <span class="kw">in</span> sat_df.columns]</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>sat_df[<span class="st">&quot;h_fg (kJ/kg)&quot;</span>] <span class="op">=</span> sat_df[<span class="st">&quot;Enthalpy (hg, kJ/kg)&quot;</span>] <span class="op">-</span> sat_df[<span class="st">&quot;Enthalpy (hf, kJ/kg)&quot;</span>]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Cleaned headers :&quot;</span>, <span class="bu">list</span>(sat_df.columns[:<span class="dv">4</span>]))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Find operating rows between 100 C and 200 C for industrial process steam</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>proc <span class="op">=</span> sat_df[(sat_df[<span class="st">&quot;Temp. (C)&quot;</span>] <span class="op">&gt;=</span> <span class="fl">100.0</span>) <span class="op">&amp;</span> (sat_df[<span class="st">&quot;Temp. (C)&quot;</span>] <span class="op">&lt;=</span> <span class="fl">200.0</span>)]</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">Process Steam Band (100-200 C): </span><span class="sc">{</span><span class="bu">len</span>(proc)<span class="sc">}</span><span class="ss"> table rows&quot;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(proc[[<span class="st">&quot;Temp. (C)&quot;</span>, <span class="st">&quot;Press. (bar)&quot;</span>, <span class="st">&quot;Enthalpy (hf, kJ/kg)&quot;</span>, <span class="st">&quot;Enthalpy (hg, kJ/kg)&quot;</span>, <span class="st">&quot;h_fg (kJ/kg)&quot;</span>]].iloc[::<span class="dv">4</span>].to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div>
+<pre class="text"><code>Before cleaning headers: [&#39;Temp. (C)&#39;, &#39;Press.   (bar)&#39;, &#39;Volume      (vf, m3/kg)&#39;, &#39;Internal Energy (uf, kJ/kg)&#39;]
+Cleaned headers : [&#39;Temp. (C)&#39;, &#39;Press. (bar)&#39;, &#39;Volume (vf, m3/kg)&#39;, &#39;Internal Energy (uf, kJ/kg)&#39;]
+
+Process Steam Band (100-200 C): 11 table rows
+ Temp. (C)  Press. (bar)  Enthalpy (hf, kJ/kg)  Enthalpy (hg, kJ/kg)  h_fg (kJ/kg)
+     100.0        1.0142                419.17                2675.6       2256.43
+     140.0        3.6154                589.16                2733.4       2144.24
+     180.0       10.0280                763.05                2777.2       2014.15</code></pre>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>Why does <code>df[df["A"] &gt; 5 and df["B"] &lt; 10]</code> fail in
+<code>pandas</code>, and what is the correct syntax?</li>
+<li>What does <code>index=False</code> prevent when calling
+<code>df.to_csv("out.csv", index=False)</code>?</li>
+<li>How do <code>df.iloc[0:3]</code> and <code>df.loc[...]</code> differ
+when selecting rows?</li>
+<li>Look at Example 1: why did ambient air temperature
+(<code>Hot &gt;25C</code>) reduce combined-cycle net MW output?
+<em>(Physical check: compressor work increases and air density drops
+when air heats up!)</em></li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-pump-operating-regime-groupby-audit-fluids">Guided
+Practice Problem 1 (Worked Self-Check): Pump Operating Regime Groupby
+Audit (<code>Fluids</code>)</h2>
+<p>Load <code>datasets/Fluids_Pump_and_Pipe_Network_Data.csv</code> into
+a DataFrame <code>pump_df</code>, add a calculated
+<code>NPSH_Margin_m = NPSH_Available_m - NPSH_Required_m</code> column,
+group by <code>Suction_Status</code> to show average flow rate,
+efficiency, and NPSH margin, and display the top 3 highest-efficiency
+operating points!</p>
+<details>
+<summary>
+Hint: pump_df.sort_values(“Pump_Efficiency_eta”,
+ascending=False).head(3)
+</summary>
+<p>Combining <code>.groupby()</code> + <code>.sort_values()</code>
+answers fleet triage questions in 3 lines.</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Pandas Pump Network Diagnostics</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>pp <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path(<span class="st">&quot;datasets/Fluids_Pump_and_Pipe_Network_Data.csv&quot;</span>), Path(<span class="st">&quot;../datasets/Fluids_Pump_and_Pipe_Network_Data.csv&quot;</span>)] <span class="cf">if</span> p.exists())</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>pump_df <span class="op">=</span> pd.read_csv(pp)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>pump_df[<span class="st">&quot;NPSH_Margin_m&quot;</span>] <span class="op">=</span> pump_df[<span class="st">&quot;NPSH_Available_m&quot;</span>] <span class="op">-</span> pump_df[<span class="st">&quot;NPSH_Required_m&quot;</span>]</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Mean Metrics by Suction Status:&quot;</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pump_df.groupby(<span class="st">&quot;Suction_Status&quot;</span>)[[<span class="st">&quot;Flow_Rate_Q_L_s&quot;</span>, <span class="st">&quot;Pump_Efficiency_eta&quot;</span>, <span class="st">&quot;NPSH_Margin_m&quot;</span>]].mean().<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">Top 3 Highest-Efficiency Flow Points:&quot;</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pump_df.sort_values(<span class="st">&quot;Pump_Efficiency_eta&quot;</span>, ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">3</span>)[[<span class="st">&quot;Flow_Rate_Q_L_s&quot;</span>, <span class="st">&quot;Pump_Head_Hpump_m&quot;</span>, <span class="st">&quot;Pump_Efficiency_eta&quot;</span>, <span class="st">&quot;Suction_Status&quot;</span>]].to_string(index<span class="op">=</span><span class="va">False</span>))</span></code></pre></div>
+<pre class="text"><code>Mean Metrics by Suction Status:
+                Flow_Rate_Q_L_s  Pump_Efficiency_eta  NPSH_Margin_m
+Suction_Status                                                     
+CAVITATION!               125.0                0.804         -6.555
+Safe                       50.0                0.564          2.562
+
+Top 3 Highest-Efficiency Flow Points:
+ Flow_Rate_Q_L_s  Pump_Head_Hpump_m  Pump_Efficiency_eta Suction_Status
+           110.0              29.62               0.8448    CAVITATION!
+           100.0              33.50               0.8400    CAVITATION!
+           120.0              25.36               0.8352    CAVITATION!</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Fluids Viscosity Temperature Sensitivity
+(<code>Fluids</code>):</strong> Load
+<code>Fluids_Property_and_Viscosity_Table.csv</code>, compute the ratio
+<span class="math inline">\(\nu_{\text{water}}(0^\circ\text{C}) /
+\nu_{\text{water}}(100^\circ\text{C})\)</span> and Air/Water density
+ratio at <span class="math inline">\(20^\circ\text{C}\)</span>.</li>
+<li><strong>Solar Peak Window Selector
+(<code>Solar Thermal</code>):</strong> Load
+<code>Solar_Collector_FlatPlate_Hourly_Data.csv</code>, filter hours
+where <code>efficiency_percent &gt;= 55.0</code>, and compute mean <span
+class="math inline">\(G_T\)</span> and mean <span
+class="math inline">\(U_L\)</span> during peak efficiency hours.</li>
+<li><strong>Heat Exchanger Type Ranking (<code>HMT</code>):</strong>
+Load <code>HMT_Heat_Exchanger_NTU_Data.csv</code>, extract row
+<code>NTU == 2.0</code>, and melt/compare effectiveness across
+Counterflow, Parallel-Flow, Shell-Tube, and Crossflow at
+<code>Cr = 1.0</code>.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Pandas Groupby Split Apply</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_17_PandasGroupbySplitApplyScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_16.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">16. Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_18.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">18. Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

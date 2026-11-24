@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 10: The Ideal Gas Model and Compressibility Factor – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_10_ideal_gas.ipynb" class="dl-btn" download title="Download Chapter 10 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_10_ideal_gas_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 10 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item active"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_10_ideal_gas.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_10_ideal_gas.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_10_ideal_gas_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1 id="the-ideal-gas-model-and-compressibility-factor">10. The Ideal
+Gas Model and Compressibility Factor</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>, <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>State the ideal gas equation of state in molar and mass-specific
+forms: <span class="math inline">\(P\bar{v} = \bar{R}T\)</span> and
+<span class="math inline">\(Pv = RT\)</span>.</li>
+<li>Define the universal gas constant <span
+class="math inline">\(\bar{R}\)</span> and calculate the specific gas
+constant <span class="math inline">\(R = \bar{R}/M\)</span> for common
+engineering gases.</li>
+<li>Evaluate the compressibility factor <span class="math inline">\(Z =
+Pv/(RT)\)</span> and apply the Principle of Corresponding States using
+reduced coordinates <span class="math inline">\(P_R = P/P_c\)</span> and
+<span class="math inline">\(T_R = T/T_c\)</span>.</li>
+<li>Explain Joule’s free expansion experiment and demonstrate why
+internal energy and enthalpy depend solely on temperature (<span
+class="math inline">\(u = u(T)\)</span>, <span class="math inline">\(h =
+h(T)\)</span>) for an ideal gas.</li>
+<li>Apply the First Law of Thermodynamics to closed systems containing
+ideal gases using <code>kilojoule</code> (COE 50, COE 42, COE 16).</li>
+</ol>
+<h2 id="the-ideal-gas-equation-of-state">10.1 The Ideal Gas Equation of
+State</h2>
+<p>At sufficiently low pressures and high temperatures relative to their
+critical points, gases exhibit behavior where intermolecular forces (van
+der Waals attractions and repulsions) and the finite volume of
+individual molecules become negligible <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>. Under
+these conditions, the gas satisfies the <strong>ideal gas equation of
+state</strong>.</p>
+<p>On a molar basis, the equation of state is:</p>
+<p><span class="math display">\[ P \bar{v} = \bar{R} T \quad \iff \quad
+P V = n \bar{R} T \tag{10.1} \]</span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(P\)</span> is absolute pressure (<span
+class="math inline">\(\text{Pa}\)</span> or <span
+class="math inline">\(\text{kPa}\)</span>),</li>
+<li><span class="math inline">\(\bar{v}\)</span> is molar specific
+volume (<span
+class="math inline">\(\text{m}^3\text{/kmol}\)</span>),</li>
+<li><span class="math inline">\(n\)</span> is number of moles (<span
+class="math inline">\(\text{kmol}\)</span>),</li>
+<li><span class="math inline">\(T\)</span> is absolute temperature
+(<span class="math inline">\(\text{K}\)</span> or <span
+class="math inline">\(^\circ\text{R}\)</span>),</li>
+<li><span class="math inline">\(\bar{R} = 8.31446 \text{
+kJ/(kmol}\cdot\text{K)}\)</span> is the <strong>universal gas
+constant</strong>.</li>
+</ul>
+<p>Dividing by the molar mass <span class="math inline">\(M\)</span>
+(<span class="math inline">\(\text{kg/kmol}\)</span>) yields the
+mass-specific form <span class="citation" data-cites="moran2014">(Moran
+et al. 2014)</span>, <span class="citation" data-cites="yan2020">(Yan
+2022)</span>:</p>
+<p><span class="math display">\[ P v = R T \quad \iff \quad P V = m R T
+\tag{10.2} \]</span></p>
+<p>where <span class="math inline">\(R = \bar{R}/M\)</span> is the
+<strong>specific gas constant</strong> for the particular gas. For dry
+air (<span class="math inline">\(M \approx 28.97 \text{
+kg/kmol}\)</span>), <span class="math inline">\(R_{\text{air}} = 0.2870
+\text{ kJ/(kg}\cdot\text{K)}\)</span>.</p>
+<div class="callout callout-caution">
+<p><strong>Caution: Always Use Absolute Units</strong></p>
+<p>In all ideal gas equations <span class="math inline">\(Pv =
+RT\)</span>, temperature <strong>must</strong> be expressed in absolute
+units (<span class="math inline">\(\text{Kelvin}\)</span> or <span
+class="math inline">\(\text{Rankine}\)</span>), and pressure
+<strong>must</strong> be absolute (not gauge). Mixing Celsius or gauge
+pressure into <span class="math inline">\(Pv = RT\)</span> is a
+catastrophic source of error.</p>
+</div>
+<h2
+id="compressibility-factor-and-principle-of-corresponding-states">10.2
+Compressibility Factor and Principle of Corresponding States</h2>
+<p>Real gases deviate from ideal gas behavior at elevated pressures or
+near the critical point. To quantify this deviation, we define the
+dimensionless <strong>compressibility factor</strong> <span
+class="math inline">\(Z\)</span> <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>:</p>
+<p><span class="math display">\[ Z \equiv \frac{P v}{R T} =
+\frac{v_{\text{actual}}}{v_{\text{ideal}}} \tag{10.3} \]</span></p>
+<p>For an ideal gas, <span class="math inline">\(Z \equiv 1\)</span>
+identically under all conditions. When <span class="math inline">\(Z
+&lt; 1\)</span>, attractive intermolecular forces dominate, making the
+actual specific volume smaller than the ideal prediction. When <span
+class="math inline">\(Z &gt; 1\)</span>, repulsive intermolecular forces
+dominate.</p>
+<p>According to the <strong>Principle of Corresponding States</strong>,
+all fluids at the same <strong>reduced pressure</strong> <span
+class="math inline">\(P_R\)</span> and <strong>reduced
+temperature</strong> <span class="math inline">\(T_R\)</span> exhibit
+approximately the same compressibility factor <span
+class="math inline">\(Z\)</span> <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>:</p>
+<p><span class="math display">\[ P_R \equiv \frac{P}{P_c}, \qquad T_R
+\equiv \frac{T}{T_c} \tag{10.4} \]</span></p>
+<p>where <span class="math inline">\(P_c\)</span> and <span
+class="math inline">\(T_c\)</span> are the critical pressure and
+critical temperature of the substance. Alternatively, the pseudo-reduced
+specific volume is defined as:</p>
+<p><span class="math display">\[ v_R&#39; \equiv \frac{v}{R T_c / P_c}
+\tag{10.5} \]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Validity Criteria for the Ideal Gas
+Model</strong></p>
+<p>A gas can be modeled accurately as an ideal gas (<span
+class="math inline">\(Z \approx 1\)</span> within 1-2%) whenever:</p>
+<ol type="1">
+<li><span class="math inline">\(P_R \ll 1\)</span> (typically <span
+class="math inline">\(P_R &lt; 0.05\)</span>), regardless of
+temperature.</li>
+<li><span class="math inline">\(T_R &gt; 2.0\)</span> for moderate
+pressures (<span class="math inline">\(P_R &lt; 10\)</span>).</li>
+<li>Steam at atmospheric pressure and ambient temperatures behaves
+remarkably like an ideal gas because its reduced pressure is <span
+class="math inline">\(P_R = 0.1013 / 22.06 \approx 0.0046 \ll
+1\)</span>.</li>
+</ol>
+</div>
+<h2 id="joules-experiment-u-ut-and-h-ht">10.3 Joule’s Experiment: <span
+class="math inline">\(u = u(T)\)</span> and <span
+class="math inline">\(h = h(T)\)</span></h2>
+<p>In 1843, James Prescott Joule performed a classic experiment to test
+whether internal energy depends on pressure or volume. Two
+interconnected rigid vessels submerged in an insulated water bath were
+used <span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>, <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span>. One vessel contained high-pressure gas; the
+other was evacuated. When the connecting valve was opened, the gas
+expanded freely into the vacuum.</p>
+<p>Applying the First Law to the gas:</p>
+<ul>
+<li>No work was performed against an external boundary: <span
+class="math inline">\(W_{\text{by}} = 0\)</span>.</li>
+<li>No temperature change was observed in the water bath: <span
+class="math inline">\(Q = 0\)</span>.</li>
+<li>Therefore, the internal energy change was zero: <span
+class="math inline">\(\Delta U = 0\)</span>.</li>
+</ul>
+<p>As gas pressure approaches zero, experimental measurements show
+that:</p>
+<p><span class="math display">\[ \left( \frac{\partial u}{\partial v}
+\right)_T = 0, \qquad \left( \frac{\partial u}{\partial P} \right)_T = 0
+\tag{10.6} \]</span></p>
+<p>Consequently, for an ideal gas, specific internal energy is a
+function <strong>solely of temperature</strong>:</p>
+<p><span class="math display">\[ u = u(T) \tag{10.7} \]</span></p>
+<p>Furthermore, by definition of enthalpy <span class="math inline">\(h
+= u + Pv = u(T) + RT\)</span>:</p>
+<p><span class="math display">\[ h = h(T) \tag{10.8} \]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Ideal Gas State Postulate</strong></p>
+<p>For an ideal gas, specific internal energy <span
+class="math inline">\(u\)</span> and specific enthalpy <span
+class="math inline">\(h\)</span> depend strictly on temperature alone:
+<span class="math inline">\(u = u(T)\)</span> and <span
+class="math inline">\(h = h(T)\)</span>. They do <strong>not</strong>
+depend on pressure or specific volume.</p>
+</div>
+<h2 id="comparing-ideal-gas-vs.-real-fluid-behavior-with-kilojoule">10.4
+Comparing Ideal Gas vs. Real Fluid Behavior with
+<code>kilojoule</code></h2>
+<p>To visualize the range of validity of the ideal gas model, we compute
+the compressibility factor <span class="math inline">\(Z\)</span> of
+nitrogen (<span class="math inline">\(N_2\)</span>) across pressures
+from <span class="math inline">\(0.1 \text{ bar}\)</span> to <span
+class="math inline">\(200 \text{ bar}\)</span> at <span
+class="math inline">\(T = 300 \text{ K}\)</span> (<span
+class="math inline">\(T_c = 126.2 \text{ K}\)</span>, <span
+class="math inline">\(P_c = 33.96 \text{ bar}\)</span>, so <span
+class="math inline">\(T_R = 300 / 126.2 \approx 2.38\)</span>).</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>n2 <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Nitrogen&#39;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>R_n2 <span class="op">=</span> Quantity(<span class="fl">8.31446</span> <span class="op">/</span> <span class="fl">28.0134</span>, <span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> Quantity(<span class="dv">300</span>, <span class="st">&#39;K&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>pressures_bar <span class="op">=</span> [<span class="fl">0.1</span>, <span class="fl">1.0</span>, <span class="fl">10.0</span>, <span class="fl">50.0</span>, <span class="fl">100.0</span>, <span class="fl">200.0</span>]</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="st">&#39;P (bar)&#39;</span><span class="sc">:&gt;8}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;v_real (m^3/kg)&#39;</span><span class="sc">:&gt;16}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;v_ideal (m^3/kg)&#39;</span><span class="sc">:&gt;16}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;Z&#39;</span><span class="sc">:&gt;8}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;Error (%)&#39;</span><span class="sc">:&gt;10}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">66</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p_val <span class="kw">in</span> pressures_bar:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    P <span class="op">=</span> Quantity(p_val, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    v_real <span class="op">=</span> n2.v(p<span class="op">=</span>P, T<span class="op">=</span>T).to(<span class="st">&#39;m^3/kg&#39;</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    v_ideal <span class="op">=</span> (R_n2 <span class="op">*</span> T <span class="op">/</span> P).to(<span class="st">&#39;m^3/kg&#39;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    Z <span class="op">=</span> <span class="bu">float</span>(v_real <span class="op">/</span> v_ideal)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    err <span class="op">=</span> <span class="bu">float</span>((v_ideal <span class="op">-</span> v_real) <span class="op">/</span> v_real <span class="op">*</span> <span class="dv">100</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>p_val<span class="sc">:8.1f}</span><span class="ss"> | </span><span class="sc">{</span>v_real<span class="sc">.</span>magnitude<span class="sc">:16.5e}</span><span class="ss"> | </span><span class="sc">{</span>v_ideal<span class="sc">.</span>magnitude<span class="sc">:16.5e}</span><span class="ss"> | </span><span class="sc">{</span>Z<span class="sc">:8.4f}</span><span class="ss"> | </span><span class="sc">{</span>err<span class="sc">:10.2f}</span><span class="ss">%&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>P (bar) |  v_real (m^3/kg) | v_ideal (m^3/kg) |        Z |  Error (%)
+------------------------------------------------------------------
+     0.1 |      8.90806e-01 |      8.90807e-01 |   1.0000 |       0.00%
+     1.0 |      8.90562e-02 |      8.90807e-02 |   0.9997 |       0.03%
+    10.0 |      8.88126e-03 |      8.90807e-03 |   0.9970 |       0.30%
+    50.0 |      1.77259e-03 |      1.78161e-03 |   0.9949 |       0.51%
+   100.0 |      9.01423e-04 |      8.90807e-04 |   1.0119 |      -1.18%
+   200.0 |      4.87158e-04 |      4.45404e-04 |   1.0937 |      -8.57%</code></pre>
+<h2 id="worked-example-rigid-tank-cooling-coe-50">10.5 Worked Example:
+Rigid Tank Cooling (COE 50)</h2>
+<div class="callout callout-example">
+<p><strong>Example 10.1: Rigid Vessel Cooled Under Ideal Gas Model (COE
+50)</strong></p>
+<p>A rigid, closed tank with volume <span class="math inline">\(V = 0.5
+\text{ m}^3\)</span> initially contains nitrogen gas (<span
+class="math inline">\(N_2\)</span>) at <span class="math inline">\(P_1 =
+300 \text{ kPa}\)</span> and <span class="math inline">\(T_1 = 300
+\text{ K}\)</span>. Heat is removed until the temperature drops to <span
+class="math inline">\(T_2 = 200 \text{ K}\)</span>. Treating nitrogen as
+an ideal gas:</p>
+<ol type="1">
+<li>Determine the mass <span class="math inline">\(m\)</span> of
+nitrogen in the tank.</li>
+<li>Determine the final pressure <span
+class="math inline">\(P_2\)</span>.</li>
+<li>Calculate the internal energy change <span
+class="math inline">\(\Delta U\)</span> and heat transfer <span
+class="math inline">\(Q_{\text{into}}\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<p>Since the tank is rigid and closed:</p>
+<ul>
+<li>Constant volume: <span class="math inline">\(V_1 = V_2 = V\)</span>,
+so <span class="math inline">\(v_1 = v_2 = v\)</span>.</li>
+<li>From ideal gas law at state 1: <span class="math inline">\(m =
+\frac{P_1 V}{R T_1}\)</span>.</li>
+<li>Final pressure: <span class="math inline">\(\frac{P_2 v}{T_2} =
+\frac{P_1 v}{T_1} \implies P_2 = P_1 \left( \frac{T_2}{T_1}
+\right)\)</span>.</li>
+<li>Boundary work: <span class="math inline">\(W_{\text{by}} = \int P dV
+= 0\)</span> since <span class="math inline">\(dV = 0\)</span>.</li>
+<li>First Law: <span class="math inline">\(Q_{\text{into}} = \Delta U =
+m(u(T_2) - u(T_1))\)</span>.</li>
+</ul>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.idealgas <span class="im">as</span> idealgas</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>n2 <span class="op">=</span> idealgas.Properties(<span class="st">&#39;N2&#39;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> Quantity(<span class="fl">0.5</span>, <span class="st">&#39;m^3&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>P1 <span class="op">=</span> Quantity(<span class="dv">300</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> Quantity(<span class="dv">300</span>, <span class="st">&#39;K&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>T2 <span class="op">=</span> Quantity(<span class="dv">200</span>, <span class="st">&#39;K&#39;</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># State 1</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> n2.v(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> n2.R</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> (P1 <span class="op">*</span> V <span class="op">/</span> (R <span class="op">*</span> T1)).to(<span class="st">&#39;kg&#39;</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># State 2 (rigid tank -&gt; v2 = v1)</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>v2 <span class="op">=</span> v1</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>P2 <span class="op">=</span> (P1 <span class="op">*</span> (T2 <span class="op">/</span> T1)).to(<span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Boundary work for rigid tank is zero</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>W_by <span class="op">=</span> Quantity(<span class="dv">0</span>, <span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Energy balance: Q = Delta U = m * (u2 - u1)</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>u1 <span class="op">=</span> n2.u(T<span class="op">=</span>T1)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>u2 <span class="op">=</span> n2.u(T<span class="op">=</span>T2)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>Delta_U <span class="op">=</span> (m <span class="op">*</span> (u2 <span class="op">-</span> u1)).to(<span class="st">&#39;kJ&#39;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>Q_into <span class="op">=</span> Delta_U</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;--- COE 50 Rigid Tank Nitrogen Cooling ---&quot;</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Nitrogen Mass m           : </span><span class="sc">{</span>m<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kg&quot;</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Final Pressure P2         : </span><span class="sc">{</span>P2<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kPa&quot;</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Specific u1 at 300 K      : </span><span class="sc">{</span>u1<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Specific u2 at 200 K      : </span><span class="sc">{</span>u2<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Boundary Work W_by        : </span><span class="sc">{</span>W_by<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ&quot;</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Internal Energy Change dU : </span><span class="sc">{</span>Delta_U<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ&quot;</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat Transfer Q_into      : </span><span class="sc">{</span>Q_into<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>--- COE 50 Rigid Tank Nitrogen Cooling ---
+Nitrogen Mass m           : 1.6845 kg
+Final Pressure P2         : 200.00 kPa
+Specific u1 at 300 K      : 222.18 kJ/kg
+Specific u2 at 200 K      : 147.88 kJ/kg
+Boundary Work W_by        : 0.00 kJ
+Internal Energy Change dU : -125.16 kJ
+Heat Transfer Q_into      : -125.16 kJ</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-ideal-gas-accounting-in-a-high-pressure-hydrogen-storage-cylinder">Practice
+Problem 1 — Ideal Gas Accounting in a High-Pressure Hydrogen Storage
+Cylinder</h3>
+<p>A Type-IV composite hydrogen storage tank (<span
+class="math inline">\(V = 0.085\text{ m}^3\)</span>, <span
+class="math inline">\(R_{\text{H}_2} = 4.124\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) is initially pressurized to <span
+class="math inline">\(P_1 = 25.0\text{ MPa}\)</span> at <span
+class="math inline">\(T_1 = 20^\circ\text{C}\)</span>. Hydrogen is
+gradually withdrawn to feed a fuel cell until tank conditions settle at
+<span class="math inline">\(P_2 = 18.0\text{ MPa}\)</span> and <span
+class="math inline">\(T_2 = 30^\circ\text{C}\)</span>. Assuming ideal
+gas behavior, calculate the initial hydrogen mass <span
+class="math inline">\(m_1\)</span>, final mass <span
+class="math inline">\(m_2\)</span>, and mass withdrawn <span
+class="math inline">\(\Delta m\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Convert Temperatures to Kelvin &amp; Apply <span
+class="math inline">\(m = PV/(RT)\)</span>:</strong> <span
+class="math inline">\(T_1 = 293.15\text{ K}\)</span> and <span
+class="math inline">\(T_2 = 303.15\text{ K}\)</span>: <span
+class="math display">\[m_1 = \frac{P_1 V}{R T_1} =
+\frac{(25,000)(0.085)}{(4.124)(293.15)} = 1.758\text{
+kg}\]</span></p></li>
+<li><p><strong>Final Hydrogen Mass:</strong> <span
+class="math display">\[m_2 = \frac{P_2 V}{R T_2} =
+\frac{(18,000)(0.085)}{(4.124)(303.15)} = 1.224\text{
+kg}\]</span></p></li>
+<li><p><strong>Mass Withdrawn:</strong> <span
+class="math display">\[\Delta m = m_1 - m_2 = 1.758 - 1.224 =
+0.534\text{ kg}\]</span> Final Result: <strong><span
+class="math inline">\(m_1 = 1.758\text{ kg}\)</span>, <span
+class="math inline">\(m_2 = 1.224\text{ kg}\)</span>, <span
+class="math inline">\(\Delta m = 0.534\text{
+kg}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-compressibility-factor-z-ideal-gas-deviation-for-pressurized-textco_2">Practice
+Problem 2 — Compressibility Factor <span
+class="math inline">\(Z\)</span> &amp; Ideal Gas Deviation for
+Pressurized <span class="math inline">\(\text{CO}_2\)</span></h3>
+<p>Carbon dioxide (<span class="math inline">\(R = 0.1889\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>, <span
+class="math inline">\(T_{\text{crit}} = 304.1\text{ K}\)</span>, <span
+class="math inline">\(P_{\text{crit}} = 7.38\text{ MPa}\)</span>) is
+stored at <span class="math inline">\(T = 310\text{ K}\)</span> in two
+pipelines: a high-pressure sequestration header at <span
+class="math inline">\(P_A = 6.0\text{ MPa}\)</span> (<span
+class="math inline">\(v_{\text{real},A} = 0.00645\text{
+m}^3/\text{kg}\)</span>) and a low-pressure vent line at <span
+class="math inline">\(P_B = 200\text{ kPa}\)</span> (<span
+class="math inline">\(v_{\text{real},B} = 0.2903\text{
+m}^3/\text{kg}\)</span>). Compute the compressibility factor <span
+class="math inline">\(Z = Pv/(RT)\)</span> at both states and determine
+the percentage error in density caused by assuming ideal gas behavior in
+Pipeline A.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Calculate Reduced Coordinates &amp; Ideal-Gas
+Volumes:</strong> At <span class="math inline">\(310\text{ K}\)</span>,
+<span class="math inline">\(T_R = 310/304.1 = 1.019\)</span> (right
+above critical temperature): <span
+class="math display">\[v_{\text{ig},A} = \frac{RT}{P_A} =
+\frac{(0.18892)(310)}{6000} = 0.00976\text{ m}^3/\text{kg}, \qquad
+v_{\text{ig},B} = \frac{(0.18892)(310)}{200} = 0.2928\text{
+m}^3/\text{kg}\]</span></p></li>
+<li><p><strong>Evaluate Compressibility Factors <span
+class="math inline">\(Z = v_{\text{real}} /
+v_{\text{ig}}\)</span>:</strong> <span class="math display">\[Z_A =
+\frac{0.00645}{0.00976} = 0.661, \qquad Z_B = \frac{0.2903}{0.2928} =
+0.9912\]</span></p></li>
+<li><p><strong>Density Error Check in Pipeline A:</strong> Because <span
+class="math inline">\(\rho \propto 1/v\)</span>, ideal-gas density is
+<span class="math inline">\(\rho_{\text{ig}}/\rho_{\text{real}} =
+Z_A\)</span> (ideal gas predicts <span class="math inline">\(v\)</span>
+too high by <strong>51.3%</strong>, underpredicting true mass capacity
+by 33.9%!). Final Result: <strong><span class="math inline">\(Z_A =
+0.661\)</span> (ideal gas fails by 51.3%), <span
+class="math inline">\(Z_B = 0.9912\)</span> (ideal gas accurate within
+1%)</strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-spring-loaded-piston-cylinder-expansion-of-an-ideal-gas-helium">Practice
+Problem 3 — Spring-Loaded Piston-Cylinder Expansion of an Ideal Gas
+(Helium)</h3>
+<p>A frictionless piston-cylinder assembly controlled by a linear spring
+(<span class="math inline">\(P\)</span> varies linearly with <span
+class="math inline">\(V\)</span>) holds <span class="math inline">\(m =
+0.045\text{ kg}\)</span> of helium (<span class="math inline">\(R =
+2.077\text{ kJ}/(\text{kg}\cdot\text{K})\)</span>, <span
+class="math inline">\(c_v = 3.116\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) initially at <span
+class="math inline">\(P_1 = 160\text{ kPa}\)</span> and <span
+class="math inline">\(T_1 = 300\text{ K}\)</span>. Electrical heat is
+supplied until the helium volume grows by 75% (<span
+class="math inline">\(V_2 = 1.75 V_1\)</span>) and pressure rises to
+<span class="math inline">\(P_2 = 340\text{ kPa}\)</span>. Calculate
+<span class="math inline">\(V_1\)</span>, final temperature <span
+class="math inline">\(T_2\)</span>, boundary work <span
+class="math inline">\(W_b\)</span>, and total heat transfer <span
+class="math inline">\(Q\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Initial &amp; Final Volumes and Final
+Temperature:</strong> From <span class="math inline">\(PV =
+mRT\)</span>: <span class="math display">\[V_1 =
+\frac{(0.045)(2.0769)(300)}{160} = 0.17524\text{ m}^3 \implies V_2 =
+1.75(0.17524) = 0.30667\text{ m}^3\]</span> <span
+class="math display">\[T_2 = \frac{P_2 V_2}{m R} =
+T_1\left(\frac{P_2}{P_1}\right)\left(\frac{V_2}{V_1}\right) =
+300\left(\frac{340}{160}\right)(1.75) = 1115.6\text{
+K}\]</span></p></li>
+<li><p><strong>Trapezoidal Boundary Work &amp; Internal Energy
+Change:</strong> <span class="math display">\[W_b = \frac{P_1 +
+P_2}{2}(V_2 - V_1) = \frac{160 + 340}{2}(0.30667 - 0.17524) =
+32.86\text{ kJ}\]</span> <span class="math display">\[\Delta U = m c_v
+(T_2 - T_1) = (0.045)(3.1156)(1115.6 - 300) = 114.35\text{
+kJ}\]</span></p></li>
+<li><p><strong>First Law Heat Addition:</strong> <span
+class="math display">\[Q = \Delta U + W_b = 114.35 + 32.86 =
+147.21\text{ kJ}\]</span> Final Result: <strong><span
+class="math inline">\(V_1 = 0.1752\text{ m}^3\)</span>, <span
+class="math inline">\(T_2 = 1115.6\text{ K}\)</span>, <span
+class="math inline">\(W_b = 32.86\text{ kJ}\)</span>, <span
+class="math inline">\(Q = 147.21\text{ kJ}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-unrestrained-adiabatic-mixing-of-air-between-partitioned-rigid-chambers">Practice
+Problem 4 — Unrestrained Adiabatic Mixing of Air Between Partitioned
+Rigid Chambers</h3>
+<p>An insulated, rigid steel tank is divided by a thin burst diaphragm
+into two compartments:</p>
+<ul>
+<li><strong>Chamber A:</strong> <span class="math inline">\(V_A =
+0.30\text{ m}^3\)</span> of air at <span class="math inline">\(P_A =
+500\text{ kPa}\)</span>, <span class="math inline">\(T_A = 420\text{
+K}\)</span>.</li>
+<li><strong>Chamber B:</strong> <span class="math inline">\(V_B =
+0.20\text{ m}^3\)</span> of air at <span class="math inline">\(P_B =
+150\text{ kPa}\)</span>, <span class="math inline">\(T_B = 290\text{
+K}\)</span>. The diaphragm ruptures, and the two air charges mix
+thoroughly to a uniform equilibrium state (<span class="math inline">\(R
+= 0.287\text{ kJ}/(\text{kg}\cdot\text{K})\)</span>, constant <span
+class="math inline">\(c_v = 0.718\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). Find the final equilibrium
+temperature <span class="math inline">\(T_f\)</span> and pressure <span
+class="math inline">\(P_f\)</span>.</li>
+</ul>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Mass in Each Chamber:</strong> <span
+class="math display">\[m_A = \frac{(500)(0.30)}{(0.287)(420)} =
+1.2444\text{ kg}, \qquad m_B = \frac{(150)(0.20)}{(0.287)(290)} =
+0.3604\text{ kg}\]</span></p></li>
+<li><p><strong>First Law on Total Isolated System (<span
+class="math inline">\(Q = 0, W = 0 \implies \Delta U =
+0\)</span>):</strong> Constant <span class="math inline">\(c_v\)</span>
+yields the mass-weighted temperature average: <span
+class="math display">\[m_A c_v (T_f - T_A) + m_B c_v (T_f - T_B) = 0
+\implies T_f = \frac{m_A T_A + m_B T_B}{m_A + m_B} = \frac{(1.2444)(420)
++ (0.3604)(290)}{1.6048} = 390.80\text{ K}\]</span></p></li>
+<li><p><strong>Final Equilibrium Pressure Across <span
+class="math inline">\(V_{\text{tot}} = V_A + V_B = 0.50\text{
+m}^3\)</span>:</strong> <span class="math display">\[P_f = \frac{(m_A +
+m_B) R T_f}{V_A + V_B} = \frac{(1.6048)(0.287)(390.80)}{0.50} =
+360.0\text{ kPa}\]</span> Final Result: <strong><span
+class="math inline">\(T_f = 390.80\text{ K}\)</span>, <span
+class="math inline">\(P_f = 360.0\text{ kPa}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>The ideal gas equation of state is <span class="math inline">\(Pv =
+RT\)</span> or <span class="math inline">\(PV = mRT\)</span>, where
+<span class="math inline">\(R = \bar{R}/M\)</span> and <span
+class="math inline">\(\bar{R} = 8.31446 \text{
+kJ/(kmol}\cdot\text{K)}\)</span>.</li>
+<li>Temperature and pressure MUST always be in absolute units (K and
+Pa/bar) in ideal gas relations.</li>
+<li>The compressibility factor <span class="math inline">\(Z =
+Pv/(RT)\)</span> measures deviation from ideality; <span
+class="math inline">\(Z \approx 1\)</span> when <span
+class="math inline">\(P_R = P/P_c \ll 1\)</span> or <span
+class="math inline">\(T_R = T/T_c &gt; 2\)</span>.</li>
+<li>By Joule’s experiment and classical thermodynamics, internal energy
+and enthalpy of an ideal gas depend solely on temperature: <span
+class="math inline">\(u = u(T)\)</span> and <span
+class="math inline">\(h = h(T)\)</span>.</li>
+<li>For closed ideal gas processes, the First Law <span
+class="math inline">\(\Delta U = Q - W\)</span> applies directly with
+<span class="math inline">\(\Delta U = m(u(T_2) - u(T_1))\)</span>.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li><strong>Moran &amp; Shapiro (8th ed.):</strong> Sections 3.11–3.13
+(Ideal Gas Model, Compressibility Factor, Generalized Charts).</li>
+<li><strong>Wassgren Notes:</strong> Chapter 3, Section 3.5.6 (Ideal Gas
+Model, Corresponding States).</li>
+<li><strong>Claire Yu Yan:</strong> Chapter 3, Sections 3.1–3.2 (Ideal
+Gas Law and Compressibility).</li>
+<li><strong>Prof. Carl Wassgren YouTube Playlist
+(<code>@cw2306</code>):</strong>
+<ul>
+<li>Video 56: <em>The Ideal Gas Model</em>
+(<code>BkATtREsPSk</code>)</li>
+<li>Video 57: <em>COE 50 - Rigid Tank Ideal Gas Cooling</em>
+(<code>OxJexsRkU1A</code>)</li>
+<li>Video 58: <em>COE 42 - Spring-Loaded Piston P-V Work</em>
+(<code>xiTYVw1F9rU</code>)</li>
+<li>Video 59: <em>COE 16 - Piston-Cylinder Linear Work</em>
+(<code>w6U4vM9d8eU</code>)</li>
+<li>Video 60: <em>COE 57 - Air Expansion</em>
+(<code>G2x0G1zQ8vM</code>)</li>
+<li>Video 61: <em>COE 58 - Piston Stop Assembly</em>
+(<code>6aT2y4H9k8Q</code>)</li>
+</ul></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_09.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">9. Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_11.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">11. Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

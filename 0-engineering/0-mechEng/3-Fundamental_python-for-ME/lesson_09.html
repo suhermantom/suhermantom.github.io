@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 09: Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item active"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>04-Data-Structures</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_04_data_structures_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/04-Data-Structures__01-Lists-Arrays.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/ME200_Air_Ideal_Gas_Table.csv" class="ipynb-dl-btn" download>📊 ME200_Air_Ideal_Gas_Table.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-09-python-data-structures-lists-tuples-sets-engineering-dictionaries">Lesson
+09: Python Data Structures — Lists, Tuples, Sets &amp; Engineering
+Dictionaries</h1>
+<h2
+id="the-boring-stuff-problem-organizing-hundreds-of-materials-nodes-and-fluids-without-chaos">The
+“Boring Stuff” Problem: Organizing Hundreds of Materials, Nodes, and
+Fluids Without Chaos</h2>
+<p>Think about looking up steel yield strength <span
+class="math inline">\(S_y\)</span>, thermal conductivity <span
+class="math inline">\(k\)</span>, and density <span
+class="math inline">\(\rho\)</span> at the back of three different
+textbooks—or keeping track of 20 sensor channels in variables named
+<code>T1</code>, <code>T2</code>, <code>T3</code>… all the way to
+<code>T20</code>! Whenever you see variables numbered
+<code>1, 2, 3...</code>, <strong>stop</strong>—you need a <strong>Data
+Structure</strong>.</p>
+<p>Python gives you four distinct containers, each built for a clear
+engineering job:</p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 18%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Container</th>
+<th style="text-align: left;">Syntax</th>
+<th style="text-align: center;">Ordered?</th>
+<th style="text-align: center;">Mutable?</th>
+<th style="text-align: left;">Mechanical Engineering Analogy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>list</code></strong></td>
+<td style="text-align: left;"><code>[10.5, 20.1, 30.8]</code></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: left;">Lab data log you append measurements
+to</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>tuple</code></strong></td>
+<td style="text-align: left;"><code>(x_m, y_m, z_m)</code></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;"><strong>No</strong></td>
+<td style="text-align: left;">Fixed coordinate or reference fluid spec
+that must never shift</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><code>set</code></strong></td>
+<td style="text-align: left;"><code>{"316L", "6061-T6"}</code></td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Yes (unique!)</td>
+<td style="text-align: left;">Finding distinct alloy grades or
+deduplicating BOM part IDs</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><code>dict</code></strong></td>
+<td
+style="text-align: left;"><code>{"E_GPa": 200, "Sy_MPa": 250}</code></td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: center;">Yes</td>
+<td style="text-align: left;">Material Datasheet / Steam lookup table
+accessed by <strong>name</strong>, not row index!</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2
+id="lists-list-comprehensions-the-dangerous-aliasing-gotcha-b-a">Lists,
+List Comprehensions &amp; the Dangerous Aliasing Gotcha
+(<code>b = a</code>)</h2>
+<p>Think of a Python <code>list</code> like a dynamic parts tray:
+<code>.append(x)</code> adds to the back, <code>[-1]</code> peeks at the
+newest entry, <code>[start:stop]</code> slices a window, and
+<strong>List Comprehensions</strong>
+<code>[expr for x in seq if cond]</code> transform whole lists in one
+crisp readable expression.</p>
+<h3 id="watch-out-backup-pressures-does-not-copy-your-list">Watch Out!
+<code>backup = pressures</code> Does NOT Copy Your List!</h3>
+<p>In Python, variables are labels, not separate boxes. If you write
+<code>backup = pressures</code> and then modify
+<code>pressures[0] = 999</code>, <strong><code>backup[0]</code> ALSO
+changes to <code>999</code></strong> because both labels point to the
+exact same list object in memory! Always use
+<code>backup = pressures.copy()</code> (or <code>copy.deepcopy()</code>
+for nested dicts/lists).</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1: Lists, Slicing, Comprehensions &amp; Copy Protection</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Strain gauge readings [microstrain] along a composite wing spar</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>microstrains <span class="op">=</span> [<span class="dv">180</span>, <span class="dv">420</span>, <span class="dv">650</span>, <span class="dv">910</span>, <span class="dv">1180</span>, <span class="dv">1490</span>, <span class="dv">1720</span>]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>E_gpa <span class="op">=</span> <span class="fl">72.0</span>   <span class="co"># Al 7075-T6 [GPa]</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Safe copy before sorting or filtering!</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>baseline <span class="op">=</span> microstrains.copy()</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>microstrains.append(<span class="dv">1890</span>)  <span class="co"># baseline stays unchanged at length 7!</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Original baseline length:&quot;</span>, <span class="bu">len</span>(baseline), <span class="st">&quot;| Extended live tray length:&quot;</span>, <span class="bu">len</span>(microstrains))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># List Comprehension: Convert all readings directly to Stress [MPa] where E[GPa]*eps[1e-6]*1000 = MPa</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>stresses_mpa <span class="op">=</span> [<span class="bu">round</span>(E_gpa <span class="op">*</span> (ue <span class="op">*</span> <span class="fl">1e-6</span>) <span class="op">*</span> <span class="fl">1000.0</span>, <span class="dv">2</span>) <span class="cf">for</span> ue <span class="kw">in</span> microstrains]</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>critical_mpa <span class="op">=</span> [s <span class="cf">for</span> s <span class="kw">in</span> stresses_mpa <span class="cf">if</span> s <span class="op">&gt;</span> <span class="fl">100.0</span>]</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;All spar stresses [MPa] :&quot;</span>, stresses_mpa)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;High-stress zones &gt;100  :&quot;</span>, critical_mpa)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Set deduplication for Bill of Materials (BOM) alloy audit</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>bom_parts <span class="op">=</span> [<span class="st">&quot;AISI-4140&quot;</span>, <span class="st">&quot;Al-6061&quot;</span>, <span class="st">&quot;AISI-4140&quot;</span>, <span class="st">&quot;316L-SS&quot;</span>, <span class="st">&quot;Al-6061&quot;</span>, <span class="st">&quot;Ti-6Al-4V&quot;</span>]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>unique_alloys <span class="op">=</span> <span class="bu">sorted</span>(<span class="bu">set</span>(bom_parts))</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Total BOM entries: </span><span class="sc">{</span><span class="bu">len</span>(bom_parts)<span class="sc">}</span><span class="ss"> -&gt; Distinct alloys to stock: </span><span class="sc">{</span>unique_alloys<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Original baseline length: 7 | Extended live tray length: 8
+All spar stresses [MPa] : [12.96, 30.24, 46.8, 65.52, 84.96, 107.28, 123.84, 136.08]
+High-stress zones &gt;100  : [107.28, 123.84, 136.08]
+Total BOM entries: 6 -&gt; Distinct alloys to stock: [&#39;316L-SS&#39;, &#39;AISI-4140&#39;, &#39;Al-6061&#39;, &#39;Ti-6Al-4V&#39;]</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Materials Selection &amp; HMT + Solids Cross-Reference): Ashby Dictionary Selector</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Dictionary mapping engineering alloys -&gt; physical properties (rho [kg/m3], E [GPa], Sy [MPa], k [W/mK])</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>materials <span class="op">=</span> {</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;AISI 1018 Steel&quot;</span>: {<span class="st">&quot;rho&quot;</span>: <span class="dv">7870</span>, <span class="st">&quot;E_GPa&quot;</span>: <span class="dv">205</span>, <span class="st">&quot;Sy_MPa&quot;</span>: <span class="dv">370</span>, <span class="st">&quot;k_WmK&quot;</span>: <span class="fl">51.9</span>},</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Al 6061-T6&quot;</span>:      {<span class="st">&quot;rho&quot;</span>: <span class="dv">2700</span>, <span class="st">&quot;E_GPa&quot;</span>: <span class="dv">69</span>,  <span class="st">&quot;Sy_MPa&quot;</span>: <span class="dv">276</span>, <span class="st">&quot;k_WmK&quot;</span>: <span class="fl">167.0</span>},</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Al 7075-T6&quot;</span>:      {<span class="st">&quot;rho&quot;</span>: <span class="dv">2810</span>, <span class="st">&quot;E_GPa&quot;</span>: <span class="dv">72</span>,  <span class="st">&quot;Sy_MPa&quot;</span>: <span class="dv">503</span>, <span class="st">&quot;k_WmK&quot;</span>: <span class="fl">130.0</span>},</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Ti-6Al-4V&quot;</span>:       {<span class="st">&quot;rho&quot;</span>: <span class="dv">4430</span>, <span class="st">&quot;E_GPa&quot;</span>: <span class="dv">114</span>, <span class="st">&quot;Sy_MPa&quot;</span>: <span class="dv">880</span>, <span class="st">&quot;k_WmK&quot;</span>: <span class="fl">6.7</span>},</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;316L Stainless&quot;</span>:  {<span class="st">&quot;rho&quot;</span>: <span class="dv">7990</span>, <span class="st">&quot;E_GPa&quot;</span>: <span class="dv">193</span>, <span class="st">&quot;Sy_MPa&quot;</span>: <span class="dv">290</span>, <span class="st">&quot;k_WmK&quot;</span>: <span class="fl">16.2</span>},</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Copper C11000&quot;</span>:   {<span class="st">&quot;rho&quot;</span>: <span class="dv">8940</span>, <span class="st">&quot;E_GPa&quot;</span>: <span class="dv">117</span>, <span class="st">&quot;Sy_MPa&quot;</span>: <span class="dv">220</span>, <span class="st">&quot;k_WmK&quot;</span>: <span class="fl">391.0</span>},</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Screen aerospace &amp; thermal design metrics automatically across the entire database!</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="st">&#39;Alloy&#39;</span><span class="sc">:&lt;17}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;Specific Yield (Sy/rho)&#39;</span><span class="sc">:&gt;23}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;Stiffness Index sqrt(E)/rho&#39;</span><span class="sc">:&gt;27}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;k [W/mK]&#39;</span><span class="sc">:&gt;8}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">84</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>best_spec_str <span class="op">=</span> (<span class="st">&quot;&quot;</span>, <span class="op">-</span><span class="fl">1.0</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, p <span class="kw">in</span> materials.items():</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    spec_strength <span class="op">=</span> (p[<span class="st">&quot;Sy_MPa&quot;</span>] <span class="op">*</span> <span class="fl">1e6</span>) <span class="op">/</span> p[<span class="st">&quot;rho&quot;</span>] <span class="op">/</span> <span class="fl">1000.0</span>   <span class="co"># kJ/kg (or kN*m/kg)</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    stiff_idx <span class="op">=</span> (p[<span class="st">&quot;E_GPa&quot;</span>] <span class="op">**</span> <span class="fl">0.5</span>) <span class="op">/</span> (p[<span class="st">&quot;rho&quot;</span>] <span class="op">/</span> <span class="fl">1000.0</span>)    <span class="co"># Beam minimum-weight index</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>name<span class="sc">:&lt;17}</span><span class="ss"> | </span><span class="sc">{</span>spec_strength<span class="sc">:17.2f}</span><span class="ss"> kN*m/kg | </span><span class="sc">{</span>stiff_idx<span class="sc">:27.3f}</span><span class="ss"> | </span><span class="sc">{</span>p[<span class="st">&#39;k_WmK&#39;</span>]<span class="sc">:8.1f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> spec_strength <span class="op">&gt;</span> best_spec_str[<span class="dv">1</span>]:</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        best_spec_str <span class="op">=</span> (name, spec_strength)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">Highest Specific Yield Strength -&gt; </span><span class="sc">{</span>best_spec_str[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>best_spec_str[<span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss"> kN*m/kg)!&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Alloy             | Specific Yield (Sy/rho) | Stiffness Index sqrt(E)/rho | k [W/mK]
+------------------------------------------------------------------------------------
+AISI 1018 Steel   |             47.01 kN*m/kg |                       1.819 |     51.9
+Al 6061-T6        |            102.22 kN*m/kg |                       3.077 |    167.0
+Al 7075-T6        |            179.00 kN*m/kg |                       3.020 |    130.0
+Ti-6Al-4V         |            198.65 kN*m/kg |                       2.410 |      6.7
+316L Stainless    |             36.30 kN*m/kg |                       1.739 |     16.2
+Copper C11000     |             24.61 kN*m/kg |                       1.210 |    391.0
+
+Highest Specific Yield Strength -&gt; Ti-6Al-4V (198.6 kN*m/kg)!</code></pre>
+<p>Notice how effortless dictionary lookups are compared to flipping
+through appendix pages: <code>materials.get("Ti-6Al-4V", {})</code>
+safely checks existence without crashing with a <code>KeyError</code>,
+and nested dictionaries mimic real JSON engineering property
+databases!</p>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>Why does changing <code>copy_list[0] = 0</code> overwrite
+<code>orig_list[0]</code> if you wrote
+<code>copy_list = orig_list</code>?</li>
+<li>Why choose a <code>tuple</code> <code>(x, y, z)</code> for a fixed
+robot end-effector waypoint or thermodynamic reference datum instead of
+a <code>list</code>?</li>
+<li>What happens if you call <code>materials["Inconel 718"]</code> when
+<code>"Inconel 718"</code> is missing vs. calling
+<code>materials.get("Inconel 718")</code>?</li>
+<li>Write a 1-line list comprehension converting a list
+<code>T_c_list = [20, 50, 100]</code> to Kelvin.</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-solar-thermal-fluid-selection-table-fluids-hmt">Guided
+Practice Problem 1 (Worked Self-Check): Solar &amp; Thermal Fluid
+Selection Table (<code>Fluids</code> + <code>HMT</code>)</h2>
+<p>Construct a dictionary <code>htf_fluids</code> storing water, engine
+oil, and glycol-water (<code>rho</code>, <code>cp_J_kgK</code>,
+<code>k_W_mK</code>, <code>T_boil_C</code>), filter ONLY fluids safe
+above <span class="math inline">\(120^\circ\text{C}\)</span> operating
+collector temperature without boiling, and rank them by volumetric heat
+capacity <span class="math inline">\(\rho c_p\)</span>
+(<code>kJ/(m^3*K)</code>).</p>
+<details>
+<summary>
+Hint: Dict Comprehension + sorted(…, key=…, reverse=True)
+</summary>
+<p>Loop through <code>htf_fluids.items()</code>, keep fluids with
+<code>props["T_boil_C"] &gt; 120</code>, and sort by
+<code>rho * cp_J_kgK / 1000.0</code>.</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Thermal Fluid Registry Selector</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>htf_fluids <span class="op">=</span> {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Water (1 atm)&quot;</span>:      {<span class="st">&quot;rho&quot;</span>: <span class="fl">997.0</span>,  <span class="st">&quot;cp&quot;</span>: <span class="fl">4184.0</span>, <span class="st">&quot;T_boil_C&quot;</span>: <span class="fl">100.0</span>},</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Water/Glycol 50/50&quot;</span>: {<span class="st">&quot;rho&quot;</span>: <span class="fl">1065.0</span>, <span class="st">&quot;cp&quot;</span>: <span class="fl">3450.0</span>, <span class="st">&quot;T_boil_C&quot;</span>: <span class="fl">108.0</span>},</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Dowtherm A&quot;</span>:         {<span class="st">&quot;rho&quot;</span>: <span class="fl">995.0</span>,  <span class="st">&quot;cp&quot;</span>: <span class="fl">1820.0</span>, <span class="st">&quot;T_boil_C&quot;</span>: <span class="fl">257.0</span>},</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Therminol VP-1&quot;</span>:     {<span class="st">&quot;rho&quot;</span>: <span class="fl">1060.0</span>, <span class="st">&quot;cp&quot;</span>: <span class="fl">1780.0</span>, <span class="st">&quot;T_boil_C&quot;</span>: <span class="fl">257.0</span>},</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;SAE 30 Engine Oil&quot;</span>:  {<span class="st">&quot;rho&quot;</span>: <span class="fl">875.0</span>,  <span class="st">&quot;cp&quot;</span>: <span class="fl">2050.0</span>, <span class="st">&quot;T_boil_C&quot;</span>: <span class="fl">300.0</span>},</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>T_op_C <span class="op">=</span> <span class="fl">120.0</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>candidates <span class="op">=</span> [</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    (name, props[<span class="st">&quot;rho&quot;</span>] <span class="op">*</span> props[<span class="st">&quot;cp&quot;</span>] <span class="op">/</span> <span class="fl">1000.0</span>, props[<span class="st">&quot;T_boil_C&quot;</span>])</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, props <span class="kw">in</span> htf_fluids.items()</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> props[<span class="st">&quot;T_boil_C&quot;</span>] <span class="op">&gt;</span> T_op_C <span class="op">+</span> <span class="fl">10.0</span>  <span class="co"># Require at least 10 C subcooling margin</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>candidates.sort(key<span class="op">=</span><span class="kw">lambda</span> item: item[<span class="dv">1</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Viable Solar/HTF Fluids for T_op = </span><span class="sc">{</span>T_op_C<span class="sc">}</span><span class="ss"> C:&quot;</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, vol_cp, tb <span class="kw">in</span> candidates:</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;  - </span><span class="sc">{</span>name<span class="sc">:&lt;18s}</span><span class="ss"> | rho*cp = </span><span class="sc">{</span>vol_cp<span class="sc">:7.1f}</span><span class="ss"> kJ/(m^3*K) | T_boil = </span><span class="sc">{</span>tb<span class="sc">:.0f}</span><span class="ss"> C&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Viable Solar/HTF Fluids for T_op = 120.0 C:
+  - Therminol VP-1     | rho*cp =  1886.8 kJ/(m^3*K) | T_boil = 257 C
+  - Dowtherm A         | rho*cp =  1810.9 kJ/(m^3*K) | T_boil = 257 C
+  - SAE 30 Engine Oil  | rho*cp =  1793.8 kJ/(m^3*K) | T_boil = 300 C</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Thermodynamic State Dictionary Builder
+(<code>ME 200</code>):</strong> Load the first 10 rows of
+<code>datasets/ME200_Air_Ideal_Gas_Table.csv</code> into a dictionary
+<code>{T_K: (h_kJ_kg, u_kJ_kg, s_kJ_kgK)}</code> and build a clean
+function querying <code>u</code> and <code>h</code> by Kelvin
+temperature (or printing available keys if absent).</li>
+<li><strong>Pipe Fitting Loss Aggregator
+(<code>Fluid Mechanics</code>):</strong> Given a piping loop stored as a
+list of <code>(fitting_name, K_L, count)</code> tuples
+<code>[("90-deg Elbow", 0.9, 6), ("Gate Valve Open", 0.2, 2), ("Tee Branch", 2.0, 1)]</code>,
+compute total minor loss coefficient <span class="math inline">\(\sum
+K_L\)</span> and equivalent pressure loss at <span
+class="math inline">\(V = 2.8\text{ m/s}\)</span>.</li>
+<li><strong>CAD Assembly Layer Audit (<code>Sets</code>):</strong>
+Compare <code>req_bolts = {"M8-40", "M10-50", "M12-60"}</code> against
+warehouse stock <code>stock = {"M8-40", "M12-60", "M16-80"}</code> using
+set difference (<code>-</code>) and intersection (<code>&amp;</code>) to
+print missing fasteners immediately.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 List Aliasing Vs Ashby Dict</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_09_ListAliasingVsAshbyDictScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_08.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">08. Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<a href="lesson_10.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">10. `NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

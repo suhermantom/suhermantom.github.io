@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 19: Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels) – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_19_unsteady_2.ipynb" class="dl-btn" download title="Download Chapter 19 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_19_unsteady_2_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 19 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item active"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_19_unsteady_2.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_19_unsteady_2.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_19_unsteady_2_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="unsteady-control-volume-analysis-part-2-tank-discharging-and-transient-vessels">19.
+Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient
+Vessels)</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Model unsteady tank discharging and blowdown processes using
+differential mass and energy balances.</li>
+<li>Derive and explain why gas remaining inside an insulated tank during
+blowdown undergoes a reversible adiabatic (isentropic) expansion.</li>
+<li>Formulate and solve USUF mass and energy balances for
+constant-pressure two-phase vessels with relief valves.</li>
+<li>Analyze transient steam accumulators and pressure vessels across
+changing liquid-vapor phases.</li>
+</ol>
+<h2 id="unsteady-tank-discharging-gas-blowdown">19.1 Unsteady Tank
+Discharging (Gas Blowdown)</h2>
+<p>In industrial processing, gas turbines, and aerospace propulsion,
+pressurized storage bottles are frequently discharged (blown down) into
+a lower-pressure environment through a nozzle, valve, or orifice <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</p>
+<h3 id="differential-balances-for-an-adiabatic-vessel">19.1.1
+Differential Balances for an Adiabatic Vessel</h3>
+<p>Consider an insulated, rigid tank containing a high-pressure gas that
+discharges through a single exit port (<span
+class="math inline">\(e\)</span>). The instantaneous conservation
+equations are <span class="citation" data-cites="yan2020">(Yan
+2022)</span>:</p>
+<p><span class="math display">\[ \frac{dm}{dt} = -\dot{m}_e \tag{19.1}
+\]</span></p>
+<p><span class="math display">\[ \frac{d(m u)}{dt} = -\dot{m}_e h_e
+\tag{19.2} \]</span></p>
+<p>Expanding the left side of Eq. (19.2) by the product rule:</p>
+<p><span class="math display">\[ m \frac{du}{dt} + u \frac{dm}{dt} =
+-\dot{m}_e h_e \tag{19.3} \]</span></p>
+<p>Since <span class="math inline">\(-\dot{m}_e = dm/dt\)</span> and the
+fluid leaving the exit plane has the instantaneous bulk state of the
+tank (<span class="math inline">\(h_e = h = u + Pv\)</span>):</p>
+<p><span class="math display">\[ m \frac{du}{dt} + u \frac{dm}{dt} =
+\frac{dm}{dt} (u + Pv) \implies m \frac{du}{dt} = Pv \frac{dm}{dt}
+\tag{19.4} \]</span></p>
+<h3
+id="ideal-gas-with-constant-specific-heats-the-isentropic-link">19.1.2
+Ideal Gas with Constant Specific Heats: The Isentropic Link</h3>
+<p>For an ideal gas, <span class="math inline">\(du = c_v dT\)</span>
+and <span class="math inline">\(Pv = RT\)</span>:</p>
+<p><span class="math display">\[ m c_v \frac{dT}{dt} = RT \frac{dm}{dt}
+\implies \frac{dT}{T} = \frac{R}{c_v} \frac{dm}{m} \tag{19.5}
+\]</span></p>
+<p>Recall that <span class="math inline">\(R = c_p - c_v\)</span>, which
+gives <span class="math inline">\(R/c_v = (c_p/c_v) - 1 = k -
+1\)</span>. Integrating from initial state <span
+class="math inline">\(1\)</span> to final state <span
+class="math inline">\(2\)</span>:</p>
+<p><span class="math display">\[ \int_{T_1}^{T_2} \frac{dT}{T} = (k - 1)
+\int_{m_1}^{m_2} \frac{dm}{m} \implies \frac{T_2}{T_1} = \left(
+\frac{m_2}{m_1} \right)^{k - 1} \tag{19.6} \]</span></p>
+<p>Because the tank volume <span class="math inline">\(V\)</span> is
+constant, the specific volume is <span class="math inline">\(v =
+V/m\)</span>, meaning <span class="math inline">\(m_2/m_1 =
+v_1/v_2\)</span>. Substituting yields:</p>
+<p><span class="math display">\[ \frac{T_2}{T_1} = \left(
+\frac{v_1}{v_2} \right)^{k - 1} \iff T_1 v_1^{k-1} = T_2 v_2^{k-1}
+\tag{19.7} \]</span></p>
+<p>Furthermore, relating pressure and temperature via the ideal gas
+law:</p>
+<p><span class="math display">\[ \frac{P_2}{P_1} = \left(
+\frac{m_2}{m_1} \right)^k = \left( \frac{T_2}{T_1}
+\right)^{\frac{k}{k-1}} \tag{19.8} \]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Why Does the Remaining Gas Expand
+Isentropically?</strong></p>
+<p>Notice that Eq. (19.7) is the exact relation for a <strong>reversible
+adiabatic (isentropic)</strong> process (<span class="math inline">\(s_2
+= s_1\)</span>)! While the gas passing through the valve undergoes
+severe throttling and generates entropy, the gas that <strong>remains
+inside the vessel</strong> expands adiabatically against the fluid ahead
+of it. The remaining gas performs boundary work on the departing fluid,
+causing its internal energy and temperature to plunge
+isentropically!</p>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># High-Pressure Gas Tank Blowdown Analysis using kilojoule</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.idealgas <span class="im">as</span> idealgas</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>air <span class="op">=</span> idealgas.Properties(<span class="st">&#39;Air&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Initial state in rigid storage bottle</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>V_tank <span class="op">=</span> Quantity(<span class="fl">2.0</span>, <span class="st">&#39;m^3&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>P1 <span class="op">=</span> Quantity(<span class="fl">3.0</span>, <span class="st">&#39;MPa&#39;</span>)       <span class="co"># 30 bar initial pressure</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> Quantity(<span class="fl">350.0</span>, <span class="st">&#39;K&#39;</span>)       <span class="co"># 77 °C</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Blowdown condition: valve remains open until 60% of gas mass is discharged (m2 = 0.40 * m1)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>mass_fraction_remaining <span class="op">=</span> <span class="fl">0.40</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="fl">1.40</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Initial mass</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>R_air <span class="op">=</span> air.R</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>m1 <span class="op">=</span> (P1 <span class="op">*</span> V_tank) <span class="op">/</span> (R_air <span class="op">*</span> T1)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>m2 <span class="op">=</span> mass_fraction_remaining <span class="op">*</span> m1</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>m_vented <span class="op">=</span> m1 <span class="op">-</span> m2</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Isentropic expansion of remaining gas</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># T2 / T1 = (m2 / m1)^(k - 1)</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>T2 <span class="op">=</span> T1 <span class="op">*</span> (mass_fraction_remaining)<span class="op">**</span>(k <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co"># P2 / P1 = (m2 / m1)^k</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>P2 <span class="op">=</span> P1 <span class="op">*</span> (mass_fraction_remaining)<span class="op">**</span>k</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Initial State 1:  P1 = </span><span class="sc">{</span>P1<span class="sc">.</span>to(<span class="st">&#39;bar&#39;</span>)<span class="sc">:.1f}</span><span class="ss">, T1 = </span><span class="sc">{</span>T1<span class="sc">.</span>to(<span class="st">&#39;K&#39;</span>)<span class="sc">:.1f}</span><span class="ss"> (</span><span class="sc">{</span>T1<span class="sc">.</span>to(<span class="st">&#39;degC&#39;</span>)<span class="sc">:.1f}</span><span class="ss">), m1 = </span><span class="sc">{</span>m1<span class="sc">.</span>to(<span class="st">&#39;kg&#39;</span>)<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Mass Discharged:  m_vent = </span><span class="sc">{</span>m_vented<span class="sc">.</span>to(<span class="st">&#39;kg&#39;</span>)<span class="sc">:.2f}</span><span class="ss"> (</span><span class="sc">{</span>(m_vented<span class="op">/</span>m1)<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% vented)&quot;</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Final State 2:    P2 = </span><span class="sc">{</span>P2<span class="sc">.</span>to(<span class="st">&#39;bar&#39;</span>)<span class="sc">:.2f}</span><span class="ss">, T2 = </span><span class="sc">{</span>T2<span class="sc">.</span>to(<span class="st">&#39;K&#39;</span>)<span class="sc">:.1f}</span><span class="ss"> (</span><span class="sc">{</span>T2<span class="sc">.</span>to(<span class="st">&#39;degC&#39;</span>)<span class="sc">:.1f}</span><span class="ss">), m2 = </span><span class="sc">{</span>m2<span class="sc">.</span>to(<span class="st">&#39;kg&#39;</span>)<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Temperature Drop: Delta_T = </span><span class="sc">{</span>(T2 <span class="op">-</span> T1)<span class="sc">.</span>to(<span class="st">&#39;delta_degC&#39;</span>)<span class="sc">:.1f}</span><span class="ss"> (Significant chilling!)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Initial State 1:  P1 = 30.0 bar, T1 = 350.0 K (76.9 °C), m1 = 59.72 kg
+Mass Discharged:  m_vent = 35.83 kg (60.0% vented)
+Final State 2:    P2 = 8.20 bar, T2 = 242.2 K (-31.0 °C), m2 = 23.89 kg
+Temperature Drop: Delta_T = -107.8 Δ°C (Significant chilling!)</code></pre>
+<h2 id="constant-pressure-two-phase-vessels-with-relief-valves">19.2
+Constant-Pressure Two-Phase Vessels with Relief Valves</h2>
+<p>In boiler drums, pressure cookers, and liquefied gas storage tanks, a
+pressure relief valve maintains a constant vessel pressure (<span
+class="math inline">\(P = P_{\text{sat}}\)</span>) by venting saturated
+vapor whenever heat is added <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>.</p>
+<h3 id="derivation-of-the-relief-valve-energy-balance">19.2.1 Derivation
+of the Relief Valve Energy Balance</h3>
+<p>Consider a rigid container of volume <span
+class="math inline">\(V\)</span> initially containing a two-phase
+liquid-vapor mixture at State <span class="math inline">\(1\)</span>
+(<span class="math inline">\(P_1 = P_{\text{sat}}, T_1 =
+T_{\text{sat}}\)</span>). Heat is transferred into the vessel (<span
+class="math inline">\(Q_{\text{in}} &gt; 0\)</span>). As the mixture
+boils, the relief valve opens to vent dry saturated vapor (<span
+class="math inline">\(h_e = h_g\)</span> at <span
+class="math inline">\(P_{\text{sat}}\)</span>) to maintain constant tank
+pressure (<span class="math inline">\(P_2 = P_1\)</span>).</p>
+<p>Applying the USUF mass and energy conservation balances:</p>
+<p><span class="math display">\[ m_2 - m_1 = -m_e \implies m_e = m_1 -
+m_2 \tag{19.9} \]</span></p>
+<p><span class="math display">\[ m_2 u_2 - m_1 u_1 = Q_{\text{in}} -
+W_{\text{cv}} - m_e h_e \tag{19.10} \]</span></p>
+<p>Since the tank boundary is rigid, <span
+class="math inline">\(W_{\text{cv}} = 0\)</span>. Because only dry
+saturated vapor passes through the relief valve, <span
+class="math inline">\(h_e = h_g(P_1)\)</span>. Substituting Eq. (19.9)
+into Eq. (19.10):</p>
+<p><span class="math display">\[ m_2 u_2 - m_1 u_1 = Q_{\text{in}} -
+(m_1 - m_2) h_g \tag{19.11} \]</span></p>
+<p>Solving for the total heat transfer required:</p>
+<p><span class="math display">\[ Q_{\text{in}} = m_2 u_2 - m_1 u_1 +
+(m_1 - m_2) h_g \tag{19.12} \]</span></p>
+<p>Alternatively, grouping terms by initial and final states:</p>
+<p><span class="math display">\[ Q_{\text{in}} = m_2 (u_2 - h_g) - m_1
+(u_1 - h_g) \tag{19.13} \]</span></p>
+<div class="callout callout-example">
+<p><strong>Example 19.1: Boiling in a Pressure Relief Vessel (COE
+unsteady cv03)</strong></p>
+<p>A rigid <span class="math inline">\(0.10\text{ m}^3\)</span> pressure
+cooker initially contains liquid water and steam at <span
+class="math inline">\(1.0\text{ MPa}\)</span> (<span
+class="math inline">\(179.9^\circ\text{C}\)</span>) with an initial
+liquid volume fraction of <span class="math inline">\(20\%\)</span>
+(<span class="math inline">\(V_{f,1} = 0.02\text{ m}^3, V_{g,1} =
+0.08\text{ m}^3\)</span>). Heat is supplied until all the liquid is
+completely evaporated, leaving only saturated vapor in the container at
+<span class="math inline">\(1.0\text{ MPa}\)</span>. Determine the mass
+of steam vented and the total heat transfer required.</p>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Two-Phase Vessel with Relief Valve (COE unsteady cv03) using kilojoule</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Tank parameters</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>V_total <span class="op">=</span> Quantity(<span class="fl">0.10</span>, <span class="st">&#39;m^3&#39;</span>)     <span class="co"># 100 liters</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> Quantity(<span class="fl">1.0</span>, <span class="st">&#39;MPa&#39;</span>)            <span class="co"># 10 bar constant relief pressure</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Saturated properties at 1.0 MPa</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>vf <span class="op">=</span> water.v(p<span class="op">=</span>P, x<span class="op">=</span>Quantity(<span class="fl">0.0</span>, <span class="st">&#39;&#39;</span>))</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>vg <span class="op">=</span> water.v(p<span class="op">=</span>P, x<span class="op">=</span>Quantity(<span class="fl">1.0</span>, <span class="st">&#39;&#39;</span>))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>uf <span class="op">=</span> water.u(p<span class="op">=</span>P, x<span class="op">=</span>Quantity(<span class="fl">0.0</span>, <span class="st">&#39;&#39;</span>))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>ug <span class="op">=</span> water.u(p<span class="op">=</span>P, x<span class="op">=</span>Quantity(<span class="fl">1.0</span>, <span class="st">&#39;&#39;</span>))</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>hg <span class="op">=</span> water.h(p<span class="op">=</span>P, x<span class="op">=</span>Quantity(<span class="fl">1.0</span>, <span class="st">&#39;&#39;</span>))</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co"># State 1: 20% liquid volume fraction, 80% vapor volume fraction</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>V_f1 <span class="op">=</span> <span class="fl">0.20</span> <span class="op">*</span> V_total</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>V_g1 <span class="op">=</span> <span class="fl">0.80</span> <span class="op">*</span> V_total</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>m_f1 <span class="op">=</span> V_f1 <span class="op">/</span> vf</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>m_g1 <span class="op">=</span> V_g1 <span class="op">/</span> vg</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>m1 <span class="op">=</span> m_f1 <span class="op">+</span> m_g1</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>u1 <span class="op">=</span> (m_f1 <span class="op">*</span> uf <span class="op">+</span> m_g1 <span class="op">*</span> ug) <span class="op">/</span> m1</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="co"># State 2: Entire tank filled with dry saturated vapor (x2 = 1.0)</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>m2 <span class="op">=</span> V_total <span class="op">/</span> vg</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>u2 <span class="op">=</span> ug</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Mass vented and heat transfer</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>m_vented <span class="op">=</span> m1 <span class="op">-</span> m2</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>Q_in <span class="op">=</span> m2 <span class="op">*</span> u2 <span class="op">-</span> m1 <span class="op">*</span> u1 <span class="op">+</span> m_vented <span class="op">*</span> hg</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Initial State 1:  m1     = </span><span class="sc">{</span>m1<span class="sc">.</span>to(<span class="st">&#39;kg&#39;</span>)<span class="sc">:.3f}</span><span class="ss"> kg (Liquid: </span><span class="sc">{</span>m_f1<span class="sc">.</span>to(<span class="st">&#39;kg&#39;</span>)<span class="sc">:.2f}</span><span class="ss"> kg, Vapor: </span><span class="sc">{</span>m_g1<span class="sc">.</span>to(<span class="st">&#39;kg&#39;</span>)<span class="sc">:.3f}</span><span class="ss"> kg)&quot;</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Final State 2:    m2     = </span><span class="sc">{</span>m2<span class="sc">.</span>to(<span class="st">&#39;kg&#39;</span>)<span class="sc">:.3f}</span><span class="ss"> kg (100% Saturated Vapor)&quot;</span>)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Steam Vented:     m_vent = </span><span class="sc">{</span>m_vented<span class="sc">.</span>to(<span class="st">&#39;kg&#39;</span>)<span class="sc">:.3f}</span><span class="ss"> kg&quot;</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Total Heat Input: Q_in   = </span><span class="sc">{</span>Q_in<span class="sc">.</span>to(<span class="st">&#39;kJ&#39;</span>)<span class="sc">:.1f}</span><span class="ss"> kJ (</span><span class="sc">{</span>Q_in<span class="sc">.</span>to(<span class="st">&#39;MJ&#39;</span>)<span class="sc">:.2f}</span><span class="ss"> MJ)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Initial State 1:  m1     = 18.007 kg (Liquid: 17.70 kg, Vapor: 0.305 kg)
+Final State 2:    m2     = 0.381 kg (100% Saturated Vapor)
+Steam Vented:     m_vent = 17.626 kg
+Total Heat Input: Q_in   = 46278.4 kJ (46.28 MJ)</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-constant-pressure-vapor-venting-from-a-heated-boiler-drum">Practice
+Problem 1 — Constant-Pressure Vapor Venting from a Heated Boiler
+Drum</h3>
+<p>A rigid boiler drum (<span class="math inline">\(V = 0.35\text{
+m}^3\)</span>) contains saturated liquid-vapor water at <span
+class="math inline">\(P_1 = 1.20\text{ MPa}\)</span> with initial
+quality <span class="math inline">\(x_1 = 0.60\)</span> (<span
+class="math inline">\(v_f = 0.001139\)</span>, <span
+class="math inline">\(v_g = 0.16326\text{ m}^3/\text{kg}\)</span>; <span
+class="math inline">\(u_f = 797.0\)</span>, <span
+class="math inline">\(u_g = 2587.8\text{ kJ/kg}\)</span>; <span
+class="math inline">\(h_g = 2783.7\text{ kJ/kg}\)</span>). Saturated
+vapor (<span class="math inline">\(h_e = h_g\)</span>) is bled slowly
+from the top port while burners supply just enough heat <span
+class="math inline">\(Q\)</span> to hold pressure constant at <span
+class="math inline">\(1.20\text{ MPa}\)</span> until the last drop of
+liquid evaporates (<span class="math inline">\(x_2 = 1.0\)</span>).
+Compute the vented mass <span
+class="math inline">\(m_{\text{out}}\)</span> and total heat input <span
+class="math inline">\(Q\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Initial and Final Masses Inside the Boiler Drum:</strong>
+<span class="math display">\[v_1 = 0.001139 + 0.60(0.16326 - 0.001139) =
+0.09841\text{ m}^3/\text{kg} \implies m_1 = \frac{0.35}{0.09841} =
+3.556\text{ kg}\]</span> <span class="math display">\[m_2 =
+\frac{V}{v_g} = \frac{0.35}{0.16326} = 2.144\text{ kg}, \qquad
+m_{\text{out}} = m_1 - m_2 = 1.413\text{ kg}\]</span></p></li>
+<li><p><strong>Initial Specific Internal Energy &amp; Unsteady USUF
+Energy Balance:</strong> Here <span class="math inline">\(u_2 = u_g =
+2587.8\text{ kJ/kg}\)</span> and exit stream has fixed <span
+class="math inline">\(h_e = h_g\)</span>: <span
+class="math display">\[u_1 = 797.0 + 0.60(2587.8 - 797.0) = 1871.5\text{
+kJ/kg}\]</span> <span class="math display">\[Q - m_{\text{out}} h_g =
+m_2 u_2 - m_1 u_1\]</span></p></li>
+<li><p><strong>Solve for Required Burner Heat <span
+class="math inline">\(Q\)</span>:</strong> <span
+class="math display">\[Q = (2.144)(2587.8) - (3.556)(1871.5) +
+(1.413)(2783.7) = 2824.4\text{ kJ}\]</span> Final Result: <strong><span
+class="math inline">\(m_{\text{out}} = 1.413\text{ kg}\)</span>, <span
+class="math inline">\(Q = 2824.4\text{ kJ}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-adiabatic-blowdown-of-a-pressurized-air-accumulator">Practice
+Problem 2 — Adiabatic Blowdown of a Pressurized Air Accumulator</h3>
+<p>A well-insulated <span class="math inline">\(V = 0.80\text{
+m}^3\)</span> wind-tunnel accumulator stores air (<span
+class="math inline">\(k = 1.40\)</span>, <span class="math inline">\(R =
+0.287\)</span>, <span class="math inline">\(c_v = 0.718\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) at <span
+class="math inline">\(P_1 = 1.00\text{ MPa}\)</span> and <span
+class="math inline">\(T_1 = 320\text{ K}\)</span>. The discharge valve
+opens, exhausting air rapidly until tank pressure falls to <span
+class="math inline">\(P_2 = 250\text{ kPa}\)</span>. Modeling the air
+remaining inside the tank as undergoing a reversible adiabatic expansion
+(<span class="math inline">\(T_2/T_1 = (P_2/P_1)^{(k-1)/k}\)</span>),
+compute: (a) final tank temperature <span
+class="math inline">\(T_2\)</span>, (b) mass discharged <span
+class="math inline">\(m_{\text{out}}\)</span>, and (c) total enthalpy
+energy carried out through the valve <span
+class="math inline">\(H_{\text{out}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Remaining-Gas Final Temperature (Adiabatic
+Blowdown):</strong> <span class="math display">\[T_2 = T_1
+\left(\frac{P_2}{P_1}\right)^{(k-1)/k} =
+320\left(\frac{250}{1000}\right)^{0.2857} = 215.34\text{
+K}\]</span></p></li>
+<li><p><strong>Initial, Final, and Discharged Air Mass:</strong> <span
+class="math display">\[m_1 = \frac{(1000)(0.80)}{(0.287)(320)} =
+8.711\text{ kg}, \qquad m_2 = \frac{(250)(0.80)}{(0.287)(215.34)} =
+3.236\text{ kg}\]</span> <span class="math display">\[m_{\text{out}} =
+m_1 - m_2 = 8.711 - 3.236 = 5.475\text{ kg}\]</span></p></li>
+<li><p><strong>Enthalpy Carried Out by Exhaust (<span
+class="math inline">\(Q = 0, W = 0 \implies H_{\text{out}} = m_1 u_1 -
+m_2 u_2\)</span>):</strong> <span class="math display">\[H_{\text{out}}
+= m_1 c_v T_1 - m_2 c_v T_2 = 0.718\left[(8.711)(320) -
+(3.236)(215.34)\right] = 1501.0\text{ kJ}\]</span> Final Result:
+<strong><span class="math inline">\(T_2 = 215.34\text{ K}\)</span>,
+<span class="math inline">\(m_{\text{out}} = 5.475\text{ kg}\)</span>,
+<span class="math inline">\(H_{\text{out}} = 1501.0\text{
+kJ}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-heat-input-required-for-isothermal-discharging-of-a-compressed-gas-cylinder">Practice
+Problem 3 — Heat Input Required for Isothermal Discharging of a
+Compressed-Gas Cylinder</h3>
+<p>An uninsulated <span class="math inline">\(V = 0.80\text{
+m}^3\)</span> nitrogen-equivalent air vessel (<span
+class="math inline">\(R = 0.287\)</span>, <span
+class="math inline">\(c_v = 0.718\)</span>, <span
+class="math inline">\(c_p = 1.005\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) vents slowly from <span
+class="math inline">\(P_1 = 1.00\text{ MPa}\)</span> down to <span
+class="math inline">\(P_2 = 250\text{ kPa}\)</span> while ambient heat
+transfer holds gas temperature constant at <span class="math inline">\(T
+= 295\text{ K}\)</span> throughout the cylinder and exit port. Derive a
+simplified closed-form expression for the required heat input <span
+class="math inline">\(Q\)</span>, and evaluate both <span
+class="math inline">\(m_{\text{out}}\)</span> and <span
+class="math inline">\(Q\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Mass Discharged at Constant <span class="math inline">\(T
+= 295\text{ K}\)</span>:</strong> <span class="math display">\[m_1 =
+\frac{(1000)(0.80)}{(0.287)(295)} = 9.449\text{ kg}, \qquad m_2 =
+\frac{(250)(0.80)}{(0.287)(295)} = 2.362\text{ kg} \implies
+m_{\text{out}} = 7.087\text{ kg}\]</span></p></li>
+<li><p><strong>Unsteady Energy Balance Simplification:</strong> Since
+<span class="math inline">\(T_e = T_1 = T_2 = T\)</span>, <span
+class="math inline">\(h_e = c_p T\)</span> and <span
+class="math inline">\(u_1 = u_2 = c_v T\)</span>: <span
+class="math display">\[Q - m_{\text{out}}(c_p T) = (m_2 - m_1)(c_v T) =
+-m_{\text{out}}(c_v T)\]</span> <span class="math display">\[\implies Q
+= m_{\text{out}}(c_p - c_v) T = m_{\text{out}} R T\]</span></p></li>
+<li><p><strong>Compute Total Heat Absorbed from Ambient:</strong> Notice
+<span class="math inline">\(m_{\text{out}} R T = (P_1 - P_2) V\)</span>
+directly! <span class="math display">\[Q = (7.087)(0.287)(295) = (1000 -
+250)(0.80) = +600.0\text{ kJ}\]</span> Final Result: <strong><span
+class="math inline">\(m_{\text{out}} = 7.087\text{ kg}\)</span>, <span
+class="math inline">\(Q = +600.0\text{ kJ}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-adiabatic-charging-of-an-expanding-constant-pressure-piston-cylinder">Practice
+Problem 4 — Adiabatic Charging of an Expanding Constant-Pressure
+Piston-Cylinder</h3>
+<p>A frictionless weighted piston-cylinder holding air (<span
+class="math inline">\(P = 300\text{ kPa}\)</span>) initially has volume
+<span class="math inline">\(V_1 = 0.050\text{ m}^3\)</span> at <span
+class="math inline">\(T_1 = 300\text{ K}\)</span>. An insulated valve
+connects it to an air supply header at <span class="math inline">\(P_i =
+300\text{ kPa}\)</span> and <span class="math inline">\(T_i = 450\text{
+K}\)</span>. The valve opens slowly until the piston rises to five times
+its initial volume (<span class="math inline">\(V_2 = 0.250\text{
+m}^3\)</span>) at constant <span class="math inline">\(P = 300\text{
+kPa}\)</span>, then closes (<span class="math inline">\(R =
+0.287\)</span>, <span class="math inline">\(c_p = 1.005\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). Accounting for the moving
+boundary work <span class="math inline">\(W_b = P(V_2 - V_1)\)</span>,
+determine the mass admitted <span
+class="math inline">\(m_{\text{in}}\)</span>, boundary work <span
+class="math inline">\(W_b\)</span>, and final air temperature <span
+class="math inline">\(T_2\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Unsteady Energy Balance Combining <span
+class="math inline">\(W_b = P(V_2 - V_1)\)</span> and Internal
+Energy:</strong> <span class="math display">\[m_{\text{in}} h_i - P(V_2
+- V_1) = U_2 - U_1 \implies m_{\text{in}} h_i = (U_2 + P V_2) - (U_1 + P
+V_1) = H_2 - H_1\]</span></p></li>
+<li><p><strong>Solve Directly for <span
+class="math inline">\(m_{\text{in}}\)</span> via <span
+class="math inline">\(H = m c_p T = c_p (P V / R)\)</span>:</strong>
+<span class="math display">\[m_{\text{in}} c_p T_i = \frac{c_p P (V_2 -
+V_1)}{R} \implies m_{\text{in}} = \frac{P (V_2 - V_1)}{R T_i} =
+\frac{(300)(0.250 - 0.050)}{(0.287)(450)} = 0.4646\text{
+kg}\]</span></p></li>
+<li><p><strong>Initial Mass, Final Mass, Boundary Work, and Final
+Temperature:</strong> <span class="math display">\[m_1 =
+\frac{(300)(0.050)}{(0.287)(300)} = 0.1742\text{ kg} \implies m_2 = m_1
++ m_{\text{in}} = 0.6388\text{ kg}\]</span> <span
+class="math display">\[W_b = (300)(0.250 - 0.050) = 60.0\text{ kJ},
+\qquad T_2 = \frac{P V_2}{m_2 R} = \frac{(300)(0.250)}{0.6388(0.287)} =
+409.09\text{ K}\]</span> Final Result: <strong><span
+class="math inline">\(m_{\text{in}} = 0.4646\text{ kg}\)</span>, <span
+class="math inline">\(W_b = 60.0\text{ kJ}\)</span>, <span
+class="math inline">\(T_2 = 409.09\text{ K}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>In transient gas blowdown from an insulated rigid tank, the gas
+remaining inside expands adiabatically against the departing fluid,
+behaving isentropically (<span class="math inline">\(T v^{k-1} =
+\text{const}\)</span>).</li>
+<li>Discharging an ideal gas results in a sharp drop in both temperature
+and pressure according to <span class="math inline">\((T_2/T_1) =
+(m_2/m_1)^{k-1}\)</span>.</li>
+<li>For constant-pressure two-phase vessels with relief valves, the
+escaping stream carries the enthalpy of dry saturated vapor (<span
+class="math inline">\(h_e = h_g\)</span>).</li>
+<li>The integrated USUF energy balance for a boiling relief vessel is
+<span class="math inline">\(Q_{\text{in}} = m_2 u_2 - m_1 u_1 + (m_1 -
+m_2) h_g\)</span>.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li><strong>Moran &amp; Shapiro (8th Ed.):</strong> Chapter 4, Section
+4.12 (Transient Control Volume Analysis) <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li><strong>Wassgren Notes:</strong> Chapter 4.6 (Unsteady Open Control
+Volume Analysis) <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li><strong>Claire Yu Yan:</strong> Chapter 5.2 (Unsteady Flow Control
+Volume Analysis) <span class="citation" data-cites="yan2020">(Yan
+2022)</span></li>
+<li><strong>YouTube Video Lectures (<code>@cw2306</code>):</strong>
+<ul>
+<li>Video 90: <em>Transient Analysis Introduction</em>
+(<code>1-rN6tUmCYM</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Video 91: <em>Transient Analysis Example 1: Tank Charging</em>
+(<code>COE unsteady cv01</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Video 92: <em>Transient Analysis Example 2: Tank Discharging</em>
+(<code>COE unsteady cv02</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Video 93: <em>Transient Analysis Example 3: Two-Phase Vessel with
+Relief Valve</em> (<code>COE unsteady cv03</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+</ul></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_18.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">18. Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_20.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">20. Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

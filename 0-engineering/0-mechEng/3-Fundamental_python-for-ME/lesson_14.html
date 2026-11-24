@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 14: Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item active"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>06-Matplotlib-Plotting</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_06_matplotlib_plotting_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/06-Matplotlib-Plotting__02-Advanced-Plotting.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/Fluids_Pump_and_Pipe_Network_Data.csv" class="ipynb-dl-btn" download>📊 Fluids_Pump_and_Pipe_Network_Data.csv</a> <a href="datasets/HMT_Pin_Fin_Heat_Sink_Data.csv" class="ipynb-dl-btn" download>📊 HMT_Pin_Fin_Heat_Sink_Data.csv</a> <a href="datasets/HMT_Heat_Exchanger_NTU_Data.csv" class="ipynb-dl-btn" download>📊 HMT_Heat_Exchanger_NTU_Data.csv</a> <a href="datasets/Solar_Collector_FlatPlate_Hourly_Data.csv" class="ipynb-dl-btn" download>📊 Solar_Collector_FlatPlate_Hourly_Data.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-14-multi-panel-subplots-dual-axes-twinx-error-bars-contour-maps">Lesson
+14: Multi-Panel Subplots, Dual Axes (<code>twinx</code>), Error Bars
+&amp; Contour Maps</h1>
+<h2
+id="the-boring-stuff-problem-side-by-side-tradeoffs-field-visuals">The
+“Boring Stuff” Problem: Side-by-Side Tradeoffs &amp; Field Visuals</h2>
+<p>Real engineering reports rarely use a single standalone XY curve. You
+need to show:</p>
+<ul>
+<li><strong>Side-by-side Pump Head &amp; NPSH margin
+(<code>Fluids</code>):</strong> Head in meters <code>[m]</code> on the
+left axis and Efficiency <code>[%]</code> on the right axis
+(<code>ax.twinx()</code>) sharing the exact same Flow Rate <span
+class="math inline">\(Q\)</span>!</li>
+<li><strong>Multi-panel Comparative Grids
+(<code>fig, axes = plt.subplots(1, 2)</code>):</strong> Comparing
+Parallel-Flow vs. Counterflow vs. Crossflow heat exchangers side-by-side
+(<code>HMT</code>).</li>
+<li><strong>2D Spatial Fields (<code>contourf</code>,
+<code>quiver</code>, <code>streamplot</code>):</strong> Seeing
+stagnation zones around cylinders
+(<code>Fluid Mechanics Module 6</code>) or stress intensity fields
+cleanly.</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Fluid Mechanics Module 5): Dual-Panel Pump Operating Point &amp; Twin-Axis NPSH Safety</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>pump_path <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path(<span class="st">&quot;datasets/Fluids_Pump_and_Pipe_Network_Data.csv&quot;</span>), Path(<span class="st">&quot;../datasets/Fluids_Pump_and_Pipe_Network_Data.csv&quot;</span>)] <span class="cf">if</span> p.exists())</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>pd_arr <span class="op">=</span> np.loadtxt(pump_path, delimiter<span class="op">=</span><span class="st">&quot;,&quot;</span>, skiprows<span class="op">=</span><span class="dv">1</span>, usecols<span class="op">=</span><span class="bu">range</span>(<span class="dv">9</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>Q, _, _, H_sys, H_pump, eta, pow_kw, npsha, npshr <span class="op">=</span> pd_arr.T</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">11.0</span>, <span class="fl">4.3</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Left Panel: System vs Pump Curve + Efficiency on right twin Y-axis</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>ax1.plot(Q, H_pump, <span class="st">&quot;o-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;Pump Head $H_</span><span class="sc">{pump}</span><span class="st">$&quot;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>ax1.plot(Q, H_sys, <span class="st">&quot;s--&quot;</span>, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;System Head $H_</span><span class="sc">{sys}</span><span class="st">$&quot;</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">&quot;Volumetric Flow Rate $Q$ [L/s]&quot;</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">&quot;Total Dynamic Head [m]&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">&quot;Pump-System Matching &amp; Efficiency&quot;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>ax1.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>ax1_r <span class="op">=</span> ax1.twinx()</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>ax1_r.plot(Q, eta <span class="op">*</span> <span class="dv">100</span>, <span class="st">&quot;^:&quot;</span>, color<span class="op">=</span><span class="st">&quot;#059669&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;Efficiency $</span><span class="ch">\\</span><span class="st">eta$ [%]&quot;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>ax1_r.set_ylabel(<span class="st">&quot;Pump Efficiency $</span><span class="ch">\\</span><span class="st">eta$ [%]&quot;</span>, color<span class="op">=</span><span class="st">&quot;#059669&quot;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>lines1, labels1 <span class="op">=</span> ax1.get_legend_handles_labels()</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>lines2, labels2 <span class="op">=</span> ax1_r.get_legend_handles_labels()</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>ax1.legend(lines1 <span class="op">+</span> lines2, labels1 <span class="op">+</span> labels2, loc<span class="op">=</span><span class="st">&quot;center left&quot;</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Right Panel: Cavitation Safety Margin</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>ax2.plot(Q, npsha, <span class="st">&quot;o-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;$NPSH_A$ (Available)&quot;</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>ax2.plot(Q, npshr, <span class="st">&quot;s--&quot;</span>, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;$NPSH_R$ (Required)&quot;</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>ax2.fill_between(Q, npshr, npsha, where<span class="op">=</span>(npsha <span class="op">&lt;</span> npshr), color<span class="op">=</span><span class="st">&quot;#fca5a5&quot;</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, label<span class="op">=</span><span class="st">&quot;Cavitation Zone&quot;</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">&quot;Suction Cavitation Envelope&quot;</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">&quot;Volumetric Flow Rate $Q$ [L/s]&quot;</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>ax2.set_ylabel(<span class="st">&quot;Suction Head [m]&quot;</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>ax2.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>ax2.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_14_fig_01.png" alt="Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps Output Plot 1" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Fluid Mechanics Module 6): Potential Flow Streamlines &amp; Pressure Field Contour Around Spinning Cylinder</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>R <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>U_inf <span class="op">=</span> <span class="fl">10.0</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>Gamma <span class="op">=</span> <span class="op">-</span><span class="fl">2.0</span> <span class="op">*</span> np.pi <span class="op">*</span> U_inf <span class="op">*</span> R <span class="op">*</span> <span class="fl">1.0</span>  <span class="co"># Clockwise lift circulation gamma* = 0.5 -&gt; Gamma = -4*pi*U*R*gamma*</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">3.2</span>, <span class="fl">3.2</span>, <span class="dv">160</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">2.5</span>, <span class="fl">2.5</span>, <span class="dv">130</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>X, Y <span class="op">=</span> np.meshgrid(x, y)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>r2 <span class="op">=</span> X<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> Y<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.sqrt(r2)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.arctan2(Y, X)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> np.errstate(divide<span class="op">=</span><span class="st">&quot;ignore&quot;</span>, invalid<span class="op">=</span><span class="st">&quot;ignore&quot;</span>):</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    vr <span class="op">=</span> U_inf <span class="op">*</span> (<span class="fl">1.0</span> <span class="op">-</span> (R<span class="op">**</span><span class="dv">2</span>) <span class="op">/</span> r2) <span class="op">*</span> np.cos(theta)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    vt <span class="op">=</span> <span class="op">-</span>U_inf <span class="op">*</span> (<span class="fl">1.0</span> <span class="op">+</span> (R<span class="op">**</span><span class="dv">2</span>) <span class="op">/</span> r2) <span class="op">*</span> np.sin(theta) <span class="op">+</span> Gamma <span class="op">/</span> (<span class="fl">2.0</span> <span class="op">*</span> np.pi <span class="op">*</span> r)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    u <span class="op">=</span> vr <span class="op">*</span> np.cos(theta) <span class="op">-</span> vt <span class="op">*</span> np.sin(theta)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> vr <span class="op">*</span> np.sin(theta) <span class="op">+</span> vt <span class="op">*</span> np.cos(theta)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    Cp <span class="op">=</span> <span class="fl">1.0</span> <span class="op">-</span> (u<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> v<span class="op">**</span><span class="dv">2</span>) <span class="op">/</span> (U_inf<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>mask_inside <span class="op">=</span> r <span class="op">&lt;</span> R</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>u[mask_inside], v[mask_inside] <span class="op">=</span> np.nan, np.nan</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>Cp[mask_inside] <span class="op">=</span> np.nan</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">7.2</span>, <span class="fl">4.8</span>))</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>cf <span class="op">=</span> ax.contourf(X, Y, Cp, levels<span class="op">=</span>np.linspace(<span class="op">-</span><span class="fl">3.5</span>, <span class="fl">1.0</span>, <span class="dv">22</span>), cmap<span class="op">=</span><span class="st">&quot;coolwarm&quot;</span>, extend<span class="op">=</span><span class="st">&quot;both&quot;</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>fig.colorbar(cf, ax<span class="op">=</span>ax, label<span class="op">=</span><span class="st">&quot;Pressure Coefficient $C_p = (P-P_</span><span class="ch">\\</span><span class="st">infty)/q_</span><span class="ch">\\</span><span class="st">infty$&quot;</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>ax.streamplot(X, Y, np.nan_to_num(u), np.nan_to_num(v), color<span class="op">=</span><span class="st">&quot;#0f172a&quot;</span>, density<span class="op">=</span><span class="fl">1.35</span>, linewidth<span class="op">=</span><span class="fl">0.9</span>)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>ax.add_patch(plt.Circle((<span class="dv">0</span>, <span class="dv">0</span>), R, color<span class="op">=</span><span class="st">&quot;#475569&quot;</span>, zorder<span class="op">=</span><span class="dv">5</span>))</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">&quot;equal&quot;</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">&quot;Magnus Lifting Cylinder: Potential Streamlines &amp; Surface $C_p$ Contour&quot;</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">&quot;$x / R$&quot;</span>)</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">&quot;$y / R$&quot;</span>)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_14_fig_02.png" alt="Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps Output Plot 2" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>Notice in Example 1 we combined legends from <code>ax1</code> and
+<code>ax1_r</code> using
+<code>ax1.get_legend_handles_labels() + ax1_r.get_legend_handles_labels()</code>.
+Why is that better than calling <code>ax1.legend()</code> and
+<code>ax1_r.legend()</code> separately?</li>
+<li>What does <code>ax.set_aspect("equal")</code> guarantee for
+geometric plots like flow around a circle or structural
+cross-sections?</li>
+<li>What does <code>fig, axes = plt.subplots(2, 2)</code> return as
+<code>axes</code>’s shape?</li>
+<li>Why did we mask <code>r &lt; R</code> with <code>np.nan</code>
+before plotting contours around the cylinder?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-2-panel-pin-fin-performance-bar-chart-heat-transfer">Guided
+Practice Problem 1 (Worked Self-Check): 2-Panel Pin-Fin Performance
+&amp; Bar Chart (<code>Heat Transfer</code>)</h2>
+<p>Load <code>datasets/HMT_Pin_Fin_Heat_Sink_Data.csv</code>. Create a
+<code>1x2</code> subplot figure: Left panel showing
+<code>Air_Velocity_m_s</code> vs. <code>Total_Heat_Dissipation_W</code>
+(with <code>Convection_Coeff_h_W_m2K</code> on a twin right axis), and
+Right panel showing <code>Single_Fin_Efficiency_eta_f</code>
+(<code>%</code>) across velocities as a crisp bar chart!</p>
+<details>
+<summary>
+Hint: Column indices in HMT_Pin_Fin_Heat_Sink_Data.csv
+</summary>
+<p>Col 0 = <code>Air_Velocity_m_s</code>, Col 3 =
+<code>Convection_Coeff_h_W_m2K</code>, Col 5 =
+<code>Single_Fin_Efficiency_eta_f</code>, Col 7 =
+<code>Total_Heat_Dissipation_W</code>.</p>
+</details>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: 2-Panel Pin-Fin Performance Dashboard</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fin_path <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path(<span class="st">&quot;datasets/HMT_Pin_Fin_Heat_Sink_Data.csv&quot;</span>), Path(<span class="st">&quot;../datasets/HMT_Pin_Fin_Heat_Sink_Data.csv&quot;</span>)] <span class="cf">if</span> p.exists())</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>fd <span class="op">=</span> np.loadtxt(fin_path, delimiter<span class="op">=</span><span class="st">&quot;,&quot;</span>, skiprows<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>vel, h_c, eta_f, Q_w <span class="op">=</span> fd[:, <span class="dv">0</span>], fd[:, <span class="dv">3</span>], fd[:, <span class="dv">5</span>] <span class="op">*</span> <span class="fl">100.0</span>, fd[:, <span class="dv">7</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">10.5</span>, <span class="fl">4.0</span>))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>ax1.plot(vel, Q_w, <span class="st">&quot;o-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;Total Q [W]&quot;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">&quot;Air Velocity [m/s]&quot;</span>)<span class="op">;</span> ax1.set_ylabel(<span class="st">&quot;Heat Dissipated Q [W]&quot;</span>, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">&quot;Heat Sink Q &amp; h vs. Air Velocity&quot;</span>)<span class="op">;</span> ax1.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>ax1r <span class="op">=</span> ax1.twinx()</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>ax1r.plot(vel, h_c, <span class="st">&quot;s--&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, label<span class="op">=</span><span class="st">&quot;h [W/m^2K]&quot;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>ax1r.set_ylabel(<span class="st">&quot;h [W/(m^2*K)]&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>ax2.bar([<span class="ss">f&quot;</span><span class="sc">{</span>v<span class="sc">:.1f}</span><span class="ss">&quot;</span> <span class="cf">for</span> v <span class="kw">in</span> vel], eta_f, color<span class="op">=</span><span class="st">&quot;#059669&quot;</span>, alpha<span class="op">=</span><span class="fl">0.85</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">&quot;Single Pin Fin Efficiency $</span><span class="ch">\\</span><span class="st">eta_f$ [%]&quot;</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">&quot;Air Velocity [m/s]&quot;</span>)<span class="op">;</span> ax2.set_ylabel(<span class="st">&quot;Fin Efficiency [%]&quot;</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>ax2.set_ylim(<span class="dv">0</span>, <span class="dv">100</span>)<span class="op">;</span> ax2.grid(<span class="va">True</span>, axis<span class="op">=</span><span class="st">&quot;y&quot;</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_14_fig_03.png" alt="Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps Output Plot 3" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Heat Exchanger <span
+class="math inline">\(\\varepsilon\)</span>-NTU Side-by-Side Plot
+(<code>Heat Transfer</code>):</strong> Load
+<code>datasets/HMT_Heat_Exchanger_NTU_Data.csv</code> and plot
+Counterflow (<span class="math inline">\(C_r = 0.5, 1.0\)</span>)
+vs. Parallel Flow (<span class="math inline">\(C_r = 0.5, 1.0\)</span>)
+vs. Shell-and-Tube (<span class="math inline">\(C_r = 1.0\)</span>)
+cleanly in two panels (<code>Cr = 0.5</code> on left,
+<code>Cr = 1.0</code> on right).</li>
+<li><strong>Error Bar Calibration Chart:</strong> Plot mean PT100
+resistance with synthetic <span class="math inline">\(\\pm
+0.5\\,\\Omega\)</span> measurement uncertainty bars
+(<code>ax.errorbar</code>).</li>
+<li><strong>Solar Radiation &amp; Efficiency Twin Plot
+(<code>Solar Thermal</code>):</strong> Plot <code>hour</code> vs
+<code>G_T_W_m2</code> (left axis bar/area) and
+<code>efficiency_percent</code> (right axis line) from
+<code>datasets/Solar_Collector_FlatPlate_Hourly_Data.csv</code>.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Pump System Match Twin Axis</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_14_PumpSystemMatchTwinAxisScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_13.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">13. `Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_15.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">15. Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

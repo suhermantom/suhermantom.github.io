@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 21: Refrigerators, Heat Pumps, and Perpetual Motion Machines – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_21_refrigerators_heat_pumps.ipynb" class="dl-btn" download title="Download Chapter 21 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_21_refrigerators_heat_pumps_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 21 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item active"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_21_refrigerators_heat_pumps.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_21_refrigerators_heat_pumps.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_21_refrigerators_heat_pumps_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1 id="refrigerators-heat-pumps-and-perpetual-motion-machines">21.
+Refrigerators, Heat Pumps, and Perpetual Motion Machines</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Model cyclic refrigeration and heat pump systems using First Law
+energy balances.</li>
+<li>Define and calculate the Coefficient of Performance for
+refrigerators (<span class="math inline">\(\text{COP}_R\)</span>) and
+heat pumps (<span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span>).</li>
+<li>Derive and explain the fundamental identity <span
+class="math inline">\(\text{COP}_{\text{HP}} = \text{COP}_R +
+1\)</span>.</li>
+<li>Classify Perpetual Motion Machines of the First Kind (PMM1) and
+Second Kind (PMM2) and diagnose thermodynamic impossibilities.</li>
+</ol>
+<h2 id="refrigerators-and-heat-pumps">21.1 Refrigerators and Heat
+Pumps</h2>
+<p>A <strong>refrigerator</strong> or <strong>heat pump</strong> is a
+cyclic device that transfers heat from a lower-temperature medium to a
+higher-temperature medium <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>.
+Because heat cannot flow spontaneously from cold to hot (Clausius
+statement), these cycles require an external net work input (<span
+class="math inline">\(W_{\text{in}} &gt; 0\)</span>).</p>
+<h3 id="first-law-energy-balance">21.1.1 First Law Energy Balance</h3>
+<p>Consider a closed or steady-flow cyclic system operating between a
+cold refrigerated space / ambient sink (<span
+class="math inline">\(T_L\)</span>) and a warm conditioned space / hot
+reservoir (<span class="math inline">\(T_H\)</span>) <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>:</p>
+<ul>
+<li>Heat absorbed from cold reservoir: <span class="math inline">\(Q_L
+&gt; 0\)</span></li>
+<li>Heat rejected to warm reservoir: <span class="math inline">\(Q_H
+&gt; 0\)</span></li>
+<li>Net mechanical work input: <span class="math inline">\(W_{\text{in}}
+&gt; 0\)</span></li>
+</ul>
+<p>Applying the First Law of Thermodynamics over the complete cycle
+(<span class="math inline">\(\Delta U_{\text{cycle}} = 0\)</span>):</p>
+<p><span class="math display">\[ W_{\text{in}} = Q_H - Q_L \tag{21.1}
+\]</span></p>
+<p>In rate form for continuous steady-state systems:</p>
+<p><span class="math display">\[ \dot{W}_{\text{in}} = \dot{Q}_H -
+\dot{Q}_L \tag{21.2} \]</span></p>
+<h3 id="performance-metrics-the-coefficient-of-performance-cop">21.1.2
+Performance Metrics: The Coefficient of Performance (COP)</h3>
+<p>Efficiency is defined generally as the <strong>desired
+output</strong> divided by the <strong>required input</strong>. Because
+refrigerators and heat pumps have different engineering objectives,
+their performance metrics differ:</p>
+<h4 id="refrigerator-performance-textcop_r-or-beta">Refrigerator
+Performance (<span class="math inline">\(\text{COP}_R\)</span> or <span
+class="math inline">\(\beta\)</span>)</h4>
+<p>The primary objective of a refrigerator is to maintain a cold
+refrigerated space by removing heat at rate <span
+class="math inline">\(Q_L\)</span>. The <strong>Coefficient of
+Performance of a Refrigerator</strong> is:</p>
+<p><span class="math display">\[ \text{COP}_R \equiv \beta \equiv
+\frac{\text{Desired Cooling Output}}{\text{Required Work Input}} =
+\frac{Q_L}{W_{\text{in}}} = \frac{Q_L}{Q_H - Q_L} =
+\frac{1}{\frac{Q_H}{Q_L} - 1} \tag{21.3} \]</span></p>
+<div class="callout callout-definition">
+<p><strong>Definition: The Ton of Refrigeration (TR)</strong></p>
+<p>In industrial HVAC and refrigeration practice, cooling capacity is
+commonly expressed in <strong>tons of refrigeration</strong> (TR). One
+ton of refrigeration represents the rate of heat extraction required to
+freeze <span class="math inline">\(1\text{ short ton}\)</span> (<span
+class="math inline">\(2000\text{ lb}\)</span>) of liquid water at <span
+class="math inline">\(0^\circ\text{C}\)</span> (<span
+class="math inline">\(32^\circ\text{F}\)</span>) into ice at <span
+class="math inline">\(0^\circ\text{C}\)</span> in <span
+class="math inline">\(24\text{ hours}\)</span>: <span
+class="math inline">\(\displaystyle 1\text{ TR} = \frac{2000\text{ lb}
+\times 144\text{ Btu/lb}}{24\text{ hr}} = 12{,}000\text{ Btu/hr} =
+211\text{ kJ/min} \approx 3.517\text{ kW}\)</span></p>
+</div>
+<h3 id="heat-pump-performance-textcop_texthp-or-gamma">21.1.3 Heat Pump
+Performance (<span class="math inline">\(\text{COP}_{\text{HP}}\)</span>
+or <span class="math inline">\(\gamma\)</span>)</h3>
+<p>The primary objective of a heat pump is to supply heat <span
+class="math inline">\(Q_H\)</span> to keep a conditioned building warm
+during winter. The <strong>Coefficient of Performance of a Heat
+Pump</strong> is:</p>
+<p><span class="math display">\[ \text{COP}_{\text{HP}} \equiv \gamma
+\equiv \frac{\text{Desired Heating Output}}{\text{Required Work Input}}
+= \frac{Q_H}{W_{\text{in}}} = \frac{Q_H}{Q_H - Q_L} = \frac{1}{1 -
+\frac{Q_L}{Q_H}} \tag{21.5} \]</span></p>
+<h4
+id="the-fundamental-relationship-between-textcop_texthp-and-textcop_r">The
+Fundamental Relationship Between <span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span> and <span
+class="math inline">\(\text{COP}_R\)</span></h4>
+<p>Substituting <span class="math inline">\(Q_H = Q_L +
+W_{\text{in}}\)</span> into Eq. (21.5):</p>
+<p><span class="math display">\[ \text{COP}_{\text{HP}} = \frac{Q_L +
+W_{\text{in}}}{W_{\text{in}}} = \frac{Q_L}{W_{\text{in}}} + 1 \tag{21.6}
+\]</span></p>
+<p><span class="math display">\[ \text{COP}_{\text{HP}} = \text{COP}_R +
+1 \tag{21.7} \]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Why Heat Pumps Outperform Electric Resistance
+Heaters</strong></p>
+<p>Because <span class="math inline">\(\text{COP}_R &gt; 0\)</span>, Eq.
+(21.7) proves that <strong><span
+class="math inline">\(\text{COP}_{\text{HP}} &gt; 1\)</span>
+always</strong>! An electric resistance heater simply converts
+electrical energy into heat at <span
+class="math inline">\(100\%\)</span> efficiency (<span
+class="math inline">\(\text{COP}_{\text{electric}} = 1.0\)</span>). A
+heat pump with <span class="math inline">\(\text{COP}_{\text{HP}} =
+3.5\)</span> delivers <span class="math inline">\(3.5\text{ kW}\)</span>
+of heat to the living space for every <span
+class="math inline">\(1.0\text{ kW}\)</span> of electricity consumed, by
+pumping <span class="math inline">\(2.5\text{ kW}\)</span> of free
+thermal energy from the cold outside environment!</p>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Residential Heat Pump Performance Analysis using kilojoule</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Heating demand for a home in winter</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>Q_dot_H <span class="op">=</span> Quantity(<span class="fl">12.0</span>, <span class="st">&#39;kW&#39;</span>)     <span class="co"># Required building heat supply rate</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>W_dot_in <span class="op">=</span> Quantity(<span class="fl">3.2</span>, <span class="st">&#39;kW&#39;</span>)     <span class="co"># Electrical power consumed by compressor</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. First Law energy balance: Q_dot_H = Q_dot_L + W_dot_in</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>Q_dot_L <span class="op">=</span> Q_dot_H <span class="op">-</span> W_dot_in       <span class="co"># Heat absorbed from cold outside ambient air</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Coefficients of performance</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>COP_HP <span class="op">=</span> (Q_dot_H <span class="op">/</span> W_dot_in).magnitude</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>COP_R <span class="op">=</span> (Q_dot_L <span class="op">/</span> W_dot_in).magnitude</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Verify fundamental identity: COP_HP = COP_R + 1</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>identity_check <span class="op">=</span> <span class="bu">abs</span>(COP_HP <span class="op">-</span> (COP_R <span class="op">+</span> <span class="fl">1.0</span>)) <span class="op">&lt;</span> <span class="fl">1e-6</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Economic comparison: Electricity cost = $0.14 / kWh over 30 days of continuous 12 kW heating</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>elec_rate <span class="op">=</span> <span class="fl">0.14</span>  <span class="co"># $/kWh</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>hours <span class="op">=</span> <span class="dv">24</span> <span class="op">*</span> <span class="dv">30</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>kwh_heat_pump <span class="op">=</span> (W_dot_in.to(<span class="st">&#39;kW&#39;</span>).magnitude) <span class="op">*</span> hours</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>cost_heat_pump <span class="op">=</span> kwh_heat_pump <span class="op">*</span> elec_rate</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>kwh_resistance <span class="op">=</span> (Q_dot_H.to(<span class="st">&#39;kW&#39;</span>).magnitude) <span class="op">*</span> hours</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>cost_resistance <span class="op">=</span> kwh_resistance <span class="op">*</span> elec_rate</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>savings <span class="op">=</span> cost_resistance <span class="op">-</span> cost_heat_pump</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heating Duty:          Q_dot_H   = </span><span class="sc">{</span>Q_dot_H<span class="sc">.</span>to(<span class="st">&#39;kW&#39;</span>)<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Compressor Power:      W_dot_in  = </span><span class="sc">{</span>W_dot_in<span class="sc">.</span>to(<span class="st">&#39;kW&#39;</span>)<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat Absorbed (Sink):  Q_dot_L   = </span><span class="sc">{</span>Q_dot_L<span class="sc">.</span>to(<span class="st">&#39;kW&#39;</span>)<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat Pump COP:         COP_HP    = </span><span class="sc">{</span>COP_HP<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Equivalent Fridge COP: COP_R     = </span><span class="sc">{</span>COP_R<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Identity Check (COP_HP = COP_R + 1): </span><span class="sc">{</span>identity_check<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;--- Monthly Operating Cost Comparison (12 kW continuous load) ---&quot;</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Electric Resistance Heating: $</span><span class="sc">{</span>cost_resistance<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Air-Source Heat Pump:        $</span><span class="sc">{</span>cost_heat_pump<span class="sc">:.2f}</span><span class="ss"> (Saves $</span><span class="sc">{</span>savings<span class="sc">:.2f}</span><span class="ss"> / month!)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Heating Duty:          Q_dot_H   = 12.00 kW
+Compressor Power:      W_dot_in  = 3.20 kW
+Heat Absorbed (Sink):  Q_dot_L   = 8.80 kW
+Heat Pump COP:         COP_HP    = 3.75
+Equivalent Fridge COP: COP_R     = 2.75
+Identity Check (COP_HP = COP_R + 1): True
+--- Monthly Operating Cost Comparison (12 kW continuous load) ---
+Electric Resistance Heating: $1209.60
+Air-Source Heat Pump:        $322.56 (Saves $887.04 / month!)</code></pre>
+<h2 id="perpetual-motion-machines-pmms">21.2 Perpetual Motion Machines
+(PMMs)</h2>
+<p>Any proposed thermodynamic mechanism that violates the established
+laws of nature is termed a <strong>Perpetual Motion Machine</strong>
+<span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>, <span class="citation" data-cites="yan2020">(Yan
+2022)</span>:</p>
+<h3 id="perpetual-motion-machine-of-the-first-kind-pmm1">21.2.1
+Perpetual Motion Machine of the First Kind (PMM1)</h3>
+<p>A <strong>PMM1</strong> violates the <strong>First Law of
+Thermodynamics</strong> (Conservation of Energy). It purports to produce
+net work from nothing (<span class="math inline">\(W_{\text{net}} &gt;
+0\)</span> with <span class="math inline">\(Q_{\text{in}} = 0\)</span>),
+or claims that energy output exceeds total energy input:</p>
+<p><span class="math display">\[ \Delta E_{\text{cycle}} \neq 0 \quad
+\text{or} \quad \oint \delta W &gt; \oint \delta Q \tag{21.8}
+\]</span></p>
+<h3 id="perpetual-motion-machine-of-the-second-kind-pmm2">21.2.2
+Perpetual Motion Machine of the Second Kind (PMM2)</h3>
+<p>A <strong>PMM2</strong> satisfies the First Law of Thermodynamics
+(<span class="math inline">\(\Delta E_{\text{cycle}} = 0\)</span>) but
+violates the <strong>Second Law of Thermodynamics</strong>. Common forms
+include:</p>
+<ul>
+<li>A heat engine claiming <span class="math inline">\(100\%\)</span>
+efficiency (<span class="math inline">\(\eta = 1.0\)</span>), converting
+all heat drawn from a single thermal reservoir into work (<span
+class="math inline">\(Q_L = 0\)</span>), violating the Kelvin-Planck
+statement.</li>
+<li>A refrigerator or heat pump claiming to pump heat from a cold body
+to a warm body with zero electrical work input (<span
+class="math inline">\(W_{\text{in}} = 0\)</span>), violating the
+Clausius statement.</li>
+<li>Any cycle claiming an efficiency higher than the theoretical maximum
+Carnot limit (<span class="math inline">\(\eta &gt;
+\eta_{\text{Carnot}}\)</span>).</li>
+</ul>
+<div class="callout callout-caution">
+<p><strong>Caution: Spotting PMM Proposals</strong></p>
+<p>Inventors frequently disguise PMM2 devices by proposing complex
+internal cycles with multiple turbines, regenerative cascades, or
+non-ideal chemical phase changes. Regardless of complexity, drawing a
+control volume boundary around the entire cyclic device and checking
+reservoir energy balances immediately unmasks any Second Law
+violation!</p>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Industrial Water Chiller Performance &amp; PMM Validation using kilojoule</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Specifications for a commercial building water chiller</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>cooling_capacity_tons <span class="op">=</span> <span class="fl">150.0</span>   <span class="co"># 150 Tons of Refrigeration (TR)</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>kw_per_ton <span class="op">=</span> <span class="fl">3.51685</span>            <span class="co"># 1 TR = 3.517 kW</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert cooling capacity to kW</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>Q_dot_L <span class="op">=</span> Quantity(cooling_capacity_tons <span class="op">*</span> kw_per_ton, <span class="st">&#39;kW&#39;</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>electric_power_in <span class="op">=</span> Quantity(<span class="fl">115.0</span>, <span class="st">&#39;kW&#39;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Evaluate COP_R</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>COP_R <span class="op">=</span> (Q_dot_L <span class="op">/</span> electric_power_in).magnitude</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Cooling tower heat rejection duty: Q_dot_H = Q_dot_L + W_dot_in</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>Q_dot_H <span class="op">=</span> Q_dot_L <span class="op">+</span> electric_power_in</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. PMM Diagnostic Test</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> test_pmm(Q_L, W_in, Q_H):</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    first_law_err <span class="op">=</span> <span class="bu">abs</span>((Q_H <span class="op">-</span> Q_L) <span class="op">-</span> W_in)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> first_law_err <span class="op">&gt;</span> <span class="fl">1e-4</span>:</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&quot;PMM1 (Violates 1st Law: Energy Creation/Destruction)&quot;</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> W_in <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&quot;PMM2 (Violates Clausius Statement: W_in &lt;= 0)&quot;</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;Valid Physical Cycle&quot;</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Cooling Capacity:      Q_dot_L = </span><span class="sc">{</span>cooling_capacity_tons<span class="sc">:.1f}</span><span class="ss"> TR (</span><span class="sc">{</span>Q_dot_L<span class="sc">.</span>to(<span class="st">&#39;kW&#39;</span>)<span class="sc">:.1f}</span><span class="ss">)&quot;</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Electric Input:        W_dot   = </span><span class="sc">{</span>electric_power_in<span class="sc">.</span>to(<span class="st">&#39;kW&#39;</span>)<span class="sc">:.1f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat to Cooling Tower: Q_dot_H = </span><span class="sc">{</span>Q_dot_H<span class="sc">.</span>to(<span class="st">&#39;kW&#39;</span>)<span class="sc">:.1f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Chiller Performance:   COP_R   = </span><span class="sc">{</span>COP_R<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Classification:        </span><span class="sc">{</span>test_pmm(Q_dot_L.magnitude, electric_power_in.magnitude, Q_dot_H.magnitude)<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Cooling Capacity:      Q_dot_L = 150.0 TR (527.5 kW)
+Electric Input:        W_dot   = 115.0 kW
+Heat to Cooling Tower: Q_dot_H = 642.5 kW
+Chiller Performance:   COP_R   = 4.59
+Classification:        Valid Physical Cycle</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-server-farm-chiller-coefficient-of-performance-condenser-rejection-load">Practice
+Problem 1 — Server-Farm Chiller Coefficient of Performance &amp;
+Condenser Rejection Load</h3>
+<p>A liquid chiller cools an AI compute cluster by extracting <span
+class="math inline">\(\dot{Q}_L = 85.0\text{ tons}\)</span> of
+refrigeration (<span class="math inline">\(1\text{ ton} = 3.517\text{
+kW}\)</span>) while drawing <span
+class="math inline">\(\dot{W}_{\text{in}} = 78.0\text{ kW}\)</span> of
+electrical power to drive its compressor. Determine: (a) the cooling
+capacity in <span class="math inline">\(\text{kW}\)</span>, (b) the
+refrigerator coefficient of performance <span
+class="math inline">\(\text{COP}_R\)</span>, and (c) the rate of thermal
+energy rejected <span class="math inline">\(\dot{Q}_H\)</span> to the
+outdoor cooling towers.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Convert Refrigeration Tonnage to <span
+class="math inline">\(\text{kW}\)</span>:</strong> <span
+class="math display">\[\dot{Q}_L = (85.0\text{ tons})(3.51685\text{
+kW/ton}) = 298.93\text{ kW}\]</span></p></li>
+<li><p><strong>Evaluate Refrigerator <span
+class="math inline">\(\text{COP}_R\)</span>:</strong> Ratio of desired
+cooling to work input: <span class="math display">\[\text{COP}_R =
+\frac{\dot{Q}_L}{\dot{W}_{\text{in}}} = \frac{298.93}{78.0} =
+3.83\]</span></p></li>
+<li><p><strong>First Law Heat Rejection at the Condenser:</strong> <span
+class="math display">\[\dot{Q}_H = \dot{Q}_L + \dot{W}_{\text{in}} =
+298.93 + 78.0 = 376.93\text{ kW}\]</span> Final Result: <strong><span
+class="math inline">\(\dot{Q}_L = 298.9\text{ kW}\)</span>, <span
+class="math inline">\(\text{COP}_R = 3.83\)</span>, <span
+class="math inline">\(\dot{Q}_H = 376.9\text{
+kW}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-geothermal-heat-pump-textcop_texthp-vs.-electric-resistance-heating-economics">Practice
+Problem 2 — Geothermal Heat Pump <span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span> vs. Electric
+Resistance Heating Economics</h3>
+<p>A residential building requires <span class="math inline">\(\dot{Q}_H
+= 28.0\text{ kW}\)</span> of steady heating over a <span
+class="math inline">\(1600\text{-h}\)</span> winter season. A
+ground-source heat pump achieves a seasonal coefficient of performance
+<span class="math inline">\(\text{COP}_{\text{HP}} = 3.40\)</span> at an
+electricity tariff of <span
+class="math inline">\(\$0.14/\text{kWh}\)</span>. Compute: (a) the
+required compressor power <span
+class="math inline">\(\dot{W}_{\text{in}}\)</span>, (b) the heat
+extraction rate <span class="math inline">\(\dot{Q}_L\)</span> from the
+shallow ground loop, and (c) the seasonal dollar savings compared with
+direct electric resistance heating (<span
+class="math inline">\(\text{COP} = 1.00\)</span>).</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Heat Pump Power Input &amp; Ground Heat
+Extraction:</strong> <span class="math display">\[\dot{W}_{\text{in}} =
+\frac{\dot{Q}_H}{\text{COP}_{\text{HP}}} = \frac{28.0}{3.40} =
+8.24\text{ kW}\]</span> <span class="math display">\[\dot{Q}_L =
+\dot{Q}_H - \dot{W}_{\text{in}} = 28.0 - 8.24 = 19.76\text{
+kW}\]</span></p></li>
+<li><p><strong>Seasonal Electricity Cost Comparison:</strong> Resistance
+heating consumes the full <span class="math inline">\(28.0\text{
+kW}\)</span> electrically: <span
+class="math display">\[\text{Cost}_{\text{HP}} = (8.24\text{
+kW})(1600\text{ h})(\$0.14/\text{kWh}) = \$1844.71\]</span> <span
+class="math display">\[\text{Cost}_{\text{res}} = (28.0)(1600)(0.14) =
+\$6272.00\]</span></p></li>
+<li><p><strong>Seasonal Savings:</strong> <span class="math inline">\(\$
+6272.00 - \$ 1844.71 = \mathbf{\$4427.29}\)</span> per winter! Final
+Result: <strong><span class="math inline">\(\dot{W}_{\text{in}} =
+8.24\text{ kW}\)</span>, <span class="math inline">\(\dot{Q}_L =
+19.76\text{ kW}\)</span>, Savings = <span
+class="math inline">\(\$4427\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-clausius-statement-perpetual-motion-machine-pmm1-pmm2-classification">Practice
+Problem 3 — Clausius Statement &amp; Perpetual Motion Machine (PMM1 /
+PMM2) Classification</h3>
+<p>Evaluate three claimed cyclic devices against the First Law and the
+<strong>Clausius / Kelvin–Planck statements</strong> of the Second
+Law:</p>
+<ul>
+<li><strong>Device 1:</strong> A magnetic wine cooler claiming to pump
+<span class="math inline">\(120\text{ W}\)</span> of heat continuously
+out of a <span class="math inline">\(6^\circ\text{C}\)</span> cabinet
+into a <span class="math inline">\(24^\circ\text{C}\)</span> room while
+consuming <span class="math inline">\(0.0\text{ W}\)</span> of
+electrical power.</li>
+<li><strong>Device 2:</strong> A cryogenic liquid-nitrogen reliquefier
+absorbing <span class="math inline">\(\dot{Q}_L = 1.2\text{ kW}\)</span>
+at <span class="math inline">\(77\text{ K}\)</span> and rejecting <span
+class="math inline">\(\dot{Q}_H = 5.0\text{ kW}\)</span> at <span
+class="math inline">\(300\text{ K}\)</span> while using <span
+class="math inline">\(\dot{W}_{\text{in}} = 2.8\text{ kW}\)</span> of
+shaft work.</li>
+<li><strong>Device 3:</strong> A reversible dual-use heat pump
+transferring <span class="math inline">\(\dot{Q}_H = 12\text{
+kW}\)</span> to a space at <span
+class="math inline">\(22^\circ\text{C}\)</span> from <span
+class="math inline">\(2^\circ\text{C}\)</span> outdoor air using <span
+class="math inline">\(\dot{W}_{\text{in}} = 0.81\text{
+kW}\)</span>.</li>
+</ul>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><strong>Device 1 Audit:</strong> With <span
+class="math inline">\(\dot{W}_{\text{in}} = 0\)</span> and <span
+class="math inline">\(\dot{Q}_H = \dot{Q}_L = 120\text{ W}\)</span>,
+First Law holds, but heat moves continuously from cold (<span
+class="math inline">\(6^\circ\text{C}\)</span>) to hot (<span
+class="math inline">\(24^\circ\text{C}\)</span>) with no work effect.
+This directly <strong>violates the Clausius statement</strong>
+(<strong>PMM2 — Impossible</strong>).</li>
+<li><strong>Device 2 Audit:</strong> Check First Law energy balance:
+<span class="math inline">\(\dot{Q}_L + \dot{W}_{\text{in}} = 1.2 + 2.8
+= 4.0\text{ kW} \neq \dot{Q}_H = 5.0\text{ kW}\)</span>! It creates
+<span class="math inline">\(1.0\text{ kW}\)</span> of energy out of
+nothing, <strong>violating the First Law</strong> (<strong>PMM1 —
+Impossible</strong>).</li>
+<li><strong>Device 3 Audit:</strong> First Law gives <span
+class="math inline">\(\dot{Q}_L = 12.0 - 0.81 = 11.19\text{ kW} &gt;
+0\)</span>, <span class="math inline">\(\text{COP}_{\text{HP}} = 12/0.81
+= 14.81\)</span>, matching the reversible Carnot ceiling <span
+class="math inline">\(295.15/(295.15 - 275.15) = 14.76\)</span> (within
+rounding of <span class="math inline">\(0.81\text{ kW}\)</span> from
+<span class="math inline">\(0.813\text{ kW}\)</span>). <strong>Device 3
+is thermodynamically valid at the reversible limit</strong>.</li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-reversible-identity-connecting-textcop_texthp-and-textcop_r-for-a-dual-mode-system">Practice
+Problem 4 — Reversible Identity Connecting <span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span> and <span
+class="math inline">\(\text{COP}_R\)</span> for a Dual-Mode System</h3>
+<p>A reversible-valve four-season heat-pump/chiller operates with
+compressor work <span class="math inline">\(\dot{W}_{\text{in}} =
+6.40\text{ kW}\)</span>. In winter heating mode between fixed indoor and
+outdoor coils, it achieves <span
+class="math inline">\(\text{COP}_{\text{HP}} = 4.25\)</span>. (a)
+Starting from the First Law <span class="math inline">\(\dot{Q}_H =
+\dot{Q}_L + \dot{W}_{\text{in}}\)</span>, prove the general identity
+<span class="math inline">\(\text{COP}_{\text{HP}} = \text{COP}_R +
+1\)</span> for any cycle operating between the same two reservoirs, and
+(b) determine the heating output <span
+class="math inline">\(\dot{Q}_H\)</span>, summer cooling capacity <span
+class="math inline">\(\dot{Q}_L\)</span>, and cooling mode <span
+class="math inline">\(\text{COP}_R\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Proof of <span
+class="math inline">\(\text{COP}_{\text{HP}} = \text{COP}_R +
+1\)</span>:</strong> Dividing the energy balance <span
+class="math inline">\(\dot{Q}_H = \dot{Q}_L +
+\dot{W}_{\text{in}}\)</span> by <span
+class="math inline">\(\dot{W}_{\text{in}}\)</span> gives: <span
+class="math display">\[\text{COP}_{\text{HP}} =
+\frac{\dot{Q}_H}{\dot{W}_{\text{in}}} =
+\frac{\dot{Q}_L}{\dot{W}_{\text{in}}} +
+\frac{\dot{W}_{\text{in}}}{\dot{W}_{\text{in}}} = \mathbf{\text{COP}_R +
+1}\]</span></p></li>
+<li><p><strong>Evaluate Cooling Coefficient of Performance &amp; Thermal
+Duties:</strong> <span class="math display">\[\text{COP}_R =
+\text{COP}_{\text{HP}} - 1 = 4.25 - 1 = 3.25\]</span> <span
+class="math display">\[\dot{Q}_H = (4.25)(6.40) = 27.20\text{ kW},
+\qquad \dot{Q}_L = (3.25)(6.40) = 20.80\text{ kW}\]</span></p></li>
+<li><p><strong>Check:</strong> <span class="math inline">\(\dot{Q}_L +
+\dot{W}_{\text{in}} = 20.80 + 6.40 = 27.20\text{ kW}\)</span> (<span
+class="math inline">\(\checkmark\)</span>). Final Result: <strong><span
+class="math inline">\(\text{COP}_R = 3.25\)</span>, <span
+class="math inline">\(\dot{Q}_H = 27.20\text{ kW}\)</span>, <span
+class="math inline">\(\dot{Q}_L = 20.80\text{
+kW}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Refrigerators and heat pumps operate on thermodynamic cycles to
+transfer heat from a low-temperature region to a high-temperature
+region, requiring net work input (<span
+class="math inline">\(W_{\text{in}} = Q_H - Q_L\)</span>).</li>
+<li>The Coefficient of Performance measures cycle effectiveness: <span
+class="math inline">\(\text{COP}_R = Q_L / W_{\text{in}}\)</span> for
+cooling, and <span class="math inline">\(\text{COP}_{\text{HP}} = Q_H /
+W_{\text{in}}\)</span> for heating.</li>
+<li>The fundamental relationship <span
+class="math inline">\(\text{COP}_{\text{HP}} = \text{COP}_R + 1\)</span>
+guarantees that <span class="math inline">\(\text{COP}_{\text{HP}} &gt;
+1\)</span>, explaining why heat pumps provide superior efficiency to
+electric resistance heaters.</li>
+<li>One ton of refrigeration (TR) equals <span
+class="math inline">\(12{,}000\text{ Btu/hr} \approx 3.517\text{
+kW}\)</span>.</li>
+<li>Perpetual Motion Machines of the First Kind (PMM1) violate energy
+conservation, while PMM2 devices satisfy energy conservation but violate
+the Second Law of Thermodynamics.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li><strong>Moran &amp; Shapiro (8th Ed.):</strong> Chapter 5, Sections
+5.5–5.9 (Refrigerators, Heat Pumps, and Perpetual Motion Machines) <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li><strong>Wassgren Notes:</strong> Chapter 3.4.2 (Refrigerators and
+Heat Pumps); Chapter 3.6.1–3.6.4 (Second Law and Performance Limits)
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li><strong>Claire Yu Yan:</strong> Chapter 6.2 (Refrigerators and Heat
+Pumps); Chapter 6.3 (Perpetual Motion Machines) <span class="citation"
+data-cites="yan2020">(Yan 2022)</span></li>
+<li><strong>YouTube Video Lectures (<code>@cw2306</code>):</strong>
+<ul>
+<li>Video 95: <em>Thermodynamic Cycles and the Second Law</em>
+(<code>mwDCLNzQCeg</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Video 96: <em>Maximum Performance Measures</em>
+(<code>X_2GVXQq0LY</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Video 97: <em>Second Law Worked Example 1</em>
+(<code>SecondLaw_02</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Video 98: <em>Second Law Worked Example 2</em>
+(<code>SecondLaw_03</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+</ul></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_20.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">20. Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_22.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">22. Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

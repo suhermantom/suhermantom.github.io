@@ -1,0 +1,10 @@
+Flow_ID,Flow_Name,Flow_Type,Compartment,Unit,P1_Forestry,P2_Pulping,P3_Papermaking,P4_Printing,Final_Demand_f
+prod_timber,Timber (roundwood),technosphere,technosphere,kg,1.0,-2.5,0.0,0.0,0.0
+prod_pulp,Wood pulp (bleached),technosphere,technosphere,kg,0.0,1.0,-1.1,0.0,0.0
+prod_paper,Printing paper (uncoated),technosphere,technosphere,kg,0.0,0.0,1.0,-1.2,0.0
+prod_book,Printed textbook,technosphere,technosphere,book,0.0,0.0,0.0,1.0,1000.0
+elem_co2_bio,Carbon dioxide (biogenic uptake),biosphere,air,kg,-1.2,0.0,0.0,0.0,0.0
+elem_co2_fos,Carbon dioxide (fossil),biosphere,air,kg,0.15,2.0,1.5,0.5,0.0
+elem_ch4,Methane (fossil),biosphere,air,kg,0.002,0.015,0.012,0.004,0.0
+elem_so2,Sulfur dioxide,biosphere,air,kg,0.001,0.018,0.009,0.002,0.0
+elem_water,Water (freshwater withdrawal),biosphere,water,L,2.5,45.0,32.0,4.0,0.0

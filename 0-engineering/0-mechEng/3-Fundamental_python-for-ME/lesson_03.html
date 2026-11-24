@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 03: Strings, Text Manipulation & Publication-Grade Engineering Reports – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item active"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>01-Variables-DataTypes</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_01_variables_datatypes_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/01-Variables-DataTypes__02-Strings-Formatting.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/ME200_Saturated_Water_Temp_Table.csv" class="ipynb-dl-btn" download>📊 ME200_Saturated_Water_Temp_Table.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-03-strings-text-manipulation-publication-grade-engineering-reports">Lesson
+03: Strings, Text Manipulation &amp; Publication-Grade Engineering
+Reports</h1>
+<h2
+id="the-boring-stuff-problem-parsing-messy-sensor-tags-and-printing-clean-reports">The
+“Boring Stuff” Problem: Parsing Messy Sensor Tags and Printing Clean
+Reports</h2>
+<p>Mechanical engineers spend half their lives dealing with text, not
+just equations: CSV column names full of extra spaces
+(<code>'Press.   (bar)'</code>), PLC part barcodes
+(<code>"PUMP-CENT-042_316L_15kW"</code>), thermocouple header lines
+(<code>"T_WALL=412.6C"</code>), and aligning dozens of rows in design
+inspection sheets so columns actually line up.</p>
+<p>In Python, text is stored as a <strong>string</strong>
+(<code>str</code>)—an ordered sequence of characters inside single
+quotes <code>'...'</code> or double quotes <code>"..."</code>. Think of
+a string like a stamped metal nameplate where every character sits in a
+numbered slot starting at index <code>0</code>!</p>
+<hr />
+<h2 id="core-string-mechanics-indexing-slicing-essential-methods">Core
+String Mechanics: Indexing, Slicing &amp; Essential Methods</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Technique</th>
+<th style="text-align: left;">Code Example (for
+<code>tag = "AISI-4140-ANN"</code>)</th>
+<th style="text-align: left;">Result</th>
+<th style="text-align: left;">Engineering Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Index (<code>[0]</code>,
+<code>[-1]</code>)</td>
+<td style="text-align: left;"><code>tag[0]</code>,
+<code>tag[-1]</code></td>
+<td style="text-align: left;"><code>'A'</code>, <code>'N'</code></td>
+<td style="text-align: left;">Grab first or last character</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Slice (<code>[start:stop]</code>)</td>
+<td style="text-align: left;"><code>tag[5:9]</code></td>
+<td style="text-align: left;"><code>'4140'</code></td>
+<td style="text-align: left;">Extract steel grade number
+(<code>stop</code> excluded!)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>.strip()</code></td>
+<td style="text-align: left;"><code>"  250.4 \n".strip()</code></td>
+<td style="text-align: left;"><code>'250.4'</code></td>
+<td style="text-align: left;">Remove spaces/tabs/newlines from ends</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>.split('-')</code></td>
+<td style="text-align: left;"><code>tag.split('-')</code></td>
+<td style="text-align: left;"><code>['AISI', '4140', 'ANN']</code></td>
+<td style="text-align: left;">Break delimited part codes into
+chunks</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>.replace(a, b)</code></td>
+<td
+style="text-align: left;"><code>"412.6C".replace("C", "")</code></td>
+<td style="text-align: left;"><code>'412.6'</code></td>
+<td style="text-align: left;">Clean units before <code>float()</code>
+conversion</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>.upper()</code> /
+<code>.lower()</code></td>
+<td style="text-align: left;"><code>"Water".lower()</code></td>
+<td style="text-align: left;"><code>'water'</code></td>
+<td style="text-align: left;">Case-insensitive fluid lookup</td>
+</tr>
+</tbody>
+</table>
+<h3 id="watch-out-strings-are-text-not-numbers-100-50---10050">Watch
+Out! Strings Are Text, NOT Numbers (<code>"100" + "50"</code> -&gt;
+<code>"10050"</code>)</h3>
+<p>When you read numbers from a text file or user prompt, they arrive as
+<strong>strings</strong> (<code>"42.5"</code>). Adding two strings
+<em>concatenates</em> them (<code>"42.5" + "10.0"</code> =
+<code>"42.510.0"</code>!). Always clean away units/whitespace and
+convert with <code>float()</code> or <code>int()</code> before doing
+math. Also remember strings are <strong>immutable</strong>:
+<code>s.strip()</code> returns a <em>new</em> cleaned string—it does not
+modify <code>s</code> unless you reassign
+<code>s = s.strip()</code>.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Materials &amp; SCADA Tag Parsing): Turning Raw Instrument Strings into Math</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>raw_specimen <span class="op">=</span> <span class="st">&quot;  SPECIMEN: AISI-1045-CD | Sy=530 MPa | E=205 GPa  </span><span class="ch">\n</span><span class="st">&quot;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>cleaned <span class="op">=</span> raw_specimen.strip()</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>parts <span class="op">=</span> cleaned.split(<span class="st">&quot;|&quot;</span>)  <span class="co"># Splits into 3 fields at &#39;|&#39;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>steel_code <span class="op">=</span> parts[<span class="dv">0</span>].split(<span class="st">&quot;:&quot;</span>)[<span class="dv">1</span>].strip()</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>grade_family, grade_num, temper <span class="op">=</span> steel_code.split(<span class="st">&quot;-&quot;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Parse numerical values safely after isolating text after &#39;=&#39;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>sy_mpa <span class="op">=</span> <span class="bu">float</span>(parts[<span class="dv">1</span>].split(<span class="st">&quot;=&quot;</span>)[<span class="dv">1</span>].replace(<span class="st">&quot;MPa&quot;</span>, <span class="st">&quot;&quot;</span>).strip())</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>E_gpa <span class="op">=</span> <span class="bu">float</span>(parts[<span class="dv">2</span>].split(<span class="st">&quot;=&quot;</span>)[<span class="dv">1</span>].replace(<span class="st">&quot;GPa&quot;</span>, <span class="st">&quot;&quot;</span>).strip())</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>elastic_strain_limit <span class="op">=</span> (sy_mpa <span class="op">*</span> <span class="fl">1e6</span>) <span class="op">/</span> (E_gpa <span class="op">*</span> <span class="fl">1e9</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Material Grade : </span><span class="sc">{</span>grade_family<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>grade_num<span class="sc">}</span><span class="ss"> (Condition: </span><span class="sc">{</span>temper<span class="sc">}</span><span class="ss">)&quot;</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Yield Strength : </span><span class="sc">{</span>sy_mpa<span class="sc">:.1f}</span><span class="ss"> MPa | Modulus: </span><span class="sc">{</span>E_gpa<span class="sc">:.1f}</span><span class="ss"> GPa&quot;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Elastic Strain : </span><span class="sc">{</span>elastic_strain_limit <span class="op">*</span> <span class="fl">1e6</span><span class="sc">:.1f}</span><span class="ss"> microstrain&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Material Grade : AISI 1045 (Condition: CD)
+Yield Strength : 530.0 MPa | Modulus: 205.0 GPa
+Elastic Strain : 2585.4 microstrain</code></pre>
+<hr />
+<h2
+id="mastering-modern-f-strings-for-alignment-engineering-tables">Mastering
+Modern <code>f</code>-Strings for Alignment &amp; Engineering
+Tables</h2>
+<p>Notice how crisp aligned tables make a design report immediately
+readable. Inside <code>{value:format_spec}</code>, you control
+everything:</p>
+<ul>
+<li><code>{x:.3f}</code> — Fixed-point float with 3 decimal places
+(<code>12.346</code>)</li>
+<li><code>{x:10.2f}</code> — Right-aligned in a column 10 characters
+wide (<code>12.35</code>)</li>
+<li><code>{x:&lt;15}</code> — Left-aligned text in a 15-character
+column</li>
+<li><code>{x:.3e}</code> — Scientific notation with 3 decimal places
+(<code>4.167e-06</code>)</li>
+<li><code>{pct:.1%}</code> — Multiplies a fraction <code>0.384</code> by
+<code>100</code> and adds <code>%</code> automatically
+(<code>38.4%</code>!)</li>
+<li><code>{n:,}</code> — Thousands separator
+(<code>1,250,000</code>)</li>
+</ul>
+<p>Let’s use these tools on a messy real CSV header from your <strong>ME
+200 Saturated Water Table</strong>
+(<code>ME200_Saturated_Water_Temp_Table.csv</code>) and build a clean
+steam-property summary printout!</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (ME 200 Real Data Cleaning): Fixing Messy Steam Table Headers &amp; Printing Report</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Locate CSV cleanly whether run from module folder or course root</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>csv_path <span class="op">=</span> <span class="bu">next</span>(</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    p <span class="cf">for</span> p <span class="kw">in</span> [</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;datasets/ME200_Saturated_Water_Temp_Table.csv&quot;</span>),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../datasets/ME200_Saturated_Water_Temp_Table.csv&quot;</span>),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    ] <span class="cf">if</span> p.exists()</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>raw_lines <span class="op">=</span> csv_path.read_text(encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>).splitlines()</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>raw_header <span class="op">=</span> raw_lines[<span class="dv">0</span>]</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;RAW messy CSV header -&gt;&quot;</span>, <span class="bu">repr</span>(raw_header[:<span class="dv">68</span>] <span class="op">+</span> <span class="st">&quot;...&quot;</span>))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean multiple spaces inside header labels using split() + join()</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>clean_cols <span class="op">=</span> [<span class="st">&quot; &quot;</span>.join(col.strip().strip(<span class="st">&#39;&quot;&#39;</span>).split()) <span class="cf">for</span> col <span class="kw">in</span> raw_header.split(<span class="st">&#39;&quot;,&quot;&#39;</span>)]</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;First 3 normalized column names -&gt;&quot;</span>, clean_cols[:<span class="dv">3</span>])</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect row at 100 degC (search lines simply by string prefix!)</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">--- Clean Saturated Steam Checkpoint Report ---&quot;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="st">&#39;T [C]&#39;</span><span class="sc">:&gt;7}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;P_sat [bar]&#39;</span><span class="sc">:&gt;11}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;h_f [kJ/kg]&#39;</span><span class="sc">:&gt;11}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;h_g [kJ/kg]&#39;</span><span class="sc">:&gt;11}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;h_fg [kJ/kg]&#39;</span><span class="sc">:&gt;12}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">62</span>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> raw_lines[<span class="dv">1</span>:<span class="dv">6</span>]:</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    vals <span class="op">=</span> [<span class="bu">float</span>(x) <span class="cf">for</span> x <span class="kw">in</span> line.split(<span class="st">&quot;,&quot;</span>)]</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    T_c, P_bar, hf, hg <span class="op">=</span> vals[<span class="dv">0</span>], vals[<span class="dv">1</span>], vals[<span class="dv">4</span>], vals[<span class="dv">8</span>]</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>T_c<span class="sc">:7.2f}</span><span class="ss"> | </span><span class="sc">{</span>P_bar<span class="sc">:11.6f}</span><span class="ss"> | </span><span class="sc">{</span>hf<span class="sc">:11.2f}</span><span class="ss"> | </span><span class="sc">{</span>hg<span class="sc">:11.1f}</span><span class="ss"> | </span><span class="sc">{</span>hg <span class="op">-</span> hf<span class="sc">:12.2f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>RAW messy CSV header -&gt; &#39;Temp. (C),Press.   (bar),&quot;Volume      (vf, m3/kg)&quot;,&quot;Internal Energy ...&#39;
+First 3 normalized column names -&gt; [&#39;Temp. (C),Press. (bar),&quot;Volume (vf, m3/kg)&#39;, &#39;Internal Energy (uf, kJ/kg)&#39;, &#39;Enthalpy (hf, kJ/kg)&#39;]
+
+--- Clean Saturated Steam Checkpoint Report ---
+  T [C] | P_sat [bar] | h_f [kJ/kg] | h_g [kJ/kg] | h_fg [kJ/kg]
+--------------------------------------------------------------
+   0.01 |    0.006117 |        0.00 |      2500.9 |      2500.90
+   4.00 |    0.008136 |       16.81 |      2508.2 |      2491.39
+   5.00 |    0.008726 |       21.02 |      2510.1 |      2489.08
+   6.00 |    0.009354 |       25.22 |      2511.9 |      2486.68
+   8.00 |    0.010730 |       33.63 |      2515.6 |      2481.97</code></pre>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>For <code>station = "NOZZLE-THROAT-02"</code>, what do
+<code>station[:6]</code>, <code>station[-2:]</code>, and
+<code>station.split("-")</code> return?</li>
+<li>Why does <code>int("45.0")</code> raise a <code>ValueError</code>,
+whereas <code>int(float("45.0"))</code> works?</li>
+<li>Explain the difference between <code>{val:&gt;10.2f}</code> and
+<code>{val:&lt;10.2f}</code> inside an <code>f</code>-string.</li>
+<li>Why did <code>" ".join(text.split())</code> collapse irregular
+double/triple spaces in the <code>Sat_Water</code> CSV header
+cleanly?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-solar-collector-sensor-packet-parser-solar-thermal">Guided
+Practice Problem 1 (Worked Self-Check): Solar Collector Sensor Packet
+Parser (<code>Solar Thermal</code>)</h2>
+<p>A solar collector test logger transmits telemetry packets formatted
+as:
+<code>packet = "HR=12 | G_T=915.4 W/m2 | T_amb=29.2 C | T_in=48.0 C | U_L=4.15 W/m2K"</code></p>
+<p>Extract the irradiance <span class="math inline">\(G_T\)</span>,
+ambient temperature <span class="math inline">\(T_{\text{amb}}\)</span>,
+fluid inlet temperature <span
+class="math inline">\(T_{\text{in}}\)</span>, and overall loss
+coefficient <span class="math inline">\(U_L\)</span> as floats, compute
+the collector useful efficiency using <span class="math inline">\(F_R =
+0.89\)</span>, <span class="math inline">\((\tau\alpha)_e =
+0.82\)</span>: <span class="math display">\[\eta_c = F_R
+\left[(\tau\alpha)_e - U_L \frac{T_{\text{in}} -
+T_{\text{amb}}}{G_T}\right]\]</span> and print a single aligned summary
+report using <code>%</code> formatting.</p>
+<details>
+<summary>
+Hint: Split on “|”, then split each chunk on “=”
+</summary>
+<p>Strip units (<code>W/m2K</code>, <code>W/m2</code>, <code>C</code>)
+before calling <code>float()</code>, and format efficiency with
+<code>f"{eta:.2%}"</code>.</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Telemetry Packet -&gt; HWB Solar Efficiency</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>packet <span class="op">=</span> <span class="st">&quot;HR=12 | G_T=915.4 W/m2 | T_amb=29.2 C | T_in=48.0 C | U_L=4.15 W/m2K&quot;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>fields <span class="op">=</span> {}</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> packet.split(<span class="st">&quot;|&quot;</span>):</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    key, val_str <span class="op">=</span> [x.strip() <span class="cf">for</span> x <span class="kw">in</span> item.split(<span class="st">&quot;=&quot;</span>)]</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    num_token <span class="op">=</span> val_str.split()[<span class="dv">0</span>]   <span class="co"># Grabs leading number before unit text!</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    fields[key] <span class="op">=</span> <span class="bu">float</span>(num_token)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>F_R, tau_alpha <span class="op">=</span> <span class="fl">0.89</span>, <span class="fl">0.82</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>eta_c <span class="op">=</span> F_R <span class="op">*</span> (tau_alpha <span class="op">-</span> fields[<span class="st">&quot;U_L&quot;</span>] <span class="op">*</span> (fields[<span class="st">&quot;T_in&quot;</span>] <span class="op">-</span> fields[<span class="st">&quot;T_amb&quot;</span>]) <span class="op">/</span> fields[<span class="st">&quot;G_T&quot;</span>])</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Solar Hour </span><span class="sc">{</span><span class="bu">int</span>(fields[<span class="st">&#39;HR&#39;</span>])<span class="sc">:02d}</span><span class="ss">:00 | G_T = </span><span class="sc">{</span>fields[<span class="st">&#39;G_T&#39;</span>]<span class="sc">:.1f}</span><span class="ss"> W/m^2&quot;</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Delta T / G_T = </span><span class="sc">{</span>(fields[<span class="st">&#39;T_in&#39;</span>] <span class="op">-</span> fields[<span class="st">&#39;T_amb&#39;</span>])<span class="op">/</span>fields[<span class="st">&#39;G_T&#39;</span>]<span class="sc">:.4f}</span><span class="ss"> K*m^2/W&quot;</span>)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Collector Efficiency eta_c = </span><span class="sc">{</span>eta_c<span class="sc">:.2%}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Solar Hour 12:00 | G_T = 915.4 W/m^2
+Delta T / G_T = 0.0205 K*m^2/W
+Collector Efficiency eta_c = 65.39%</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Thermocouple Channel Cleaner:</strong> Parse
+<code>"  CH04 | T_WALL = 384.7 K | HEAT_FLUX = 42.5 kW/m2 "</code> into
+channel name (<code>str</code>), <code>T_wall_c</code>
+(<code>float</code>), and <code>q_w_m2</code> (<code>float</code>), then
+print a formatted badge showing temperature in both <code>degC</code>
+and <code>K</code>.</li>
+<li><strong>Fluid Pipe Schedule Formatter:</strong> Given raw pipe specs
+<code>"SCH40-DN100-L=45.0m-EPS=0.045mm"</code>, extract nominal diameter
+<code>DN</code> (mm), length (m), and roughness (mm) using
+<code>.split("-")</code>, compute <span
+class="math inline">\(\varepsilon / D\)</span>, and print <span
+class="math inline">\(\varepsilon / D\)</span> in scientific notation
+(<code>{val:.2e}</code>).</li>
+<li><strong>Turbomachinery Spec Table Header Generator:</strong> Print a
+neatly boxed 5-row header for an Axial Compressor Test Matrix
+(<code>Stage</code>, <code>r_p</code>, <code>T_in [K]</code>,
+<code>T_out [K]</code>, <code>Isentropic Eff</code>) using string
+center/left/right alignment (<code>^</code>, <code>&lt;</code>,
+<code>&gt;</code>).</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 String Slicing And F String</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_03_StringSlicingAndFStringScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_02.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">02. Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_04.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">04. Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

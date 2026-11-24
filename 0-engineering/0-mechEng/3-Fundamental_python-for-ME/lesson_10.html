@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 10: `NumPy` Arrays — Vectorized Math 50x Faster Than Loops – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item active"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>05-NumPy-Numerical</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_05_numpy_numerical_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/05-NumPy-Numerical__01-NumPy-Basics.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/Fluids_Pump_and_Pipe_Network_Data.csv" class="ipynb-dl-btn" download>📊 Fluids_Pump_and_Pipe_Network_Data.csv</a> <a href="datasets/Solids_Tensile_Stress_Strain_RTD_Data.csv" class="ipynb-dl-btn" download>📊 Solids_Tensile_Stress_Strain_RTD_Data.csv</a> <a href="datasets/Fluids_Moody_Friction_Dataset.csv" class="ipynb-dl-btn" download>📊 Fluids_Moody_Friction_Dataset.csv</a> <a href="datasets/HMT_Pin_Fin_Heat_Sink_Data.csv" class="ipynb-dl-btn" download>📊 HMT_Pin_Fin_Heat_Sink_Data.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-10-numpy-arrays-vectorized-math-50x-faster-than-loops">Lesson
+10: <code>NumPy</code> Arrays — Vectorized Math 50x Faster Than
+Loops</h1>
+<h2
+id="the-boring-stuff-problem-slow-element-by-element-python-lists">The
+“Boring Stuff” Problem: Slow Element-by-Element Python Lists</h2>
+<p>Standard Python lists are flexible—a single list can hold
+<code>"AISI-4140"</code>, <code>25</code>, and <code>True</code> side by
+side. That flexibility makes mathematical array loops slow because
+Python must inspect the data type of <em>every single item</em> on
+<em>every loop step</em>. Even worse, you <strong>cannot</strong> add
+two Python lists elementwise (<code>[1, 2] + [3, 4]</code> glues them
+into <code>[1, 2, 3, 4]</code> instead of <code>[4, 6]</code>!).</p>
+<p><strong><code>NumPy</code> (<code>ndarray</code>) fixes
+both.</strong> Think of a NumPy array as a continuous, tight block of
+identical numerical cells in C memory:</p>
+<ul>
+<li><strong>Vectorized Operations:</strong> Write
+<code>sigma = E * eps</code> ONCE—it automatically multiplies 10
+elements or 10,000,000 strain measurements simultaneously with zero
+<code>for</code> loops!</li>
+<li><strong>Broadcasting:</strong> Subtract scalar ambient
+<code>T_nodes - 300.0</code>, or scale every row of a 2D stress matrix
+in one clean expression.</li>
+<li><strong>Boolean Masking:</strong> Find every unsafe stress gauge
+(<code>sigma &gt; sigma_y</code>) or cavitating pump point
+(<code>NPSH_a &lt; NPSH_r</code>) cleanly using
+<code>arr[mask]</code>.</li>
+</ul>
+<hr />
+<h2 id="core-array-creation-slicing-boolean-masks">Core Array Creation,
+Slicing &amp; Boolean Masks</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function / Syntax</th>
+<th style="text-align: left;">What It Builds</th>
+<th style="text-align: left;">Mechanical Engineering Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>np.array([1.0, 2.0])</code></td>
+<td style="text-align: left;">Converts list/tuple to array</td>
+<td style="text-align: left;">Force/displacement vectors</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>np.linspace(a, b, N)</code></td>
+<td style="text-align: left;"><code>N</code> evenly spaced points
+(<code>b</code> included!)</td>
+<td style="text-align: left;">Beam coordinates <span
+class="math inline">\(x \in [0, L]\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>np.arange(a, b, step)</code></td>
+<td style="text-align: left;">Points spaced by <code>step</code>
+(<code>b</code> excluded)</td>
+<td style="text-align: left;">Time steps <span class="math inline">\(0,
+0.01, 0.02, \dots\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>np.zeros((m, n))</code> /
+<code>np.ones</code></td>
+<td style="text-align: left;">All-zero / all-one 2D matrix</td>
+<td style="text-align: left;">Stiffness matrices <span
+class="math inline">\(\mathbf{K}\)</span>, 2D grids</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>arr[arr &gt; limit]</code></td>
+<td style="text-align: left;"><strong>Boolean indexing /
+masking</strong></td>
+<td style="text-align: left;">Filter failing bolts or overheating
+nodes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="watch-out-numpy-array-slicing-creates-a-view-not-a-copy">Watch
+Out! NumPy Array Slicing Creates a <em>View</em>, Not a Copy!</h3>
+<p>If you write <code>sub = arr[2:5]</code> and set
+<code>sub[:] = 0.0</code>, <strong><code>arr</code> itself
+changes!</strong> That memory-saving design is intentional for huge
+CFD/FEA arrays—whenever you want an independent slice, append
+<code>.copy()</code> (<code>sub = arr[2:5].copy()</code>).</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Fluid Mechanics Real CSV Array Analysis): Pump NPSH &amp; Operating Envelope Screening</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>pump_path <span class="op">=</span> <span class="bu">next</span>(</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    p <span class="cf">for</span> p <span class="kw">in</span> [</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;datasets/Fluids_Pump_and_Pipe_Network_Data.csv&quot;</span>),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../datasets/Fluids_Pump_and_Pipe_Network_Data.csv&quot;</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    ] <span class="cf">if</span> p.exists()</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Load numeric columns cleanly (skipping header row 0 and last string column via usecols)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> np.loadtxt(pump_path, delimiter<span class="op">=</span><span class="st">&quot;,&quot;</span>, skiprows<span class="op">=</span><span class="dv">1</span>, usecols<span class="op">=</span><span class="bu">range</span>(<span class="dv">9</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>Q_ls <span class="op">=</span> data[:, <span class="dv">0</span>]         <span class="co"># Flow rate [L/s]</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>H_sys <span class="op">=</span> data[:, <span class="dv">3</span>]        <span class="co"># System head [m]</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>H_pump <span class="op">=</span> data[:, <span class="dv">4</span>]       <span class="co"># Pump head [m]</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>eta <span class="op">=</span> data[:, <span class="dv">5</span>]          <span class="co"># Efficiency [-]</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>NPSHa <span class="op">=</span> data[:, <span class="dv">7</span>]        <span class="co"># Available NPSH [m]</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>NPSHr <span class="op">=</span> data[:, <span class="dv">8</span>]        <span class="co"># Required NPSH [m]</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Vectorized screening — ZERO for-loops!</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>npsh_margin <span class="op">=</span> NPSHa <span class="op">-</span> NPSHr</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>cavitating_Q <span class="op">=</span> Q_ls[npsh_margin <span class="op">&lt;</span> <span class="fl">0.0</span>]</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>head_diff <span class="op">=</span> H_pump <span class="op">-</span> H_sys</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>op_idx <span class="op">=</span> np.argmin(np.<span class="bu">abs</span>(head_diff))</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Vectorized Pump-Network Screening ===&quot;</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Tested Q range      : </span><span class="sc">{</span>Q_ls<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.1f}</span><span class="ss"> to </span><span class="sc">{</span>Q_ls<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.1f}</span><span class="ss"> L/s (</span><span class="sc">{</span><span class="bu">len</span>(Q_ls)<span class="sc">}</span><span class="ss"> points)&quot;</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Operating point ~   : Q = </span><span class="sc">{</span>Q_ls[op_idx]<span class="sc">:.1f}</span><span class="ss"> L/s (H_pump=</span><span class="sc">{</span>H_pump[op_idx]<span class="sc">:.2f}</span><span class="ss"> m, H_sys=</span><span class="sc">{</span>H_sys[op_idx]<span class="sc">:.2f}</span><span class="ss"> m, eta=</span><span class="sc">{</span>eta[op_idx]<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">%)&quot;</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Cavitation danger Q : </span><span class="sc">{</span>cavitating_Q<span class="sc">}</span><span class="ss"> L/s (NPSHa &lt; NPSHr)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Vectorized Pump-Network Screening ===
+Tested Q range      : 20.0 to 150.0 L/s (10 points)
+Operating point ~   : Q = 60.0 L/s (H_pump=45.34 m, H_sys=37.46 m, eta=67.7%)
+Cavitation danger Q : [100. 110. 120. 130. 140. 150.] L/s (NPSHa &lt; NPSHr)</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Solids + Sensor Data): PT100 Calibration &amp; Yield Margin Vectorization</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>rtd_path <span class="op">=</span> <span class="bu">next</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    p <span class="cf">for</span> p <span class="kw">in</span> [</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;datasets/Solids_Tensile_Stress_Strain_RTD_Data.csv&quot;</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../datasets/Solids_Tensile_Stress_Strain_RTD_Data.csv&quot;</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    ] <span class="cf">if</span> p.exists()</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>arr <span class="op">=</span> np.loadtxt(rtd_path, delimiter<span class="op">=</span><span class="st">&quot;,&quot;</span>, skiprows<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>strain, sig_steel, sig_al, T_rtd, R_pt100 <span class="op">=</span> arr.T  <span class="co"># Unpack columns directly via transpose!</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Vectorized comparison against Al 6061 yield plateau (275 MPa)</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>safe_mask <span class="op">=</span> sig_al <span class="op">&lt;</span> <span class="fl">275.0</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>max_elastic_strain <span class="op">=</span> strain[safe_mask].<span class="bu">max</span>()</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Linear RTD approximation R ~ 100*(1 + 0.00385*T) vs exact Callendar-Van Dusen dataset</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>R_linear <span class="op">=</span> <span class="fl">100.0</span> <span class="op">*</span> (<span class="fl">1.0</span> <span class="op">+</span> <span class="fl">0.00385</span> <span class="op">*</span> T_rtd)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>max_lin_err_ohm <span class="op">=</span> np.<span class="bu">max</span>(np.<span class="bu">abs</span>(R_linear <span class="op">-</span> R_pt100))</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Steel Peak Stress : </span><span class="sc">{</span>sig_steel<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.2f}</span><span class="ss"> MPa | Al Peak Stress: </span><span class="sc">{</span>sig_al<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.2f}</span><span class="ss"> MPa&quot;</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Al Max Strictly-Elastic Strain in Dataset: </span><span class="sc">{</span>max_elastic_strain<span class="op">*</span><span class="fl">1e6</span><span class="sc">:.0f}</span><span class="ss"> ueps&quot;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;PT100 Linear Approximation Max Deviation  : </span><span class="sc">{</span>max_lin_err_ohm<span class="sc">:.2f}</span><span class="ss"> Ohm (~</span><span class="sc">{</span>max_lin_err_ohm<span class="op">/</span><span class="fl">0.385</span><span class="sc">:.1f}</span><span class="ss"> degC)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Steel Peak Stress : 250.00 MPa | Al Peak Stress: 138.00 MPa
+Al Max Strictly-Elastic Strain in Dataset: 2000 ueps
+PT100 Linear Approximation Max Deviation  : 11.01 Ohm (~28.6 degC)</code></pre>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>What happens when you execute <code>[1, 2, 3] * 2</code> on a Python
+<code>list</code> vs. <code>np.array([1, 2, 3]) * 2</code> on a NumPy
+array?</li>
+<li>Why does <code>np.linspace(0.0, 2.0, 5)</code> have <code>5</code>
+numbers (<code>0.0, 0.5, 1.0, 1.5, 2.0</code>) while
+<code>np.arange(0.0, 2.0, 0.5)</code> only has <code>4</code>?</li>
+<li>What is Boolean masking, and how does <code>T[T &gt; 600]</code>
+work without an <code>if</code> statement?</li>
+<li>When slicing <code>row_view = M[0, :]</code>, why should you append
+<code>.copy()</code> if you plan to modify <code>row_view</code>?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-moody-friction-error-statistics-fluids">Guided
+Practice Problem 1 (Worked Self-Check): Moody Friction Error Statistics
+(<code>Fluids</code>)</h2>
+<p>Load numeric columns of
+<code>datasets/Fluids_Moody_Friction_Dataset.csv</code> using
+<code>np.loadtxt</code>. Extract exact
+<code>f_EpsD_0p0005_Colebrook</code> (col 3) and explicit
+<code>f_EpsD_0p0005_Haaland</code> (col 4), compute the
+<strong>vectorized percent relative error</strong> across all Reynolds
+numbers, and print both the <strong>max error %</strong> and
+<strong>mean turbulent error %</strong> (for <span
+class="math inline">\(Re_D \ge 4000\)</span>).</p>
+<details>
+<summary>
+Hint: Use mask = Re &gt;= 4000 before computing .max() and .mean()
+</summary>
+<p>Remember in laminar flow (<span class="math inline">\(Re \le
+2000\)</span>), both columns equal <span
+class="math inline">\(64/Re\)</span> (<code>0%</code> error), so
+filtering <code>Re &gt;= 4000</code> measures true turbulent formula
+accuracy!</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Vectorized Moody Error Screening</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>moody_path <span class="op">=</span> <span class="bu">next</span>(</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    p <span class="cf">for</span> p <span class="kw">in</span> [</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;datasets/Fluids_Moody_Friction_Dataset.csv&quot;</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../datasets/Fluids_Moody_Friction_Dataset.csv&quot;</span>),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    ] <span class="cf">if</span> p.exists()</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>m_arr <span class="op">=</span> np.loadtxt(moody_path, delimiter<span class="op">=</span><span class="st">&quot;,&quot;</span>, skiprows<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>Re_arr <span class="op">=</span> m_arr[:, <span class="dv">0</span>]</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>f_cole <span class="op">=</span> m_arr[:, <span class="dv">3</span>]</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>f_haal <span class="op">=</span> m_arr[:, <span class="dv">4</span>]</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>pct_err <span class="op">=</span> <span class="fl">100.0</span> <span class="op">*</span> np.<span class="bu">abs</span>(f_haal <span class="op">-</span> f_cole) <span class="op">/</span> f_cole</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>turb_mask <span class="op">=</span> Re_arr <span class="op">&gt;=</span> <span class="dv">4000</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Max Turbulent Haaland Error  : </span><span class="sc">{</span>pct_err[turb_mask]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.3f}</span><span class="ss">% at Re = </span><span class="sc">{</span>Re_arr[turb_mask][np.argmax(pct_err[turb_mask])]<span class="sc">:.0e}</span><span class="ss">&quot;</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Mean Turbulent Haaland Error : </span><span class="sc">{</span>pct_err[turb_mask]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">%&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Max Turbulent Haaland Error  : 1.279% at Re = 1e+05
+Mean Turbulent Haaland Error : 0.644%</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Vectorized Axial Bar Stress &amp; Safety Factor
+(<code>Statics / Solids</code>):</strong> Generate 12 rod diameters with
+<code>np.linspace(12.0, 34.0, 12)</code> [mm] carrying axial load
+<code>F = 48_000</code> N. Compute cross-sectional areas, stresses in
+MPa, and safety factors against <span class="math inline">\(S_y =
+250\text{ MPa}\)</span>, returning ONLY diameters that satisfy <span
+class="math inline">\(\text{FOS} \ge 2.2\)</span>.</li>
+<li><strong>Pin-Fin Heat Sink Efficiency Matrix
+(<code>Heat Transfer</code>):</strong> Load
+<code>datasets/HMT_Pin_Fin_Heat_Sink_Data.csv</code>, compute thermal
+power dissipated per unit conductance <code>Q / (1/R_th)</code> check
+and verify average overall surface efficiency (<code>col 6</code>).</li>
+<li><strong>2D Broadcasting Temperature Grid
+(<code>Thermodynamics / Conduction</code>):</strong> Create a <span
+class="math inline">\(5 \times 6\)</span> temperature grid (<span
+class="math inline">\(T(x, y)\)</span>) using <code>np.meshgrid</code>
+over <span class="math inline">\(x \in [0, 0.4]\text{ m}, y \in [0,
+0.3]\text{ m}\)</span> where <span class="math inline">\(T = 300 +
+120\sin(\pi x / 0.4)\sinh(\pi y / 0.4)\)</span>, and print the center
+and max plate temperatures.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Num Py Vectorized Stress Mask</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_10_NumPyVectorizedStressMaskScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_09.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">09. Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<a href="lesson_11.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">11. `NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

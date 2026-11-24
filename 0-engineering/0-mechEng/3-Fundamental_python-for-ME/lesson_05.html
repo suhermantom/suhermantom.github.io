@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 05: `for` Loops & Automating Parametric Design Sweeps – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item active"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>02-Control-Flow</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_02_control_flow_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/02-Control-Flow__02-For-Loops.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/Solar_Collector_FlatPlate_Hourly_Data.csv" class="ipynb-dl-btn" download>📊 Solar_Collector_FlatPlate_Hourly_Data.csv</a>
+        </div>
+      </div>
+      <h1 id="lesson-05-for-loops-automating-parametric-design-sweeps">Lesson
+05: <code>for</code> Loops &amp; Automating Parametric Design
+Sweeps</h1>
+<h2
+id="the-boring-stuff-problem-sweeping-diameters-pressure-ratios-and-fin-lengths">The
+“Boring Stuff” Problem: Sweeping Diameters, Pressure Ratios, and Fin
+Lengths</h2>
+<p>Nobody designs a pipe, gas turbine, or heat-sink fin for <em>one
+single value</em>. Your boss asks: <em>“Show me how pump power changes
+as we step pipe diameter from 50 mm up to 200 mm,”</em> or <em>“Find
+which Brayton pressure ratio gives maximum specific net work.”</em></p>
+<p>Copying and pasting formulas 15 times is how spreadsheets become
+unmaintainable nightmares. A <strong><code>for</code> loop</strong> runs
+the exact same block of code automatically for every single item in a
+sequence (<code>range()</code>, list, tuple, or paired lists via
+<code>zip()</code>).</p>
+<hr />
+<h2
+id="how-for-loops-work-three-essential-helpers-range-enumerate-zip">How
+<code>for</code> Loops Work + Three Essential Helpers
+(<code>range</code>, <code>enumerate</code>, <code>zip</code>)</h2>
+<ul>
+<li><strong><code>range(start, stop, step)</code>:</strong> Generates
+whole numbers starting at <code>start</code> and stopping <strong>just
+before</strong> <code>stop</code> (<code>range(1, 5)</code> yields
+<code>1, 2, 3, 4</code>—never <code>5</code>!).</li>
+<li><strong>Accumulator Pattern:</strong> Initialize
+<code>total = 0.0</code> or <code>best_val = -1.0</code> <em>before</em>
+the loop, then update it inside every pass.</li>
+<li><strong><code>enumerate(seq)</code>:</strong> Gives you both the
+step index <code>i</code> and value <code>item</code> cleanly without
+manual <code>i = i + 1</code> counters.</li>
+<li><strong><code>zip(list_a, list_b)</code>:</strong> Walks across two
+or more equal-length columns side-by-side (like temperatures and
+enthalpies!).</li>
+</ul>
+<h3 id="watch-out-two-classic-loop-traps">Watch Out! Two Classic Loop
+Traps</h3>
+<ol type="1">
+<li><strong>Accumulator Inside the Loop:</strong> Putting
+<code>total_heat = 0.0</code> <em>inside</em> the <code>for</code> body
+resets your sum back to zero on every iteration! Accumulator
+initialization MUST happen <em>above</em> the <code>for</code>
+line.</li>
+<li><strong>Off-by-One Stopping:</strong> <code>range(10, 50, 10)</code>
+stops at <code>40</code>, NOT <code>50</code>. To include
+<code>50</code>, write <code>range(10, 51, 10)</code>.</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (ME 300 Gas Power Cycles): Brayton Pressure-Ratio Parametric Sweep</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Compares Thermal Efficiency eta_th vs. Net Specific Work w_net (fixed T1 = 300 K, T3 = 1450 K)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> <span class="fl">300.0</span>     <span class="co"># Compressor inlet [K]</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>T3 <span class="op">=</span> <span class="fl">1450.0</span>    <span class="co"># Turbine inlet metallurgical limit [K]</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>cp <span class="op">=</span> <span class="fl">1.005</span>     <span class="co"># Air cp [kJ/(kg*K)]</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="fl">1.4</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>best_rp, max_work <span class="op">=</span> <span class="va">None</span>, <span class="op">-</span><span class="fl">1.0</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="st">&#39;r_p&#39;</span><span class="sc">:&gt;5}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;T2 [K]&#39;</span><span class="sc">:&gt;8}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;T4 [K]&#39;</span><span class="sc">:&gt;8}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;eta_th&#39;</span><span class="sc">:&gt;8}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;w_net [kJ/kg]&#39;</span><span class="sc">:&gt;13}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">54</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rp <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">4</span>, <span class="dv">29</span>, <span class="dv">4</span>):</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    exp_factor <span class="op">=</span> rp <span class="op">**</span> ((k <span class="op">-</span> <span class="fl">1.0</span>) <span class="op">/</span> k)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    T2 <span class="op">=</span> T1 <span class="op">*</span> exp_factor</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    T4 <span class="op">=</span> T3 <span class="op">/</span> exp_factor</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    w_comp <span class="op">=</span> cp <span class="op">*</span> (T2 <span class="op">-</span> T1)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    w_turb <span class="op">=</span> cp <span class="op">*</span> (T3 <span class="op">-</span> T4)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    w_net <span class="op">=</span> w_turb <span class="op">-</span> w_comp</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    eta <span class="op">=</span> <span class="fl">1.0</span> <span class="op">-</span> <span class="fl">1.0</span> <span class="op">/</span> exp_factor</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>rp<span class="sc">:5d}</span><span class="ss"> | </span><span class="sc">{</span>T2<span class="sc">:8.1f}</span><span class="ss"> | </span><span class="sc">{</span>T4<span class="sc">:8.1f}</span><span class="ss"> | </span><span class="sc">{</span>eta<span class="sc">:8.2%}</span><span class="ss"> | </span><span class="sc">{</span>w_net<span class="sc">:13.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> w_net <span class="op">&gt;</span> max_work:</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        max_work, best_rp <span class="op">=</span> w_net, rp</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">-&gt; Optimum specific net work = </span><span class="sc">{</span>max_work<span class="sc">:.2f}</span><span class="ss"> kJ/kg at r_p = </span><span class="sc">{</span>best_rp<span class="sc">}</span><span class="ss">!&quot;</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;   (Analytical check: r_p,opt = (T3/T1)^(k/(2*(k-1))) = </span><span class="sc">{</span>(T3<span class="op">/</span>T1)<span class="op">**</span>(k<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>(k<span class="op">-</span><span class="dv">1</span>)))<span class="sc">:.2f}</span><span class="ss">)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>r_p |   T2 [K] |   T4 [K] |   eta_th | w_net [kJ/kg]
+------------------------------------------------------
+    4 |    445.8 |    975.8 |   32.70% |        330.07
+    8 |    543.4 |    800.5 |   44.80% |        408.13
+   12 |    610.2 |    712.9 |   50.83% |        429.05
+   16 |    662.5 |    656.6 |   54.71% |        433.05
+   20 |    706.1 |    616.1 |   57.51% |        429.98
+   24 |    743.8 |    584.8 |   59.67% |        423.47
+   28 |    777.3 |    559.6 |   61.41% |        415.13
+
+-&gt; Optimum specific net work = 433.05 kJ/kg at r_p = 16!
+   (Analytical check: r_p,opt = (T3/T1)^(k/(2*(k-1))) = 15.76)</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Heat Transfer + Pin Fin Data): Accumulating Total Cooling Over Real Air Velocities</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Rectangular aluminum cooling fins (N = 16 fins, k = 180 W/mK, L = 30 mm, t = 2 mm, W = 50 mm)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>N_fins, k_al, L, t, W <span class="op">=</span> <span class="dv">16</span>, <span class="fl">180.0</span>, <span class="fl">0.030</span>, <span class="fl">0.002</span>, <span class="fl">0.050</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> <span class="fl">2.0</span> <span class="op">*</span> (W <span class="op">+</span> t)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>Ac <span class="op">=</span> W <span class="op">*</span> t</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>theta_b <span class="op">=</span> <span class="fl">55.0</span>  <span class="co"># Base excess temperature (T_b - T_inf) [K]</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>velocities <span class="op">=</span> [<span class="fl">1.5</span>, <span class="fl">3.0</span>, <span class="fl">5.0</span>, <span class="fl">8.0</span>]</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>h_values <span class="op">=</span> [<span class="fl">28.0</span>, <span class="fl">44.5</span>, <span class="fl">62.0</span>, <span class="fl">84.0</span>]  <span class="co"># W/(m^2*K) from wind-tunnel correlation</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Air Vel [m/s] | h [W/m2K] | Fin Eff eta_f | Total Heat 16 Fins [W]&quot;</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">64</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> v, h <span class="kw">in</span> <span class="bu">zip</span>(velocities, h_values):</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> math.sqrt((h <span class="op">*</span> P) <span class="op">/</span> (k_al <span class="op">*</span> Ac))</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    eta_f <span class="op">=</span> math.tanh(m <span class="op">*</span> L) <span class="op">/</span> (m <span class="op">*</span> L)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    q_single <span class="op">=</span> eta_f <span class="op">*</span> h <span class="op">*</span> (P <span class="op">*</span> L) <span class="op">*</span> theta_b</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    q_total <span class="op">=</span> N_fins <span class="op">*</span> q_single</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>v<span class="sc">:13.1f}</span><span class="ss"> | </span><span class="sc">{</span>h<span class="sc">:9.1f}</span><span class="ss"> | </span><span class="sc">{</span>eta_f<span class="sc">:13.2%}</span><span class="ss"> | </span><span class="sc">{</span>q_total<span class="sc">:21.2f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Air Vel [m/s] | h [W/m2K] | Fin Eff eta_f | Total Heat 16 Fins [W]
+----------------------------------------------------------------
+          1.5 |      28.0 |        95.41% |                 73.35
+          3.0 |      44.5 |        92.94% |                113.55
+          5.0 |      62.0 |        90.48% |                154.02
+          8.0 |      84.0 |        87.60% |                202.04</code></pre>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>What numbers does <code>list(range(2, 10, 3))</code> produce?</li>
+<li>Why use <code>zip(temps, enthalpies)</code> instead of indexing with
+<code>for i in range(len(temps))</code> when walking parallel
+lists?</li>
+<li>What does <code>continue</code> do inside a loop
+vs. <code>break</code>?</li>
+<li>When finding a maximum inside a loop, why is initializing
+<code>best_val = values[0]</code> (or <code>-float("inf")</code>) safer
+than <code>best_val = 0.0</code>?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-solar-collector-hourly-thermal-energy-accumulator-solar-thermal">Guided
+Practice Problem 1 (Worked Self-Check): Solar Collector Hourly Thermal
+Energy Accumulator (<code>Solar Thermal</code>)</h2>
+<p>Using
+<code>datasets/Solar_Collector_FlatPlate_Hourly_Data.csv</code>, iterate
+through the 24 hourly collector records (<code>hour</code>,
+<code>G_T_W_m2</code>, <code>efficiency_percent</code>), skip nighttime
+hours (<code>G_T_W_m2 &lt;= 0</code>), compute useful power <span
+class="math inline">\(q_u = A_c G_T (\eta / 100)\)</span> for an <span
+class="math inline">\(A_c = 4.0\text{ m}^2\)</span> solar thermal array,
+and accumulate <strong>total daily thermal energy harvested in
+kWh</strong>.</p>
+<details>
+<summary>
+Hint: 1 W for 1 hour = 0.001 kWh
+</summary>
+<p>Check <code>if G_T &lt;= 0: continue</code>, accumulate
+<code>energy_wh += q_u</code>, then divide
+<code>energy_wh / 1000.0</code> after the loop!</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Daily Solar Collector Energy Integration</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>solar_path <span class="op">=</span> <span class="bu">next</span>(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    p <span class="cf">for</span> p <span class="kw">in</span> [</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;datasets/Solar_Collector_FlatPlate_Hourly_Data.csv&quot;</span>),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../datasets/Solar_Collector_FlatPlate_Hourly_Data.csv&quot;</span>),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    ] <span class="cf">if</span> p.exists()</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>A_c <span class="op">=</span> <span class="fl">4.0</span>       <span class="co"># m^2 collector array</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>total_wh <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>peak_q_w <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>peak_hr <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>lines <span class="op">=</span> solar_path.read_text(encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>).splitlines()[<span class="dv">1</span>:]</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> line <span class="kw">in</span> lines:</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    hr_s, gt_s, tamb_s, ul_s, eff_s <span class="op">=</span> line.split(<span class="st">&quot;,&quot;</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    hr, gt, eff_pct <span class="op">=</span> <span class="bu">int</span>(<span class="bu">float</span>(hr_s)), <span class="bu">float</span>(gt_s), <span class="bu">float</span>(eff_s)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> gt <span class="op">&lt;=</span> <span class="fl">0.0</span>:</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    q_u_w <span class="op">=</span> A_c <span class="op">*</span> gt <span class="op">*</span> (eff_pct <span class="op">/</span> <span class="fl">100.0</span>)</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    total_wh <span class="op">+=</span> q_u_w <span class="op">*</span> <span class="fl">1.0</span>  <span class="co"># 1-hour step -&gt; Wh</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> q_u_w <span class="op">&gt;</span> peak_q_w:</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        peak_q_w, peak_hr <span class="op">=</span> q_u_w, hr</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Active Daylight Array (A_c = </span><span class="sc">{</span>A_c<span class="sc">}</span><span class="ss"> m^2)&quot;</span>)</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Peak Output : </span><span class="sc">{</span>peak_q_w<span class="sc">:.1f}</span><span class="ss"> W at Hour </span><span class="sc">{</span>peak_hr<span class="sc">:02d}</span><span class="ss">:00&quot;</span>)</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Daily Yield : </span><span class="sc">{</span>total_wh <span class="op">/</span> <span class="fl">1000.0</span><span class="sc">:.3f}</span><span class="ss"> kWh/day (</span><span class="sc">{</span>total_wh <span class="op">*</span> <span class="fl">3.6</span> <span class="op">/</span> <span class="fl">1000.0</span><span class="sc">:.2f}</span><span class="ss"> MJ/day)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Active Daylight Array (A_c = 4.0 m^2)
+Peak Output : 2383.2 W at Hour 12:00
+Daily Yield : 18.203 kWh/day (65.53 MJ/day)</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Riemann Work Integration (<code>ME 200</code>):</strong>
+Approximate polytropic piston-cylinder compression work <span
+class="math inline">\(W = \int_{V_1}^{V_2} P\,dV\)</span> (<span
+class="math inline">\(P V^{1.3} = C\)</span>, <span
+class="math inline">\(V_1 = 0.40\text{ m}^3\)</span>, <span
+class="math inline">\(P_1 = 120\text{ kPa}\)</span>, <span
+class="math inline">\(V_2 = 0.08\text{ m}^3\)</span>) using a
+<code>for</code> loop with <span class="math inline">\(N = 100\)</span>
+trapezoidal strips and compare with the exact analytical formula <span
+class="math inline">\(W = \frac{P_2 V_2 - P_1 V_1}{1 - n}\)</span>.</li>
+<li><strong>Pipe Diameter Economic Tradeoff
+(<code>Fluid Mechanics</code>):</strong> For water flowing at <span
+class="math inline">\(Q = 0.045\text{ m}^3/\text{s}\)</span> across a
+<span class="math inline">\(120\text{-m}\)</span> horizontal pipe (<span
+class="math inline">\(f \approx 0.021\)</span>), loop over standard
+commercial diameters <span class="math inline">\(D \in [75, 100, 125,
+150, 200]\text{ mm}\)</span>, print velocity <span
+class="math inline">\(V\)</span> and hydraulic pumping power <span
+class="math inline">\(\dot{W}_{\text{pump}} = \rho g Q h_f\)</span>
+(<span class="math inline">\(\text{kW}\)</span>), and break/flag
+diameters exceeding <span class="math inline">\(3.0\text{ m/s}\)</span>
+erosion limit.</li>
+<li><strong>2D Factorial Truss Stress Matrix
+(<code>Nested Loop</code>):</strong> Using nested <code>for</code>
+loops, build a table printing rod normal stress <span
+class="math inline">\(\sigma\)</span> (MPa) across loads <span
+class="math inline">\(F \in [20, 40, 60]\text{ kN}\)</span> and bar
+diameters <span class="math inline">\(d \in [16, 20, 25]\text{
+mm}\)</span>.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Brayton For Loop Sweep</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_05_BraytonForLoopSweepScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_04.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">04. Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_06.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">06. `while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

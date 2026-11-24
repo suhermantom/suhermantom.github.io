@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course 2: Fundamental Python for Environmental Engineers &amp; Scientists | Environmental Engineering</title>
+  <meta name="description" content="Complete module-by-module curriculum, 41 interactive Jupyter notebooks, convergence plan, and data-driven ML capstone specifications for Fundamental Python for Environmental Engineers and Scientists.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+</head>
+<body>
+
+  <!--
+    SOURCE OF TRUTH:
+    Edit this file directly in:
+      10-py-project\0-engineering\2-envEng\1-Fundamental_Python_for_Environmental_Eng_Students\COURSE_HUB.html
+    And edit any lesson notebook (.ipynb) in:
+      10-py-project\0-engineering\2-envEng\1-Fundamental_Python_for_Environmental_Eng_Students\00-Introduction-Setup ... 12-Final-Projects
+    Then run:
+      python build_and_sync.py
+    to automatically rebuild all web lessons and sync this hub to 11-suhermantom.github.io!
+  -->
+
+  <header class="site-header"></header>
+
+  <main>
+    <!-- Hero & Overview -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../../index.html">Home</a> <span>/</span>
+          <a href="../index.html">STEM (0-engineering)</a> <span>/</span>
+          <a href="./index.html">2-envEng</a> <span>/</span>
+          <span>1-Fundamental_Python_for_Environmental_Eng_Students</span>
+        </div>
+        <span class="badge badge-active">Course #1 (Active) • Unabridged Automate-the-Boring-Stuff Edition</span>
+        <h1 class="hero-title">Fundamental Python for Environmental Engineers &amp; Scientists</h1>
+        <p class="hero-subtitle">
+          Complete, unabridged 14-week hands-on curriculum written in an approachable <em>Automate the Boring Stuff with Python</em> style for <strong>undergraduate Environmental Engineering &amp; Earth Science students</strong>—with <strong>41 fully executed interactive notebooks</strong>, <strong>29 diagnostic Matplotlib plots</strong>, and <strong>14 real open-sourced UCI ML Repository &amp; cross-course datasets</strong> bridging <em>LCA I &amp; II</em>, <em>Material Flow Analysis</em>, <em>Solar Thermal</em>, <em>Fluid Mechanics</em>, <em>Heat &amp; Mass Transfer</em>, and <em>Leak-Free Machine Learning</em>.
+        </p>
+
+        <div class="formula-showcase" style="margin-bottom: 1.5rem;">
+          $$V\frac{dC}{dt} = Q(C_{\text{in}} - C) - kCV, \qquad D(t) = \frac{k_d L_0}{k_r - k_d}\left(e^{-k_d t} - e^{-k_r t}\right), \qquad C(x,y,z) = \frac{Q}{2\pi u \sigma_y \sigma_z}\exp\left(-\frac{y^2}{2\sigma_y^2}\right)$$
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/index.html" class="btn btn-primary">
+            🌐 Open Interactive Web Book (41 Lessons + .ipynb Downloads)
+          </a>
+          <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/slides/Python_Env_All_Modules_00_to_12_Blank_Slides.pdf" class="btn btn-secondary" download>
+            📑 Complete Blank Lecture Slides (Modules 00–12, 130 Slides PDF)
+          </a>
+          
+          <a href="#capstone-projects" class="btn btn-secondary">
+            🚀 Data-Driven ML Capstones
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deliverable 1: Detailed Week-by-Week & Module-by-Module Syllabus -->
+    <section class="section" id="syllabus">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-indigo">Detailed 14-Week Syllabus</span>
+            <h2 class="section-title">Module-by-Module Curriculum &amp; Environmental Science Integration</h2>
+            <p class="section-desc">
+              Modules 00–09 follow the shared 70/30 foundation defined in <code>Coursebooks_project</code>, while Modules 10–12 specialize in <code>Pandas</code> hydrology time series, water/air quality systems, geostatistics, and environmental machine learning. All materials are maintained in <code>0-engineering/2-envEng/1-Fundamental_Python_for_Environmental_Eng_Students</code>.
+            </p>
+          </div>
+          <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/index.html" class="btn btn-primary btn-sm">Launch All 41 Notebooks →</a>
+        </div>
+
+        <table class="syllabus-table">
+          <thead>
+            <tr>
+              <th>Module / Week</th>
+              <th>Python &amp; Computational Topic</th>
+              <th>Integrated Math, Physics &amp; Environmental Engineering/Science Concept</th>
+              <th>Interactive Lessons &amp; .ipynb</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Module 00</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 1 (Shared)</span></td>
+              <td>Environment Setup, Anaconda/Miniconda, JupyterLab Workflow, Markdown &amp; LaTeX Equations</td>
+              <td><strong>Environmental Mass Balance Intro:</strong> Conservative vs. reactive control volumes ($\frac{dM}{dt} = \dot{m}_{\text{in}} - \dot{m}_{\text{out}} \pm R$), pollutant loading ($\dot{m} = QC$), and reproducible regulatory reporting.</td>
+              <td>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_01.html" class="badge badge-active">Lesson 01</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_02.html" class="badge badge-active">Lesson 02</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_03.html" class="badge badge-active">Lesson 03</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/slides/EnvPy_Module_00_introduction_setup_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 01</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 2 (Shared)</span></td>
+              <td>Variables, Numeric Types (`int`, `float`), String Manipulation, `f`-String Reports &amp; Unit Conversions</td>
+              <td><strong>Atmospheric &amp; Aqueous Chemistry Units:</strong> Ideal gas trace gas conversion ($\text{mg/m}^3 = \text{ppm}_v \cdot \frac{\text{MW}\cdot P}{RT}$), molarity/normality, $\text{pH} = -\log_{10}[\text{H}^+]$, and hydraulic retention time ($\theta = V/Q$).</td>
+              <td>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_04.html" class="badge badge-primary">Lesson 04</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_05.html" class="badge badge-primary">Lesson 05</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_06.html" class="badge badge-primary">Lesson 06</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/slides/EnvPy_Module_01_variables_datatypes_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 02</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 3 (Shared)</span></td>
+              <td>Control Flow: `if-elif-else` Conditionals, `for` Parametric Sweeps, `while` Equilibrium Solvers</td>
+              <td><strong>EPA Air/Water Compliance &amp; Decay:</strong> EPA Air Quality Index (AQI) piece-wise breakpoint classification, multi-day first-order BOD decay ($L(t) = L_0 e^{-k_d t}$), and iterative charge-balance pH root finding.</td>
+              <td>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_07.html" class="badge badge-primary">Lesson 07</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_08.html" class="badge badge-primary">Lesson 08</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_09.html" class="badge badge-primary">Lesson 09</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/slides/EnvPy_Module_02_control_flow_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 03</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 4 (Shared)</span></td>
+              <td>Modular Functions (`def`), Default/Keyword Arguments, Multi-Value Returns, Docstrings &amp; Packages</td>
+              <td><strong>Atmospheric Dispersion &amp; River Mixing:</strong> Reusable functions for point-source river mixing ($C_{\text{mix}} = \frac{Q_r C_r + Q_w C_w}{Q_r + Q_w}$), Pasquill-Gifford dispersion coefficients ($\sigma_y(x), \sigma_z(x)$), and Stokes settling velocity ($v_s = \frac{g(\rho_p-\rho_w)d^2}{18\mu}$).</td>
+              <td>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_10.html" class="badge badge-primary">Lesson 10</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_11.html" class="badge badge-primary">Lesson 11</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_12.html" class="badge badge-primary">Lesson 12</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/slides/EnvPy_Module_03_functions_modules_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 04</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 5 (Shared)</span></td>
+              <td>Data Structures: Lists, 2D Matrices, Immutable Coordinate Tuples, Sets &amp; Nested Contaminant Dictionaries</td>
+              <td><strong>Spatial Monitoring &amp; Regulatory Databases:</strong> GPS station coordinate tuples $(\text{lat}, \text{lon}, z)$, unique watershed pollutant sets, and EPA Maximum Contaminant Level (`MCL`), Henry's constant ($K_H$), and $K_{ow}$ lookup dictionaries.</td>
+              <td>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_13.html" class="badge badge-primary">Lesson 13</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_14.html" class="badge badge-primary">Lesson 14</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_15.html" class="badge badge-primary">Lesson 15</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/slides/EnvPy_Module_04_data_structures_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 05</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 6 (Shared)</span></td>
+              <td><code>NumPy</code> Numerical Computing: Vectorized Array Math, 2D/3D Meshgrids, Linear Algebra (`np.linalg.solve`)</td>
+              <td><strong>Gaussian Plumes &amp; Coupled Lake Mass Balances:</strong> 2D/3D vectorized Gaussian plume ground-level concentration grids $C(x,y,0)$, steady-state coupled multi-lake mass-balance matrix systems ($\mathbf{A}\mathbf{c} = \mathbf{w}$), and 2D groundwater Darcy head arrays.</td>
+              <td>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_16.html" class="badge badge-primary">Lesson 16</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_17.html" class="badge badge-primary">Lesson 17</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_18.html" class="badge badge-primary">Lesson 18</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/slides/EnvPy_Module_05_numpy_numerical_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 06</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 7 (Shared)</span></td>
+              <td><code>Matplotlib</code> Environmental Visualization: Dual-Axis Plots, Filled Contours, Wind Roses &amp; Spatial Maps</td>
+              <td><strong>Hydrographs, DO Sag &amp; Plume Contours:</strong> Inverted rainfall hyetographs paired with storm hydrographs, Streeter-Phelps dissolved oxygen sag curves with critical deficit $D_c$, and 2D contaminant isopleth contour maps.</td>
+              <td>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_19.html" class="badge badge-primary">Lesson 19</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_20.html" class="badge badge-primary">Lesson 20</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_21.html" class="badge badge-primary">Lesson 21</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/slides/EnvPy_Module_06_matplotlib_plotting_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 07</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 8 (Shared)</span></td>
+              <td>File I/O &amp; Sensor Data Workflows: Parsing `.txt`, `.csv`, `.xlsx`, Handling Missing Flags (`-9999`, `NaN`) &amp; QA/QC</td>
+              <td><strong>USGS, NOAA &amp; EPA Sensor Ingestion:</strong> Automated ingestion and quality-control filtering of USGS NWIS river discharge files, NOAA ISD hourly meteorology logs, and EPA AirNow $\text{PM}_{2.5}/\text{O}_3$ CSV feeds.</td>
+              <td>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_22.html" class="badge badge-primary">Lesson 22</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_23.html" class="badge badge-primary">Lesson 23</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_24.html" class="badge badge-primary">Lesson 24</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/slides/EnvPy_Module_07_file_io_data_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 08</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 9 (Shared)</span></td>
+              <td><code>SciPy</code> Scientific Computing: Constrained Optimization (`minimize`), Coupled ODEs (`solve_ivp`) &amp; Curve Fitting</td>
+              <td><strong>Streeter-Phelps, Monod Kinetics &amp; Isotherms:</strong> Coupled BOD–DO river ODEs, Monod microbial substrate growth ($\mu = \mu_{\max}\frac{S}{K_s + S}$), Freundlich/Langmuir adsorption isotherm parameter fitting, and least-cost WWTP design.</td>
+              <td>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_25.html" class="badge badge-primary">Lesson 25</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_26.html" class="badge badge-primary">Lesson 26</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_27.html" class="badge badge-primary">Lesson 27</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/slides/EnvPy_Module_08_scipy_engineering_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 09</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 10 (Shared)</span></td>
+              <td><code>SymPy</code> Symbolic Mathematics: Symbolic Algebra, Differentiation, Integration, ODEs &amp; Analytical Solutions</td>
+              <td><strong>Carbonate Chemistry &amp; Analytical Transport:</strong> Symbolic speciation of open/closed carbonate systems ($\text{H}_2\text{CO}_3^*, \text{HCO}_3^-, \text{CO}_3^{2-}$), analytical derivation of critical time $t_c$ in Streeter-Phelps, and 1D advection-dispersion integrals.</td>
+              <td>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_28.html" class="badge badge-primary">Lesson 28</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_29.html" class="badge badge-primary">Lesson 29</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_30.html" class="badge badge-primary">Lesson 30</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/slides/EnvPy_Module_09_sympy_symbolic_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 10</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 11 (Env Specialized)</span></td>
+              <td><code>Pandas</code> Environmental Data Science: `DataFrame` Indexing, GroupBy Aggregation &amp; Datetime Resampling</td>
+              <td><strong>Hydrology &amp; Climate Time-Series Analysis:</strong> Multi-decade precipitation/streamflow resampling, rolling 8-hour $\text{O}_3$ and 24-hour $\text{PM}_{2.5}$ NAAQS exceedance detection, and seasonal nutrient flux aggregation.</td>
+              <td>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_31.html" class="badge badge-active">Lesson 31</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_32.html" class="badge badge-active">Lesson 32</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_33.html" class="badge badge-active">Lesson 33</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/slides/EnvPy_Module_10_pandas_dataanalysis_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 11</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 12 (Env Specialized)</span></td>
+              <td>Spatial Data Modeling, Geostatistics &amp; Integrated Multi-Media Environmental Systems</td>
+              <td><strong>Water Quality Index (WQI), Air Dispersion &amp; Variograms:</strong> Composite Water Quality Index calculation, multi-stack Gaussian plume superposition, spatial variogram fitting $\gamma(h)$, and Inverse Distance Weighting (IDW) / Ordinary Kriging.</td>
+              <td>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_34.html" class="badge badge-active">Lesson 34</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_35.html" class="badge badge-active">Lesson 35</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_36.html" class="badge badge-active">Lesson 36</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/slides/EnvPy_Module_11_environmental_applications_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 12</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Weeks 13–14 (Env Capstones)</span></td>
+              <td>Environmental System Design &amp; Applied Machine Learning (`Scikit-Learn`, `TensorFlow`, `Torchvision`, `Torchtext`)</td>
+              <td><strong>Full-Scale Environmental Modeling &amp; ML Capstones:</strong> Drinking water treatment plant sizing, urban air quality network analytics, 2D Ogata-Banks groundwater plume transport, global carbon/temperature trend modeling, and ML capstones.</td>
+              <td>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_37.html" class="badge badge-active">Lesson 37</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_38.html" class="badge badge-active">Lesson 38</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_39.html" class="badge badge-active">Lesson 39</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_40.html" class="badge badge-active">Lesson 40</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_41.html" class="badge badge-active">Lesson 41</a>
+                <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/slides/EnvPy_Module_12_final_capstones_ml_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Deliverable 4: Data-Driven Project Specs (Course 2) -->
+    <section class="section" style="background: var(--bg-subtle);" id="capstone-projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-active">Deliverable 4 • Applied Capstone Specs</span>
+            <h2 class="section-title">Data-Driven Environmental Engineering &amp; Science Capstone Projects</h2>
+            <p class="section-desc">
+              Applied capstone modules combining environmental physics governing equations with real open-sourced datasets from the <strong>UCI Machine Learning Repository</strong> (<code>archive.ics.uci.edu/datasets</code>: <em>Beijing Multi-Site PM2.5</em>, <em>Italy Urban Air Quality</em>, <em>Urban Wastewater Treatment Plant</em>, <em>QSAR Aquatic Toxicity</em>, <em>Low-Carbon Concrete SCMs</em>, <em>Gas Turbine CO/NOx Emissions</em>) and companion courses on this portal (<em>LCA I &amp; II</em>, <em>Material Flow Analysis</em>, <em>Solar Thermal</em>, <em>Fluid Mechanics</em>, <em>Heat &amp; Mass Transfer</em>). Every notebook executes end-to-end in standard <code>NumPy</code>, <code>Pandas</code>, <code>SciPy</code>, <code>SymPy</code>, and <code>Matplotlib</code>!
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <!-- Project 1 -->
+          <article class="card">
+            <div>
+              <span class="badge badge-primary" style="margin-bottom:0.5rem;">Capstone 1 • Atmospheric Modeling &amp; Deep Learning</span>
+              <h3 class="card-title">Urban Airshed $\text{PM}_{2.5}$ Dispersion &amp; Spatio-Temporal Forecasting</h3>
+              <p class="card-text">
+                <strong>Environmental Physics:</strong> Advection-diffusion-reaction equation ($\frac{\partial C}{\partial t} + \vec{u}\cdot\nabla C = \nabla\cdot(\mathbf{K}\nabla C) + S - kC$), Gaussian plume point/line source baseline, and planetary boundary-layer mixing height.<br><br>
+                <strong>Datasets:</strong>
+                <ul style="padding-left:1.15rem; font-size:0.86rem; margin-top:0.35rem;">
+                  <li><strong>UCI ML Repository:</strong> Beijing Multi-Site Air-Quality Dataset (420,768 hourly records of $\text{PM}_{2.5}, \text{PM}_{10}, \text{SO}_2, \text{NO}_2, \text{CO}, \text{O}_3, T, P, \text{WSPM}$ across 12 stations).</li>
+                  <li><strong>Government Websites &amp; DataHub:</strong> US EPA AirNow API daily AQS summaries &amp; DataHub Mauna Loa $\text{CO}_2$ baseline.</li>
+                </ul>
+                <strong style="display:block; margin-top:0.5rem; font-size:0.86rem;">Python ML Stack:</strong> <code>Scikit-Learn</code> (`HistGradientBoostingRegressor`, `StandardScaler`, spatial cross-validation) + <code>TensorFlow</code> (1D-CNN + Bidirectional LSTM 24-hour $\text{PM}_{2.5}$ sequence forecaster).
+              </p>
+            </div>
+            <div class="card-footer">
+              <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_38.html" class="btn btn-primary btn-sm">Base Notebook (Lesson 38) →</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card">
+            <div>
+              <span class="badge badge-indigo" style="margin-bottom:0.5rem;">Capstone 2 • Water Quality &amp; Geostatistics</span>
+              <h3 class="card-title">Watershed Potability Classification, Nutrient Loading &amp; Kriging</h3>
+              <p class="card-text">
+                <strong>Environmental Physics:</strong> Electroneutrality charge balance ($\sum z_i C_i = 0$), Langelier Saturation Index (LSI), carbonate buffering alkalinity, and spatial semivariogram modeling $\gamma(h) = \frac{1}{2N(h)}\sum [Z(x_i)-Z(x_i+h)]^2$.<br><br>
+                <strong>Datasets:</strong>
+                <ul style="padding-left:1.15rem; font-size:0.86rem; margin-top:0.35rem;">
+                  <li><strong>Kaggle &amp; OpenML:</strong> Water Quality &amp; Potability Dataset (3,276 water bodies with $\text{pH}$, Hardness, TDS, Chloramines, Sulfate, Conductivity, TOC, Trihalomethanes, Turbidity).</li>
+                  <li><strong>Government Websites (USGS NWIS &amp; EPA WQP):</strong> Real-time USGS gauge discharge ($Q$) and dissolved oxygen/nitrate sensor records via Google Dataset Search.</li>
+                </ul>
+                <strong style="display:block; margin-top:0.5rem; font-size:0.86rem;">Python ML Stack:</strong> <code>Scikit-Learn</code> (`KNNImputer`, `RandomForestClassifier`, `GaussianProcessRegressor` spatial Kriging with Matérn kernel, ROC-AUC).
+              </p>
+            </div>
+            <div class="card-footer">
+              <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_37.html" class="btn btn-primary btn-sm">Base Notebook (Lessons 37 &amp; 39) →</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="card">
+            <div>
+              <span class="badge badge-active" style="margin-bottom:0.5rem;">Capstone 3 • Remote Sensing Vision &amp; Climate NLP</span>
+              <h3 class="card-title">Satellite Land-Use Change Detection &amp; Environmental Policy NLP</h3>
+              <p class="card-text">
+                <strong>Environmental Science:</strong> Surface energy balance albedo ($\alpha$), Normalized Difference Vegetation/Water Indices ($\text{NDVI}, \text{NDWI}$), SCS Curve Number ($CN$) runoff shifts from deforestation, and ESG disclosure verification.<br><br>
+                <strong>Datasets:</strong>
+                <ul style="padding-left:1.15rem; font-size:0.86rem; margin-top:0.35rem;">
+                  <li><strong>Papers With Code / Hugging Face / Torchvision:</strong> EuroSAT Sentinel-2 Satellite Dataset (27,000 geo-referenced images across 10 land-use classes: Industrial, Forest, River, PermanentCrop, etc.).</li>
+                  <li><strong>Hugging Face &amp; Awesome Public Datasets:</strong> `climatebert/climate_sentiment` &amp; NOAA Storm Events narrative reports.</li>
+                </ul>
+                <strong style="display:block; margin-top:0.5rem; font-size:0.86rem;">Python ML Stack:</strong> <code>Torchvision</code> (`ResNet-50` / `MobileNetV3` satellite classifier) + <code>Torchtext</code> (vocabulary tokenization &amp; text classification of environmental hazard reports).
+              </p>
+            </div>
+            <div class="card-footer">
+              <a href="./1-Fundamental_Python_for_Environmental_Eng_Students/lesson_40.html" class="btn btn-primary btn-sm">Base Notebook (Lessons 40–41) →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 Mukhamad Suhermanto • Course 2: Fundamental Python for Environmental Engineers &amp; Scientists (<code>1-Fundamental_Python_for_Environmental_Eng_Students</code>)</span>
+        <div style="display:flex; gap:1rem;">
+          <a href="./index.html">← Environmental Engineering</a>
+          Coursebooks_project
+          <a href="../0-mechEng/course-3-python-me.html">Course 1 (MechEng Python) →</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

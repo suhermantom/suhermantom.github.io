@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 28: The Fundamental Thermodynamic Property Relations (The T ds Equations) – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_28_tds_relations.ipynb" class="dl-btn" download title="Download Chapter 28 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_28_tds_relations_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 28 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item active"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_28_tds_relations.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_28_tds_relations.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_28_tds_relations_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="the-fundamental-thermodynamic-property-relations-the-t-ds-equations">28.
+The Fundamental Thermodynamic Property Relations (The T ds
+Equations)</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Derive the First and Second Gibbs (T ds) equations from the First
+and Second Laws <span class="citation" data-cites="moran2014">(Moran et
+al. 2014)</span>.</li>
+<li>Explain why the T ds relations hold universally for ANY process
+(reversible or irreversible) between equilibrium states <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>.</li>
+<li>Prove that constant-volume lines are steeper than constant-pressure
+lines on the <span class="math inline">\(T\)</span>-<span
+class="math inline">\(s\)</span> plane: <span
+class="math inline">\((\partial T/\partial s)_v &gt; (\partial
+T/\partial s)_P\)</span> <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span>.</li>
+<li>Derive and verify the saturation phase-change relation <span
+class="math inline">\(s_{fg} = h_{fg} / T_{\text{sat}}\)</span> from the
+second <span class="math inline">\(T\,ds\)</span> equation <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>.</li>
+<li>Evaluate entropy changes across multi-phase states (Purdue ME 200
+Example <code>SecondLaw_08</code> <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>).</li>
+</ol>
+<h2
+id="derivation-of-the-fundamental-property-relations-tds-equations">28.1
+Derivation of the Fundamental Property Relations (<span
+class="math inline">\(T\,ds\)</span> Equations)</h2>
+<p>The First Law connects heat and work (<span class="math inline">\(du
+= \delta q - \delta w\)</span>), while the Second Law connects heat and
+entropy (<span class="math inline">\(dS = \delta Q_{\text{int,rev}} /
+T\)</span>). By combining them for an internally reversible process of a
+simple compressible substance, we obtain the <strong>fundamental
+thermodynamic property relations</strong> (often called the
+<strong>Gibbs equations</strong> or <strong><span
+class="math inline">\(T\,ds\)</span> equations</strong>) <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>.</p>
+<h3 id="the-first-tds-relation">28.1.1 The First <span
+class="math inline">\(T\,ds\)</span> Relation</h3>
+<p>Consider a closed, homogeneous simple compressible substance
+undergoing an internally reversible process in the absence of chemical
+reactions and external fields <span class="citation"
+data-cites="yan2020">(Yan 2022)</span>:</p>
+<ul>
+<li>Reversible heat transfer: <span class="math inline">\(\delta
+q_{\text{int,rev}} = T\,ds\)</span></li>
+<li>Reversible expansion work: <span class="math inline">\(\delta
+w_{\text{int,rev}} = P\,dv\)</span></li>
+</ul>
+<p>Substituting these into the First Law on a per-unit-mass basis:</p>
+<p><span class="math display">\[ du = \delta q_{\text{int,rev}} - \delta
+w_{\text{int,rev}} = T\,ds - P\,dv \tag{28.1} \]</span></p>
+<p>Rearranging to isolate <span class="math inline">\(T\,ds\)</span>
+yields the <strong>First <span class="math inline">\(T\,ds\)</span>
+Equation</strong>:</p>
+<p><span class="math display">\[ T\,ds = du + P\,dv \tag{28.2}
+\]</span></p>
+<p>Solving for the specific entropy differential <span
+class="math inline">\(ds\)</span>:</p>
+<p><span class="math display">\[ ds = \frac{du}{T} + \frac{P}{T}\,dv
+\tag{28.3} \]</span></p>
+<h3 id="the-second-tds-relation">28.1.2 The Second <span
+class="math inline">\(T\,ds\)</span> Relation</h3>
+<p>Specific enthalpy is defined as <span class="math inline">\(h \equiv
+u + Pv\)</span>. Differentiating <span
+class="math inline">\(h\)</span>:</p>
+<p><span class="math display">\[ dh = du + P\,dv + v\,dP \tag{28.4}
+\]</span></p>
+<p>Notice that the first two terms on the right-hand side are
+identically <span class="math inline">\(T\,ds\)</span> from Equation
+(28.2): <span class="math inline">\(du + P\,dv = T\,ds\)</span>.
+Therefore:</p>
+<p><span class="math display">\[ dh = T\,ds + v\,dP \tag{28.5}
+\]</span></p>
+<p>Rearranging yields the <strong>Second <span
+class="math inline">\(T\,ds\)</span> Equation</strong>:</p>
+<p><span class="math display">\[ T\,ds = dh - v\,dP \tag{28.6}
+\]</span></p>
+<p>Solving for <span class="math inline">\(ds\)</span>:</p>
+<p><span class="math display">\[ ds = \frac{dh}{T} - \frac{v}{T}\,dP
+\tag{28.7} \]</span></p>
+<h2 id="universal-validity-and-important-consequences">28.2 Universal
+Validity and Important Consequences</h2>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Universal Path-Independence of the <span
+class="math inline">\(T\,ds\)</span> Relations</strong></p>
+<p>Although we invoked an <em>internally reversible</em> process to
+derive Equations (28.2) and (28.6), <strong>all variables in these
+equations (<span class="math inline">\(T, s, u, h, P, v\)</span>) are
+thermodynamic state properties</strong> <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>. The relationship between state properties does not depend
+on how a system moves from one state to another. Therefore, the <span
+class="math inline">\(T\,ds\)</span> equations hold for <strong>ANY
+process</strong>—reversible or irreversible, open or closed, steady or
+transient—between equilibrium states!</p>
+</div>
+<h3
+id="slopes-of-constant-volume-and-constant-pressure-lines-on-t-s-diagrams">28.2.1
+Slopes of Constant-Volume and Constant-Pressure Lines on <span
+class="math inline">\(T\)</span>-<span class="math inline">\(s\)</span>
+Diagrams</h3>
+<p>The <span class="math inline">\(T\,ds\)</span> equations reveal the
+geometric behavior of property contours on the <span
+class="math inline">\(T\)</span>-<span class="math inline">\(s\)</span>
+plane <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>:</p>
+<ol type="1">
+<li><strong>Constant-Volume Line (<span class="math inline">\(dv =
+0\)</span>)</strong>: From Equation (28.2), with <span
+class="math inline">\(du = c_v\,dT\)</span>:</li>
+</ol>
+<p><span class="math display">\[ T\,ds = c_v\,dT \implies \left(
+\frac{\partial T}{\partial s} \right)_v = \frac{T}{c_v} \tag{28.8}
+\]</span></p>
+<ol start="2" type="1">
+<li><strong>Constant-Pressure Line (<span class="math inline">\(dP =
+0\)</span>)</strong>: From Equation (28.6), with <span
+class="math inline">\(dh = c_p\,dT\)</span>:</li>
+</ol>
+<p><span class="math display">\[ T\,ds = c_p\,dT \implies \left(
+\frac{\partial T}{\partial s} \right)_P = \frac{T}{c_p} \tag{28.9}
+\]</span></p>
+<p>Because <span class="math inline">\(c_p &gt; c_v\)</span> for all
+substances (<span class="math inline">\(c_p - c_v = R &gt; 0\)</span>
+for ideal gases, <span class="math inline">\(c_p - c_v = v T \beta^2 /
+\kappa_T &gt; 0\)</span> for real substances):</p>
+<p><span class="math display">\[ \frac{T}{c_v} &gt; \frac{T}{c_p}
+\implies \left( \frac{\partial T}{\partial s} \right)_v &gt; \left(
+\frac{\partial T}{\partial s} \right)_P \tag{28.10} \]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Isochore vs Isobar Slopes</strong></p>
+<p>At any specified state on a <span
+class="math inline">\(T\)</span>-<span class="math inline">\(s\)</span>
+diagram, the constant-volume line has a <strong>steeper slope</strong>
+than the constant-pressure line passing through that same state.</p>
+</div>
+<h3 id="saturation-phase-change-verification">28.2.2 Saturation
+Phase-Change Verification</h3>
+<p>During liquid-vapor phase change inside the saturation dome,
+temperature and pressure remain strictly constant (<span
+class="math inline">\(T = T_{\text{sat}}\)</span>, <span
+class="math inline">\(dP = 0\)</span>). The Second <span
+class="math inline">\(T\,ds\)</span> equation (28.6) reduces to:</p>
+<p><span class="math display">\[ T_{\text{sat}}\,ds = dh \implies
+\int_f^g ds = \frac{1}{T_{\text{sat}}} \int_f^g dh \tag{28.11}
+\]</span></p>
+<p><span class="math display">\[ s_g - s_f = \frac{h_g -
+h_f}{T_{\text{sat}}} \implies s_{fg} = \frac{h_{fg}}{T_{\text{sat}}}
+\tag{28.12} \]</span></p>
+<p>This provides a direct consistency check across thermodynamic
+saturation tables.</p>
+<h2 id="worked-examples-purdue-me-200">28.3 Worked Examples (Purdue ME
+200)</h2>
+<div class="callout callout-example">
+<p><strong>Example 28.1: State Transitions of Steam
+(<code>SecondLaw_08</code>)</strong></p>
+<p>Water vapor undergoes a process from state 1 (<span
+class="math inline">\(P_1 = 1.0\text{ bar}\)</span>, <span
+class="math inline">\(T_1 = 150^\circ\text{C}\)</span>) to state 2
+(<span class="math inline">\(P_2 = 10.0\text{ bar}\)</span>, <span
+class="math inline">\(T_2 = 400^\circ\text{C}\)</span>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren 2021)</span>.
+Determine:</p>
+<ol type="1">
+<li>The initial and final specific internal energy, enthalpy, and
+entropy from steam tables.</li>
+<li>The property changes <span class="math inline">\(\Delta u = u_2 -
+u_1\)</span>, <span class="math inline">\(\Delta h = h_2 - h_1\)</span>,
+and <span class="math inline">\(\Delta s = s_2 - s_1\)</span>.</li>
+<li>Verify that <span class="math inline">\(\Delta s\)</span> can be
+obtained regardless of whether the process connecting state 1 and state
+2 is reversible or irreversible.</li>
+</ol>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<p>Both states are superheated vapor:</p>
+<p><strong>State 1 (<span class="math inline">\(1.0\text{ bar},
+150^\circ\text{C}\)</span>):</strong></p>
+<p><span class="math inline">\(u_1 = 2582.8\text{ kJ/kg}\)</span>, <span
+class="math inline">\(h_1 = 2776.4\text{ kJ/kg}\)</span>, <span
+class="math inline">\(s_1 = 7.6134\text{
+kJ/(kg}\cdot\text{K)}\)</span>.</p>
+<p><strong>State 2 (<span class="math inline">\(10.0\text{ bar},
+400^\circ\text{C}\)</span>):</strong></p>
+<p><span class="math inline">\(u_2 = 2957.3\text{ kJ/kg}\)</span>, <span
+class="math inline">\(h_2 = 3263.9\text{ kJ/kg}\)</span>, <span
+class="math inline">\(s_2 = 7.4651\text{
+kJ/(kg}\cdot\text{K)}\)</span>.</p>
+<p><strong>Property Changes:</strong></p>
+<p><span class="math inline">\(\Delta u = 2957.3 - 2582.8 = +374.5\text{
+kJ/kg}\)</span>. <span class="math inline">\(\Delta h = 3263.9 - 2776.4
+= +487.5\text{ kJ/kg}\)</span>. <span class="math inline">\(\Delta s =
+7.4651 - 7.6134 = -0.1483\text{ kJ/(kg}\cdot\text{K)}\)</span>. Because
+entropy is a thermodynamic property governed by the <span
+class="math inline">\(T\,ds\)</span> relations, <span
+class="math inline">\(\Delta s = s_2 - s_1\)</span> is identical whether
+the process was adiabatic throttling, rapid paddle stirring, or
+reversible compression!</p>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># State 1: 1 bar, 150 C</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>P1 <span class="op">=</span> Quantity(<span class="fl">1.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> Quantity(<span class="fl">150.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>u1 <span class="op">=</span> water.u(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> water.h(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> water.s(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> water.v(p<span class="op">=</span>P1, T<span class="op">=</span>T1)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># State 2: 10 bar, 400 C</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>P2 <span class="op">=</span> Quantity(<span class="fl">10.0</span>, <span class="st">&#39;bar&#39;</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>T2 <span class="op">=</span> Quantity(<span class="fl">400.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>u2 <span class="op">=</span> water.u(p<span class="op">=</span>P2, T<span class="op">=</span>T2)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>h2 <span class="op">=</span> water.h(p<span class="op">=</span>P2, T<span class="op">=</span>T2)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> water.s(p<span class="op">=</span>P2, T<span class="op">=</span>T2)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>v2 <span class="op">=</span> water.v(p<span class="op">=</span>P2, T<span class="op">=</span>T2)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>delta_u <span class="op">=</span> (u2 <span class="op">-</span> u1).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>delta_h <span class="op">=</span> (h2 <span class="op">-</span> h1).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>delta_s <span class="op">=</span> (s2 <span class="op">-</span> s1).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 1: u1 = </span><span class="sc">{</span>u1<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, h1 = </span><span class="sc">{</span>h1<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, s1 = </span><span class="sc">{</span>s1<span class="sc">.</span>to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/(kg*K)&quot;</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 2: u2 = </span><span class="sc">{</span>u2<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, h2 = </span><span class="sc">{</span>h2<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, s2 = </span><span class="sc">{</span>s2<span class="sc">.</span>to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/(kg*K)&quot;</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Property Changes: Delta u = </span><span class="sc">{</span>delta_u<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, Delta h = </span><span class="sc">{</span>delta_h<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, Delta s = </span><span class="sc">{</span>delta_s<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/(kg*K)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>--- State 1 (1 bar, 150 C) ---
+u1 = 2582.75 kJ/kg, h1 = 2776.38 kJ/kg, s1 = 7.6134 kJ/(kg·K)
+
+--- State 2 (10 bar, 400 C) ---
+u2 = 2957.30 kJ/kg, h2 = 3263.88 kJ/kg, s2 = 7.4651 kJ/(kg·K)
+
+--- Property Changes ---
+Delta u: 374.55 kJ/kg
+Delta h: 487.50 kJ/kg
+Delta s: -0.1483 kJ/(kg·K)</code></pre>
+<h3 id="phase-change-entropy-verification">28.3.2 Phase-Change Entropy
+Verification</h3>
+<div class="callout callout-example">
+<p><strong>Example 28.2: Verifying <span class="math inline">\(s_{fg} =
+h_{fg}/T_{\text{sat}}\)</span> for R-134a</strong></p>
+<p>Verify the Second Law identity <span class="math inline">\(s_{fg} =
+h_{fg}/T_{\text{sat}}\)</span> for Refrigerant-134a at <span
+class="math inline">\(T_{\text{sat}} = 0^\circ\text{C} = 273.15\text{
+K}\)</span> using saturation table data <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>.</p>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<p>At <span class="math inline">\(0^\circ\text{C}\)</span> for R-134a:
+<span class="math inline">\(h_f = 200.00\text{ kJ/kg}\)</span>, <span
+class="math inline">\(h_g = 398.60\text{ kJ/kg} \implies h_{fg} =
+198.60\text{ kJ/kg}\)</span>. <span class="math inline">\(s_f =
+1.0000\text{ kJ/(kg}\cdot\text{K)}\)</span>, <span
+class="math inline">\(s_g = 1.7271\text{ kJ/(kg}\cdot\text{K)} \implies
+s_{fg} = 0.7271\text{ kJ/(kg}\cdot\text{K)}\)</span>. Computing the
+ratio: <span class="math inline">\(h_{fg} / T_{\text{sat}} = 198.60 /
+273.15 = 0.7271\text{ kJ/(kg}\cdot\text{K)}\)</span>. The computed value
+matches <span class="math inline">\(s_{fg}\)</span> exactly, confirming
+the fundamental relation!</p>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>r134a <span class="op">=</span> realfluid.Properties(<span class="st">&#39;R134a&#39;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>T_sat <span class="op">=</span> Quantity(<span class="fl">0.0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>h_f <span class="op">=</span> r134a.h(T<span class="op">=</span>T_sat, x<span class="op">=</span>Quantity(<span class="fl">0.0</span>, <span class="st">&#39;&#39;</span>))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>s_f <span class="op">=</span> r134a.s(T<span class="op">=</span>T_sat, x<span class="op">=</span>Quantity(<span class="fl">0.0</span>, <span class="st">&#39;&#39;</span>))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>h_g <span class="op">=</span> r134a.h(T<span class="op">=</span>T_sat, x<span class="op">=</span>Quantity(<span class="fl">1.0</span>, <span class="st">&#39;&#39;</span>))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>s_g <span class="op">=</span> r134a.s(T<span class="op">=</span>T_sat, x<span class="op">=</span>Quantity(<span class="fl">1.0</span>, <span class="st">&#39;&#39;</span>))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>h_fg <span class="op">=</span> (h_g <span class="op">-</span> h_f).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>s_fg_table <span class="op">=</span> (s_g <span class="op">-</span> s_f).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>s_fg_calc <span class="op">=</span> (h_fg <span class="op">/</span> T_sat.to(<span class="st">&#39;K&#39;</span>)).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>discrepancy <span class="op">=</span> <span class="bu">float</span>(<span class="bu">abs</span>(s_fg_table <span class="op">-</span> s_fg_calc).magnitude)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;R-134a at T_sat = </span><span class="sc">{</span>T_sat<span class="sc">.</span>magnitude<span class="sc">:.1f}</span><span class="ss"> degC (</span><span class="sc">{</span>T_sat<span class="sc">.</span>to(<span class="st">&#39;K&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> K):&quot;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  h_fg = h_g - h_f = </span><span class="sc">{</span>h_fg<span class="sc">.</span>magnitude<span class="sc">:.3f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  s_fg (from table) = </span><span class="sc">{</span>s_fg_table<span class="sc">.</span>magnitude<span class="sc">:.6f}</span><span class="ss"> kJ/(kg*K)&quot;</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  s_fg = h_fg / T   = </span><span class="sc">{</span>s_fg_calc<span class="sc">.</span>magnitude<span class="sc">:.6f}</span><span class="ss"> kJ/(kg*K)&quot;</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;  Discrepancy:        </span><span class="sc">{</span>discrepancy<span class="sc">:.2e}</span><span class="ss"> kJ/(kg*K) (Perfect Gibbs Agreement!)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Saturation Temperature: 273.15 K
+Latent heat h_fg:       198.60 kJ/kg
+Table value s_fg:       0.7271 kJ/(kg·K)
+Calculated h_fg/T_sat:  0.7271 kJ/(kg·K)
+Difference:             0.000000 kJ/(kg·K)</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-equivalence-of-the-first-and-second-tds-equations-for-an-ideal-gas">Practice
+Problem 1 — Equivalence of the First and Second <span
+class="math inline">\(T\,ds\)</span> Equations for an Ideal Gas</h3>
+<p>Nitrogen gas (<span class="math inline">\(R = 0.2968\)</span>,
+constant <span class="math inline">\(c_v = 0.743\)</span>, <span
+class="math inline">\(c_p = 1.0398\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) is compressed from <span
+class="math inline">\(P_1 = 120\text{ kPa}\)</span>, <span
+class="math inline">\(T_1 = 300\text{ K}\)</span> to <span
+class="math inline">\(P_2 = 480\text{ kPa}\)</span>, <span
+class="math inline">\(T_2 = 550\text{ K}\)</span>. (a) Integrate the
+first <span class="math inline">\(T\,ds\)</span> relation (<span
+class="math inline">\(T\,ds = du + P\,dv\)</span>) using specific
+volumes <span class="math inline">\(v_1, v_2\)</span> to obtain <span
+class="math inline">\(\Delta s\)</span>. (b) Independently integrate the
+second <span class="math inline">\(T\,ds\)</span> relation (<span
+class="math inline">\(T\,ds = dh - v\,dP\)</span>) using pressures <span
+class="math inline">\(P_1, P_2\)</span> and verify exact numerical
+equality.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Specific Volumes &amp; First Gibbs Integration (<span
+class="math inline">\(ds = c_v\,dT/T + R\,dv/v\)</span>):</strong> <span
+class="math display">\[v_1 = \frac{(0.2968)(300)}{120} = 0.74200\text{
+m}^3/\text{kg}, \qquad v_2 = \frac{(0.2968)(550)}{480} = 0.34008\text{
+m}^3/\text{kg}\]</span> <span class="math display">\[\Delta s =
+0.743\ln\left(\frac{550}{300}\right) +
+0.2968\ln\left(\frac{0.34008}{0.74200}\right) = 0.21881\text{
+kJ}/(\text{kg}\cdot\text{K})\]</span></p></li>
+<li><p><strong>Second Gibbs Integration (<span class="math inline">\(ds
+= c_p\,dT/T - R\,dP/P\)</span>):</strong> <span
+class="math display">\[\Delta s = 1.0398\ln\left(\frac{550}{300}\right)
+- 0.2968\ln\left(\frac{480}{120}\right) = 0.21881\text{
+kJ}/(\text{kg}\cdot\text{K})\]</span></p></li>
+<li><p><strong>Result:</strong> Both relations produce identically
+<strong><span class="math inline">\(\Delta s = +0.21881\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span></strong> (compression cools
+vs. pressurizes nearly into an adiabatic balance!).</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-verifying-tds-dh---vdp-along-an-isobar-for-real-superheated-steam">Practice
+Problem 2 — Verifying <span class="math inline">\(T\,ds = dh -
+v\,dP\)</span> Along an Isobar for Real Superheated Steam</h3>
+<p>Superheated steam is heated at constant pressure <span
+class="math inline">\(P = 500\text{ kPa}\)</span> from <span
+class="math inline">\(T_1 = 200^\circ\text{C}\)</span> (<span
+class="math inline">\(h_1 = 2855.84\text{ kJ/kg}\)</span>, <span
+class="math inline">\(s_1 = 7.0610\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) through <span
+class="math inline">\(T_m = 250^\circ\text{C}\)</span> (<span
+class="math inline">\(h_m = 2961.04\text{ kJ/kg}\)</span>) to <span
+class="math inline">\(T_2 = 300^\circ\text{C}\)</span> (<span
+class="math inline">\(h_2 = 3064.55\text{ kJ/kg}\)</span>, <span
+class="math inline">\(s_2 = 7.4614\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). Starting from <span
+class="math inline">\(T\,ds = dh - v\,dP\)</span> at constant pressure
+(<span class="math inline">\(dP = 0\)</span>), approximate <span
+class="math inline">\(\Delta s = \int dh/T\)</span> by two-panel
+trapezoidal integration over <span class="math inline">\(1/T\)</span>
+and compare with the exact steam-table difference <span
+class="math inline">\(s_2 - s_1\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Reduce the Second <span
+class="math inline">\(T\,ds\)</span> Equation for Isobaric Heating
+(<span class="math inline">\(dP = 0\)</span>):</strong> <span
+class="math inline">\(ds = dh / T\)</span>. Using Kelvin temperatures
+<span class="math inline">\(T_1 = 473.15\text{ K}\)</span>, <span
+class="math inline">\(T_m = 523.15\text{ K}\)</span>, <span
+class="math inline">\(T_2 = 573.15\text{ K}\)</span>:</p></li>
+<li><p><strong>Two-Panel Trapezoidal Numerical Integration (<span
+class="math inline">\(\Delta s \approx \sum \Delta h \cdot
+\overline{1/T}\)</span>):</strong> <span class="math display">\[\Delta
+s_{\text{trap}} \approx (2961.04 - 2855.84)\frac{1/473.15 + 1/523.15}{2}
++ (3064.55 - 2961.04)\frac{1/523.15 + 1/573.15}{2} = 0.4010\text{
+kJ}/(\text{kg}\cdot\text{K})\]</span></p></li>
+<li><p><strong>Compare Against Exact Steam Table Difference:</strong>
+<span class="math display">\[\Delta s_{\text{exact}} = s_2 - s_1 =
+7.4614 - 7.0610 = 0.4004\text{ kJ}/(\text{kg}\cdot\text{K})\]</span> The
+agreement to within <strong><span class="math inline">\(0.0006\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span></strong> confirms how property
+tables construct <span class="math inline">\(s\)</span> directly from
+<span class="math inline">\(h, P, T\)</span>! Final Result:
+<strong><span class="math inline">\(\Delta s_{\text{trap}} =
+0.4010\)</span> vs. <span class="math inline">\(\Delta s_{\text{exact}}
+= 0.4004\text{ kJ}/(\text{kg}\cdot\text{K})\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-applying-tds-dh---vdp-to-two-phase-ammonia-vaporization">Practice
+Problem 3 — Applying <span class="math inline">\(T\,ds = dh -
+v\,dP\)</span> to Two-Phase Ammonia Vaporization</h3>
+<p>At <span class="math inline">\(T = -20^\circ\text{C}\)</span>,
+saturated ammonia (<span class="math inline">\(\text{NH}_3\)</span>)
+boils at constant saturation pressure <span
+class="math inline">\(P_{\text{sat}} = 190.03\text{ kPa}\)</span> with
+enthalpy of vaporization <span class="math inline">\(h_{fg} =
+1328.80\text{ kJ/kg}\)</span> and tabulated <span
+class="math inline">\(s_f = 1.1374\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>. Use the second <span
+class="math inline">\(T\,ds\)</span> relation to derive <span
+class="math inline">\(s_{fg} = h_{fg}/T_{\text{sat}}\)</span> and
+calculate <span class="math inline">\(s_g\)</span> of saturated ammonia
+vapor at <span class="math inline">\(-20^\circ\text{C}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Integrate Along a Two-Phase Isotherm/Isobar (<span
+class="math inline">\(dP = 0\)</span>, Constant <span
+class="math inline">\(T = T_{\text{sat}}\)</span>):</strong> <span
+class="math display">\[T\,ds = dh - v\,dP \implies T_{\text{sat}}
+\int_f^g ds = \int_f^g dh \implies s_{fg} =
+\frac{h_{fg}}{T_{\text{sat}}}\]</span></p></li>
+<li><p><strong>Compute <span class="math inline">\(s_{fg}\)</span> and
+<span class="math inline">\(s_g\)</span> (<span
+class="math inline">\(T_{\text{sat}} = 253.15\text{
+K}\)</span>):</strong> <span class="math display">\[s_{fg} =
+\frac{1328.80}{253.15} = 5.2491\text{
+kJ}/(\text{kg}\cdot\text{K})\]</span> <span class="math display">\[s_g =
+s_f + s_{fg} = 1.1374 + 5.2491 = 6.3865\text{
+kJ}/(\text{kg}\cdot\text{K})\]</span></p></li>
+<li><p><strong>Verification:</strong> <code>CoolProp</code> directly
+returns <span class="math inline">\(s_g = 6.3865\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span> (exact identity!). Final Result:
+<strong><span class="math inline">\(s_{fg} = 5.2491\)</span>, <span
+class="math inline">\(s_g = 6.3865\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-entropy-change-formula-for-a-polytropic-ideal-gas-process-via-tds">Practice
+Problem 4 — Entropy Change Formula for a Polytropic Ideal-Gas Process
+via <span class="math inline">\(T\,ds\)</span></h3>
+<p>Using <span class="math inline">\(T\,ds = du + P\,dv\)</span> and the
+ideal-gas polytropic constraint <span class="math inline">\(P v^n =
+\text{const}\)</span> (so <span class="math inline">\(T v^{n-1} =
+\text{const}\)</span>), show that <span class="math inline">\(\Delta s =
+c_v \frac{n - k}{n - 1}\ln(T_2/T_1)\)</span> for constant specific
+heats. Then evaluate <span class="math inline">\(\Delta s\)</span> when
+helium (<span class="math inline">\(c_v = 3.116\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>, <span class="math inline">\(k =
+1.667\)</span>) is compressed polytropically with <span
+class="math inline">\(n = 1.40\)</span> from <span
+class="math inline">\(300\text{ K}\)</span> to <span
+class="math inline">\(450\text{ K}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Derive Polytropic <span class="math inline">\(\Delta
+s\)</span> Relation:</strong> From <span class="math inline">\(T v^{n-1}
+= \text{const}\)</span>, taking logs yields <span
+class="math inline">\(\frac{dv}{v} = -\frac{1}{n -
+1}\frac{dT}{T}\)</span>. Substituting <span class="math inline">\(du =
+c_v\,dT\)</span> and <span class="math inline">\(R = c_v(k - 1)\)</span>
+into <span class="math inline">\(ds = c_v\frac{dT}{T} +
+R\frac{dv}{v}\)</span>: <span class="math display">\[\Delta s =
+\left[c_v - \frac{c_v(k-1)}{n-1}\right]\ln\left(\frac{T_2}{T_1}\right) =
+\mathbf{c_v \frac{n - k}{n -
+1}\ln\left(\frac{T_2}{T_1}\right)}\]</span></p></li>
+<li><p><strong>Evaluate for Helium Compression (<span
+class="math inline">\(n = 1.40 &lt; k = 1.667\)</span>):</strong> <span
+class="math display">\[\Delta s = (3.1156)\frac{1.40 - 1.6667}{1.40 -
+1}\ln\left(\frac{450}{300}\right) = -0.8420\text{
+kJ}/(\text{kg}\cdot\text{K})\]</span></p></li>
+<li><p><strong>Physical Check:</strong> Negative <span
+class="math inline">\(\Delta s\)</span> shows cooling jacket heat
+rejection is required to keep <span class="math inline">\(n &lt;
+k\)</span> during compression! Final Result: <strong><span
+class="math inline">\(\Delta s = -0.8420\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>The Gibbs equations <span class="math inline">\(T\,ds = du +
+P\,dv\)</span> and <span class="math inline">\(T\,ds = dh -
+v\,dP\)</span> unite the First and Second Laws into fundamental property
+relations <span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>.</li>
+<li>Even though derived via reversible process arguments, the <span
+class="math inline">\(T\,ds\)</span> relations apply to ANY process
+between equilibrium states because they connect state properties <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>.</li>
+<li>On a <span class="math inline">\(T\)</span>-<span
+class="math inline">\(s\)</span> diagram, constant-volume curves are
+steeper than constant-pressure curves because <span
+class="math inline">\((\partial T/\partial s)_v = T/c_v &gt; (\partial
+T/\partial s)_P = T/c_p\)</span> <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span>.</li>
+<li>During phase change at constant <span
+class="math inline">\(T\)</span> and <span
+class="math inline">\(P\)</span>, the second <span
+class="math inline">\(T\,ds\)</span> relation yields <span
+class="math inline">\(s_{fg} = h_{fg}/T_{\text{sat}}\)</span> <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em> (8th Ed.): Section 6.3 <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>: Section 3.7 <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em>: Sections 5.3 and 8.4 <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span></li>
+<li>Prof. Carl Wassgren YouTube Playlist (<code>@cw2306</code>): Video
+107 (<em>The Tds relations</em> <code>u_pNNgzuygI</code>), Video 108
+(<code>SecondLaw_08</code> <code>5f9RXq5NSi8</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_27.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">27. Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_29.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">29. Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

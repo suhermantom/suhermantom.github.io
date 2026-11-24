@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 24: The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP) – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_24_carnot_efficiency.ipynb" class="dl-btn" download title="Download Chapter 24 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_24_carnot_efficiency_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 24 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item active"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_24_carnot_efficiency.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_24_carnot_efficiency.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_24_carnot_efficiency_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="the-kelvin-temperature-scale-and-maximum-performance-measures-carnot-efficiency-cop">24.
+The Kelvin Temperature Scale and Maximum Performance Measures (Carnot
+Efficiency &amp; COP)</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Derive the Kelvin Thermodynamic Temperature Scale from Carnot
+Corollary 2 and reversible heat ratios.</li>
+<li>Formulate and evaluate the maximum theoretical performance measures
+(<span class="math inline">\(\eta_{\max}\)</span>, <span
+class="math inline">\(\text{COP}_{R,\max}\)</span>, <span
+class="math inline">\(\text{COP}_{\text{HP},\max}\)</span>).</li>
+<li>Explain thermodynamic energy quality, work potential, and why
+cryogenic refrigeration requires extreme work input.</li>
+<li>Diagnose and evaluate engineering cycle claims as reversible,
+irreversible, or impossible (<code>SecondLaw_02</code> and
+<code>SecondLaw_03</code>).</li>
+</ol>
+<h2 id="the-kelvin-thermodynamic-temperature-scale">24.1 The Kelvin
+Thermodynamic Temperature Scale</h2>
+<p>A temperature scale that is completely independent of the
+thermometric properties of any specific substance (such as mercury
+expansion, platinum resistance, or ideal-gas pressure) is called a
+<strong>thermodynamic temperature scale</strong> <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>.</p>
+<h3 id="derivation-from-the-carnot-principles">24.1.1 Derivation from
+the Carnot Principles</h3>
+<p>By Carnot Corollary 2, all reversible heat engines operating between
+the same two thermal reservoirs share the exact same thermal efficiency
+<span class="math inline">\(\eta_{\text{th,rev}}\)</span>, which depends
+only on the reservoir temperatures:</p>
+<p><span class="math display">\[ \eta_{\text{th,rev}} = 1 -
+\left(\frac{Q_L}{Q_H}\right)_{\text{rev}} = \phi(T_H, T_L) \tag{24.1}
+\]</span></p>
+<p>Consequently, the ratio of heat exchanged reversibly is a universal
+function of reservoir temperatures <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span>, <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>:</p>
+<p><span class="math display">\[ \left( \frac{Q_H}{Q_L}
+\right)_{\text{rev}} = f(T_H, T_L) \tag{24.2} \]</span></p>
+<p>Now consider three thermal reservoirs at temperatures <span
+class="math inline">\(T_1 &gt; T_2 &gt; T_3\)</span>:</p>
+<ul>
+<li>A reversible engine operates between <span
+class="math inline">\(T_1\)</span> and <span
+class="math inline">\(T_2\)</span>, exchanging heat <span
+class="math inline">\(Q_1\)</span> and <span
+class="math inline">\(Q_2\)</span>: <span class="math inline">\(Q_1/Q_2
+= f(T_1, T_2)\)</span>.</li>
+<li>A second reversible engine operates between <span
+class="math inline">\(T_2\)</span> and <span
+class="math inline">\(T_3\)</span>, exchanging heat <span
+class="math inline">\(Q_2\)</span> and <span
+class="math inline">\(Q_3\)</span>: <span class="math inline">\(Q_2/Q_3
+= f(T_2, T_3)\)</span>.</li>
+<li>A third reversible engine operates directly between <span
+class="math inline">\(T_1\)</span> and <span
+class="math inline">\(T_3\)</span>, exchanging heat <span
+class="math inline">\(Q_1\)</span> and <span
+class="math inline">\(Q_3\)</span>: <span class="math inline">\(Q_1/Q_3
+= f(T_1, T_3)\)</span>.</li>
+</ul>
+<p>Because <span class="math inline">\((Q_1/Q_3) =
+(Q_1/Q_2)(Q_2/Q_3)\)</span>, we must have:</p>
+<p><span class="math display">\[ f(T_1, T_3) = f(T_1, T_2) \cdot f(T_2,
+T_3) \tag{24.3} \]</span></p>
+<p>For Eq. (24.3) to hold for arbitrary temperatures, the function <span
+class="math inline">\(f(T_A, T_B)\)</span> must be separable into a
+quotient of a single-variable function:</p>
+<p><span class="math display">\[ f(T_A, T_B) =
+\frac{\psi(T_A)}{\psi(T_B)} \tag{24.4} \]</span></p>
+<p>Lord Kelvin proposed the simplest linear relation: <span
+class="math inline">\(\psi(T) \equiv T\)</span>. This establishes the
+<strong>Kelvin Thermodynamic Temperature Scale</strong>:</p>
+<p><span class="math display">\[ \left( \frac{Q_H}{Q_L}
+\right)_{\text{rev}} = \frac{T_H}{T_L} \iff \left( \frac{Q_L}{Q_H}
+\right)_{\text{rev}} = \frac{T_L}{T_H} \tag{24.5} \]</span></p>
+<div class="callout callout-caution">
+<p><strong>Caution: Absolute Temperature Units</strong></p>
+<p>Eq. (24.5) is valid <strong>only when temperatures are expressed on
+an absolute scale</strong> (<span
+class="math inline">\(\text{Kelvin}\)</span> or <span
+class="math inline">\(\text{Rankine}\)</span>). The triple point of
+water was assigned <span class="math inline">\(273.16\text{ K}\)</span>
+by international convention.</p>
+</div>
+<h2 id="maximum-theoretical-performance-measures">24.2 Maximum
+Theoretical Performance Measures</h2>
+<p>By substituting the thermodynamic temperature relation Eq. (24.5)
+into cycle performance definitions, we establish the absolute upper
+theoretical limits for any cyclic device operating between reservoirs at
+<span class="math inline">\(T_H\)</span> and <span
+class="math inline">\(T_L\)</span> <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="wassgren2025">(Wassgren 2025)</span>:</p>
+<h3 id="maximum-thermal-efficiency-carnot-efficiency">24.2.1 Maximum
+Thermal Efficiency (Carnot Efficiency)</h3>
+<p>For any heat engine operating between <span
+class="math inline">\(T_H\)</span> and <span
+class="math inline">\(T_L\)</span>:</p>
+<p><span class="math display">\[ \eta_{\max} = \eta_{\text{Carnot}} = 1
+- \frac{T_L}{T_H} \tag{24.6} \]</span></p>
+<ul>
+<li><span class="math inline">\(\eta_{\text{actual}} &lt;
+\eta_{\max}\)</span>: Irreversible heat engine (all practical
+engines).</li>
+<li><span class="math inline">\(\eta_{\text{actual}} =
+\eta_{\max}\)</span>: Reversible heat engine (Carnot limit).</li>
+<li><span class="math inline">\(\eta_{\text{actual}} &gt;
+\eta_{\max}\)</span>: <strong>Physically impossible</strong> (violates
+Second Law).</li>
+</ul>
+<h3 id="maximum-coefficient-of-performance-for-refrigerators">24.2.2
+Maximum Coefficient of Performance for Refrigerators</h3>
+<p>For any refrigeration cycle maintaining a refrigerated space at <span
+class="math inline">\(T_L\)</span> while rejecting heat to <span
+class="math inline">\(T_H\)</span>:</p>
+<p><span class="math display">\[ \text{COP}_{R,\max} =
+\text{COP}_{R,\text{Carnot}} = \frac{Q_L}{W_{\text{in}}} =
+\frac{1}{\frac{Q_H}{Q_L} - 1} = \frac{1}{\frac{T_H}{T_L} - 1} =
+\frac{T_L}{T_H - T_L} \tag{24.7} \]</span></p>
+<h3 id="maximum-coefficient-of-performance-for-heat-pumps">24.2.3
+Maximum Coefficient of Performance for Heat Pumps</h3>
+<p>For any heat pump cycle delivering heat to a conditioned space at
+<span class="math inline">\(T_H\)</span> while drawing heat from <span
+class="math inline">\(T_L\)</span>:</p>
+<p><span class="math display">\[ \text{COP}_{\text{HP},\max} =
+\text{COP}_{\text{HP},\text{Carnot}} = \frac{Q_H}{W_{\text{in}}} =
+\frac{1}{1 - \frac{Q_L}{Q_H}} = \frac{1}{1 - \frac{T_L}{T_H}} =
+\frac{T_H}{T_H - T_L} \tag{24.8} \]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: The Cost of Cryogenics</strong></p>
+<p>Examine Eq. (24.7) as the refrigerated space temperature <span
+class="math inline">\(T_L\)</span> approaches absolute zero (<span
+class="math inline">\(T_L \to 0\text{ K}\)</span>): <span
+class="math inline">\(\displaystyle \lim_{T_L \to 0} \text{COP}_{R,\max}
+= \lim_{T_L \to 0} \frac{T_L}{T_H - T_L} = 0\)</span> As <span
+class="math inline">\(\text{COP}_R \to 0\)</span>, the required work
+input <span class="math inline">\(W_{\text{in}} = Q_L / \text{COP}_R \to
+\infty\)</span>. Removing even a tiny quantity of heat at liquid helium
+temperatures (<span class="math inline">\(4\text{ K}\)</span>) requires
+enormous electrical power input!</p>
+</div>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parametric Performance Limits Across Applications using kilojoule</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>T_ambient <span class="op">=</span> Quantity(<span class="fl">25.0</span> <span class="op">+</span> <span class="fl">273.15</span>, <span class="st">&#39;K&#39;</span>)   <span class="co"># 298.15 K ambient sink</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>applications <span class="op">=</span> [</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;Domestic Freezer&quot;</span>, Quantity(<span class="op">-</span><span class="fl">18.0</span> <span class="op">+</span> <span class="fl">273.15</span>, <span class="st">&#39;K&#39;</span>)),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;Commercial Supermarket Chiller&quot;</span>, Quantity(<span class="op">-</span><span class="fl">35.0</span> <span class="op">+</span> <span class="fl">273.15</span>, <span class="st">&#39;K&#39;</span>)),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;LNG Liquefaction (Methane)&quot;</span>, Quantity(<span class="fl">111.0</span>, <span class="st">&#39;K&#39;</span>)),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;Liquid Nitrogen Cryogenics&quot;</span>, Quantity(<span class="fl">77.36</span>, <span class="st">&#39;K&#39;</span>)),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;Liquid Helium Superconducting&quot;</span>, Quantity(<span class="fl">4.2</span>, <span class="st">&#39;K&#39;</span>)),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="st">&#39;Application&#39;</span><span class="sc">:&lt;32}</span><span class="ss"> </span><span class="sc">{</span><span class="st">&#39;T_cold (K)&#39;</span><span class="sc">:&lt;12}</span><span class="ss"> </span><span class="sc">{</span><span class="st">&#39;COP_R,max&#39;</span><span class="sc">:&lt;12}</span><span class="ss"> </span><span class="sc">{</span><span class="st">&#39;Min Work / kW Cooling&#39;</span><span class="sc">:&lt;20}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">78</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, T_cold <span class="kw">in</span> applications:</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    cop_max <span class="op">=</span> (T_cold <span class="op">/</span> (T_ambient <span class="op">-</span> T_cold)).magnitude</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    work_per_kw <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> cop_max  <span class="co"># kW power required per kW heat removed</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>name<span class="sc">:&lt;32}</span><span class="ss"> </span><span class="sc">{</span>T_cold<span class="sc">.</span>magnitude<span class="sc">:&lt;12.1f}</span><span class="ss"> </span><span class="sc">{</span>cop_max<span class="sc">:&lt;12.3f}</span><span class="ss"> </span><span class="sc">{</span>work_per_kw<span class="sc">:&lt;20.2f}</span><span class="ss"> kW/kW&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Application                      T_cold (K)   COP_R,max    Min Work / kW Cooling
+------------------------------------------------------------------------------
+Domestic Freezer                 255.1        5.934        0.17                 kW/kW
+Commercial Supermarket Chiller   238.1        3.968        0.25                 kW/kW
+LNG Liquefaction (Methane)       111.0        0.593        1.69                 kW/kW
+Liquid Nitrogen Cryogenics       77.4         0.350        2.85                 kW/kW
+Liquid Helium Superconducting    4.2          0.014        69.99                kW/kW</code></pre>
+<h2 id="systematic-evaluation-of-cycle-claims">24.3 Systematic
+Evaluation of Cycle Claims</h2>
+<p>In engineering practice, patent applications and commercial vendor
+proposals frequently make extraordinary performance claims.
+Prof. Wassgren outlines a structured four-step diagnostic procedure in
+Videos 96, 97 (<code>SecondLaw_02</code>), and 98
+(<code>SecondLaw_03</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span>:</p>
+<h3 id="four-step-diagnostic-protocol">24.3.1 Four-Step Diagnostic
+Protocol</h3>
+<ol type="1">
+<li><p><strong>First Law Check:</strong><br />
+Verify that energy is conserved:</p>
+<ul>
+<li>Heat engine: Does <span class="math inline">\(W_{\text{net}} = Q_H -
+Q_L\)</span>?</li>
+<li>Refrigerator / Heat pump: Does <span class="math inline">\(Q_H = Q_L
++ W_{\text{in}}\)</span>?<br />
+If energy is not conserved, the claim is <strong>IMPOSSIBLE (Violates
+First Law / PMM1)</strong>.</li>
+</ul></li>
+<li><p><strong>Calculate Claimed Performance:</strong><br />
+Compute <span class="math inline">\(\eta_{\text{claimed}} =
+W_{\text{net}} / Q_H\)</span> or <span
+class="math inline">\(\text{COP}_{\text{claimed}}\)</span>.</p></li>
+<li><p><strong>Calculate Theoretical Reversible Maximum:</strong><br />
+Convert all temperatures to Kelvin (<span class="math inline">\(T
+[\text{K}] = T [^\circ\text{C}] + 273.15\)</span>) and compute <span
+class="math inline">\(\eta_{\max}\)</span> or <span
+class="math inline">\(\text{COP}_{\max}\)</span>.</p></li>
+<li><p><strong>Second Law Classification:</strong></p>
+<ul>
+<li>If <span class="math inline">\(\text{Performance}_{\text{claimed}}
+&gt; \text{Performance}_{\max} \implies\)</span> <strong>IMPOSSIBLE
+(Violates Second Law / PMM2)</strong>.</li>
+<li>If <span class="math inline">\(\text{Performance}_{\text{claimed}} =
+\text{Performance}_{\max} \implies\)</span> <strong>REVERSIBLE
+(Theoretical Ideal / Carnot)</strong>.</li>
+<li>If <span class="math inline">\(\text{Performance}_{\text{claimed}}
+&lt; \text{Performance}_{\max} \implies\)</span> <strong>IRREVERSIBLE
+(Physically Feasible)</strong>.</li>
+</ul></li>
+</ol>
+<div class="callout callout-example">
+<p><strong>Example 24.1: Diagnostic Evaluation (Wassgren Video 97,
+<code>SecondLaw_02</code>)</strong></p>
+<p>An inventor claims that a heat engine receives <span
+class="math inline">\(500\text{ kJ}\)</span> of heat from a source at
+<span class="math inline">\(600^\circ\text{C}\)</span>, produces <span
+class="math inline">\(300\text{ kJ}\)</span> of net work, and rejects
+<span class="math inline">\(200\text{ kJ}\)</span> of heat to ambient
+air at <span class="math inline">\(25^\circ\text{C}\)</span>.</p>
+<ul>
+<li><p>Step 1: <span class="math inline">\(Q_H - Q_L = 500 - 200 =
+300\text{ kJ} = W_{\text{net}}\)</span> (First Law satisfied!).</p></li>
+<li><p>Step 2: <span class="math inline">\(\eta_{\text{claimed}} = 300 /
+500 = 60.0\%\)</span>.</p></li>
+<li><p>Step 3: <span class="math inline">\(T_H = 600 + 273.15 =
+873.15\text{ K}\)</span>, <span class="math inline">\(T_L = 25 + 273.15
+= 298.15\text{ K}\)</span>. <span class="math inline">\(\eta_{\max} = 1
+- (298.15 / 873.15) = 1 - 0.3415 = 65.85\%\)</span>.</p></li>
+<li><p>Step 4: Because <span class="math inline">\(\eta_{\text{claimed}}
+(60.0\%) &lt; \eta_{\max} (65.85\%)\)</span>, the claim is
+<strong>physically feasible and irreversible</strong>.</p></li>
+</ul>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># General Second Law Cycle Claim Diagnostic Tool (SecondLaw_02 &amp; SecondLaw_03)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> diagnose_cycle_claim(cycle_type, TH_C, TL_C, QH, QL, W):</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">&#39;&#39;&#39;Evaluates claims for Heat Engines, Refrigerators, and Heat Pumps.&#39;&#39;&#39;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    TH_K <span class="op">=</span> TH_C <span class="op">+</span> <span class="fl">273.15</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    TL_K <span class="op">=</span> TL_C <span class="op">+</span> <span class="fl">273.15</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;--- Evaluating </span><span class="sc">{</span>cycle_type<span class="sc">}</span><span class="ss"> Claim ---&quot;</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Reservoirs: T_H = </span><span class="sc">{</span>TH_C<span class="sc">}</span><span class="ss"> °C (</span><span class="sc">{</span>TH_K<span class="sc">:.2f}</span><span class="ss"> K), T_L = </span><span class="sc">{</span>TL_C<span class="sc">}</span><span class="ss"> °C (</span><span class="sc">{</span>TL_K<span class="sc">:.2f}</span><span class="ss"> K)&quot;</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Energy Flows: Q_H = </span><span class="sc">{</span>QH<span class="sc">:.1f}</span><span class="ss"> kJ, Q_L = </span><span class="sc">{</span>QL<span class="sc">:.1f}</span><span class="ss"> kJ, W = </span><span class="sc">{</span>W<span class="sc">:.1f}</span><span class="ss"> kJ&quot;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. First Law check</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> cycle_type <span class="op">==</span> <span class="st">&quot;Heat Engine&quot;</span>:</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        first_law_err <span class="op">=</span> <span class="bu">abs</span>((QH <span class="op">-</span> QL) <span class="op">-</span> W)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        claimed_perf <span class="op">=</span> W <span class="op">/</span> QH</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        max_perf <span class="op">=</span> <span class="fl">1.0</span> <span class="op">-</span> (TL_K <span class="op">/</span> TH_K)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        metric_name <span class="op">=</span> <span class="st">&quot;eta&quot;</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> cycle_type <span class="op">==</span> <span class="st">&quot;Refrigerator&quot;</span>:</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        first_law_err <span class="op">=</span> <span class="bu">abs</span>((QL <span class="op">+</span> W) <span class="op">-</span> QH)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        claimed_perf <span class="op">=</span> QL <span class="op">/</span> W</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        max_perf <span class="op">=</span> TL_K <span class="op">/</span> (TH_K <span class="op">-</span> TL_K)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        metric_name <span class="op">=</span> <span class="st">&quot;COP_R&quot;</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> cycle_type <span class="op">==</span> <span class="st">&quot;Heat Pump&quot;</span>:</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>        first_law_err <span class="op">=</span> <span class="bu">abs</span>((QL <span class="op">+</span> W) <span class="op">-</span> QH)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        claimed_perf <span class="op">=</span> QH <span class="op">/</span> W</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        max_perf <span class="op">=</span> TH_K <span class="op">/</span> (TH_K <span class="op">-</span> TL_K)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>        metric_name <span class="op">=</span> <span class="st">&quot;COP_HP&quot;</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> first_law_err <span class="op">&gt;</span> <span class="fl">1e-4</span>:</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;RESULT: IMPOSSIBLE -&gt; Violates First Law of Thermodynamics (Energy not conserved)!</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Claimed Performance: </span><span class="sc">{</span>metric_name<span class="sc">}</span><span class="ss"> = </span><span class="sc">{</span>claimed_perf<span class="sc">:.3f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Maximum Carnot Limit: </span><span class="sc">{</span>metric_name<span class="sc">}</span><span class="ss">_max = </span><span class="sc">{</span>max_perf<span class="sc">:.3f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. Second Law check</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> claimed_perf <span class="op">&gt;</span> max_perf <span class="op">+</span> <span class="fl">1e-5</span>:</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;RESULT: IMPOSSIBLE -&gt; Violates Second Law of Thermodynamics (PMM2 claim)!</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> <span class="bu">abs</span>(claimed_perf <span class="op">-</span> max_perf) <span class="op">&lt;=</span> <span class="fl">1e-4</span>:</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;RESULT: REVERSIBLE -&gt; Ideal Carnot cycle execution.</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;RESULT: PHYSICALLY FEASIBLE -&gt; Realistic irreversible cycle.</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="co"># Test cases from Wassgren SecondLaw_02 &amp; SecondLaw_03</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>diagnose_cycle_claim(<span class="st">&quot;Heat Engine&quot;</span>, TH_C<span class="op">=</span><span class="dv">600</span>, TL_C<span class="op">=</span><span class="dv">25</span>, QH<span class="op">=</span><span class="dv">500</span>, QL<span class="op">=</span><span class="dv">200</span>, W<span class="op">=</span><span class="dv">300</span>)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>diagnose_cycle_claim(<span class="st">&quot;Refrigerator&quot;</span>, TH_C<span class="op">=</span><span class="dv">30</span>, TL_C<span class="op">=-</span><span class="dv">10</span>, QH<span class="op">=</span><span class="dv">150</span>, QL<span class="op">=</span><span class="dv">100</span>, W<span class="op">=</span><span class="dv">50</span>)</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>diagnose_cycle_claim(<span class="st">&quot;Heat Pump&quot;</span>, TH_C<span class="op">=</span><span class="dv">22</span>, TL_C<span class="op">=-</span><span class="dv">5</span>, QH<span class="op">=</span><span class="dv">120</span>, QL<span class="op">=</span><span class="dv">100</span>, W<span class="op">=</span><span class="dv">15</span>)</span></code></pre></div>
+<pre class="text"><code>--- Evaluating Heat Engine Claim ---
+Reservoirs: T_H = 600 °C (873.15 K), T_L = 25 °C (298.15 K)
+Energy Flows: Q_H = 500.0 kJ, Q_L = 200.0 kJ, W = 300.0 kJ
+Claimed Performance: eta = 0.600
+Maximum Carnot Limit: eta_max = 0.658
+RESULT: PHYSICALLY FEASIBLE -&gt; Realistic irreversible cycle.
+
+--- Evaluating Refrigerator Claim ---
+Reservoirs: T_H = 30 °C (303.15 K), T_L = -10 °C (263.15 K)
+Energy Flows: Q_H = 150.0 kJ, Q_L = 100.0 kJ, W = 50.0 kJ
+Claimed Performance: COP_R = 2.000
+Maximum Carnot Limit: COP_R_max = 6.579
+RESULT: PHYSICALLY FEASIBLE -&gt; Realistic irreversible cycle.
+
+--- Evaluating Heat Pump Claim ---
+Reservoirs: T_H = 22 °C (295.15 K), T_L = -5 °C (268.15 K)
+Energy Flows: Q_H = 120.0 kJ, Q_L = 100.0 kJ, W = 15.0 kJ
+RESULT: IMPOSSIBLE -&gt; Violates First Law of Thermodynamics (Energy not conserved)!</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-calibrating-unknown-temperatures-via-the-kelvin-thermodynamic-scale">Practice
+Problem 1 — Calibrating Unknown Temperatures via the Kelvin
+Thermodynamic Scale</h3>
+<p>Two reversible Carnot heat engines operate thermally in series
+between a high-temperature source <span
+class="math inline">\(T_1\)</span>, an intermediate reservoir <span
+class="math inline">\(T_2\)</span>, and a reference cold sink held at
+<span class="math inline">\(T_3 = 300\text{ K}\)</span>. Engine A
+receives <span class="math inline">\(Q_1 = 800\text{ kJ}\)</span> at
+<span class="math inline">\(T_1\)</span>, produces <span
+class="math inline">\(W_A = 320\text{ kJ}\)</span>, and rejects all
+remaining heat <span class="math inline">\(Q_2\)</span> directly into
+Engine B at <span class="math inline">\(T_2\)</span>. Engine B delivers
+<span class="math inline">\(W_B = 160\text{ kJ}\)</span> and rejects
+<span class="math inline">\(Q_3\)</span> to <span
+class="math inline">\(T_3\)</span>. Using the Kelvin thermodynamic
+temperature definition (<span class="math inline">\(Q_H/Q_L =
+T_H/T_L\)</span> for reversible cycles), determine <span
+class="math inline">\(T_1\)</span> and <span
+class="math inline">\(T_2\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Determine Heat Transfers <span
+class="math inline">\(Q_2\)</span> and <span
+class="math inline">\(Q_3\)</span> via First Law:</strong> <span
+class="math display">\[Q_2 = Q_1 - W_A = 800 - 320 = 480\text{ kJ},
+\qquad Q_3 = Q_2 - W_B = 480 - 160 = 320\text{ kJ}\]</span></p></li>
+<li><p><strong>Apply Reversible Kelvin Scale Proportionality (<span
+class="math inline">\(Q_1/T_1 = Q_2/T_2 = Q_3/T_3\)</span>):</strong>
+<span class="math display">\[T_2 = T_3 \frac{Q_2}{Q_3} =
+300\left(\frac{480}{320}\right) = 450.0\text{ K}\]</span> <span
+class="math display">\[T_1 = T_3 \frac{Q_1}{Q_3} =
+300\left(\frac{800}{320}\right) = 750.0\text{ K}\]</span></p></li>
+<li><p><strong>Verification:</strong> <span class="math inline">\(\eta_A
+= 1 - 450/750 = 40.0\%\)</span> (<span
+class="math inline">\(320/800\)</span>) and <span
+class="math inline">\(\eta_B = 1 - 300/450 = 33.3\%\)</span> (<span
+class="math inline">\(160/480\)</span>). Final Result: <strong><span
+class="math inline">\(T_2 = 450.0\text{ K}\)</span>, <span
+class="math inline">\(T_1 = 750.0\text{ K}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-carnot-upper-bounds-on-a-geothermal-plant-and-an-mri-cryocooler-claim">Practice
+Problem 2 — Carnot Upper Bounds on a Geothermal Plant and an MRI
+Cryocooler Claim</h3>
+<ol type="a">
+<li>A binary geothermal power plant draws <span
+class="math inline">\(\dot{Q}_H = 24.0\text{ MW}\)</span> from hot brine
+at <span class="math inline">\(175^\circ\text{C}\)</span> and rejects
+waste heat to ambient cooling air at <span
+class="math inline">\(20^\circ\text{C}\)</span>. Compute the Carnot
+maximum efficiency <span class="math inline">\(\eta_{\max}\)</span> and
+theoretical upper-bound electrical power <span
+class="math inline">\(\dot{W}_{\max}\)</span>. (b) An MRI cryocooler
+vendor claims a closed-cycle liquefier maintains a superconducting coil
+at <span class="math inline">\(4.20\text{ K}\)</span> while rejecting
+heat at <span class="math inline">\(295\text{ K}\)</span> with a steady
+<span class="math inline">\(\text{COP}_R = 0.020\)</span>. Evaluate
+whether that claim is physically achievable.</li>
+</ol>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Geothermal Carnot Limit (<span class="math inline">\(T_H
+= 448.15\text{ K}\)</span>, <span class="math inline">\(T_L =
+293.15\text{ K}\)</span>):</strong> <span
+class="math display">\[\eta_{\max} = 1 - \frac{293.15}{448.15} = 0.3459
+\; (34.59\%)\]</span> <span class="math display">\[\dot{W}_{\max} =
+(0.3459)(24.0) = 8.30\text{ MW}\]</span></p></li>
+<li><p><strong>MRI Cryocooler Carnot Check (<span
+class="math inline">\(4.20\text{ K} \to 295\text{ K}\)</span>):</strong>
+<span class="math display">\[\text{COP}_{R,\max} = \frac{T_L}{T_H - T_L}
+= \frac{4.20}{295 - 4.20} = 0.01444\]</span></p></li>
+<li><p><strong>Audit Conclusion:</strong> The claimed <span
+class="math inline">\(\text{COP}_R = 0.020\)</span> exceeds the Carnot
+ceiling (<strong><span class="math inline">\(0.01444\)</span></strong>)
+by nearly <span class="math inline">\(39\%\)</span>, violating the
+Second Law (<strong>Impossible</strong>). Final Result: <strong>(a)
+<span class="math inline">\(\eta_{\max} = 34.59\%\)</span>, <span
+class="math inline">\(\dot{W}_{\max} = 8.30\text{ MW}\)</span>; (b)
+Claim is Impossible (<span class="math inline">\(\text{COP}_{R,\max} =
+0.0144\)</span>)</strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-second-law-efficiency-power-sizing-of-a-commercial-ice-maker">Practice
+Problem 3 — Second-Law Efficiency &amp; Power Sizing of a Commercial Ice
+Maker</h3>
+<p>An ice plant produces <span class="math inline">\(45.0\text{
+kg/h}\)</span> of solid ice at <span
+class="math inline">\(0^\circ\text{C}\)</span> starting from liquid tap
+water at <span class="math inline">\(20^\circ\text{C}\)</span> (<span
+class="math inline">\(c_w = 4.184\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>, latent heat of fusion <span
+class="math inline">\(h_{sf} = 333.7\text{ kJ/kg}\)</span>). The
+evaporator operates at <span class="math inline">\(T_L =
+0^\circ\text{C}\)</span> and rejects heat to a <span
+class="math inline">\(32^\circ\text{C}\)</span> equipment room. If the
+actual refrigeration system achieves <span
+class="math inline">\(38\%\)</span> of the Carnot <span
+class="math inline">\(\text{COP}_R\)</span> between these two
+temperatures, compute the cooling load <span
+class="math inline">\(\dot{Q}_L\)</span>, the Carnot <span
+class="math inline">\(\text{COP}_{R,\max}\)</span>, actual <span
+class="math inline">\(\text{COP}_R\)</span>, and the required electrical
+compressor power <span
+class="math inline">\(\dot{W}_{\text{in}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Total Thermal Cooling Load (<span
+class="math inline">\(\dot{Q}_L\)</span>):</strong> Includes sensible
+cooling (<span class="math inline">\(20^\circ\text{C} \to
+0^\circ\text{C}\)</span>) plus freezing: <span
+class="math display">\[q_{\text{cool}} = 4.184(20) + 333.7 =
+417.38\text{ kJ/kg}\]</span> <span class="math display">\[\dot{Q}_L =
+\left(\frac{45.0}{3600}\text{ kg/s}\right)(417.38\text{ kJ/kg}) =
+5.217\text{ kW}\]</span></p></li>
+<li><p><strong>Carnot and Actual <span
+class="math inline">\(\text{COP}_R\)</span> (<span
+class="math inline">\(273.15\text{ K} \to 305.15\text{
+K}\)</span>):</strong> <span class="math display">\[\text{COP}_{R,\max}
+= \frac{273.15}{305.15 - 273.15} = 8.536, \qquad
+\text{COP}_{R,\text{act}} = 0.38(8.536) = 3.244\]</span></p></li>
+<li><p><strong>Actual Compressor Power:</strong> <span
+class="math display">\[\dot{W}_{\text{in}} =
+\frac{\dot{Q}_L}{\text{COP}_{R,\text{act}}} = \frac{5.217}{3.244} =
+1.608\text{ kW}\]</span> Final Result: <strong><span
+class="math inline">\(\dot{Q}_L = 5.22\text{ kW}\)</span>, <span
+class="math inline">\(\text{COP}_{R,\max} = 8.54\)</span>, <span
+class="math inline">\(\text{COP}_{R,\text{act}} = 3.24\)</span>, <span
+class="math inline">\(\dot{W}_{\text{in}} = 1.61\text{
+kW}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-why-outdoor-freeze-drops-heat-pump-textcop-carnot-sensitivity-study">Practice
+Problem 4 — Why Outdoor Freeze Drops Heat-Pump <span
+class="math inline">\(\text{COP}\)</span>: Carnot Sensitivity Study</h3>
+<p>An air-source heat pump holds a home at <span
+class="math inline">\(T_H = 21^\circ\text{C}\)</span> (<span
+class="math inline">\(294.15\text{ K}\)</span>) and achieves <span
+class="math inline">\(50\%\)</span> of the Carnot heating <span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span>. Compute its
+Carnot and actual <span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span> on a mild autumn
+day (<span class="math inline">\(T_{L,1} = 10^\circ\text{C}\)</span>)
+versus a sub-freezing polar night (<span class="math inline">\(T_{L,2} =
+-15^\circ\text{C}\)</span>), and calculate the percentage increase in
+compressor power required to supply the exact same <span
+class="math inline">\(15\text{ kW}\)</span> heating load.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Mild Day (<span class="math inline">\(T_{L,1} =
+283.15\text{ K}\)</span>):</strong> <span
+class="math display">\[\text{COP}_{\text{HP,max,1}} =
+\frac{294.15}{294.15 - 283.15} = 26.74 \implies
+\text{COP}_{\text{act,1}} = 0.50(26.74) = 13.37\]</span> <span
+class="math display">\[\dot{W}_1 = \frac{15.0}{13.37} = 1.12\text{
+kW}\]</span></p></li>
+<li><p><strong>Sub-Freezing Night (<span class="math inline">\(T_{L,2} =
+258.15\text{ K}\)</span>):</strong> Temperature lift triples from <span
+class="math inline">\(11\text{ K}\)</span> to <span
+class="math inline">\(36\text{ K}\)</span>: <span
+class="math display">\[\text{COP}_{\text{HP,max,2}} =
+\frac{294.15}{294.15 - 258.15} = 8.17 \implies \text{COP}_{\text{act,2}}
+= 0.50(8.17) = 4.09\]</span> <span class="math display">\[\dot{W}_2 =
+\frac{15.0}{4.09} = 3.67\text{ kW}\]</span></p></li>
+<li><p><strong>Power Penalty:</strong> Work input jumps by <strong><span
+class="math inline">\(227.3\%\)</span></strong> (a <span
+class="math inline">\(\text{COP}\)</span> drop of <strong><span
+class="math inline">\(69.4\%\)</span></strong>)! Final Result:
+<strong>Mild <span class="math inline">\(\text{COP}_{\text{act}} =
+13.37\)</span> (<span class="math inline">\(\dot{W} = 1.12\text{
+kW}\)</span>); Cold <span class="math inline">\(\text{COP}_{\text{act}}
+= 4.09\)</span> (<span class="math inline">\(\dot{W} = 3.67\text{
+kW}\)</span>)</strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>The Kelvin Thermodynamic Temperature Scale is derived from Carnot
+Corollary 2 and satisfies <span
+class="math inline">\((Q_L/Q_H)_{\text{rev}} = T_L/T_H\)</span>
+independently of any specific working substance.</li>
+<li>Temperatures in all Carnot and Second Law formulas must strictly be
+in absolute units (Kelvin or Rankine).</li>
+<li>The maximum theoretical performance limits are <span
+class="math inline">\(\eta_{\max} = 1 - T_L/T_H\)</span>, <span
+class="math inline">\(\text{COP}_{R,\max} = T_L/(T_H - T_L)\)</span>,
+and <span class="math inline">\(\text{COP}_{\text{HP},\max} = T_H/(T_H -
+T_L)\)</span>.</li>
+<li>Energy has quality as well as quantity; high-temperature heat
+possesses higher work-producing capacity than low-temperature heat.</li>
+<li>Cycle claims are systematically evaluated via four steps: First Law
+check, claimed metric calculation, Carnot maximum calculation, and
+Second Law feasibility comparison.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li><strong>Moran &amp; Shapiro (8th Ed.):</strong> Chapter 5, Sections
+5.8–5.9 (Thermodynamic Temperature Scale, Maximum Performance Measures)
+<span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span></li>
+<li><strong>Wassgren Notes:</strong> Chapter 3.6.4–3.6.5 (Thermodynamic
+Temperature and Carnot Performance) <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li><strong>Claire Yu Yan:</strong> Chapter 6.4 (Carnot Efficiency and
+Maximum Performance) <span class="citation" data-cites="yan2020">(Yan
+2022)</span></li>
+<li><strong>MIT Unified Thermodynamics:</strong> Sections 6.1–6.2 (The
+Thermodynamic Temperature Scale) <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span></li>
+<li><strong>YouTube Video Lectures (<code>@cw2306</code>):</strong>
+<ul>
+<li>Video 96: <em>Maximum Performance Measures</em>
+(<code>X_2GVXQq0LY</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Video 97: <em>Second Law Worked Example 1</em>
+(<code>SecondLaw_02</code>) (<code>-9fyrroJmjY</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+<li>Video 98: <em>Second Law Worked Example 2</em>
+(<code>SecondLaw_03</code>) (<code>haY0WT4qnmw</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+</ul></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_23.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">23. The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_25.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">25. The Clausius Inequality and the Definition of Entropy</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 07: Conditionals (if-elif-else) — Automating EPA Compliance & Hydraulic Safety Gates – Fundamental Python for Environmental Engineers &amp; Scientists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Environmental Engineers &amp; Scientists</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-1-python-env.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to EnvEng Python Course Hub</a></div>
+        <div class="book-badge">Env Eng • Course #1 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Environmental Engineers &amp; Scientists</h1>
+        <div class="book-subtitle">Automate the Boring Environmental Engineering Stuff</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Environmental Python — Automating the Boring Engineering Stuff</span></a>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Conda Environments, Scientific Libraries & Real UCI Environmental Datasets</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Jupyter Workflows, Markdown Engineering Reports & Mass-Balance Thinking</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Numbers, Arithmetic Operators, Modulo Batching & Scientific Notation</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>Strings, Cleaning Dirty Field Telemetry & f-String Compliance Tables</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>Mastering Environmental Units — Air (ppmv ↔ ug/m^3), Water (pH, meq/L), Flows & LCA Scaling</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_07.html" class="nav-item active"><span class="chapter-num">07</span><span>Conditionals (if-elif-else) — Automating EPA Compliance & Hydraulic Safety Gates</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>for Loops, Accumulators & Parametric Environmental Sweeps</span></a>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>while Loops, Bisection Solvers & Iterative Environmental Equilibrium</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>Defining Engineering Functions (def) — print vs. return & Isolated Scope</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>Default Arguments, Keyword Calls & Guarding Against Classic Python Argument Bugs</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Standard Library Toolkits (csv, statistics, math) & Auditing Real UCI/LCA CSVs cleanly</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>Lists, Slicing, Comprehensions & The List-Copying Trap (copy())</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Immutable Coordinate Tuples & Pollutant Sets (union, intersection, difference)</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Dictionaries (dict) & Registry Lookups — EPA MCLs, Henry Constants & LCA Footprints</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>NumPy Vectorized Arrays, Boolean Masks & Real 43,824-Hour Airshed Analytics</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Broadcasting, np.meshgrid 2D Plume Fields & Solar Decarbonization Arrays</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Matrix Linear Algebra (np.linalg.solve) — LCA (s = A⁻¹f), MFA (x = Ax + y) & Coupled Lakes</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>Matplotlib Object-Oriented Plotting (fig, ax) — River DO Sag & Pump Curves</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>Multi-Panel Subplots, Storm Hydrographs (twinx) & Gas Turbine Emissions</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>Spatial Contaminant Contours, Ecotoxicity Maps & Low-Carbon Concrete Visualization</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>File I/O & Parsing Dirty Field Probe .txt Logs (with open, -999.0, ERR_PROBE, ND)</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>Reading Messy Real CSV Dialects & Exporting Clean Audited Reports (Pandas + csv)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>Automated Sensor QA/QC Pipelines — Gap Filling, Anomaly Detection & Audit Figures</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>SciPy Optimization (brentq, root, minimize) — Treatment Costs & Carbon Concrete</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Solving Coupled Environmental ODEs (scipy.integrate.solve_ivp) — BOD-DO & Monod Growth</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Curve Fitting (curve_fit) & Interpolation — Adsorption Isotherms & Solar Models</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>SymPy Symbolic Algebra & Aqueous Carbonate Chemistry Speciation</span></a>
+<a href="lesson_29.html" class="nav-item"><span class="chapter-num">29</span><span>SymPy Differentiation, Integration & Deriving Critical River Oxygen Sag (t_c)</span></a>
+<a href="lesson_30.html" class="nav-item"><span class="chapter-num">30</span><span>Solving Environmental ODEs Symbolically (sp.dsolve) — Reactors, Decay & Radon/Lake Transients</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Pandas DataAnalysis</div>
+<a href="lesson_31.html" class="nav-item"><span class="chapter-num">31</span><span>Pandas DataFrames — Vectorized Table Engineering Over Slow iterrows() Loops</span></a>
+<a href="lesson_32.html" class="nav-item"><span class="chapter-num">32</span><span>Complex Filtering, groupby().agg() & Multi-Site / Ecotoxicity Tier Audits</span></a>
+<a href="lesson_33.html" class="nav-item"><span class="chapter-num">33</span><span>Environmental Time Series — DatetimeIndex, EPA 24h/8h Rolling Attainment & Water Years (YS-OCT)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">11 Environmental Applications</div>
+<a href="lesson_34.html" class="nav-item"><span class="chapter-num">34</span><span>Water Quality Assessment — Composite WQI, Cation–Anion Balance (%CBE) & LSI Corrosion Index</span></a>
+<a href="lesson_35.html" class="nav-item"><span class="chapter-num">35</span><span>Multi-Stack Wind-Rotated Gaussian Plume Superposition (UCI_Gas_Turbine_2015_Emissions.csv)</span></a>
+<a href="lesson_36.html" class="nav-item"><span class="chapter-num">36</span><span>Spatial Geostatistics — Inverse Distance Weighting (IDW) & Experimental Semivariograms gamma(h)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">12 Final Projects</div>
+<a href="lesson_37.html" class="nav-item"><span class="chapter-num">37</span><span>Drinking Water Treatment Plant Sizing & Real UCI Wastewater Audit</span></a>
+<a href="lesson_38.html" class="nav-item"><span class="chapter-num">38</span><span>Urban Airshed PM2.5 Forecasting & Leak-Free Temporal Machine Learning</span></a>
+<a href="lesson_39.html" class="nav-item"><span class="chapter-num">39</span><span>Subsurface Remediation — Ogata–Banks erfc Plume Breakthrough & Aquifer Retardation</span></a>
+<a href="lesson_40.html" class="nav-item"><span class="chapter-num">40</span><span>Decarbonization, Monte Carlo LCA & Low-Carbon Energy Integration</span></a>
+<a href="lesson_41.html" class="nav-item"><span class="chapter-num">41</span><span>Activated Sludge Optimization & Leak-Free QSAR Aquatic Ecotoxicity ML</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Undergraduate Course • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>02-Control-Flow</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/EnvPy_Module_02_control_flow_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/02-Control-Flow__01-If-Else-Conditions.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/Fluids_Pump_and_Pipe_Network.csv" class="ipynb-dl-btn" download>📊 Fluids_Pump_and_Pipe_Network.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-07-conditionals-if-elif-else-automating-epa-compliance-hydraulic-safety-gates">Lesson
+07: Conditionals (<code>if-elif-else</code>) — Automating EPA Compliance
+&amp; Hydraulic Safety Gates</h1>
+<h2
+id="the-boring-stuff-problem-checking-500-daily-plant-logs-against-permit-rules">The
+“Boring Stuff” Problem: Checking 500 Daily Plant Logs Against Permit
+Rules</h2>
+<p>Manual compliance auditing looks like this: stare at row 1, check if
+<code>BOD_out &lt;= 30</code>, check if
+<code>6.0 &lt;= pH &lt;= 9.0</code>, check if
+<code>SS_removal &gt;= 85%</code>, highlight red in Excel—repeat 500
+times. By row 40, human fatigue misses violations.</p>
+<p>Think of <code>if / elif / else</code> like an automated
+<strong>sorting gate</strong> on a sensor pipeline:</p>
+<ol type="1">
+<li>Order checks from <strong>most specific/strict</strong> to
+<strong>broadest</strong>, because Python enters the
+<strong>FIRST</strong> <code>True</code> branch and skips all remaining
+<code>elif</code> branches!</li>
+<li>Use chained Python comparisons cleanly:
+<code>6.0 &lt;= ph &lt;= 9.0</code> reads directly like mathematical
+notation.</li>
+<li>Combine multi-condition rules using <code>and</code> (both must
+hold), <code>or</code> (either triggers alarm), and
+<code>not</code>.</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (EPA Clean Air Act): Piecewise Linear PM2.5 Air Quality Index (AQI) Classifier</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> classify_pm25_aqi(pm25_ug_m3):</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># US EPA 24-h PM2.5 Breakpoints: (C_lo, C_hi, I_lo, I_hi, Category)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> pm25_ug_m3 <span class="op">&lt;=</span> <span class="fl">9.0</span>:</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        c_lo, c_hi, i_lo, i_hi, cat <span class="op">=</span> <span class="fl">0.0</span>, <span class="fl">9.0</span>, <span class="dv">0</span>, <span class="dv">50</span>, <span class="st">&quot;Good&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> pm25_ug_m3 <span class="op">&lt;=</span> <span class="fl">35.4</span>:</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        c_lo, c_hi, i_lo, i_hi, cat <span class="op">=</span> <span class="fl">9.1</span>, <span class="fl">35.4</span>, <span class="dv">51</span>, <span class="dv">100</span>, <span class="st">&quot;Moderate&quot;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> pm25_ug_m3 <span class="op">&lt;=</span> <span class="fl">55.4</span>:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        c_lo, c_hi, i_lo, i_hi, cat <span class="op">=</span> <span class="fl">35.5</span>, <span class="fl">55.4</span>, <span class="dv">101</span>, <span class="dv">150</span>, <span class="st">&quot;Unhealthy for Sensitive Groups&quot;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> pm25_ug_m3 <span class="op">&lt;=</span> <span class="fl">125.4</span>:</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        c_lo, c_hi, i_lo, i_hi, cat <span class="op">=</span> <span class="fl">55.5</span>, <span class="fl">125.4</span>, <span class="dv">151</span>, <span class="dv">200</span>, <span class="st">&quot;Unhealthy&quot;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> pm25_ug_m3 <span class="op">&lt;=</span> <span class="fl">225.4</span>:</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        c_lo, c_hi, i_lo, i_hi, cat <span class="op">=</span> <span class="fl">125.5</span>, <span class="fl">225.4</span>, <span class="dv">201</span>, <span class="dv">300</span>, <span class="st">&quot;Very Unhealthy&quot;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        c_lo, c_hi, i_lo, i_hi, cat <span class="op">=</span> <span class="fl">225.5</span>, <span class="fl">325.4</span>, <span class="dv">301</span>, <span class="dv">500</span>, <span class="st">&quot;Hazardous&quot;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    aqi <span class="op">=</span> <span class="bu">round</span>(((i_hi <span class="op">-</span> i_lo) <span class="op">/</span> (c_hi <span class="op">-</span> c_lo)) <span class="op">*</span> (pm25_ug_m3 <span class="op">-</span> c_lo) <span class="op">+</span> i_lo)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> aqi, cat</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sample_pm <span class="kw">in</span> [<span class="fl">7.2</span>, <span class="fl">24.0</span>, <span class="fl">42.8</span>, <span class="fl">96.5</span>, <span class="fl">185.0</span>]:</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    idx, label <span class="op">=</span> classify_pm25_aqi(sample_pm)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;PM2.5 = </span><span class="sc">{</span>sample_pm<span class="sc">:6.1f}</span><span class="ss"> ug/m^3 -&gt; AQI = </span><span class="sc">{</span>idx<span class="sc">:3d}</span><span class="ss"> (</span><span class="sc">{</span>label<span class="sc">}</span><span class="ss">)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>PM2.5 =    7.2 ug/m^3 -&gt; AQI =  40 (Good)
+PM2.5 =   24.0 ug/m^3 -&gt; AQI =  79 (Moderate)
+PM2.5 =   42.8 ug/m^3 -&gt; AQI = 119 (Unhealthy for Sensitive Groups)
+PM2.5 =   96.5 ug/m^3 -&gt; AQI = 180 (Unhealthy)
+PM2.5 =  185.0 ug/m^3 -&gt; AQI = 260 (Very Unhealthy)</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> data_file(name):</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;Locate a dataset file whether running from SRC_DIR, module folder, HOMEWORK, or EXAMS.&quot;&quot;&quot;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> p <span class="kw">in</span> [</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        Path(<span class="st">&quot;../../datasets&quot;</span>) <span class="op">/</span> name,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    ]:</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> p.exists():</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> p</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="ss">f&quot;Missing dataset </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> in datasets/&quot;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Wastewater NPDES + Fluid Mechanics Pump Cavitation Gate): Multi-Criteria Decision Logic</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Load 3 real operating flows from Fluids_Pump_and_Pipe_Network.csv</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>pump_rows <span class="op">=</span> data_file(<span class="st">&quot;Fluids_Pump_and_Pipe_Network.csv&quot;</span>).read_text(encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>).splitlines()[<span class="dv">1</span>:]</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Flow [L/s] | H_sys [m] | H_pump [m] | NPSHa [m] | NPSHr [m] | Engineering Status&quot;</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">82</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> row <span class="kw">in</span> pump_rows:</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    cols <span class="op">=</span> row.split(<span class="st">&quot;,&quot;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    q_ls <span class="op">=</span> <span class="bu">float</span>(cols[<span class="dv">0</span>])</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    h_sys, h_pump, eta <span class="op">=</span> <span class="bu">float</span>(cols[<span class="dv">3</span>]), <span class="bu">float</span>(cols[<span class="dv">4</span>]), <span class="bu">float</span>(cols[<span class="dv">5</span>])</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    npsha, npshr <span class="op">=</span> <span class="bu">float</span>(cols[<span class="dv">7</span>]), <span class="bu">float</span>(cols[<span class="dv">8</span>])</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> npsha <span class="op">&lt;</span> <span class="fl">1.25</span> <span class="op">*</span> npshr:</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>        gate <span class="op">=</span> <span class="st">&quot;CAVITATION RISK (NPSHa &lt; 1.25*NPSHr)&quot;</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> h_pump <span class="op">&lt;</span> h_sys:</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        gate <span class="op">=</span> <span class="st">&quot;INSUFFICIENT PUMP HEAD&quot;</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> eta <span class="op">&lt;</span> <span class="fl">0.60</span>:</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>        gate <span class="op">=</span> <span class="st">&quot;LOW EFFICIENCY OPERATING ZONE&quot;</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>        gate <span class="op">=</span> <span class="st">&quot;SAFE &amp; EFFICIENT&quot;</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>q_ls<span class="sc">:10.1f}</span><span class="ss"> | </span><span class="sc">{</span>h_sys<span class="sc">:9.2f}</span><span class="ss"> | </span><span class="sc">{</span>h_pump<span class="sc">:10.2f}</span><span class="ss"> | </span><span class="sc">{</span>npsha<span class="sc">:9.2f}</span><span class="ss"> | </span><span class="sc">{</span>npshr<span class="sc">:9.2f}</span><span class="ss"> | </span><span class="sc">{</span>gate<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Flow [L/s] | H_sys [m] | H_pump [m] | NPSHa [m] | NPSHr [m] | Engineering Status
+----------------------------------------------------------------------------------
+      20.0 |     23.86 |      51.26 |      6.70 |      2.28 | LOW EFFICIENCY OPERATING ZONE
+      40.0 |     29.04 |      49.04 |      6.09 |      2.54 | LOW EFFICIENCY OPERATING ZONE
+      60.0 |     37.46 |      45.34 |      5.09 |      2.96 | SAFE &amp; EFFICIENT
+      80.0 |     49.12 |      40.16 |      3.69 |      3.54 | CAVITATION RISK (NPSHa &lt; 1.25*NPSHr)
+     100.0 |     64.01 |      33.50 |      1.91 |      4.30 | CAVITATION RISK (NPSHa &lt; 1.25*NPSHr)
+     110.0 |     72.67 |      29.62 |      0.87 |      4.74 | CAVITATION RISK (NPSHa &lt; 1.25*NPSHr)
+     120.0 |     82.13 |      25.36 |     -0.27 |      5.22 | CAVITATION RISK (NPSHa &lt; 1.25*NPSHr)
+     130.0 |     92.40 |      20.73 |     -1.50 |      5.75 | CAVITATION RISK (NPSHa &lt; 1.25*NPSHr)
+     140.0 |    103.48 |      15.74 |     -2.83 |      6.32 | CAVITATION RISK (NPSHa &lt; 1.25*NPSHr)
+     150.0 |    115.37 |      10.38 |     -4.26 |      6.92 | CAVITATION RISK (NPSHa &lt; 1.25*NPSHr)</code></pre>
+<hr />
+<h2 id="concept-check-questions">Concept Check Questions</h2>
+<ol type="1">
+<li>Look closely at Example 2: if a pump point has BOTH
+<code>npsha &lt; 1.25 * npshr</code> AND <code>h_pump &lt; h_sys</code>,
+why does Python print <code>"CAVITATION RISK"</code> instead of
+<code>"INSUFFICIENT PUMP HEAD"</code>?</li>
+<li>Write a single chained Python comparison checking that wastewater
+effluent pH sits safely between <code>6.0</code> and
+<code>9.0</code>.</li>
+<li>Why must string comparisons like <code>"?"</code> or
+<code>"NA"</code> happen BEFORE calling <code>float(token)</code> on a
+sensor reading?</li>
+</ol>
+<h2
+id="guided-practice-problem-1-epa-secondary-wastewater-npdes-permit-classifier">Guided
+Practice Problem 1: EPA Secondary Wastewater NPDES Permit
+Classifier</h2>
+<p>For each sample
+<code>(day, bod_in, bod_out, ss_out, ph_out)</code>:</p>
+<ol type="1">
+<li>Compute BOD removal efficiency <code>%</code>.</li>
+<li>A plant <strong>PASSES</strong> NPDES secondary effluent permit ONLY
+if: <code>bod_out &lt;= 30.0</code>, <code>ss_out &lt;= 30.0</code>,
+<code>6.0 &lt;= ph_out &lt;= 9.0</code>, <strong>AND</strong>
+<code>bod_removal_pct &gt;= 85.0</code>. Test on
+<code>[("Mon", 210, 18, 22, 7.2), ("Tue", 180, 29, 25, 7.4), ("Wed", 240, 34, 28, 7.1), ("Thu", 195, 22, 19, 5.7)]</code>.</li>
+</ol>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Guided Practice 1 Starter</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>samples <span class="op">=</span> [(<span class="st">&quot;Mon&quot;</span>, <span class="dv">210</span>, <span class="dv">18</span>, <span class="dv">22</span>, <span class="fl">7.2</span>), (<span class="st">&quot;Tue&quot;</span>, <span class="dv">180</span>, <span class="dv">29</span>, <span class="dv">25</span>, <span class="fl">7.4</span>), (<span class="st">&quot;Wed&quot;</span>, <span class="dv">240</span>, <span class="dv">34</span>, <span class="dv">28</span>, <span class="fl">7.1</span>), (<span class="st">&quot;Thu&quot;</span>, <span class="dv">195</span>, <span class="dv">22</span>, <span class="dv">19</span>, <span class="fl">5.7</span>)]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> day, bin_, bout, ss, ph <span class="kw">in</span> samples:</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    rem <span class="op">=</span> (bin_ <span class="op">-</span> bout) <span class="op">/</span> bin_ <span class="op">*</span> <span class="fl">100.0</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    ok <span class="op">=</span> (bout <span class="op">&lt;=</span> <span class="fl">30.0</span>) <span class="kw">and</span> (ss <span class="op">&lt;=</span> <span class="fl">30.0</span>) <span class="kw">and</span> (<span class="fl">6.0</span> <span class="op">&lt;=</span> ph <span class="op">&lt;=</span> <span class="fl">9.0</span>) <span class="kw">and</span> (rem <span class="op">&gt;=</span> <span class="fl">85.0</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>day<span class="sc">}</span><span class="ss">: BOD_out=</span><span class="sc">{</span>bout<span class="sc">}</span><span class="ss"> mg/L (</span><span class="sc">{</span>rem<span class="sc">:.1f}</span><span class="ss">% rem), SS=</span><span class="sc">{</span>ss<span class="sc">}</span><span class="ss">, pH=</span><span class="sc">{</span>ph<span class="sc">}</span><span class="ss"> -&gt; </span><span class="sc">{</span><span class="st">&#39;PASS&#39;</span> <span class="cf">if</span> ok <span class="cf">else</span> <span class="st">&#39;VIOLATION&#39;</span><span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Mon: BOD_out=18 mg/L (91.4% rem), SS=22, pH=7.2 -&gt; PASS
+Tue: BOD_out=29 mg/L (83.9% rem), SS=25, pH=7.4 -&gt; VIOLATION
+Wed: BOD_out=34 mg/L (85.8% rem), SS=28, pH=7.1 -&gt; VIOLATION
+Thu: BOD_out=22 mg/L (88.7% rem), SS=19, pH=5.7 -&gt; VIOLATION</code></pre>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_06.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">06. Mastering Environmental Units — Air (ppmv ↔ ug/m^3), Water (pH, meq/L), Flows & LCA Scaling</span></a>
+<a href="lesson_08.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">08. for Loops, Accumulators & Parametric Environmental Sweeps</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

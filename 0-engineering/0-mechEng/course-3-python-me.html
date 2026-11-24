@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course 1: Fundamental Python for Mechanical Engineers | Mechanical Engineering</title>
+  <meta name="description" content="Complete module-by-module curriculum, 28 interactive Jupyter notebooks, convergence plan, and data-driven ML capstone specifications for Fundamental Python for Mechanical Engineers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+</head>
+<body>
+
+  <!--
+    SOURCE OF TRUTH:
+    Edit this file directly in:
+      10-py-project\0-engineering\0-mechEng\3-Fundamental_python-for-ME\COURSE_HUB.html
+    And edit any lesson notebook (.ipynb) in:
+      10-py-project\0-engineering\0-mechEng\3-Fundamental_python-for-ME\00-Introduction-Setup ... 10-Final-Projects
+    Then run:
+      python build_and_sync.py
+    to automatically rebuild all web lessons and sync this hub to 11-suhermantom.github.io!
+  -->
+
+  <header class="site-header"></header>
+
+  <main>
+    <!-- Hero & Overview -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../../index.html">Home</a> <span>/</span>
+          <a href="../index.html">STEM (0-engineering)</a> <span>/</span>
+          <a href="./index.html">0-mechEng</a> <span>/</span>
+          <span>3-Fundamental_python-for-ME</span>
+        </div>
+        <span class="badge badge-active">Course #3 (Revised Unabridged Edition) • Automate the Boring Engineering Work</span>
+        <h1 class="hero-title">Fundamental Python for Mechanical Engineers</h1>
+        <p class="hero-subtitle">
+          A complete, self-contained 14-week (28-lesson) computational curriculum written in an approachable <em>Automate the Boring Stuff with Python</em> style for <strong>undergraduate and first-time coding Mechanical Engineering students</strong>. Zero dry textbook dependency: every concept features step-by-step mental models, common bug alerts, 28 Manim animations, executed plots, and real CSV telemetry integrated directly with <strong>ME 200 &amp; ME 300 Thermodynamics</strong>, <strong>Fluid Mechanics</strong>, <strong>Heat &amp; Mass Transfer</strong>, <strong>Solar Thermal Engineering</strong>, <strong>Solids &amp; Vibrations</strong>, and <strong>First-Principles Machine Learning</strong>.
+        </p>
+
+        <div class="formula-showcase" style="margin-bottom: 1.5rem;">
+          $$\mathbf{K}\mathbf{u} = \mathbf{f}, \qquad m\ddot{x} + c\dot{x} + kx = F_0\cos(\omega t), \qquad \frac{1}{\sqrt{f}} = -2.0\log_{10}\left(\frac{\varepsilon/D}{3.7} + \frac{2.51}{\text{Re}\sqrt{f}}\right), \qquad \eta_{\text{th}} = 1 - \frac{q_{\text{out}}}{q_{\text{in}}}$$
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="./3-Fundamental_python-for-ME/index.html" class="btn btn-primary">
+            🌐 Open Unabridged Web Book (28 Lessons + 28 Manim Videos + 14 CSVs)
+          </a>
+          <a href="./3-Fundamental_python-for-ME/slides/Python_ME_All_Modules_00_to_10_Blank_Slides.pdf" class="btn btn-secondary" download>
+            📑 Complete Blank Lecture Slides (Modules 00–10, 110 Slides PDF)
+          </a>
+          
+          <a href="#capstone-projects" class="btn btn-secondary">
+            🚀 Integrated Capstone Projects
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deliverable 1: Detailed Week-by-Week & Module-by-Module Syllabus -->
+    <section class="section" id="syllabus">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-indigo">Detailed 14-Week Syllabus</span>
+            <h2 class="section-title">Module-by-Module Curriculum &amp; Mechanical Engineering Integration</h2>
+            <p class="section-desc">
+              Modules 00–09 follow the shared 70/30 foundation defined in <code>Coursebooks_project</code>, while Modules 10–12 specialize in mechanical design automation, predictive maintenance, and deep learning. All materials are maintained in <code>0-engineering/0-mechEng/3-Fundamental_python-for-ME</code>.
+            </p>
+          </div>
+          <a href="./3-Fundamental_python-for-ME/index.html" class="btn btn-primary btn-sm">Launch All 28 Notebooks →</a>
+        </div>
+
+        <table class="syllabus-table">
+          <thead>
+            <tr>
+              <th>Module / Week</th>
+              <th>Python &amp; Computational Topic</th>
+              <th>Integrated Math, Physics &amp; Mechanical Engineering Concept</th>
+              <th>Interactive Lessons &amp; .ipynb</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Module 00</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 1 (Shared)</span></td>
+              <td>Environment Setup, Anaconda/Miniconda, JupyterLab Workflow, Markdown &amp; LaTeX Equations</td>
+              <td><strong>Thermodynamics &amp; Mechanics Intro:</strong> Ideal gas law ($PV = mRT$), rotational shaft power ($P = T\omega$), and reproducible engineering calculation sheets.</td>
+              <td><a href="./3-Fundamental_python-for-ME/lesson_01.html" class="badge badge-active">Lesson 01 (.ipynb)</a> <a href="./3-Fundamental_python-for-ME/slides/Module_00_introduction_setup_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a></td>
+            </tr>
+            <tr>
+              <td><strong>Module 01</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 2 (Shared)</span></td>
+              <td>Variables, Numeric Types (`int`, `float`), String Manipulation, `f`-String Engineering Reports &amp; Units</td>
+              <td><strong>Statics &amp; Solid Mechanics:</strong> Uniaxial normal stress ($\sigma = F/A$), thin-walled cylindrical pressure vessels ($\sigma_{\text{hoop}} = Pr/t$), and thermal expansion ($\delta_T = \alpha L \Delta T$).</td>
+              <td>
+                <a href="./3-Fundamental_python-for-ME/lesson_02.html" class="badge badge-primary">Lesson 02</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_03.html" class="badge badge-primary">Lesson 03</a>
+                <a href="./3-Fundamental_python-for-ME/slides/Module_01_variables_datatypes_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 02</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 3 (Shared)</span></td>
+              <td>Control Flow: `if-elif-else` Conditionals, `for` Parametric Sweeps, `while` Convergence &amp; Newton-Raphson</td>
+              <td><strong>Fluid Mechanics &amp; Machine Design:</strong> von Mises safety factor ($N_y = S_y/\sigma'$), Reynolds laminar/turbulent transition ($\text{Re} = \rho VD/\mu$), iterative Colebrook friction factor $f$, and heat exchanger LMTD convergence.</td>
+              <td>
+                <a href="./3-Fundamental_python-for-ME/lesson_04.html" class="badge badge-primary">Lesson 04</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_05.html" class="badge badge-primary">Lesson 05</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_06.html" class="badge badge-primary">Lesson 06</a>
+                <a href="./3-Fundamental_python-for-ME/slides/Module_02_control_flow_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 03</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 4 (Shared)</span></td>
+              <td>Modular Functions (`def`), Positional/Keyword Arguments, Multi-Value Returns, Docstrings &amp; Custom Libraries</td>
+              <td><strong>Thermodynamics &amp; Heat Transfer:</strong> Reusable calculators for Otto/Brayton thermal efficiency ($\eta = 1 - r^{1-k}$), Darcy-Weisbach pipe pressure drop ($\Delta P$), and extended-surface fin efficiency ($\eta_f = \tanh(mL)/(mL)$).</td>
+              <td>
+                <a href="./3-Fundamental_python-for-ME/lesson_07.html" class="badge badge-primary">Lesson 07</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_08.html" class="badge badge-primary">Lesson 08</a>
+                <a href="./3-Fundamental_python-for-ME/slides/Module_03_functions_modules_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 04</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 5 (Shared)</span></td>
+              <td>Data Structures: Lists, 1D/2D Arrays, Immutable Tuples, Sets, and Nested Material Property Dictionaries</td>
+              <td><strong>Statics &amp; Materials Selection:</strong> 3D force/moment equilibrium ($\sum\vec{F}=\vec{0}, \sum\vec{M}=\vec{0}$), Ashby material selection lookup dictionaries ($E, \sigma_y, \rho, k$ for AISI 4140, Al 7075, Ti-6Al-4V).</td>
+              <td>
+                <a href="./3-Fundamental_python-for-ME/lesson_09.html" class="badge badge-primary">Lesson 09</a>
+                <a href="./3-Fundamental_python-for-ME/slides/Module_04_data_structures_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 05</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 6 (Shared)</span></td>
+              <td><code>NumPy</code> Numerical Computing: Vectorized Array Math, Broadcasting, Matrix Inversion &amp; Eigenvalue Problems</td>
+              <td><strong>Finite Element Truss Statics &amp; 2D Conduction:</strong> Direct stiffness matrix assembly ($\mathbf{K}\mathbf{u} = \mathbf{f}$), principal Cauchy stress tensor eigenvalues ($\det(\boldsymbol{\sigma} - \lambda\mathbf{I})=0$), and 2D steady heat conduction laplacian grids.</td>
+              <td>
+                <a href="./3-Fundamental_python-for-ME/lesson_10.html" class="badge badge-primary">Lesson 10</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_11.html" class="badge badge-primary">Lesson 11</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_12.html" class="badge badge-primary">Lesson 12</a>
+                <a href="./3-Fundamental_python-for-ME/slides/Module_05_numpy_numerical_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 06</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 7 (Shared)</span></td>
+              <td><code>Matplotlib</code> Engineering Visualization: Multi-Panel Subplots, Contour/3D Surface Plots &amp; Annotations</td>
+              <td><strong>Thermodynamic &amp; Solid Mechanics Diagrams:</strong> Automated $P\text{-}v$ and $T\text{-}s$ vapor power cycle diagrams, tensile stress-strain ($\sigma\text{-}\varepsilon$) curves with $0.2\%$ offset yield line, and shear/bending moment ($V\text{-}M$) diagrams.</td>
+              <td>
+                <a href="./3-Fundamental_python-for-ME/lesson_13.html" class="badge badge-primary">Lesson 13</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_14.html" class="badge badge-primary">Lesson 14</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_15.html" class="badge badge-primary">Lesson 15</a>
+                <a href="./3-Fundamental_python-for-ME/slides/Module_06_matplotlib_plotting_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 07</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 8 (Shared)</span></td>
+              <td>File I/O &amp; Experimental Data Processing: Reading `.txt`, `.csv`, `.xlsx`, Sensor Filtering &amp; Cleaning</td>
+              <td><strong>Experimental Mechanics &amp; Thermal Lab Telemetry:</strong> Parsing Instron universal testing machine logs, K-type thermocouple transient arrays, wind-tunnel Pitot-static traverses, and NIST thermophysical tables.</td>
+              <td>
+                <a href="./3-Fundamental_python-for-ME/lesson_16.html" class="badge badge-primary">Lesson 16</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_17.html" class="badge badge-primary">Lesson 17</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_18.html" class="badge badge-primary">Lesson 18</a>
+                <a href="./3-Fundamental_python-for-ME/slides/Module_07_file_io_data_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 08</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 9 (Shared)</span></td>
+              <td><code>SciPy</code> Scientific Computing: Constrained Optimization (`minimize`), ODE Integration (`solve_ivp`) &amp; Spline Fitting</td>
+              <td><strong>Dynamics, Vibrations &amp; Thermal Optimization:</strong> Single/Multi-DOF damped forced vibration ($m\ddot{x}+c\dot{x}+kx=F_0\cos\omega t$), transient lumped-capacitance cooling, and minimum-mass pressure vessel / fin optimization.</td>
+              <td>
+                <a href="./3-Fundamental_python-for-ME/lesson_19.html" class="badge badge-primary">Lesson 19</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_20.html" class="badge badge-primary">Lesson 20</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_21.html" class="badge badge-primary">Lesson 21</a>
+                <a href="./3-Fundamental_python-for-ME/slides/Module_08_scipy_engineering_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Module 09</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Week 10 (Shared)</span></td>
+              <td><code>SymPy</code> Symbolic Mathematics: Symbolic Algebra, Differentiation, Integration, ODEs &amp; Analytical Derivations</td>
+              <td><strong>Analytical Mechanics &amp; Elasticity:</strong> Symbolic integration of Euler-Bernoulli beam deflection ($EI\,w'''' = q(x)$), symbolic Jacobian derivation for robotic linkages, and analytical Carnot/Rankine work ratios.</td>
+              <td>
+                <a href="./3-Fundamental_python-for-ME/lesson_22.html" class="badge badge-primary">Lesson 22</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_23.html" class="badge badge-primary">Lesson 23</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_24.html" class="badge badge-primary">Lesson 24</a>
+                <a href="./3-Fundamental_python-for-ME/slides/Module_09_sympy_symbolic_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Modules 10–12</strong><br><span style="font-size:0.8rem; color:var(--text-muted);">Weeks 11–14 (ME Specialized)</span></td>
+              <td>Integrated Mechanical System Simulation &amp; Applied Machine Learning (`Scikit-Learn`, `TensorFlow`, `Torchvision`, `Torchtext`)</td>
+              <td><strong>Capstone Mechanical Design &amp; ML Surrogates:</strong> Full Rankine cycle analyzer, cantilever/simply-supported beam solver, shell-and-tube heat exchanger sizing, FFT vibration modal analyzer, and ML predictive maintenance capstones.</td>
+              <td>
+                <a href="./3-Fundamental_python-for-ME/lesson_25.html" class="badge badge-active">Lesson 25</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_26.html" class="badge badge-active">Lesson 26</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_27.html" class="badge badge-active">Lesson 27</a>
+                <a href="./3-Fundamental_python-for-ME/lesson_28.html" class="badge badge-active">Lesson 28</a>
+                <a href="./3-Fundamental_python-for-ME/slides/Module_10_integrated_capstones_ml_Slides_Blank.pdf" class="badge badge-primary" download>📑 Slides</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Deliverable 4: Data-Driven Project Specs (Course 1) -->
+    <section class="section" style="background: var(--bg-subtle);" id="capstone-projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-active">Deliverable 4 • Applied Capstone Specs</span>
+            <h2 class="section-title">Data-Driven Mechanical Engineering Capstone Projects</h2>
+            <p class="section-desc">
+              Three applied capstone projects combining physical mechanical engineering governing equations with real datasets from Kaggle, UCI, OpenML, Hugging Face, and Papers With Code.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <!-- Project 1 -->
+          <article class="card">
+            <div>
+              <span class="badge badge-primary" style="margin-bottom:0.5rem;">Capstone 1 • Turbomachinery &amp; Power</span>
+              <h3 class="card-title">Turbofan Remaining Useful Life (RUL) &amp; Combined-Cycle Power Surrogate</h3>
+              <p class="card-text">
+                <strong>Engineering Physics:</strong> Brayton-Rankine combined-cycle first/second law efficiency ($\eta_{\text{CC}} = \eta_B + \eta_R - \eta_B\eta_R$) and compressor/turbine isentropic degradation ($\eta_c, \eta_t$).<br><br>
+                <strong>Datasets:</strong>
+                <ul style="padding-left:1.15rem; font-size:0.86rem; margin-top:0.35rem;">
+                  <li><strong>Kaggle:</strong> NASA CMAPSS Jet Engine Simulated Data (`FD001–FD004`).</li>
+                  <li><strong>UCI ML Repository:</strong> Combined Cycle Power Plant (`CCPP`, 9,568 hourly points of $T_{\text{amb}}, P_{\text{atm}}, \text{RH}, P_{\text{vac}} \to \dot{W}_{\text{net}}$).</li>
+                  <li><strong>OpenML:</strong> Naval Propulsion Compressor Decay (`ID: 40966`).</li>
+                </ul>
+                <strong style="display:block; margin-top:0.5rem; font-size:0.86rem;">Python ML Stack:</strong> <code>Scikit-Learn</code> (`RandomForestRegressor`, `GradientBoostingRegressor`, `PCA` sensor denoising) + <code>TensorFlow</code> (`Keras` LSTM sequence-to-RUL predictor).
+              </p>
+            </div>
+            <div class="card-footer">
+              <a href="./3-Fundamental_python-for-ME/lesson_25.html" class="btn btn-primary btn-sm">Base Notebook (Lesson 25) →</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card">
+            <div>
+              <span class="badge badge-indigo" style="margin-bottom:0.5rem;">Capstone 2 • Solid Mechanics &amp; Vision</span>
+              <h3 class="card-title">Automated Steel Surface Defect Inspection &amp; Maintenance Log NLP</h3>
+              <p class="card-text">
+                <strong>Engineering Physics:</strong> Fracture mechanics stress intensity factor ($K_I = Y\sigma\sqrt{\pi a}$), fatigue crack initiation at surface inclusions/scratches, and reliability-centered maintenance.<br><br>
+                <strong>Datasets:</strong>
+                <ul style="padding-left:1.15rem; font-size:0.86rem; margin-top:0.35rem;">
+                  <li><strong>Papers With Code / Kaggle:</strong> NEU Surface Defect Database (1,800 hot-rolled steel micrographs across 6 defect classes: crazing, inclusion, patches, pitted, rolled-in scale, scratches).</li>
+                  <li><strong>Hugging Face / UCI:</strong> AI4I 2020 Predictive Maintenance &amp; annotated factory operator work-order text logs.</li>
+                </ul>
+                <strong style="display:block; margin-top:0.5rem; font-size:0.86rem;">Python ML Stack:</strong> <code>Torchvision</code> (transfer-learned `ResNet-18` defect classifier + bounding-box transforms) + <code>Torchtext</code> (maintenance log severity classifier).
+              </p>
+            </div>
+            <div class="card-footer">
+              <a href="./3-Fundamental_python-for-ME/lesson_26.html" class="btn btn-primary btn-sm">Base Notebook (Lesson 26) →</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="card">
+            <div>
+              <span class="badge badge-active" style="margin-bottom:0.5rem;">Capstone 3 • Heat Transfer &amp; Aero-Acoustics</span>
+              <h3 class="card-title">Physics-Informed Heat Exchanger Surrogate &amp; Airfoil Aero-Vibration</h3>
+              <p class="card-text">
+                <strong>Engineering Physics:</strong> 2D steady/transient heat conduction ($\nabla^2 T = \frac{1}{\alpha}\frac{\partial T}{\partial t}$), $\varepsilon\text{-NTU}$ heat exchanger rating, and turbulent boundary-layer trailing-edge vortex shedding.<br><br>
+                <strong>Datasets:</strong>
+                <ul style="padding-left:1.15rem; font-size:0.86rem; margin-top:0.35rem;">
+                  <li><strong>OpenML / UCI:</strong> NASA Airfoil Self-Noise Dataset (`OpenML ID: 43999`, angle of attack $\alpha$, chord $c$, $U_\infty$, displacement thickness $\delta^* \to \text{SPL}$ dB).</li>
+                  <li><strong>Government Portals &amp; Google Dataset Search:</strong> NREL Wind Turbine Drivetrain Vibration &amp; NIST Heat Exchanger Fouling Benchmarks.</li>
+                </ul>
+                <strong style="display:block; margin-top:0.5rem; font-size:0.86rem;">Python ML Stack:</strong> <code>TensorFlow</code> (Physics-Informed Neural Network enforcing PDE residual in custom loss) + <code>Scikit-Learn</code> (`GaussianProcessRegressor`).
+              </p>
+            </div>
+            <div class="card-footer">
+              <a href="./3-Fundamental_python-for-ME/lesson_27.html" class="btn btn-primary btn-sm">Base Notebook (Lessons 27–28) →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 Mukhamad Suhermanto • Course 1: Fundamental Python for Mechanical Engineers (<code>3-Fundamental_python-for-ME</code>)</span>
+        <div style="display:flex; gap:1rem;">
+          <a href="./index.html">← Mechanical Engineering</a>
+          Coursebooks_project
+          <a href="../2-envEng/course-1-python-env.html">Course 2 (EnvEng Python) →</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

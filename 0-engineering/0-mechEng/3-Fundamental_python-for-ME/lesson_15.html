@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 15: Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item active"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>06-Matplotlib-Plotting</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_06_matplotlib_plotting_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/06-Matplotlib-Plotting__03-Engineering-Diagrams.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/ME200_Saturated_Water_Temp_Table.csv" class="ipynb-dl-btn" download>📊 ME200_Saturated_Water_Temp_Table.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-15-mechanical-engineering-diagrams-t-s-cycles-shearmoment-v-m-plots">Lesson
+15: Mechanical Engineering Diagrams — <span
+class="math inline">\(T\)</span>-<span class="math inline">\(s\)</span>
+Cycles &amp; Shear/Moment (<span class="math inline">\(V\)</span>-<span
+class="math inline">\(M\)</span>) Plots</h1>
+<h2
+id="the-boring-stuff-problem-drawing-clean-power-cycle-beam-diagrams-by-hand">The
+“Boring Stuff” Problem: Drawing Clean Power-Cycle &amp; Beam Diagrams by
+Hand</h2>
+<p>In <strong>Thermodynamics I/II (<code>ME 200</code> &amp;
+<code>ME 300</code>)</strong> and <strong>Statics/Solids</strong>,
+sketching an accurate Rankine <span
+class="math inline">\(T\)</span>-<span class="math inline">\(s\)</span>
+diagram or Shear/Bending Moment (<span
+class="math inline">\(V\)</span>-<span class="math inline">\(M\)</span>)
+diagram by hand leaves critical values blurry—and re-drawing it after
+moving a load or changing condenser pressure is painful.</p>
+<p>In this lesson, you will build three signature engineering diagrams
+programmatically directly from physics and course CSV tables:</p>
+<ol type="1">
+<li><strong>Ideal Regenerative/Superheated Rankine Cycle <span
+class="math inline">\(T\)</span>-<span class="math inline">\(s\)</span>
+Diagram</strong> overlaid onto the actual steam dome
+(<code>ME200_Saturated_Water_Temp_Table.csv</code>),</li>
+<li><strong>Cantilever/Simply-Supported Beam Shear Force <span
+class="math inline">\(V(x)\)</span> and Bending Moment <span
+class="math inline">\(M(x)\)</span> Diagram</strong> with shaded area
+and annotated peak moment,</li>
+<li><strong>NACA Airfoil / Finite-Wing Drag Polar (<span
+class="math inline">\(C_L\)</span> vs <span
+class="math inline">\(C_D\)</span>)</strong> showing peak range <span
+class="math inline">\((L/D)_{\max}\)</span> tangent!</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Diagram 1 (ME 200 / ME 300): Steam Rankine Cycle T-s Diagram with Real Saturation Dome</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>sat_p <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path(<span class="st">&quot;datasets/ME200_Saturated_Water_Temp_Table.csv&quot;</span>), Path(<span class="st">&quot;../datasets/ME200_Saturated_Water_Temp_Table.csv&quot;</span>)] <span class="cf">if</span> p.exists())</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>sat <span class="op">=</span> np.loadtxt(sat_p, delimiter<span class="op">=</span><span class="st">&quot;,&quot;</span>, skiprows<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>T_dome, P_dome, sf, sg <span class="op">=</span> sat[:, <span class="dv">0</span>], sat[:, <span class="dv">1</span>], sat[:, <span class="dv">5</span>], sat[:, <span class="dv">9</span>]</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Superheated Ideal Rankine Cycle: P_cond = 0.1 bar (45.8 C), P_boiler = 80 bar (295 C sat, superheat to 500 C)</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>s1, T1 <span class="op">=</span> <span class="fl">0.649</span>, <span class="fl">45.8</span>    <span class="co"># Pump inlet: saturated liquid at 0.1 bar</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>s2, T2 <span class="op">=</span> <span class="fl">0.649</span>, <span class="fl">46.5</span>    <span class="co"># Pump outlet: slight T rise (compressed liquid at 80 bar)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>s2f, T2f <span class="op">=</span> <span class="fl">3.207</span>, <span class="fl">295.0</span> <span class="co"># Saturated liquid at 80 bar (economizer end)</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>s2g, T2g <span class="op">=</span> <span class="fl">5.743</span>, <span class="fl">295.0</span> <span class="co"># Saturated vapor at 80 bar (evaporator end)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>s3, T3 <span class="op">=</span> <span class="fl">6.724</span>, <span class="fl">500.0</span>   <span class="co"># Turbine inlet: superheated 80 bar, 500 C</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>s4, T4 <span class="op">=</span> <span class="fl">6.724</span>, <span class="fl">45.8</span>    <span class="co"># Ideal turbine exhaust inside dome</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>s_cyc <span class="op">=</span> [s1, s2, s2f, s2g, s3, s4, s1]</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>T_cyc <span class="op">=</span> [T1, T2, T2f, T2g, T3, T4, T1]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">7.5</span>, <span class="fl">4.8</span>))</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>ax.plot(sf, T_dome, <span class="st">&quot;-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#94a3b8&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">&quot;Saturation Dome&quot;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>ax.plot(sg, T_dome, <span class="st">&quot;-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#94a3b8&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>ax.plot(s_cyc, T_cyc, <span class="st">&quot;o-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, lw<span class="op">=</span><span class="fl">2.3</span>, markersize<span class="op">=</span><span class="dv">6</span>, label<span class="op">=</span><span class="st">&quot;Ideal Rankine Cycle (80 bar / 500 C)&quot;</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>ax.fill(s_cyc, T_cyc, color<span class="op">=</span><span class="st">&quot;#fecaca&quot;</span>, alpha<span class="op">=</span><span class="fl">0.25</span>, label<span class="op">=</span><span class="st">&quot;Net Specific Work $w_{</span><span class="ch">\\</span><span class="st">mathrm</span><span class="sc">{net}</span><span class="st">} = </span><span class="ch">\\</span><span class="st">oint T</span><span class="ch">\\</span><span class="st">,ds$&quot;</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> [(<span class="st">&quot;1 (Cond Out)&quot;</span>, (s1, T1), (<span class="op">-</span><span class="dv">15</span>, <span class="op">-</span><span class="dv">18</span>)),</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>          (<span class="st">&quot;2f&quot;</span>, (s2f, T2f), (<span class="op">-</span><span class="dv">22</span>, <span class="dv">6</span>)),</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>          (<span class="st">&quot;2g&quot;</span>, (s2g, T2g), (<span class="op">-</span><span class="dv">20</span>, <span class="dv">8</span>)),</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>          (<span class="st">&quot;3 (Turb In)&quot;</span>, (s3, T3), (<span class="dv">8</span>, <span class="op">-</span><span class="dv">4</span>)),</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>          (<span class="st">&quot;4 (Exhaust)&quot;</span>, (s4, T4), (<span class="dv">8</span>, <span class="op">-</span><span class="dv">12</span>))]</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> txt, xy, ofs <span class="kw">in</span> labels:</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    ax.annotate(txt, xy<span class="op">=</span>xy, xytext<span class="op">=</span>ofs, textcoords<span class="op">=</span><span class="st">&quot;offset points&quot;</span>, fontsize<span class="op">=</span><span class="fl">8.5</span>, fontweight<span class="op">=</span><span class="st">&quot;bold&quot;</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">&quot;Superheated Steam Rankine Power Cycle on Real Water $T$-$s$ Dome&quot;</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">&quot;Specific Entropy $s$ [kJ/(kg$</span><span class="ch">\\</span><span class="st">cdot$K)]&quot;</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">&quot;Temperature $T$ [$^</span><span class="ch">\\</span><span class="st">circ$C]&quot;</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="dv">0</span>, <span class="dv">560</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>ax.legend(loc<span class="op">=</span><span class="st">&quot;upper left&quot;</span>, fontsize<span class="op">=</span><span class="fl">8.5</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_15_fig_01.png" alt="Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots Output Plot 1" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Diagram 2 (Statics &amp; Solid Mechanics): Shear Force V(x) &amp; Bending Moment M(x) Diagram</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Simply supported shaft of length L = 4.0 m: Uniform load w = 3.0 kN/m + Point load P = 10 kN at a = 2.5 m</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>L, w, P, a <span class="op">=</span> <span class="fl">4.0</span>, <span class="fl">3.0</span>, <span class="fl">10.0</span>, <span class="fl">2.5</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>R_B <span class="op">=</span> (w <span class="op">*</span> L <span class="op">*</span> (L <span class="op">/</span> <span class="fl">2.0</span>) <span class="op">+</span> P <span class="op">*</span> a) <span class="op">/</span> L</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>R_A <span class="op">=</span> w <span class="op">*</span> L <span class="op">+</span> P <span class="op">-</span> R_B</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="fl">0.0</span>, L, <span class="dv">801</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> R_A <span class="op">-</span> w <span class="op">*</span> x <span class="op">-</span> np.where(x <span class="op">&gt;=</span> a, P, <span class="fl">0.0</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> R_A <span class="op">*</span> x <span class="op">-</span> <span class="fl">0.5</span> <span class="op">*</span> w <span class="op">*</span> (x <span class="op">**</span> <span class="dv">2</span>) <span class="op">-</span> np.where(x <span class="op">&gt;=</span> a, P <span class="op">*</span> (x <span class="op">-</span> a), <span class="fl">0.0</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>idx_max <span class="op">=</span> np.argmax(M)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">7.6</span>, <span class="fl">5.4</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>ax1.plot(x, V, <span class="st">&quot;-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>ax1.fill_between(x, V, <span class="dv">0</span>, color<span class="op">=</span><span class="st">&quot;#bae6fd&quot;</span>, alpha<span class="op">=</span><span class="fl">0.45</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>ax1.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">&quot;#0f172a&quot;</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">&quot;Shear $V(x)$ [kN]&quot;</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="ss">f&quot;Beam V-M Diagrams ($R_A = </span><span class="sc">{</span>R_A<span class="sc">:.2f}</span><span class="ss">$ kN, $R_B = </span><span class="sc">{</span>R_B<span class="sc">:.2f}</span><span class="ss">$ kN)&quot;</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>ax1.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>ax2.plot(x, M, <span class="st">&quot;-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>ax2.fill_between(x, M, <span class="dv">0</span>, color<span class="op">=</span><span class="st">&quot;#fecaca&quot;</span>, alpha<span class="op">=</span><span class="fl">0.45</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>ax2.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">&quot;#0f172a&quot;</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>ax2.plot(x[idx_max], M[idx_max], <span class="st">&quot;ko&quot;</span>, markersize<span class="op">=</span><span class="dv">6</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>ax2.annotate(<span class="ss">f&quot;$M_</span><span class="ch">{{\\</span><span class="ss">max</span><span class="ch">}}</span><span class="ss"> = </span><span class="sc">{</span>M[idx_max]<span class="sc">:.2f}</span><span class="ss">$ kN$</span><span class="ch">\\</span><span class="ss">cdot$m at x = </span><span class="sc">{</span>x[idx_max]<span class="sc">:.2f}</span><span class="ss"> m&quot;</span>,</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>             xy<span class="op">=</span>(x[idx_max], M[idx_max]), xytext<span class="op">=</span>(x[idx_max]<span class="op">-</span><span class="fl">1.1</span>, M[idx_max]<span class="op">*</span><span class="fl">0.45</span>),</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>             arrowprops<span class="op">=</span><span class="bu">dict</span>(arrowstyle<span class="op">=</span><span class="st">&quot;-&gt;&quot;</span>), fontsize<span class="op">=</span><span class="dv">9</span>, fontweight<span class="op">=</span><span class="st">&quot;bold&quot;</span>)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">&quot;Beam Position $x$ [m]&quot;</span>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>ax2.set_ylabel(<span class="st">&quot;Bending Moment $M(x)$ [kN$</span><span class="ch">\\</span><span class="st">cdot$m]&quot;</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>ax2.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_15_fig_02.png" alt="Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots Output Plot 2" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<p>Notice that super clean
+<code>np.where(x &gt;= a, P * (x - a), 0.0)</code> trick—that is
+<strong>Macaulay’s singularity step function</strong> coded cleanly in
+one vectorized NumPy line!</p>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>Why does the shaded loop area <span class="math inline">\(\oint
+T\,ds\)</span> on a Rankine <span class="math inline">\(T\)</span>-<span
+class="math inline">\(s\)</span> diagram equal net cycle work?</li>
+<li>Look at <code>np.where(x &gt;= a, P * (x - a), 0.0)</code>—why does
+this produce a slope jump (corner) in <span
+class="math inline">\(M(x)\)</span> and a vertical drop in <span
+class="math inline">\(V(x)\)</span> right at <span
+class="math inline">\(x = a\)</span>?</li>
+<li>Why did we pass <code>sharex=True</code> when stacking Shear
+<code>V(x)</code> directly above Moment <code>M(x)</code>?</li>
+<li>What does <code>textcoords="offset points"</code> do inside
+<code>ax.annotate</code>?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-parabolic-wing-drag-polar-max-ld-tangent-fluid-mechanics">Guided
+Practice Problem 1 (Worked Self-Check): Parabolic Wing Drag Polar &amp;
+Max <span class="math inline">\((L/D)\)</span> Tangent
+(<code>Fluid Mechanics</code>)</h2>
+<p>Using parabolic polar <span class="math inline">\(C_D = C_{D,0} +
+\frac{C_L^2}{\pi e AR}\)</span> (<code>CD0 = 0.024</code>,
+<code>AR = 8.0</code>, <code>e = 0.85</code>), sweep <span
+class="math inline">\(C_L \in [0, 1.5]\)</span>, plot <span
+class="math inline">\(C_D\)</span> vs <span
+class="math inline">\(C_L\)</span>, draw the tangent line from the
+origin <span class="math inline">\((0, 0)\)</span> touching the curve
+right at optimal glide <span class="math inline">\(C_L^* =
+\sqrt{C_{D,0}\pi e AR}\)</span>, and mark <span
+class="math inline">\((L/D)_{\max}\)</span>.</p>
+<details>
+<summary>
+Hint: Slope of ray from origin is CL / CD = L / D
+</summary>
+<p>The ray passing through the origin that just grazes the polar curve
+has maximum slope <span class="math inline">\((L/D)_{\max}\)</span>!</p>
+</details>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Wing Drag Polar &amp; Origin Tangent</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>CD0, AR, e <span class="op">=</span> <span class="fl">0.024</span>, <span class="fl">8.0</span>, <span class="fl">0.85</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>CL <span class="op">=</span> np.linspace(<span class="fl">0.0</span>, <span class="fl">1.5</span>, <span class="dv">200</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>CD <span class="op">=</span> CD0 <span class="op">+</span> (CL <span class="op">**</span> <span class="dv">2</span>) <span class="op">/</span> (np.pi <span class="op">*</span> e <span class="op">*</span> AR)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>CL_opt <span class="op">=</span> np.sqrt(CD0 <span class="op">*</span> np.pi <span class="op">*</span> e <span class="op">*</span> AR)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>CD_opt <span class="op">=</span> <span class="fl">2.0</span> <span class="op">*</span> CD0</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>LD_max <span class="op">=</span> CL_opt <span class="op">/</span> CD_opt</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.8</span>, <span class="fl">4.4</span>))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>ax.plot(CD, CL, <span class="st">&quot;-&quot;</span>, color<span class="op">=</span><span class="st">&quot;#0284c7&quot;</span>, lw<span class="op">=</span><span class="fl">2.3</span>, label<span class="op">=</span><span class="st">&quot;Parabolic Drag Polar&quot;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>ax.plot([<span class="dv">0</span>, CD_opt <span class="op">*</span> <span class="fl">1.4</span>], [<span class="dv">0</span>, CL_opt <span class="op">*</span> <span class="fl">1.4</span>], <span class="st">&quot;--&quot;</span>, color<span class="op">=</span><span class="st">&quot;#dc2626&quot;</span>, lw<span class="op">=</span><span class="fl">1.6</span>, label<span class="op">=</span><span class="ss">f&quot;Max $(L/D)_</span><span class="ch">{{\\</span><span class="ss">max</span><span class="ch">}}</span><span class="ss"> = </span><span class="sc">{</span>LD_max<span class="sc">:.1f}</span><span class="ss">$ Ray&quot;</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>ax.plot(CD_opt, CL_opt, <span class="st">&quot;ko&quot;</span>, markersize<span class="op">=</span><span class="dv">7</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>ax.annotate(<span class="ss">f&quot;Opt Glide ($C_L=</span><span class="sc">{</span>CL_opt<span class="sc">:.2f}</span><span class="ss">, C_D=</span><span class="sc">{</span>CD_opt<span class="sc">:.3f}</span><span class="ss">$)&quot;</span>, xy<span class="op">=</span>(CD_opt, CL_opt),</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>            xytext<span class="op">=</span>(CD_opt <span class="op">+</span> <span class="fl">0.02</span>, CL_opt <span class="op">-</span> <span class="fl">0.25</span>), arrowprops<span class="op">=</span><span class="bu">dict</span>(arrowstyle<span class="op">=</span><span class="st">&quot;-&gt;&quot;</span>), fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">&quot;3D Finite Wing Aerodynamic Drag Polar (Fluids Module 7)&quot;</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">&quot;Total Drag Coefficient $C_D$&quot;</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">&quot;Lift Coefficient $C_L$&quot;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>, <span class="fl">0.14</span>)<span class="op">;</span> ax.set_ylim(<span class="dv">0</span>, <span class="fl">1.55</span>)<span class="op">;</span> ax.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)<span class="op">;</span> ax.legend()<span class="op">;</span> fig.tight_layout()</span></code></pre></div>
+<figure style="margin:1.25rem 0; text-align:center;">
+<img src="assets/lesson_15_fig_03.png" alt="Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots Output Plot 3" style="max-width:100%; border:1px solid var(--border-color); border-radius:8px;">
+</figure>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Ideal Otto Cycle <span
+class="math inline">\(P\)</span>-<span class="math inline">\(V\)</span>
+Diagram (<code>ME 200</code>):</strong> For compression ratio <span
+class="math inline">\(r = 9.0\)</span> (<span class="math inline">\(V_1
+= 0.5\text{ L}, P_1 = 100\text{ kPa}, T_1 = 300\text{ K}, T_3 =
+2000\text{ K}, k = 1.4\)</span>), plot all 4 processes (isentropic
+compression <code>1-&gt;2</code> curved, constant-<span
+class="math inline">\(V\)</span> <code>2-&gt;3</code>, isentropic
+expansion <code>3-&gt;4</code> curved, <code>4-&gt;1</code>) and shade
+net cycle work.</li>
+<li><strong>Mohr’s Circle Stress Diagram
+(<code>Solid Mechanics</code>):</strong> Plot the circular locus <span
+class="math inline">\((\sigma_n(\theta), \tau_{nt}(\theta))\)</span> for
+plane stress <span class="math inline">\(\sigma_x = 90\text{ MPa},
+\sigma_y = -30\text{ MPa}, \tau_{xy} = 40\text{ MPa}\)</span> and
+annotate <span class="math inline">\(\sigma_1, \sigma_2,
+\tau_{\max}\)</span>.</li>
+<li><strong>Pipe HGL &amp; EGL Step Drop
+(<code>Fluid Mechanics</code>):</strong> Plot both Energy Grade Line and
+Hydraulic Grade Line along a 3-section pipe with a sudden expansion at
+<span class="math inline">\(x = 30\text{ m}\)</span>.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Beam Macaulay VM Diagram</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_15_BeamMacaulayVMDiagramScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_14.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">14. Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_16.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">16. Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

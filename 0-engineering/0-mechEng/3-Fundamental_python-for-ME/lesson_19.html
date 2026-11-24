@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 19: `SciPy` Root-Finding & Constrained Engineering Optimization – Fundamental Python for Mechanical Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–28)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Mechanical Engineers</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-3-python-me.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to MechEng Python Course Hub</a></div>
+        <div class="book-badge">Mech Eng • Course #3 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Mechanical Engineers</h1>
+        <div class="book-subtitle">Automate the Boring Engineering Work</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 28 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item"><span class="chapter-num">01</span><span>Welcome to Python — Automating the Boring Engineering Stuff</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Numbers, Operators, Expressions & Engineering Unit Hygiene</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Strings, Text Manipulation & Publication-Grade Engineering Reports</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Decision Making in Engineering (`if` / `elif` / `else`)</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>`for` Loops & Automating Parametric Design Sweeps</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>`while` Loops, Convergence Criteria & Hand-Built Nonlinear Solvers</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Defining Functions (`def`) — Build Your Own Engineering Toolbox</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>Flexible Arguments (`*args`, `**kwargs`), Keyword Safety & Built-In Modules</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>Python Data Structures — Lists, Tuples, Sets & Engineering Dictionaries</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>`NumPy` Arrays — Vectorized Math 50x Faster Than Loops</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>`NumPy` Linear Algebra — Trusses, Thermal Networks & Eigenvalues (`Ku = f`)</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Vectorized Engineering Calculus — Numerical Derivatives, Work Integrals & 2D Conduction</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>`Matplotlib` Essentials — Publication-Grade Engineering Plots in Minutes</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Multi-Panel Subplots, Dual Axes (`twinx`), Error Bars & Contour Maps</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Mechanical Engineering Diagrams — $T$-$s$ Cycles & Shear/Moment ($V$-$M$) Plots</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>Automating Plain-Text Files & Raw Lab Sensor Logs (`with open` & `pathlib`)</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Tabular Engineering Telemetry with `pandas` (CSVs, Tables & Filtering)</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_19.html" class="nav-item active"><span class="chapter-num">19</span><span>`SciPy` Root-Finding & Constrained Engineering Optimization</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>`SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>`SciPy` Table Interpolation & Nonlinear Model Fitting (`CubicSpline` & `curve_fit`)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>`SymPy` Symbolic Algebra — Never Drop a Negative Sign Again</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>`SymPy` Symbolic Calculus & Exact Analytical ODEs (`diff`, `integrate`, `dsolve`)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>`SymPy` Systems, Measurement Uncertainty Jacobians & `lambdify` Speedups</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Final Projects</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>Thermodynamic Power Cycle Simulator & Data-Driven Plant Surrogate</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Euler–Bernoulli Structural Beam Solver & Laser Deflection Calibration</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Coupled Heat Exchanger, Pipe Friction & Solar Thermal Loop</span></a>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>Vibrations, FFT Spectral Diagnostics & First-Principles Machine Learning</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Python for ME • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>08-SciPy-Engineering</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/Module_08_scipy_engineering_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/08-SciPy-Engineering__01-Optimization.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          <a href="datasets/Fluids_Moody_Friction_Dataset.csv" class="ipynb-dl-btn" download>📊 Fluids_Moody_Friction_Dataset.csv</a>
+        </div>
+      </div>
+      <h1
+id="lesson-19-scipy-root-finding-constrained-engineering-optimization">Lesson
+19: <code>SciPy</code> Root-Finding &amp; Constrained Engineering
+Optimization</h1>
+<h2
+id="the-boring-stuff-problem-trial-and-error-guessing-in-piping-vessel-design">The
+“Boring Stuff” Problem: Trial-and-Error Guessing in Piping &amp; Vessel
+Design</h2>
+<p>In Lesson 06 we hand-coded our own <code>while</code> bisection loop.
+That works for a quick 1-variable check, but professional engineering
+requires solving <strong>multi-loop piping systems</strong>, finding
+exact <strong>critical pipe diameters</strong>, and designing
+<strong>minimum-weight pressure vessels</strong> subject to ASME stress
+and volume limits.</p>
+<p><strong><code>scipy.optimize</code></strong> gives you battle-tested
+industrial numerical solvers written in compiled C/Fortran:</p>
+<ul>
+<li><strong><code>brentq(f, a, b)</code>:</strong> Fast, guaranteed
+root-finding for any 1D implicit equation where <code>f(a)</code> and
+<code>f(b)</code> have opposite signs (combines bisection safety with
+inverse-quadratic speed!).</li>
+<li><strong><code>root(F, x0)</code>:</strong> Solves coupled nonlinear
+systems of <span class="math inline">\(N\)</span> equations in <span
+class="math inline">\(N\)</span> unknowns simultaneously (multi-branch
+pipe networks, chemical equilibrium, nonlinear trusses!).</li>
+<li><strong><code>minimize(cost_fn, x0, bounds=..., constraints=...)</code>:</strong>
+Finds optimal dimensions <span class="math inline">\((r^*, t^*,
+L^*)\)</span> minimizing mass or lifetime cost while obeying inequality
+constraints (<code>stress &lt;= Sy / FOS</code>).</li>
+</ul>
+<hr />
+<h2 id="watch-out-two-golden-rules-for-scipy.optimize">Watch Out! Two
+Golden Rules for <code>scipy.optimize</code></h2>
+<ol type="1">
+<li><strong>Always Check <code>res.success</code> Before Trusting
+<code>res.x</code>!</strong> An unconstrained optimizer can fail to
+converge and still populate <code>.x</code> with garbage. Write
+<code>assert res.success, res.message</code>!</li>
+<li><strong>Scale Optimization Variables Close to Order ~1:</strong> If
+radius <span class="math inline">\(r \sim 0.5\text{ m}\)</span> and
+pressure is <span class="math inline">\(2\times 10^6\text{ Pa}\)</span>,
+scale stress constraints in <strong>MPa</strong> (or dimensionless
+<code>FOS - 1.5 &gt;= 0</code>) so numerical step sizes behave
+cleanly!</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> brentq, root, minimize</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Fluid Mechanics Module 5): Exact Pump-System Intersection (brentq) + 2-Branch Parallel Network (root)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Pump curve: H_pump(Q) = 42 - 0.018 * Q_Ls^2  [m]</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># System curve: H_sys(Q) = 16 + 0.029 * Q_Ls^2 [m] (Static lift 16 m + Darcy pipe losses)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>H_pump <span class="op">=</span> <span class="kw">lambda</span> Q_ls: <span class="fl">42.0</span> <span class="op">-</span> <span class="fl">0.018</span> <span class="op">*</span> (Q_ls <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>H_sys <span class="op">=</span> <span class="kw">lambda</span> Q_ls: <span class="fl">16.0</span> <span class="op">+</span> <span class="fl">0.029</span> <span class="op">*</span> (Q_ls <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>Q_star <span class="op">=</span> brentq(<span class="kw">lambda</span> q: H_pump(q) <span class="op">-</span> H_sys(q), <span class="fl">0.1</span>, <span class="fl">60.0</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;=== Pump-System Operating Point via brentq ===&quot;</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Matched Flow Q* = </span><span class="sc">{</span>Q_star<span class="sc">:.4f}</span><span class="ss"> L/s | Operating Head H* = </span><span class="sc">{</span>H_pump(Q_star)<span class="sc">:.3f}</span><span class="ss"> m&quot;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Coupled 2-Branch Parallel Pipe Solver via scipy.optimize.root:</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Total flow Q1 + Q2 = 120 L/s = 0.120 m^3/s; Equal head loss h_f1(Q1) = h_f2(Q2)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> colebrook(Re, eps_D):</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> Re <span class="op">&lt;</span> <span class="dv">2300</span>: <span class="cf">return</span> <span class="fl">64.0</span> <span class="op">/</span> <span class="bu">max</span>(Re, <span class="fl">1.0</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> brentq(<span class="kw">lambda</span> f: <span class="dv">1</span><span class="op">/</span>math.sqrt(f) <span class="op">+</span> <span class="dv">2</span><span class="op">*</span>math.log10(eps_D<span class="op">/</span><span class="fl">3.7</span> <span class="op">+</span> <span class="fl">2.51</span><span class="op">/</span>(Re<span class="op">*</span>math.sqrt(f))), <span class="fl">1e-4</span>, <span class="fl">0.2</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> branch_hf(Q, L, D, eps<span class="op">=</span><span class="fl">4.5e-5</span>, K<span class="op">=</span><span class="fl">2.0</span>, nu<span class="op">=</span><span class="fl">1.004e-6</span>):</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    V <span class="op">=</span> Q <span class="op">/</span> (math.pi <span class="op">*</span> D<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> <span class="fl">4.0</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    f <span class="op">=</span> colebrook(<span class="bu">abs</span>(V) <span class="op">*</span> D <span class="op">/</span> nu, eps <span class="op">/</span> D)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (f <span class="op">*</span> L <span class="op">/</span> D <span class="op">+</span> K) <span class="op">*</span> (V <span class="op">*</span> <span class="bu">abs</span>(V)) <span class="op">/</span> (<span class="fl">2.0</span> <span class="op">*</span> <span class="fl">9.81</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parallel_residual(vars_q):</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    Q1, Q2 <span class="op">=</span> vars_q</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        (Q1 <span class="op">+</span> Q2) <span class="op">-</span> <span class="fl">0.120</span>,</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        branch_hf(Q1, L<span class="op">=</span><span class="fl">120.0</span>, D<span class="op">=</span><span class="fl">0.15</span>) <span class="op">-</span> branch_hf(Q2, L<span class="op">=</span><span class="fl">200.0</span>, D<span class="op">=</span><span class="fl">0.20</span>),</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>sol_net <span class="op">=</span> root(parallel_residual, [<span class="fl">0.06</span>, <span class="fl">0.06</span>])</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sol_net.success, sol_net.message</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>q1, q2 <span class="op">=</span> sol_net.x</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">Parallel Pipe Split: Q1 = </span><span class="sc">{</span>q1<span class="op">*</span><span class="dv">1000</span><span class="sc">:.2f}</span><span class="ss"> L/s (D=150mm), Q2 = </span><span class="sc">{</span>q2<span class="op">*</span><span class="dv">1000</span><span class="sc">:.2f}</span><span class="ss"> L/s (D=200mm)&quot;</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Matched Branch Head Loss = </span><span class="sc">{</span>branch_hf(q1, <span class="fl">120.0</span>, <span class="fl">0.15</span>)<span class="sc">:.3f}</span><span class="ss"> m&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Pump-System Operating Point via brentq ===
+Matched Flow Q* = 23.5200 L/s | Operating Head H* = 32.043 m
+
+Parallel Pipe Split: Q1 = 45.27 L/s (D=150mm), Q2 = 74.73 L/s (D=200mm)
+Matched Branch Head Loss = 5.113 m</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (Machine Design &amp; Solids): Minimum-Weight ASME Cylindrical Pressure Vessel via SLSQP</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Design variables: x = [R_m (inner radius), L_m (cylinder length), t_mm (wall thickness)]</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Must hold V &gt;= 1.20 m^3 at P = 2.4 MPa with AISI 4140 (Sy = 415 MPa, FOS &gt;= 2.0, rho = 7850 kg/m^3)</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>P_mpa <span class="op">=</span> <span class="fl">2.4</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>sigma_allow_mpa <span class="op">=</span> <span class="fl">415.0</span> <span class="op">/</span> <span class="fl">2.0</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>rho_steel <span class="op">=</span> <span class="fl">7850.0</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>V_min <span class="op">=</span> <span class="fl">1.20</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> vessel_mass_kg(x):</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    R, L, t_mm <span class="op">=</span> x</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> t_mm <span class="op">/</span> <span class="fl">1000.0</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Cylindrical shell + two hemispherical end caps</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    vol_steel <span class="op">=</span> <span class="fl">2.0</span> <span class="op">*</span> math.pi <span class="op">*</span> R <span class="op">*</span> L <span class="op">*</span> t <span class="op">+</span> <span class="fl">4.0</span> <span class="op">*</span> math.pi <span class="op">*</span> (R <span class="op">**</span> <span class="dv">2</span>) <span class="op">*</span> t</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rho_steel <span class="op">*</span> vol_steel</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>cons <span class="op">=</span> [</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;type&quot;</span>: <span class="st">&quot;ineq&quot;</span>, <span class="st">&quot;fun&quot;</span>: <span class="kw">lambda</span> x: (math.pi <span class="op">*</span> x[<span class="dv">0</span>]<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> x[<span class="dv">1</span>] <span class="op">+</span> (<span class="dv">4</span><span class="op">/</span><span class="dv">3</span>)<span class="op">*</span>math.pi<span class="op">*</span>x[<span class="dv">0</span>]<span class="op">**</span><span class="dv">3</span>) <span class="op">-</span> V_min},</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;type&quot;</span>: <span class="st">&quot;ineq&quot;</span>, <span class="st">&quot;fun&quot;</span>: <span class="kw">lambda</span> x: sigma_allow_mpa <span class="op">-</span> (P_mpa <span class="op">*</span> x[<span class="dv">0</span>] <span class="op">/</span> (x[<span class="dv">2</span>]<span class="op">/</span><span class="fl">1000.0</span>))},  <span class="co"># Hoop stress check</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;type&quot;</span>: <span class="st">&quot;ineq&quot;</span>, <span class="st">&quot;fun&quot;</span>: <span class="kw">lambda</span> x: (x[<span class="dv">0</span>] <span class="op">/</span> (x[<span class="dv">2</span>]<span class="op">/</span><span class="fl">1000.0</span>)) <span class="op">-</span> <span class="fl">10.0</span>},  <span class="co"># Thin-wall check r/t &gt;= 10</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>bounds <span class="op">=</span> [(<span class="fl">0.25</span>, <span class="fl">1.2</span>), (<span class="fl">0.5</span>, <span class="fl">4.0</span>), (<span class="fl">4.0</span>, <span class="fl">50.0</span>)]</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>res_v <span class="op">=</span> minimize(vessel_mass_kg, x0<span class="op">=</span>[<span class="fl">0.45</span>, <span class="fl">1.5</span>, <span class="fl">12.0</span>], method<span class="op">=</span><span class="st">&quot;SLSQP&quot;</span>, bounds<span class="op">=</span>bounds, constraints<span class="op">=</span>cons)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> res_v.success, res_v.message</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>R_opt, L_opt, t_opt <span class="op">=</span> res_v.x</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== SLSQP Optimal Pressure Vessel Geometry ===&quot;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Optimal R = </span><span class="sc">{</span>R_opt<span class="op">*</span><span class="dv">1000</span><span class="sc">:.1f}</span><span class="ss"> mm, L = </span><span class="sc">{</span>L_opt<span class="sc">:.3f}</span><span class="ss"> m, Wall Thickness t = </span><span class="sc">{</span>t_opt<span class="sc">:.2f}</span><span class="ss"> mm&quot;</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Minimum Steel Mass = </span><span class="sc">{</span>res_v<span class="sc">.</span>fun<span class="sc">:.2f}</span><span class="ss"> kg | Hoop Stress = </span><span class="sc">{</span>P_mpa <span class="op">*</span> R_opt <span class="op">/</span> (t_opt<span class="op">/</span><span class="dv">1000</span>)<span class="sc">:.1f}</span><span class="ss"> MPa (limit </span><span class="sc">{</span>sigma_allow_mpa<span class="sc">:.1f}</span><span class="ss"> MPa)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== SLSQP Optimal Pressure Vessel Geometry ===
+Optimal R = 345.8 mm, L = 2.733 m, Wall Thickness t = 4.00 mm
+Minimum Steel Mass = 233.64 kg | Hoop Stress = 207.5 MPa (limit 207.5 MPa)</code></pre>
+<hr />
+<h2 id="practice-questions-concept-check">Practice Questions (Concept
+Check)</h2>
+<ol type="1">
+<li>What mathematical condition MUST hold on <code>[a, b]</code> before
+calling <code>brentq(f, a, b)</code>? What error does SciPy raise if
+<code>f(a)</code> and <code>f(b)</code> have the <em>same</em>
+sign?</li>
+<li>Notice <code>cons</code> in <code>SLSQP</code> used
+<code>{"type": "ineq", "fun": ...}</code>. Does SciPy treat inequality
+constraints as <code>fun(x) &gt;= 0</code> or
+<code>fun(x) &lt;= 0</code>?</li>
+<li>Why did we pass <code>t_mm</code> in millimeters inside
+<code>minimize</code> instead of <code>t_m</code> (<span
+class="math inline">\(0.005\text{ m}\)</span>)?</li>
+<li>How does <code>scipy.optimize.root</code> solve nonlinear systems
+compared to <code>np.linalg.solve</code>?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-critical-pipe-insulation-thickness-optimization-heat-transfer">Guided
+Practice Problem 1 (Worked Self-Check): Critical Pipe Insulation
+Thickness Optimization (<code>Heat Transfer</code>)</h2>
+<p>A steam pipe of outer radius <span class="math inline">\(r_1 =
+25\text{ mm}\)</span> (<span class="math inline">\(T_1 =
+180^\circ\text{C}\)</span>) is wrapped in fiberglass insulation (<span
+class="math inline">\(k = 0.042\text{ W/(m}\cdot\text{K)}\)</span>)
+exposed to <span class="math inline">\(20^\circ\text{C}\)</span> air
+with <span class="math inline">\(h = 12\text{
+W/(m}^2\cdot\text{K)}\)</span>. The heat loss per meter of pipe is:
+<span class="math display">\[q&#39;(r_2) = \frac{2\pi (T_1 -
+T_\infty)}{\frac{\ln(r_2/r_1)}{k} + \frac{1}{h r_2}}\]</span> Use
+<code>minimize_scalar</code> (from <code>scipy.optimize</code>) over
+<span class="math inline">\(r_2 \in [0.025, 0.15]\text{ m}\)</span> to
+find where <strong>radial insulation resistance minimizes or maximizes
+<span class="math inline">\(q&#39;\)</span></strong> — Wait: compare
+<code>r_cr = k / h</code> (<code>3.5 mm</code> &lt; <code>25 mm</code>)
+to see why heat loss drops monotonically with added fiberglass here,
+vs. a small <code>D = 4 mm</code> electrical wire (<span
+class="math inline">\(r_1 = 2\text{ mm} &lt; r_{\text{cr}}\)</span>)
+where insulation initially <em>increases</em> heat loss! Check the
+maximum peak <span class="math inline">\(q&#39;\)</span> for <span
+class="math inline">\(r_1 = 2\text{ mm}\)</span> (<code>maximize</code>
+= <code>minimize(-q')</code>)!</p>
+<details>
+<summary>
+Hint: Negate q_prime inside minimize_scalar to find a maximum!
+</summary>
+<p>Since <code>r_cr = k / h = 0.042 / 12 = 3.5 mm</code>, wrapping a
+<code>2 mm</code> radius wire increases cooling until <span
+class="math inline">\(r_2\)</span> hits <code>3.5 mm</code>!</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Worked Practice Problem 1 Solution: Critical Radius of Insulation via minimize_scalar</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> minimize_scalar</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>k_ins, h_air, r1_wire <span class="op">=</span> <span class="fl">0.042</span>, <span class="fl">12.0</span>, <span class="fl">0.002</span>  <span class="co"># 2 mm radius copper wire!</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> heat_loss_per_m(r2):</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    R_cond <span class="op">=</span> np.log(r2 <span class="op">/</span> r1_wire) <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> k_ins)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    R_conv <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> r2 <span class="op">*</span> h_air)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="fl">100.0</span> <span class="op">-</span> <span class="fl">20.0</span>) <span class="op">/</span> (R_cond <span class="op">+</span> R_conv)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Maximize q&#39;(r2) by minimizing -q&#39;(r2)</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>res_crit <span class="op">=</span> minimize_scalar(<span class="kw">lambda</span> r: <span class="op">-</span>heat_loss_per_m(r), bounds<span class="op">=</span>(r1_wire, <span class="fl">0.020</span>), method<span class="op">=</span><span class="st">&quot;bounded&quot;</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Numerical Critical Radius r_cr = </span><span class="sc">{</span>res_crit<span class="sc">.</span>x <span class="op">*</span> <span class="dv">1000</span><span class="sc">:.3f}</span><span class="ss"> mm | Analytical k/h = </span><span class="sc">{</span>(k_ins<span class="op">/</span>h_air)<span class="op">*</span><span class="dv">1000</span><span class="sc">:.3f}</span><span class="ss"> mm&quot;</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Peak Wire Heat Dissipation     = </span><span class="sc">{</span><span class="op">-</span>res_crit<span class="sc">.</span>fun<span class="sc">:.2f}</span><span class="ss"> W/m (vs bare wire </span><span class="sc">{</span>heat_loss_per_m(r1_wire)<span class="sc">:.2f}</span><span class="ss"> W/m)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Numerical Critical Radius r_cr = 3.500 mm | Analytical k/h = 3.500 mm
+Peak Wire Heat Dissipation     = 13.54 W/m (vs bare wire 12.06 W/m)</code></pre>
+<hr />
+<h2 id="end-of-chapter-practice-problems-try-yourself">End-of-Chapter
+Practice Problems (Try Yourself!)</h2>
+<ol type="1">
+<li><strong>Moody Friction Solver Cross-Check
+(<code>Fluids</code>):</strong> Using <code>brentq</code>, verify EVERY
+turbulent row (<span class="math inline">\(Re_D \ge 4000\)</span>) in
+<code>datasets/Fluids_Moody_Friction_Dataset.csv</code>
+(<code>f_EpsD_0p0005_Colebrook</code>) to <span
+class="math inline">\(&lt; 10^{-5}\)</span> tolerance!</li>
+<li><strong>Supersonic Nozzle Area–Mach Inversion
+(<code>Fluid Mechanics Module 7</code>):</strong> Given exit-to-throat
+area ratio <span class="math inline">\(A/A^* = 2.40\)</span> and <span
+class="math inline">\(\gamma = 1.4\)</span>, use <code>brentq</code> on
+both subsonic bracket <code>[0.05, 0.999]</code> and supersonic bracket
+<code>[1.001, 5.0]</code> to find BOTH isentropic Mach solutions of
+<span class="math inline">\(\frac{A}{A^*} =
+\frac{1}{Ma}\left[\frac{2}{\gamma+1}\left(1 +
+\frac{\gamma-1}{2}Ma^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}\)</span>.</li>
+<li><strong>Optimum Pin-Fin Array Spacing
+(<code>Heat Transfer</code>):</strong> Maximize total fin-bank heat
+transfer with respect to fin spacing subject to pressure-drop
+constraints using <code>SLSQP</code>.</li>
+</ol>
+
+<section style="margin:2rem 0 1.25rem 0;"><h2 style="font-family:var(--font-display); margin-bottom:0.85rem;">🎬 Concept &amp; Engineering Animation</h2><div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1rem;"><div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:0.9rem;"><div style="font-weight:700; font-size:0.92rem; color:var(--primary); margin-bottom:0.5rem;">🎬 Brentq Bracket Root</div><video controls preload="metadata" style="width:100%; max-height:380px; border-radius:6px; background:#000;"><source src="videos/lesson_19_BrentqBracketRootScene.mp4" type="video/mp4"></video></div></div></section>
+
+      <div class="chapter-nav-footer">
+<a href="lesson_18.html" class="nav-card prev"><span class="nav-card-label">← Previous Lesson</span><span class="nav-card-title">18. Cleaning Real Sensor Data, Handling `NaN`s & Time-Series Smoothing</span></a>
+<a href="lesson_20.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">20. `SciPy` Quadrature (`quad`) & Dynamic Engineering ODEs (`solve_ivp`)</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

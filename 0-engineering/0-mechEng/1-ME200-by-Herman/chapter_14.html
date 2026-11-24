@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 14: Conservation of Energy for Control Volumes and Flow Work – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_14_energy_conservation.ipynb" class="dl-btn" download title="Download Chapter 14 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_14_energy_conservation_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 14 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item active"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_14_energy_conservation.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_14_energy_conservation.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_14_energy_conservation_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1 id="conservation-of-energy-for-control-volumes-and-flow-work">14.
+Conservation of Energy for Control Volumes and Flow Work</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>, <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Derive the flow work rate <span
+class="math inline">\(\dot{W}_{\text{flow}} = P v \dot{m}\)</span>
+required to push fluid across the control surface.</li>
+<li>Demonstrate how internal energy and flow work combine naturally into
+specific enthalpy <span class="math inline">\(h = u + Pv\)</span>.</li>
+<li>Formulate the complete Reynolds Transport Theorem energy equation
+for an unsteady control volume.</li>
+<li>State and simplify the Steady Flow Energy Equation (SFEE) for
+single-inlet/single-outlet and multi-stream devices.</li>
+<li>Define stagnation enthalpy <span class="math inline">\(h_0 = h +
+\frac{1}{2}\mathcal{V}^2\)</span> and solve open-system energy balances
+using <code>kilojoule</code> (COE cv36, COE cv20).</li>
+</ol>
+<h2 id="flow-work-and-the-emergence-of-enthalpy">14.1 Flow Work and the
+Emergence of Enthalpy</h2>
+<p>Unlike a closed system where boundaries move to do work, an open
+control volume has fluid flowing across its control surface. To
+introduce an element of fluid of volume <span
+class="math inline">\(V\)</span> into the control volume against the
+resisting pressure <span class="math inline">\(P\)</span>, the upstream
+fluid must exert a normal force <span class="math inline">\(F = P
+A\)</span> over an axial distance <span class="math inline">\(L\)</span>
+<span class="citation" data-cites="moran2014">(Moran et al.
+2014)</span>, <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>:</p>
+<p><span class="math display">\[ W_{\text{flow}} = F \cdot L = (P A) L =
+P V \tag{14.1} \]</span></p>
+<p>Expressed on a per-unit-mass basis, the <strong>specific flow
+work</strong> <span class="math inline">\(w_{\text{flow}}\)</span>
+is:</p>
+<p><span class="math display">\[ w_{\text{flow}} =
+\frac{W_{\text{flow}}}{m} = P \left( \frac{V}{m} \right) = P v
+\tag{14.2} \]</span></p>
+<p>The corresponding time rate of flow work associated with a stream of
+mass flow rate <span class="math inline">\(\dot{m}\)</span> is:</p>
+<p><span class="math display">\[ \dot{W}_{\text{flow}} = \dot{m} (P v)
+\tag{14.3} \]</span></p>
+<p>Flow work must be done <em>on</em> the control volume at an inlet
+(positive energy influx, <span class="math inline">\(-P_i v_i
+\dot{m}_i\)</span>) and done <em>by</em> the control volume to push
+fluid out at an exit (positive work done, <span
+class="math inline">\(+P_e v_e \dot{m}_e\)</span>).</p>
+<h3 id="the-total-convected-energy-methalpy">14.1.1 The Total Convected
+Energy (Methalpy)</h3>
+<p>Every unit mass crossing the control surface carries internal energy
+<span class="math inline">\(u\)</span>, kinetic energy <span
+class="math inline">\(\frac{1}{2}\mathcal{V}^2\)</span>, potential
+energy <span class="math inline">\(gz\)</span>, and performs flow work
+<span class="math inline">\(Pv\)</span>. Grouping these terms <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="waitz2008">(Waitz and Spakovszky
+2008)</span>:</p>
+<p><span class="math display">\[ e_{\text{convected}} = u + Pv +
+\frac{1}{2}\mathcal{V}^2 + gz = h + \frac{1}{2}\mathcal{V}^2 + gz \equiv
+\theta \tag{14.4} \]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Why Enthalpy is the Natural Open-System
+Variable</strong></p>
+<p>Enthalpy <span class="math inline">\(h \equiv u + Pv\)</span>
+automatically accounts for both the internal thermal energy <span
+class="math inline">\(u\)</span> transported with the fluid and the
+thermodynamic flow work <span class="math inline">\(Pv\)</span>
+necessary to move the fluid across the boundary.</p>
+</div>
+<h2 id="the-general-first-law-for-a-control-volume">14.2 The General
+First Law for a Control Volume</h2>
+<p>Applying the Reynolds Transport Theorem with <span
+class="math inline">\(B = E\)</span> and <span class="math inline">\(b =
+e = u + \frac{1}{2}\mathcal{V}^2 + gz\)</span>, and separating work into
+shaft/shear/electrical work <span
+class="math inline">\(\dot{W}_{\text{CV}}\)</span> and boundary flow
+work <span class="math inline">\(\dot{W}_{\text{flow}}\)</span> <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
+<span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span>:</p>
+<p><span class="math display">\[ \frac{dE_{\text{CV}}}{dt} =
+\dot{Q}_{\text{CV}} - \dot{W}_{\text{CV}} + \sum_{\text{in}} \dot{m}_i
+\left( h_i + \frac{\mathcal{V}_i^2}{2} + g z_i \right) -
+\sum_{\text{out}} \dot{m}_e \left( h_e + \frac{\mathcal{V}_e^2}{2} + g
+z_e \right) \tag{14.5} \]</span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(\frac{dE_{\text{CV}}}{dt}\)</span> is
+the rate of energy accumulation within the control volume.</li>
+<li><span class="math inline">\(\dot{Q}_{\text{CV}}\)</span> is the net
+rate of heat transfer through the control surface (positive into
+CV).</li>
+<li><span class="math inline">\(\dot{W}_{\text{CV}}\)</span> is the net
+rate of useful work (shaft power, electrical power) produced by the CV
+(positive out of CV).</li>
+<li><span class="math inline">\(\dot{m}(h + \frac{\mathcal{V}^2}{2} +
+gz)\)</span> is the total energy convection rate of each stream.</li>
+</ul>
+<div class="callout callout-caution">
+<p><strong>Caution: Flow Work is Already Absorbed in <span
+class="math inline">\(h\)</span></strong></p>
+<p>Do not count flow work twice! When writing the control volume First
+Law with <span class="math inline">\(h\)</span>, the work term <span
+class="math inline">\(\dot{W}_{\text{CV}}\)</span> includes
+<em>only</em> shaft work, boundary expansion work, and electrical work.
+It does <em>not</em> include the <span class="math inline">\(Pv\)</span>
+flow work.</p>
+</div>
+<h2 id="the-steady-state-energy-equation-sfee">14.3 The Steady-State
+Energy Equation (SFEE)</h2>
+<p>At steady state, properties within the control volume remain constant
+in time: <span class="math inline">\(\frac{dE_{\text{CV}}}{dt} =
+0\)</span>. Eq. (14.5) becomes the celebrated <strong>Steady Flow Energy
+Equation (SFEE)</strong> <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span>, <span
+class="citation" data-cites="yan2020">(Yan 2022)</span>:</p>
+<p><span class="math display">\[ 0 = \dot{Q}_{\text{CV}} -
+\dot{W}_{\text{CV}} + \sum_{\text{in}} \dot{m}_i \left( h_i +
+\frac{\mathcal{V}_i^2}{2} + g z_i \right) - \sum_{\text{out}} \dot{m}_e
+\left( h_e + \frac{\mathcal{V}_e^2}{2} + g z_e \right) \tag{14.6}
+\]</span></p>
+<p>For a single-inlet, single-outlet device with <span
+class="math inline">\(\dot{m}_1 = \dot{m}_2 = \dot{m}\)</span>, dividing
+by <span class="math inline">\(\dot{m}\)</span> gives the per-unit-mass
+form:</p>
+<p><span class="math display">\[ q - w = (h_2 - h_1) +
+\frac{\mathcal{V}_2^2 - \mathcal{V}_1^2}{2} + g(z_2 - z_1) \tag{14.7}
+\]</span></p>
+<p>where <span class="math inline">\(q =
+\dot{Q}_{\text{CV}}/\dot{m}\)</span> and <span class="math inline">\(w =
+\dot{W}_{\text{CV}}/\dot{m}\)</span>.</p>
+<h3 id="stagnation-enthalpy">14.3.1 Stagnation Enthalpy</h3>
+<p>In high-speed fluid flows where potential energy changes are
+negligible (<span class="math inline">\(z_1 \approx z_2\)</span>), we
+define the <strong>stagnation enthalpy</strong> <span
+class="math inline">\(h_0\)</span> <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span>:</p>
+<p><span class="math display">\[ h_0 \equiv h + \frac{1}{2}\mathcal{V}^2
+\tag{14.8} \]</span></p>
+<p>For an adiabatic device (<span class="math inline">\(q = 0\)</span>)
+with no work output (<span class="math inline">\(w = 0\)</span>), such
+as a nozzle or diffuser:</p>
+<p><span class="math display">\[ h_{0,1} = h_{0,2} \tag{14.9}
+\]</span></p>
+<h2 id="engineering-orders-of-magnitude">14.4 Engineering Orders of
+Magnitude</h2>
+<p>In thermodynamics, different energy terms have vastly different
+scales. Always be mindful of conversion units:</p>
+<ul>
+<li>Enthalpy changes <span class="math inline">\(\Delta h\)</span>:
+typically <span class="math inline">\(100\)</span> to <span
+class="math inline">\(3000 \text{ kJ/kg}\)</span>.</li>
+<li>Kinetic energy <span
+class="math inline">\(\frac{1}{2}\mathcal{V}^2\)</span>: a velocity of
+<span class="math inline">\(\mathcal{V} = 100 \text{ m/s}\)</span>
+yields:</li>
+</ul>
+<p><span class="math display">\[ \frac{1}{2}(100 \text{ m/s})^2 = 5000
+\text{ m}^2/\text{s}^2 = 5 \text{ kJ/kg} \]</span></p>
+<p><span class="math inline">\((1000 \text{ m}^2/\text{s}^2 = 1 \text{
+kJ/kg})\)</span>. Kinetic energy is negligible below <span
+class="math inline">\(\approx 30 \text{ m/s}\)</span> but dominant in
+nozzles and gas turbines!</p>
+<ul>
+<li>Potential energy <span class="math inline">\(g\Delta z\)</span>: an
+elevation rise of <span class="math inline">\(\Delta z = 100 \text{
+m}\)</span> yields:</li>
+</ul>
+<p><span class="math display">\[ (9.81 \text{ m/s}^2)(100 \text{ m}) =
+981 \text{ m}^2/\text{s}^2 \approx 0.98 \text{ kJ/kg} \]</span></p>
+<p>Potential energy is negligible in almost all thermodynamic devices
+except hydroelectric turbines and liquid pumps.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify conversion of m^2/s^2 to kJ/kg</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>V1 <span class="op">=</span> Quantity(<span class="dv">20</span>, <span class="st">&#39;m/s&#39;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>V2 <span class="op">=</span> Quantity(<span class="dv">250</span>, <span class="st">&#39;m/s&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>ke1 <span class="op">=</span> (<span class="fl">0.5</span> <span class="op">*</span> V1<span class="op">**</span><span class="dv">2</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>ke2 <span class="op">=</span> (<span class="fl">0.5</span> <span class="op">*</span> V2<span class="op">**</span><span class="dv">2</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>Delta_ke <span class="op">=</span> ke2 <span class="op">-</span> ke1</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Potential energy change for 50 m rise</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>dz <span class="op">=</span> Quantity(<span class="dv">50</span>, <span class="st">&#39;m&#39;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> Quantity(<span class="fl">9.80665</span>, <span class="st">&#39;m/s^2&#39;</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>Delta_pe <span class="op">=</span> (g <span class="op">*</span> dz).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;--- Kinetic and Potential Energy Scale Comparison ---&quot;</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Kinetic energy at 20 m/s  : </span><span class="sc">{</span>ke1<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Kinetic energy at 250 m/s : </span><span class="sc">{</span>ke2<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Change in kinetic energy  : </span><span class="sc">{</span>Delta_ke<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Potential energy for 50 m : </span><span class="sc">{</span>Delta_pe<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>--- Kinetic and Potential Energy Scale Comparison ---
+Kinetic energy at 20 m/s  : 0.2000 kJ / kg
+Kinetic energy at 250 m/s : 31.2500 kJ / kg
+Change in kinetic energy  : 31.0500 kJ / kg
+Potential energy for 50 m : 0.4903 kJ / kg</code></pre>
+<h2 id="worked-example-direct-contact-feedwater-heater-coe-cv36">14.5
+Worked Example: Direct-Contact Feedwater Heater (COE cv36)</h2>
+<div class="callout callout-example">
+<p><strong>Example 14.1: Open Feedwater Mixing Chamber (COE
+cv36)</strong></p>
+<p>An open feedwater heater operates at steady state at a constant
+pressure of <span class="math inline">\(P = 1.0 \text{
+MPa}\)</span>.</p>
+<ul>
+<li>Stream 1 (superheated steam bleed): enters at <span
+class="math inline">\(T_1 = 200^\circ\text{C}\)</span> with mass flow
+rate <span class="math inline">\(\dot{m}_1 = 2.0 \text{
+kg/s}\)</span>.</li>
+<li>Stream 2 (compressed liquid water): enters at <span
+class="math inline">\(T_2 = 40^\circ\text{C}\)</span>.</li>
+<li>Stream 3 (saturated liquid water): exits at <span
+class="math inline">\(P_3 = 1.0 \text{ MPa}\)</span> (<span
+class="math inline">\(x_3 = 0\)</span>). The heater is well-insulated
+(<span class="math inline">\(\dot{Q} = 0\)</span>), produces no shaft
+work (<span class="math inline">\(\dot{W}_{\text{CV}} = 0\)</span>), and
+kinetic and potential energy changes are negligible.</li>
+</ul>
+<ol type="1">
+<li>Determine the required mass flow rate of liquid water <span
+class="math inline">\(\dot{m}_2\)</span>.</li>
+<li>Determine the total exiting mass flow rate <span
+class="math inline">\(\dot{m}_3\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-solution">
+<p><strong>Solution / Analysis</strong></p>
+<p>Mass conservation: <span class="math inline">\(\dot{m}_1 + \dot{m}_2
+= \dot{m}_3\)</span>. Energy conservation: <span
+class="math inline">\(\dot{m}_1 h_1 + \dot{m}_2 h_2 = \dot{m}_3 h_3 =
+(\dot{m}_1 + \dot{m}_2) h_3\)</span>. Rearranging: <span
+class="math inline">\(\dot{m}_1 (h_1 - h_3) = \dot{m}_2 (h_3 - h_2)
+\implies \dot{m}_2 = \dot{m}_1 \frac{h_1 - h_3}{h_3 - h_2}\)</span>.</p>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>P <span class="op">=</span> Quantity(<span class="fl">1.0</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>m_dot_1 <span class="op">=</span> Quantity(<span class="fl">2.0</span>, <span class="st">&#39;kg/s&#39;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>T1 <span class="op">=</span> Quantity(<span class="dv">200</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>T2 <span class="op">=</span> Quantity(<span class="dv">40</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># State 1: Superheated steam at 1.0 MPa, 200 degC</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> water.h(p<span class="op">=</span>P, T<span class="op">=</span>T1)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># State 2: Compressed liquid at 1.0 MPa, 40 degC</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>h2 <span class="op">=</span> water.h(p<span class="op">=</span>P, T<span class="op">=</span>T2)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># State 3: Saturated liquid at 1.0 MPa (x = 0)</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>h3 <span class="op">=</span> water.h(p<span class="op">=</span>P, x<span class="op">=</span>Quantity(<span class="dv">0</span>, <span class="st">&#39;&#39;</span>))</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>T3 <span class="op">=</span> water.T(p<span class="op">=</span>P, x<span class="op">=</span>Quantity(<span class="dv">0</span>, <span class="st">&#39;&#39;</span>)).to(<span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Mass balance: m_dot_2 = m_dot_1 * (h1 - h3) / (h3 - h2)</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>m_dot_2 <span class="op">=</span> (m_dot_1 <span class="op">*</span> (h1 <span class="op">-</span> h3) <span class="op">/</span> (h3 <span class="op">-</span> h2)).to(<span class="st">&#39;kg/s&#39;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>m_dot_3 <span class="op">=</span> m_dot_1 <span class="op">+</span> m_dot_2</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;--- COE cv36 Open Feedwater Heater Results ---&quot;</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 1 Enthalpy h1 : </span><span class="sc">{</span>h1<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 2 Enthalpy h2 : </span><span class="sc">{</span>h2<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 3 Enthalpy h3 : </span><span class="sc">{</span>h3<span class="sc">.</span>to(<span class="st">&#39;kJ/kg&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg (T_sat = </span><span class="sc">{</span>T3<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> degC)&quot;</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Required Liquid Inflow m_dot_2 : </span><span class="sc">{</span>m_dot_2<span class="sc">.</span>magnitude<span class="sc">:.3f}</span><span class="ss"> kg/s&quot;</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Total Exit Flow Rate m_dot_3   : </span><span class="sc">{</span>m_dot_3<span class="sc">.</span>magnitude<span class="sc">:.3f}</span><span class="ss"> kg/s&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>--- COE cv36 Open Feedwater Heater Results ---
+State 1 Enthalpy h1 : 2828.32 kJ / kg
+State 2 Enthalpy h2 : 168.49 kJ / kg
+State 3 Enthalpy h3 : 762.51 kJ / kg (T_sat = 179.88 degC)
+Required Liquid Inflow m_dot_2 : 6.950 kg / s
+Total Exit Flow Rate m_dot_3   : 8.950 kg / s</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-flow-work-pv-vs.-internal-energy-u-in-steam-vs.-liquid-water-lines">Practice
+Problem 1 — Flow Work (<span class="math inline">\(Pv\)</span>)
+vs. Internal Energy (<span class="math inline">\(u\)</span>) in Steam
+vs. Liquid Water Lines</h3>
+<p>Both a boiler feedwater pump outlet and a main steam header operate
+at <span class="math inline">\(P = 3.0\text{ MPa}\)</span>:</p>
+<ul>
+<li><strong>Line A (Liquid Water at <span
+class="math inline">\(30^\circ\text{C}\)</span>):</strong> <span
+class="math inline">\(v = 0.001003\text{ m}^3/\text{kg}\)</span>, <span
+class="math inline">\(u = 125.45\text{ kJ/kg}\)</span>.</li>
+<li><strong>Line B (Superheated Steam at <span
+class="math inline">\(400^\circ\text{C}\)</span>):</strong> <span
+class="math inline">\(v = 0.09938\text{ m}^3/\text{kg}\)</span>, <span
+class="math inline">\(u = 2933.5\text{ kJ/kg}\)</span>. For each line,
+calculate the specific flow work <span
+class="math inline">\(Pv\)</span>, specific enthalpy <span
+class="math inline">\(h = u + Pv\)</span>, and the percentage of total
+enthalpy represented by flow work (<span
+class="math inline">\(Pv/h\)</span>).</li>
+</ul>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Line A (Subcooled Liquid at <span
+class="math inline">\(3.0\text{ MPa}\)</span>):</strong> <span
+class="math display">\[(Pv)_A = (3000\text{ kPa})(0.001003\text{
+m}^3/\text{kg}) = 3.01\text{ kJ/kg}\]</span> <span
+class="math display">\[h_A = u_A + (Pv)_A = 125.45 + 3.01 = 128.46\text{
+kJ/kg} \quad \left(\frac{Pv}{h} = 2.34\%\right)\]</span></p></li>
+<li><p><strong>Line B (Superheated Steam at <span
+class="math inline">\(3.0\text{ MPa},\;
+400^\circ\text{C}\)</span>):</strong> <span
+class="math display">\[(Pv)_B = (3000\text{ kPa})(0.09938\text{
+m}^3/\text{kg}) = 298.1\text{ kJ/kg}\]</span> <span
+class="math display">\[h_B = u_B + (Pv)_B = 2933.5 + 298.1 =
+3231.7\text{ kJ/kg} \quad \left(\frac{Pv}{h} =
+9.23\%\right)\]</span></p></li>
+<li><p><strong>Insight:</strong> Flow work is tiny (<span
+class="math inline">\(&lt;3\%\)</span>) for dense liquids at <span
+class="math inline">\(3\text{ MPa}\)</span> but accounts for nearly
+<strong>one-tenth (<span class="math inline">\(9.23\%\)</span>)</strong>
+of the total convected energy (<span class="math inline">\(h\)</span>)
+in steam! Final Result: <strong>Liquid <span class="math inline">\(h =
+128.46\text{ kJ/kg}\)</span> (<span class="math inline">\(Pv =
+3.01\)</span>); Steam <span class="math inline">\(h = 3231.7\text{
+kJ/kg}\)</span> (<span class="math inline">\(Pv =
+298.1\)</span>)</strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-steady-flow-electric-air-heater-with-enthalpy-kinetic-energy-accounting">Practice
+Problem 2 — Steady-Flow Electric Air Heater with Enthalpy &amp; Kinetic
+Energy Accounting</h3>
+<p>Air (<span class="math inline">\(R = 0.287\)</span>, <span
+class="math inline">\(c_p = 1.005\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) enters a horizontal electric duct
+heater of diameter <span class="math inline">\(D = 22\text{ cm}\)</span>
+at <span class="math inline">\(P_1 = 120\text{ kPa}\)</span>, <span
+class="math inline">\(T_1 = 290\text{ K}\)</span>, and <span
+class="math inline">\(\mathcal{V}_1 = 18.0\text{ m/s}\)</span>, and
+exits at <span class="math inline">\(P_2 = 115\text{ kPa}\)</span> and
+<span class="math inline">\(T_2 = 410\text{ K}\)</span>. Compute: (a)
+the mass flow rate <span class="math inline">\(\dot{m}\)</span> and exit
+velocity <span class="math inline">\(\mathcal{V}_2\)</span>, (b) the
+specific enthalpy vs. kinetic energy changes (<span
+class="math inline">\(\Delta h\)</span> vs. <span
+class="math inline">\(\Delta ke\)</span>), and (c) the required
+electrical heating power <span
+class="math inline">\(\dot{Q}_{\text{in}}\)</span> (treating the heating
+element inside the CV or heater power as heat input).</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Mass Flow Rate &amp; Exit Velocity:</strong> With <span
+class="math inline">\(A = \pi(0.22)^2/4 = 0.03801\text{ m}^2\)</span>:
+<span class="math display">\[\rho_1 = \frac{120}{(0.287)(290)} =
+1.4418\text{ kg/m}^3 \implies \dot{m} = (1.4418)(0.03801)(18.0) =
+0.9865\text{ kg/s}\]</span> <span class="math display">\[\rho_2 =
+\frac{115}{(0.287)(410)} = 0.9773\text{ kg/m}^3 \implies \mathcal{V}_2 =
+\frac{0.9865}{(0.9773)(0.03801)} = 26.55\text{ m/s}\]</span></p></li>
+<li><p><strong>Compare Thermal Enthalpy Change vs. Kinetic Energy
+Change:</strong> <span class="math display">\[\Delta h = c_p(T_2 - T_1)
+= 1.005(410 - 290) = 120.60\text{ kJ/kg}\]</span> <span
+class="math display">\[\Delta ke = \frac{\mathcal{V}_2^2 -
+\mathcal{V}_1^2}{2000} = \frac{26.55^2 - 18.0^2}{2000} = 0.1906\text{
+kJ/kg}\]</span></p></li>
+<li><p><strong>SFEE Heating Power (<span class="math inline">\(\Delta pe
+= 0, \dot{W}_{\text{cv}} = 0\)</span>):</strong> Note <span
+class="math inline">\(\Delta ke\)</span> is under <span
+class="math inline">\(0.2\%\)</span> of <span
+class="math inline">\(\Delta h\)</span>: <span
+class="math display">\[\dot{Q}_{\text{in}} = \dot{m}(\Delta h + \Delta
+ke) = 0.9865(120.60 + 0.1906) = 119.16\text{ kW}\]</span> Final Result:
+<strong><span class="math inline">\(\dot{m} = 0.9865\text{
+kg/s}\)</span>, <span class="math inline">\(\mathcal{V}_2 = 26.55\text{
+m/s}\)</span>, <span class="math inline">\(\dot{Q}_{\text{in}} =
+119.16\text{ kW}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-wellhead-temperature-prediction-for-a-vertical-geothermal-riser-pipe">Practice
+Problem 3 — Wellhead Temperature Prediction for a Vertical Geothermal
+Riser Pipe</h3>
+<p>Compressed liquid geothermal water (<span class="math inline">\(c =
+4.30\text{ kJ}/(\text{kg}\cdot\text{K})\)</span>, constant <span
+class="math inline">\(v = 0.00110\text{ m}^3/\text{kg}\)</span>) flows
+upward through a uniform-diameter vertical production riser at <span
+class="math inline">\(\dot{m} = 28.0\text{ kg/s}\)</span>. At the
+downhole intake (<span class="math inline">\(z_1 = 0\text{ m}\)</span>),
+<span class="math inline">\(P_1 = 3.20\text{ MPa}\)</span> and <span
+class="math inline">\(T_1 = 165.0^\circ\text{C}\)</span>; at the surface
+wellhead (<span class="math inline">\(z_2 = 180\text{ m}\)</span>),
+pressure has dropped to <span class="math inline">\(P_2 = 900\text{
+kPa}\)</span> and heat loss to surrounding rock equals <span
+class="math inline">\(\dot{Q}_{\text{loss}} = 420\text{ kW}\)</span>.
+Neglecting kinetic energy change, apply the Steady-Flow Energy Equation
+(<span class="math inline">\(g = 9.807\text{ m/s}^2\)</span>) to find
+the wellhead temperature <span class="math inline">\(T_2\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Steady-Flow Energy Equation (Uniform Area <span
+class="math inline">\(\implies \Delta ke \approx 0\)</span>, No Shaft
+Work):</strong> <span class="math display">\[\frac{\dot{Q}}{\dot{m}} =
+(h_2 - h_1) + g(z_2 - z_1) = c(T_2 - T_1) + v(P_2 - P_1) + g(z_2 -
+z_1)\]</span></p></li>
+<li><p><strong>Evaluate Specific Heat Loss, Flow-Work Change, and
+Elevation Term:</strong> <span class="math display">\[q =
+\frac{-420}{28.0} = -15.00\text{ kJ/kg}, \qquad v(P_2 - P_1) =
+(0.00110)(900 - 3200) = -2.530\text{ kJ/kg}\]</span> <span
+class="math display">\[\Delta pe = \frac{(9.807)(180)}{1000} =
++1.765\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Solve for Exit Temperature <span
+class="math inline">\(T_2\)</span>:</strong> Notice the negative <span
+class="math inline">\(v\Delta P\)</span> slightly offsets heat loss +
+gravity rise: <span class="math display">\[4.30(T_2 - 165.0) = -15.00 -
+(-2.530) - (1.765) = -14.235\text{ kJ/kg}\]</span> <span
+class="math display">\[T_2 = 165.0 + \frac{-14.235}{4.30} =
+161.69^\circ\text{C}\]</span> Final Result: <strong><span
+class="math inline">\(T_2 = 161.69^\circ\text{C}\)</span></strong>
+(remaining compressed liquid since <span class="math inline">\(T_2 &lt;
+T_{\text{sat}}(900\text{ kPa}) =
+175.35^\circ\text{C}\)</span>).</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-boiler-heat-duty-fuel-flow-sizing-via-control-volume-enthalpy-balance">Practice
+Problem 4 — Boiler Heat Duty &amp; Fuel Flow Sizing via Control Volume
+Enthalpy Balance</h3>
+<p>A steady industrial water-tube boiler converts <span
+class="math inline">\(\dot{m}_s = 12.5\text{ kg/s}\)</span> of
+compressed liquid feedwater at <span class="math inline">\(P_1 =
+4.0\text{ MPa}\)</span>, <span class="math inline">\(T_1 =
+95^\circ\text{C}\)</span> (<span class="math inline">\(h_1 =
+401.08\text{ kJ/kg}\)</span>) into superheated steam at <span
+class="math inline">\(P_2 = 4.0\text{ MPa}\)</span>, <span
+class="math inline">\(T_2 = 480^\circ\text{C}\)</span> (<span
+class="math inline">\(h_2 = 3400.2\text{ kJ/kg}\)</span>). Neglecting
+kinetic and potential energy changes, find the heat transfer rate <span
+class="math inline">\(\dot{Q}_{\text{boiler}}\)</span> in <span
+class="math inline">\(\text{MW}\)</span>, and determine the natural-gas
+fuel flow rate <span
+class="math inline">\(\dot{m}_{\text{fuel}}\)</span> needed if the
+furnace transfers <span class="math inline">\(88\%\)</span> of the fuel
+lower heating value (<span class="math inline">\(\text{LHV} =
+48,000\text{ kJ/kg}\)</span>) into the water.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Steady-Flow Boiler Heat Input Rate (<span
+class="math inline">\(\dot{W}_{\text{cv}} = 0\)</span>):</strong> <span
+class="math display">\[\dot{Q}_{\text{boiler}} = \dot{m}_s (h_2 - h_1) =
+12.5(3400.2 - 401.08) = 37489.1\text{ kW} = 37.489\text{
+MW}\]</span></p></li>
+<li><p><strong>Required Fuel Mass Flow Rate:</strong> With furnace
+efficiency <span class="math inline">\(\eta_b = \dot{Q}_{\text{boiler}}
+/ (\dot{m}_{\text{fuel}} \cdot \text{LHV}) = 0.88\)</span>: <span
+class="math display">\[\dot{m}_{\text{fuel}} =
+\frac{\dot{Q}_{\text{boiler}}}{0.88 \cdot \text{LHV}} =
+\frac{37489.1\text{ kW}}{(0.88)(48,000\text{ kJ/kg})} = 0.8875\text{
+kg/s}\]</span></p></li>
+<li><p><strong>Result:</strong> <strong><span
+class="math inline">\(\dot{Q}_{\text{boiler}} = 37.49\text{
+MW}\)</span>, <span class="math inline">\(\dot{m}_{\text{fuel}} =
+0.8875\text{ kg/s}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Flow work <span class="math inline">\(w_{\text{flow}} = Pv\)</span>
+is the boundary work required to push fluid into or out of a control
+volume (rate <span class="math inline">\(\dot{W}_{\text{flow}} =
+\dot{m}Pv\)</span>).</li>
+<li>Specific enthalpy <span class="math inline">\(h \equiv u +
+Pv\)</span> combines internal energy and flow work into a single unified
+property for flowing streams.</li>
+<li>The complete control volume First Law is <span
+class="math inline">\(\frac{dE_{\text{CV}}}{dt} = \dot{Q}_{\text{CV}} -
+\dot{W}_{\text{CV}} + \sum_{\text{in}} \dot{m}_i(h_i +
+\frac{\mathcal{V}_i^2}{2} + gz_i) - \sum_{\text{out}} \dot{m}_e(h_e +
+\frac{\mathcal{V}_e^2}{2} + gz_e)\)</span>.</li>
+<li>The Steady Flow Energy Equation (SFEE) applies when properties at
+all points within the control volume are independent of time (<span
+class="math inline">\(\frac{dE_{\text{CV}}}{dt} = 0\)</span>).</li>
+<li>Kinetic energy changes are significant only at high velocities
+(<span class="math inline">\(\mathcal{V} &gt; 50 \text{ m/s}\)</span>);
+potential energy changes are typically negligible compared to <span
+class="math inline">\(\Delta h\)</span> in thermal machinery.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li><strong>Moran &amp; Shapiro (8th ed.):</strong> Sections 4.4–4.5
+(Conservation of Energy for a Control Volume &amp; SFEE).</li>
+<li><strong>Wassgren Notes:</strong> Chapter 4, Section 4.6 (First Law
+of Thermodynamics for Control Volumes).</li>
+<li><strong>Claire Yu Yan:</strong> Chapter 5, Sections 5.1–5.2 (First
+Law for Control Volumes).</li>
+<li><strong>MIT Unified Thermodynamics:</strong> Waitz &amp; Spakovszky,
+Chapter 2.5 (Control Volume Form of the First Law).</li>
+<li><strong>Prof. Carl Wassgren YouTube Playlist
+(<code>@cw2306</code>):</strong>
+<ul>
+<li>Video 74: <em>The First Law with Mass Flow</em>
+(<code>QAwfHgRQu9U</code>)</li>
+<li>Video 75: <em>COE cv20 - Steady Flow Energy Equation</em></li>
+<li>Video 76: <em>COE cv21 - Multi-Stream Energy Analysis</em></li>
+<li>Video 77: <em>COE cv22 - Turbine Power Balance</em></li>
+<li>Video 78: <em>COE cv35 - Compressor Cooling</em></li>
+<li>Video 79: <em>COE cv05 - Nozzle Expansion</em></li>
+<li>Video 80: <em>COE cv07 - Diffuser Deceleration</em></li>
+<li>Video 81: <em>COE cv36 - Open Feedwater Heater Mixing</em></li>
+</ul></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_13.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">13. Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_15.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">15. Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

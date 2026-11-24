@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 01: Welcome to Environmental Python — Automating the Boring Engineering Stuff – Fundamental Python for Environmental Engineers &amp; Scientists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle lesson list">📚 Lessons (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">Fundamental Python for Environmental Engineers &amp; Scientists</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../course-1-python-env.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to EnvEng Python Course Hub</a></div>
+        <div class="book-badge">Env Eng • Course #1 (Unabridged Edition)</div>
+        <h1 class="book-title">Fundamental Python for Environmental Engineers &amp; Scientists</h1>
+        <div class="book-subtitle">Automate the Boring Environmental Engineering Stuff</div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 notebooks...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Syllabus &amp; Hub</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">00 Introduction Setup</div>
+<a href="lesson_01.html" class="nav-item active"><span class="chapter-num">01</span><span>Welcome to Environmental Python — Automating the Boring Engineering Stuff</span></a>
+<a href="lesson_02.html" class="nav-item"><span class="chapter-num">02</span><span>Conda Environments, Scientific Libraries & Real UCI Environmental Datasets</span></a>
+<a href="lesson_03.html" class="nav-item"><span class="chapter-num">03</span><span>Jupyter Workflows, Markdown Engineering Reports & Mass-Balance Thinking</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">01 Variables DataTypes</div>
+<a href="lesson_04.html" class="nav-item"><span class="chapter-num">04</span><span>Numbers, Arithmetic Operators, Modulo Batching & Scientific Notation</span></a>
+<a href="lesson_05.html" class="nav-item"><span class="chapter-num">05</span><span>Strings, Cleaning Dirty Field Telemetry & f-String Compliance Tables</span></a>
+<a href="lesson_06.html" class="nav-item"><span class="chapter-num">06</span><span>Mastering Environmental Units — Air (ppmv ↔ ug/m^3), Water (pH, meq/L), Flows & LCA Scaling</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">02 Control Flow</div>
+<a href="lesson_07.html" class="nav-item"><span class="chapter-num">07</span><span>Conditionals (if-elif-else) — Automating EPA Compliance & Hydraulic Safety Gates</span></a>
+<a href="lesson_08.html" class="nav-item"><span class="chapter-num">08</span><span>for Loops, Accumulators & Parametric Environmental Sweeps</span></a>
+<a href="lesson_09.html" class="nav-item"><span class="chapter-num">09</span><span>while Loops, Bisection Solvers & Iterative Environmental Equilibrium</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">03 Functions Modules</div>
+<a href="lesson_10.html" class="nav-item"><span class="chapter-num">10</span><span>Defining Engineering Functions (def) — print vs. return & Isolated Scope</span></a>
+<a href="lesson_11.html" class="nav-item"><span class="chapter-num">11</span><span>Default Arguments, Keyword Calls & Guarding Against Classic Python Argument Bugs</span></a>
+<a href="lesson_12.html" class="nav-item"><span class="chapter-num">12</span><span>Standard Library Toolkits (csv, statistics, math) & Auditing Real UCI/LCA CSVs cleanly</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">04 Data Structures</div>
+<a href="lesson_13.html" class="nav-item"><span class="chapter-num">13</span><span>Lists, Slicing, Comprehensions & The List-Copying Trap (copy())</span></a>
+<a href="lesson_14.html" class="nav-item"><span class="chapter-num">14</span><span>Immutable Coordinate Tuples & Pollutant Sets (union, intersection, difference)</span></a>
+<a href="lesson_15.html" class="nav-item"><span class="chapter-num">15</span><span>Dictionaries (dict) & Registry Lookups — EPA MCLs, Henry Constants & LCA Footprints</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">05 NumPy Numerical</div>
+<a href="lesson_16.html" class="nav-item"><span class="chapter-num">16</span><span>NumPy Vectorized Arrays, Boolean Masks & Real 43,824-Hour Airshed Analytics</span></a>
+<a href="lesson_17.html" class="nav-item"><span class="chapter-num">17</span><span>Broadcasting, np.meshgrid 2D Plume Fields & Solar Decarbonization Arrays</span></a>
+<a href="lesson_18.html" class="nav-item"><span class="chapter-num">18</span><span>Matrix Linear Algebra (np.linalg.solve) — LCA (s = A⁻¹f), MFA (x = Ax + y) & Coupled Lakes</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">06 Matplotlib Plotting</div>
+<a href="lesson_19.html" class="nav-item"><span class="chapter-num">19</span><span>Matplotlib Object-Oriented Plotting (fig, ax) — River DO Sag & Pump Curves</span></a>
+<a href="lesson_20.html" class="nav-item"><span class="chapter-num">20</span><span>Multi-Panel Subplots, Storm Hydrographs (twinx) & Gas Turbine Emissions</span></a>
+<a href="lesson_21.html" class="nav-item"><span class="chapter-num">21</span><span>Spatial Contaminant Contours, Ecotoxicity Maps & Low-Carbon Concrete Visualization</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">07 File IO Data</div>
+<a href="lesson_22.html" class="nav-item"><span class="chapter-num">22</span><span>File I/O & Parsing Dirty Field Probe .txt Logs (with open, -999.0, ERR_PROBE, ND)</span></a>
+<a href="lesson_23.html" class="nav-item"><span class="chapter-num">23</span><span>Reading Messy Real CSV Dialects & Exporting Clean Audited Reports (Pandas + csv)</span></a>
+<a href="lesson_24.html" class="nav-item"><span class="chapter-num">24</span><span>Automated Sensor QA/QC Pipelines — Gap Filling, Anomaly Detection & Audit Figures</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">08 SciPy Engineering</div>
+<a href="lesson_25.html" class="nav-item"><span class="chapter-num">25</span><span>SciPy Optimization (brentq, root, minimize) — Treatment Costs & Carbon Concrete</span></a>
+<a href="lesson_26.html" class="nav-item"><span class="chapter-num">26</span><span>Solving Coupled Environmental ODEs (scipy.integrate.solve_ivp) — BOD-DO & Monod Growth</span></a>
+<a href="lesson_27.html" class="nav-item"><span class="chapter-num">27</span><span>Curve Fitting (curve_fit) & Interpolation — Adsorption Isotherms & Solar Models</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">09 SymPy Symbolic</div>
+<a href="lesson_28.html" class="nav-item"><span class="chapter-num">28</span><span>SymPy Symbolic Algebra & Aqueous Carbonate Chemistry Speciation</span></a>
+<a href="lesson_29.html" class="nav-item"><span class="chapter-num">29</span><span>SymPy Differentiation, Integration & Deriving Critical River Oxygen Sag (t_c)</span></a>
+<a href="lesson_30.html" class="nav-item"><span class="chapter-num">30</span><span>Solving Environmental ODEs Symbolically (sp.dsolve) — Reactors, Decay & Radon/Lake Transients</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">10 Pandas DataAnalysis</div>
+<a href="lesson_31.html" class="nav-item"><span class="chapter-num">31</span><span>Pandas DataFrames — Vectorized Table Engineering Over Slow iterrows() Loops</span></a>
+<a href="lesson_32.html" class="nav-item"><span class="chapter-num">32</span><span>Complex Filtering, groupby().agg() & Multi-Site / Ecotoxicity Tier Audits</span></a>
+<a href="lesson_33.html" class="nav-item"><span class="chapter-num">33</span><span>Environmental Time Series — DatetimeIndex, EPA 24h/8h Rolling Attainment & Water Years (YS-OCT)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">11 Environmental Applications</div>
+<a href="lesson_34.html" class="nav-item"><span class="chapter-num">34</span><span>Water Quality Assessment — Composite WQI, Cation–Anion Balance (%CBE) & LSI Corrosion Index</span></a>
+<a href="lesson_35.html" class="nav-item"><span class="chapter-num">35</span><span>Multi-Stack Wind-Rotated Gaussian Plume Superposition (UCI_Gas_Turbine_2015_Emissions.csv)</span></a>
+<a href="lesson_36.html" class="nav-item"><span class="chapter-num">36</span><span>Spatial Geostatistics — Inverse Distance Weighting (IDW) & Experimental Semivariograms gamma(h)</span></a>
+<div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); padding:0.65rem 0.75rem 0.2rem;">12 Final Projects</div>
+<a href="lesson_37.html" class="nav-item"><span class="chapter-num">37</span><span>Drinking Water Treatment Plant Sizing & Real UCI Wastewater Audit</span></a>
+<a href="lesson_38.html" class="nav-item"><span class="chapter-num">38</span><span>Urban Airshed PM2.5 Forecasting & Leak-Free Temporal Machine Learning</span></a>
+<a href="lesson_39.html" class="nav-item"><span class="chapter-num">39</span><span>Subsurface Remediation — Ogata–Banks erfc Plume Breakthrough & Aquifer Retardation</span></a>
+<a href="lesson_40.html" class="nav-item"><span class="chapter-num">40</span><span>Decarbonization, Monte Carlo LCA & Low-Carbon Energy Integration</span></a>
+<a href="lesson_41.html" class="nav-item"><span class="chapter-num">41</span><span>Activated Sludge Optimization & Leak-Free QSAR Aquatic Ecotoxicity ML</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">Undergraduate Course • 2026</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="chapter-Format-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 1rem; margin-bottom:1.25rem; background:var(--surface-hover); border:1px solid var(--border-color); border-radius:var(--radius-md);">
+        <span style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">💻 Module: <strong>00-Introduction-Setup</strong> • Unabridged Executed Lesson</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+          <a href="slides/EnvPy_Module_00_introduction_setup_Slides_Blank.pdf" class="ipynb-dl-btn" download>📑 Download Module Slides (PDF)</a>
+          <a href="notebooks/00-Introduction-Setup__01-Welcome.ipynb" class="ipynb-dl-btn" download>🐍 Download Notebook (.ipynb)</a>
+          
+        </div>
+      </div>
+      <h1
+id="lesson-01-welcome-to-environmental-python-automating-the-boring-engineering-stuff">Lesson
+01: Welcome to Environmental Python — Automating the Boring Engineering
+Stuff</h1>
+<h2
+id="why-learn-python-when-you-already-have-excel-and-a-scientific-calculator">Why
+Learn Python When You Already Have Excel and a Scientific
+Calculator?</h2>
+<p>Picture an actual Friday afternoon in an environmental consulting
+firm or municipal water utility: your lead engineer drops a CSV file
+with <strong>43,824 hourly PM2.5 and meteorology readings</strong>
+(<em>Beijing Multi-Site Air Quality Dataset</em>, UCI ML Repository) or
+<strong>527 days of wastewater treatment plant telemetry</strong> on
+your desk and asks:</p>
+<ol type="1">
+<li>How many days violated the 24-hour <span
+class="math inline">\(\text{PM}_{2.5}\)</span> limit (<span
+class="math inline">\(35\,\mu\text{g/m}^3\)</span>) or wastewater
+effluent BOD (<span class="math inline">\(30\text{ mg/L}\)</span>)?</li>
+<li>What is the daily pollutant mass loading <span
+class="math inline">\(\dot{m} = Q \cdot C\)</span> entering the river
+during wet-weather peak flow?</li>
+<li>How do emissions change across all four downstream unit processes in
+our <strong>Life Cycle Assessment
+(<code>LCA Track 1</code>)</strong>?</li>
+</ol>
+<p>Typing that into a handheld calculator guarantees unit mistakes.
+Dragging formulas down <code>43,824</code> rows in Excel freezes your
+laptop—and one accidentally shifted cell reference (<code>$B$2</code>
+becoming <code>B3</code>) silently corrupts your permit report without
+raising any alarm.</p>
+<p><strong>Python fixes this.</strong> Instead of doing repetitive
+arithmetic by hand, you write a short, crystal-clear recipe once, check
+the conservation physics on a hand-verified number, and let Python
+automate 10 or 1,000,000 rows in milliseconds with printed units.</p>
+<h3
+id="how-this-course-connects-directly-to-your-website-curriculum">How
+This Course Connects Directly to Your Website Curriculum</h3>
+<p>Every lesson links Python programming straight to the Engineering
+&amp; Environmental courses on this portal:</p>
+<ul>
+<li><strong>Life Cycle Assessment
+(<code>LCA Track 1 &amp; 2</code>):</strong> Technosphere/biosphere
+inventory balances (<span class="math inline">\(\mathbf{s} =
+\mathbf{A}^{-1}\mathbf{f}\)</span>), GWP/AP/EP midpoint
+characterization, co-product allocation, and USEtox aquatic
+ecotoxicity.</li>
+<li><strong>Material Flow Analysis (<code>MFA / ODYM</code>):</strong>
+Circular recycling throughput loops (<span
+class="math inline">\(\mathbf{x} = \mathbf{A}\mathbf{x} +
+\mathbf{y}\)</span>) and dynamic product cohort lifetimes.</li>
+<li><strong>Renewable Energy (<code>Solar Thermal</code>):</strong>
+Hourly clear-sky irradiance, flat-plate thermal collection, and carbon
+displacement.</li>
+<li><strong>Fluid Mechanics &amp; Hydraulics:</strong> Clarifier
+overflow, Colebrook–White sewer friction, centrifugal pump curves, and
+Stokes particle settling.</li>
+<li><strong>Heat &amp; Mass Transfer:</strong> Binary gas-water
+diffusivity, Henry’s Law volatility partitioning, and Earth radiative
+forcing.</li>
+<li><strong>Pre-Calculus &amp; Calculus I + Thermodynamics
+(<code>ME 200/300</code>):</strong> Pollutant first-order decay,
+logistic growth, gas-turbine <span
+class="math inline">\(\text{NO}_x\)</span> emissions, and trace gas
+ideal-gas conversions.</li>
+</ul>
+<hr />
+<h2 id="how-python-thinks-your-first-mental-model">How Python Thinks:
+Your First Mental Model</h2>
+<p>Think of a Python script inside a Jupyter cell as an ultra-fast,
+completely literal lab assistant:</p>
+<ol type="1">
+<li><strong>Top-to-Bottom Execution:</strong> Python runs Line 1, then
+Line 2, then Line 3 in strict order.</li>
+<li><strong>Memory Stickers (Variables):</strong> Writing
+<code>flow_m3_s = 0.45</code> creates the number <code>0.45</code> in
+memory and attaches a clear label <code>flow_m3_s</code> to it.</li>
+<li><strong>Expressions Reduce to One Value:</strong> When Python
+evaluates <code>0.45 * 86400</code>, it reduces it down to
+<code>38880.0</code> before saving or printing.</li>
+<li><strong>Always Put Units in Variable Names:</strong> Mixing up
+<code>mg/L</code> vs. <code>kg/m^3</code> or <code>m^3/s</code>
+vs. <code>m^3/day</code> causes more real-world engineering failures
+than Python syntax errors!</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 1 (Water &amp; Wastewater Mass Balance): Municipal Outfall BOD Loading + Clarifier HRT</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Notice every variable carries its unit directly in its name!</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>Q_river_effluent_m3_s <span class="op">=</span> <span class="fl">0.45</span>       <span class="co"># Treated outfall discharge [m^3/s]</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>C_bod_mg_L <span class="op">=</span> <span class="fl">22.0</span>                  <span class="co"># 5-day Biochemical Oxygen Demand [mg/L] (= g/m^3)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>V_clarifier_m3 <span class="op">=</span> <span class="fl">1800.0</span>            <span class="co"># Secondary clarifier tank volume [m^3]</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>Q_plant_daily_m3_d <span class="op">=</span> <span class="fl">14400.0</span>       <span class="co"># Daily treatment plant design flow [m^3/day]</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Convert m^3/s -&gt; m^3/day (86,400 seconds per day)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>Q_outfall_m3_d <span class="op">=</span> Q_river_effluent_m3_s <span class="op">*</span> <span class="fl">86400.0</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: 1 mg/L = 1 g/m^3 = 0.001 kg/m^3</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>C_bod_kg_m3 <span class="op">=</span> C_bod_mg_L <span class="op">*</span> <span class="fl">1e-3</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>bod_load_kg_d <span class="op">=</span> Q_outfall_m3_d <span class="op">*</span> C_bod_kg_m3</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 3: Hydraulic Retention Time (theta = V / Q)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>hrt_days <span class="op">=</span> V_clarifier_m3 <span class="op">/</span> Q_plant_daily_m3_d</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>hrt_hours <span class="op">=</span> hrt_days <span class="op">*</span> <span class="fl">24.0</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Environmental Control-Volume Quick Check ===&quot;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Outfall Volume   : </span><span class="sc">{</span>Q_outfall_m3_d<span class="sc">:,</span><span class="fl">.1</span><span class="er">f</span><span class="sc">}</span><span class="ss"> m^3/day&quot;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;BOD Mass Load    : </span><span class="sc">{</span>bod_load_kg_d<span class="sc">:.2f}</span><span class="ss"> kg/day&quot;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Clarifier HRT    : </span><span class="sc">{</span>hrt_hours<span class="sc">:.2f}</span><span class="ss"> hours (</span><span class="sc">{</span>hrt_hours <span class="op">*</span> <span class="dv">60</span><span class="sc">:.0f}</span><span class="ss"> min)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Environmental Control-Volume Quick Check ===
+Outfall Volume   : 38,880.0 m^3/day
+BOD Mass Load    : 855.36 kg/day
+Clarifier HRT    : 3.00 hours (180 min)</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example 2 (LCA Track 1 + Industrial Ecology): Quick Process Carbon Footprint Check</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross-reference: LCA Track 1 Module 3 &amp; 5 (IPCC AR6 GWP100 Factors: CO2=1, CH4=28, N2O=265)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>co2_fossil_kg <span class="op">=</span> <span class="fl">1420.0</span>      <span class="co"># Direct boiler &amp; electricity CO2 [kg]</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>ch4_fugitive_kg <span class="op">=</span> <span class="fl">4.5</span>       <span class="co"># Uncaptured digester / landfill methane [kg]</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>n2o_nitrification_kg <span class="op">=</span> <span class="fl">0.65</span> <span class="co"># Wastewater biological nitrogen removal N2O [kg]</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>co2_biogenic_uptake <span class="op">=</span> <span class="op">-</span><span class="fl">310.0</span> <span class="co"># Biogenic credit for paper/timber feedstock [kg]</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>gwp_fossil_only <span class="op">=</span> (</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="fl">1.0</span> <span class="op">*</span> co2_fossil_kg</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> <span class="fl">28.0</span> <span class="op">*</span> ch4_fugitive_kg</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> <span class="fl">265.0</span> <span class="op">*</span> n2o_nitrification_kg</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>gwp_net_with_bio <span class="op">=</span> gwp_fossil_only <span class="op">+</span> <span class="fl">1.0</span> <span class="op">*</span> co2_biogenic_uptake</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== GHG Inventory Accounting (LCA Track 1 Module 5) ===&quot;</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;CO2 Contribution : </span><span class="sc">{</span><span class="fl">1.0</span> <span class="op">*</span> co2_fossil_kg<span class="sc">:8.1f}</span><span class="ss"> kg CO2-eq&quot;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;CH4 Contribution : </span><span class="sc">{</span><span class="fl">28.0</span> <span class="op">*</span> ch4_fugitive_kg<span class="sc">:8.1f}</span><span class="ss"> kg CO2-eq&quot;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;N2O Contribution : </span><span class="sc">{</span><span class="fl">265.0</span> <span class="op">*</span> n2o_nitrification_kg<span class="sc">:8.1f}</span><span class="ss"> kg CO2-eq&quot;</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Gross Fossil GWP : </span><span class="sc">{</span>gwp_fossil_only<span class="sc">:8.1f}</span><span class="ss"> kg CO2-eq&quot;</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Net Balance      : </span><span class="sc">{</span>gwp_net_with_bio<span class="sc">:8.1f}</span><span class="ss"> kg CO2-eq (biogenic uptake included)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== GHG Inventory Accounting (LCA Track 1 Module 5) ===
+CO2 Contribution :   1420.0 kg CO2-eq
+CH4 Contribution :    126.0 kg CO2-eq
+N2O Contribution :    172.2 kg CO2-eq
+Gross Fossil GWP :   1718.2 kg CO2-eq
+Net Balance      :   1408.2 kg CO2-eq (biogenic uptake included)</code></pre>
+<h3 id="watch-out-three-day-one-traps-that-catch-beginners">Watch Out!
+Three Day-One Traps That Catch Beginners</h3>
+<ol type="1">
+<li><strong>Exponents Use <code>**</code>, NEVER
+<code>^</code>:</strong> In Python, <code>3**2</code> is <code>9</code>.
+Writing <code>3^2</code> runs <em>bitwise XOR</em> (<code>1</code>) on
+integers and crashes completely on floating-point numbers
+(<code>3.0^2</code> -&gt; <code>TypeError</code>)!</li>
+<li><strong>Always Multiply Explicitly:</strong> Write
+<code>2 * math.pi * r</code> — never <code>2(pi)r</code> or
+<code>2pi r</code>.</li>
+<li><strong>Never Omit the Unit Factor <code>1e-3</code> in
+<code>Q * C</code>:</strong> Multiplying <span
+class="math inline">\(\text{m}^3/\text{d}\)</span> directly by <span
+class="math inline">\(\text{mg/L}\)</span> gives <strong>grams per
+day</strong>, not <strong>kilograms per day</strong>. A forgotten <span
+class="math inline">\(10^{-3}\)</span> factor causes a <span
+class="math inline">\(1,000\times\)</span> error in a Total Maximum
+Daily Load (<code>TMDL</code>) permit!</li>
+</ol>
+<hr />
+<h2 id="concept-check-questions">Concept Check Questions</h2>
+<ol type="1">
+<li>Why does storing <code>C_bod_kg_m3 = C_bod_mg_L * 1e-3</code> in a
+separate variable make regulatory peer review easier than hiding
+<code>/ 1000</code> inside a complex formula?</li>
+<li>What happens if you type <code>radius = 5.0</code> followed by
+<code>area = 3.14159 * radius^2</code>?</li>
+<li>Look at Example 2: even though only <code>0.65 kg</code> of <span
+class="math inline">\(\text{N}_2\text{O}\)</span> escaped, why did its
+GWP100 impact (<code>172.25 kg CO2-eq</code>) exceed <code>4.5 kg</code>
+of <span class="math inline">\(\text{CH}_4\)</span>
+(<code>126.0 kg CO2-eq</code>)?</li>
+<li>In Jupyter, if you edit <code>C_bod_mg_L = 10.0</code> in Cell 1
+without re-running Cell 1, what value does <code>bod_load_kg_d</code>
+keep?</li>
+</ol>
+<hr />
+<h2
+id="guided-practice-problem-1-worked-self-check-industrial-stack-pm2.5-permit-loading">Guided
+Practice Problem 1 (Worked Self-Check): Industrial Stack PM2.5 Permit
+Loading</h2>
+<p>An industrial cement kiln emits <span
+class="math inline">\(Q_{\text{gas}} = 28.5\text{ m}^3/\text{s}\)</span>
+of dry exhaust gas carrying <span
+class="math inline">\(\text{PM}_{2.5}\)</span> at <span
+class="math inline">\(C = 32.0\text{ mg/m}^3\)</span> (operating <span
+class="math inline">\(8,400\text{ hours/year}\)</span>). Write a clean
+script computing:</p>
+<ul>
+<li>Hourly mass emission rate <span
+class="math inline">\(\dot{m}_{\text{h}}\)</span> (<span
+class="math inline">\(\text{kg/h}\)</span>),</li>
+<li>Annual <span class="math inline">\(\text{PM}_{2.5}\)</span>
+emissions (<span class="math inline">\(\text{metric
+tonnes/year}\)</span>, where <span class="math inline">\(1\text{ tonne}
+= 1,000\text{ kg}\)</span>),</li>
+<li>Compliance ratio against an annual facility cap of
+<code>30.0 tonnes/yr</code>.</li>
+</ul>
+<details>
+<summary>
+Hint: Track Seconds -&gt; Hours -&gt; Years and mg -&gt; kg -&gt; tonnes
+</summary>
+<p>Remember <span class="math inline">\(1\text{ kg} = 10^6\text{
+mg}\)</span>. Multiply <code>Q_gas * 3600</code> to get <span
+class="math inline">\(\text{m}^3/\text{h}\)</span>, then multiply by
+<code>C_mg_m3 * 1e-6</code> for <code>kg/h</code>!</p>
+</details>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Guided Practice 1 Starter — Run &amp; Verify Units!</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>Q_gas_m3_s <span class="op">=</span> <span class="fl">28.5</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>C_pm25_mg_m3 <span class="op">=</span> <span class="fl">32.0</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>hours_per_year <span class="op">=</span> <span class="fl">8400.0</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>annual_cap_tonnes <span class="op">=</span> <span class="fl">30.0</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>kg_per_hour <span class="op">=</span> Q_gas_m3_s <span class="op">*</span> <span class="fl">3600.0</span> <span class="op">*</span> C_pm25_mg_m3 <span class="op">*</span> <span class="fl">1e-6</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>tonnes_per_year <span class="op">=</span> (kg_per_hour <span class="op">*</span> hours_per_year) <span class="op">/</span> <span class="fl">1000.0</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;PM2.5 hourly emission : </span><span class="sc">{</span>kg_per_hour<span class="sc">:.3f}</span><span class="ss"> kg/h&quot;</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;PM2.5 annual total    : </span><span class="sc">{</span>tonnes_per_year<span class="sc">:.2f}</span><span class="ss"> tonnes/yr (Cap: </span><span class="sc">{</span>annual_cap_tonnes<span class="sc">}</span><span class="ss"> tonnes/yr)&quot;</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Within permit cap?    : </span><span class="sc">{</span>tonnes_per_year <span class="op">&lt;=</span> annual_cap_tonnes<span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>PM2.5 hourly emission : 3.283 kg/h
+PM2.5 annual total    : 27.58 tonnes/yr (Cap: 30.0 tonnes/yr)
+Within permit cap?    : True</code></pre>
+
+      <div class="chapter-nav-footer">
+<a href="index.html" class="nav-card prev"><span class="nav-card-label">← Course Hub</span><span class="nav-card-title">Syllabus &amp; All Modules</span></a>
+<a href="lesson_02.html" class="nav-card next"><span class="nav-card-label">Next Lesson →</span><span class="nav-card-title">02. Conda Environments, Scientific Libraries & Real UCI Environmental Datasets</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

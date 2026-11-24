@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 41: Heat Pump Systems and Comprehensive Course Synthesis – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_41_heat_pumps.ipynb" class="dl-btn" download title="Download Chapter 41 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_41_heat_pumps_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 41 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item active"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_41_heat_pumps.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_41_heat_pumps.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_41_heat_pumps_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1 id="heat-pump-systems-and-comprehensive-course-synthesis">41. Heat
+Pump Systems and Comprehensive Course Synthesis</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Formulate heat pump thermodynamic principles and prove the identity
+<span class="math inline">\(\text{COP}_{\text{HP}} = \text{COP}_R +
+1\)</span>.</li>
+<li>Explain the operation of four-way reversing valves enabling
+dual-mode heating and cooling.</li>
+<li>Compare air-source heat pumps (ASHP) with ground-source heat pumps
+(GSHP) under varying climate extremes.</li>
+<li>Perform thermodynamic energy and entropy balances on a
+vapor-compression heat pump system (Cycles 02).</li>
+<li>Synthesize the complete ME 200 thermodynamic framework: property
+evaluation, mass conservation, First Law, Second Law, and cycle
+analysis.</li>
+</ol>
+<h2 id="thermodynamic-principles-of-heat-pumps">41.1 Thermodynamic
+Principles of Heat Pumps</h2>
+<p>A heat pump operates on the identical thermodynamic cycle as a
+vapor-compression refrigerator, but its engineering objective is
+reversed:</p>
+<div class="callout callout-definition">
+<p><strong>Definition: Coefficient of Performance for Heating (<span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span>)</strong></p>
+<p>The ratio of desired heating delivered to the warm indoor space
+(<span class="math inline">\(q_H\)</span>) to the net
+mechanical/electrical work input (<span
+class="math inline">\(w_c\)</span>):</p>
+</div>
+<p><span class="math display">\[ \text{COP}_{\text{HP}} =
+\frac{\text{Heating Output}}{\text{Work Input}} = \frac{q_H}{w_c} =
+\frac{h_2 - h_3}{h_2 - h_1} \tag{41.1} \]</span></p>
+<p>From the First Law for the closed cycle, <span
+class="math inline">\(w_c = q_H - q_L\)</span>, or <span
+class="math inline">\(q_H = q_L + w_c\)</span>:</p>
+<p><span class="math display">\[ \text{COP}_{\text{HP}} = \frac{q_L +
+w_c}{w_c} = \frac{q_L}{w_c} + 1 = \text{COP}_R + 1 \tag{41.2}
+\]</span></p>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: Why Heat Pumps Outperform Electric Resistance
+Heaters</strong></p>
+<p>An electric resistance space heater converts electrical work into
+thermal energy with <span class="math inline">\(\text{COP} =
+1.0\)</span> (1 kW electricity <span class="math inline">\(\to\)</span>
+1 kW heat). A heat pump operating with <span
+class="math inline">\(\text{COP}_{\text{HP}} = 3.5\)</span> delivers
+<span class="math inline">\(3.5\text{ kW}\)</span> of heat for every
+<span class="math inline">\(1\text{ kW}\)</span> of electricity
+consumed, moving <span class="math inline">\(2.5\text{ kW}\)</span> of
+free renewable heat from the outdoor environment!</p>
+</div>
+<p>The theoretical Carnot upper bound for a heat pump operating between
+<span class="math inline">\(T_L\)</span> and <span
+class="math inline">\(T_H\)</span> is:</p>
+<p><span class="math display">\[ \text{COP}_{\text{HP,Carnot}} =
+\frac{T_H}{T_H - T_L} \tag{41.3} \]</span></p>
+<h2 id="practical-heat-pump-systems-and-ground-source-technology">41.2
+Practical Heat Pump Systems and Ground-Source Technology</h2>
+<h3 id="reversing-four-way-valve">Reversing Four-Way Valve</h3>
+<p>In modern HVAC systems, a single unit provides air conditioning in
+summer and heating in winter via a <strong>reversing four-way
+valve</strong>:</p>
+<ul>
+<li><strong>Heating Mode (Winter):</strong> Compressor discharges hot
+vapor into the indoor coil (acting as the condenser), releasing heat
+indoors. The throttled refrigerant absorbs heat from outdoor air in the
+outdoor coil (acting as the evaporator).</li>
+<li><strong>Cooling Mode (Summer):</strong> The reversing valve switches
+refrigerant flow so that the indoor coil becomes the evaporator (cooling
+the building) and the outdoor coil becomes the condenser.</li>
+</ul>
+<h3 id="air-source-vs.-ground-source-geothermal">Air-Source
+vs. Ground-Source (Geothermal)</h3>
+<ul>
+<li><strong>Air-Source Heat Pumps (ASHP):</strong> Extract heat from
+ambient outdoor air. As outdoor temperature drops below freezing (<span
+class="math inline">\(T_L &lt; 0^\circ\text{C}\)</span>), the
+temperature lift <span class="math inline">\((T_H - T_L)\)</span>
+widens, depressing <span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span> and causing frost
+formation on outdoor coils that requires energy-intensive defrost
+cycles.</li>
+<li><strong>Ground-Source Heat Pumps (GSHP):</strong> Circulate water or
+antifreeze through underground borehole loops. Soil and groundwater
+temperatures remain steady year-round at <span
+class="math inline">\(\sim 10 - 13^\circ\text{C}\)</span> (<span
+class="math inline">\(50 - 55^\circ\text{F}\)</span>), maintaining <span
+class="math inline">\(\text{COP}_{\text{HP}} \ge 4.0 - 5.0\)</span> even
+during severe winter freezes.</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example Cycles 02: Heat Pump Space Heating Analysis using kilojoule</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>r134a <span class="op">=</span> realfluid.Properties(<span class="st">&#39;R134a&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>T_evap <span class="op">=</span> Quantity(<span class="dv">0</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>P_cond <span class="op">=</span> Quantity(<span class="fl">0.8</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>Q_dot_H <span class="op">=</span> Quantity(<span class="fl">12.0</span>, <span class="st">&#39;kW&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># State 1: Saturated vapor at evaporator temperature</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>P_evap <span class="op">=</span> r134a.p(T<span class="op">=</span>T_evap, x<span class="op">=</span><span class="dv">1</span>).to(<span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> r134a.h(T<span class="op">=</span>T_evap, x<span class="op">=</span><span class="dv">1</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> r134a.s(T<span class="op">=</span>T_evap, x<span class="op">=</span><span class="dv">1</span>).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># State 2s: Isentropic compression to P_cond</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>h2s <span class="op">=</span> r134a.h(p<span class="op">=</span>P_cond, s<span class="op">=</span>s1).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>T2s <span class="op">=</span> r134a.T(p<span class="op">=</span>P_cond, s<span class="op">=</span>s1).to(<span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># State 3 &amp; 4: Saturated liquid leaving condenser and throttled exit</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>h3 <span class="op">=</span> r134a.h(p<span class="op">=</span>P_cond, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>T3 <span class="op">=</span> r134a.T(p<span class="op">=</span>P_cond, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>h4 <span class="op">=</span> h3</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>q_H <span class="op">=</span> h2s <span class="op">-</span> h3</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>w_c <span class="op">=</span> h2s <span class="op">-</span> h1</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>q_L <span class="op">=</span> h1 <span class="op">-</span> h4</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>cop_hp <span class="op">=</span> <span class="bu">float</span>(q_H <span class="op">/</span> w_c)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>cop_r <span class="op">=</span> <span class="bu">float</span>(q_L <span class="op">/</span> w_c)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>cop_carnot <span class="op">=</span> <span class="bu">float</span>(T3.to(<span class="st">&#39;K&#39;</span>) <span class="op">/</span> (T3.to(<span class="st">&#39;K&#39;</span>) <span class="op">-</span> T_evap.to(<span class="st">&#39;K&#39;</span>)))</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>m_dot <span class="op">=</span> (Q_dot_H <span class="op">/</span> q_H).to(<span class="st">&#39;kg/s&#39;</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>W_dot_comp <span class="op">=</span> (m_dot <span class="op">*</span> w_c).to(<span class="st">&#39;kW&#39;</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>Q_dot_L <span class="op">=</span> (m_dot <span class="op">*</span> q_L).to(<span class="st">&#39;kW&#39;</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;=== Heat Pump Space Heating (Cycles 02) ===&quot;</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Evaporator:                 P_evap = </span><span class="sc">{</span>P_evap<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kPa, T_evap = 0.0 degC&quot;</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Condenser:                  P_cond = </span><span class="sc">{</span>P_cond<span class="sc">.</span>to(<span class="st">&#39;kPa&#39;</span>)<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kPa, T_cond = </span><span class="sc">{</span>T3<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> degC&quot;</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Compressor Discharge Temp:  T2 = </span><span class="sc">{</span>T2s<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> degC&quot;</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heating Output per kg (q_H):</span><span class="sc">{</span>q_H<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Compressor Work (w_c):      </span><span class="sc">{</span>w_c<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat Pump COP (COP_HP):     </span><span class="sc">{</span>cop_hp<span class="sc">:.2f}</span><span class="ss"> (Carnot upper bound: </span><span class="sc">{</span>cop_carnot<span class="sc">:.2f}</span><span class="ss">)&quot;</span>)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Refrigeration COP (COP_R):  </span><span class="sc">{</span>cop_r<span class="sc">:.2f}</span><span class="ss"> (Verification: COP_HP - COP_R = </span><span class="sc">{</span>cop_hp <span class="op">-</span> cop_r<span class="sc">:.2f}</span><span class="ss">)&quot;</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;--- Sizing for 12 kW Heating Load ---&quot;</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Refrigerant Mass Flow Rate: m_dot = </span><span class="sc">{</span>m_dot<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kg/s&quot;</span>)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Electric Power Consumed:    W_comp = </span><span class="sc">{</span>W_dot_comp<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kW&quot;</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Free Environmental Heat:    Q_L = </span><span class="sc">{</span>Q_dot_L<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kW&quot;</span>)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Energy Savings vs Electric: </span><span class="sc">{</span>((<span class="fl">12.0</span> <span class="op">-</span> W_dot_comp.magnitude)<span class="op">/</span><span class="fl">12.0</span>)<span class="op">*</span><span class="dv">100</span><span class="sc">:.1f}</span><span class="ss">% less electricity consumed!&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Heat Pump Space Heating (Cycles 02) ===
+Evaporator:                 P_evap = 292.80 kPa, T_evap = 0.0 degC
+Condenser:                  P_cond = 800.00 kPa, T_cond = 31.33 degC
+Compressor Discharge Temp:  T2 = 35.15 degC
+Heating Output per kg (q_H):175.81 kJ/kg
+Compressor Work (w_c):      20.85 kJ/kg
+Heat Pump COP (COP_HP):     8.43 (Carnot upper bound: 9.71)
+Refrigeration COP (COP_R):  7.43 (Verification: COP_HP - COP_R = 1.00)
+--- Sizing for 12 kW Heating Load ---
+Refrigerant Mass Flow Rate: m_dot = 0.0683 kg/s
+Electric Power Consumed:    W_comp = 1.42 kW
+Free Environmental Heat:    Q_L = 10.58 kW
+Energy Savings vs Electric: 88.1% less electricity consumed!</code></pre>
+<h2 id="comprehensive-course-synthesis-video-152-wrap-up">41.3
+Comprehensive Course Synthesis (Video 152 Wrap Up)</h2>
+<p>Over the 41 lectures of ME 200 Thermodynamics I, the discipline of
+engineering thermodynamics has been established upon four universal
+structural foundations:</p>
+<h3 id="i.-pure-substance-property-models">I. Pure Substance Property
+Models</h3>
+<ul>
+<li><strong>Two-Phase Liquid-Vapor Mixtures:</strong> State principle
+(<span class="math inline">\(T, P\)</span> dependent in dome), quality
+<span class="math inline">\(x = (y - y_f)/y_{fg}\)</span>, superheated
+vapor and compressed liquid table lookups / CoolProp.</li>
+<li><strong>Ideal Gas Model:</strong> <span class="math inline">\(P v =
+R T\)</span>, internal energy <span class="math inline">\(u(T)\)</span>,
+enthalpy <span class="math inline">\(h(T)\)</span>, constant
+vs. variable specific heats (<span class="math inline">\(c_p, c_v,
+s^\circ, P_r, v_r\)</span>).</li>
+<li><strong>Incompressible Liquids and Solids:</strong> <span
+class="math inline">\(v = \text{const}\)</span>, <span
+class="math inline">\(du = c \, dT\)</span>, <span
+class="math inline">\(dh = c \, dT + v \, dP\)</span>, <span
+class="math inline">\(ds = c \ln(T_2/T_1)\)</span>.</li>
+</ul>
+<h3 id="ii.-conservation-laws">II. Conservation Laws</h3>
+<ul>
+<li><strong>Mass Conservation:</strong></li>
+</ul>
+<p><span class="math display">\[ \frac{dm_{\text{CV}}}{dt} =
+\sum_{\text{in}} \dot{m}_i - \sum_{\text{out}} \dot{m}_e \tag{41.4}
+\]</span></p>
+<ul>
+<li><strong>First Law (Energy Conservation):</strong></li>
+</ul>
+<p><span class="math display">\[ \frac{dE_{\text{CV}}}{dt} = \dot{Q} -
+\dot{W} + \sum_{\text{in}} \dot{m}_i \left(h_i + \frac{V_i^2}{2} + g
+z_i\right) - \sum_{\text{out}} \dot{m}_e \left(h_e + \frac{V_e^2}{2} + g
+z_e\right) \tag{41.5} \]</span></p>
+<h3 id="iii.-second-law-and-entropy-balances">III. Second Law and
+Entropy Balances</h3>
+<ul>
+<li><strong>Entropy Rate Balance:</strong></li>
+</ul>
+<p><span class="math display">\[ \frac{dS_{\text{CV}}}{dt} = \sum_k
+\frac{\dot{Q}_k}{T_k} + \sum_{\text{in}} \dot{m}_i s_i -
+\sum_{\text{out}} \dot{m}_e s_e + \dot{S}_{\text{gen}}, \qquad
+\dot{S}_{\text{gen}} \ge 0 \tag{41.6} \]</span></p>
+<ul>
+<li><strong>Internally Reversible Flow Work &amp; Tds
+Relations:</strong></li>
+</ul>
+<p><span class="math display">\[ T ds = du + P dv = dh - v dP, \qquad
+w_{\text{rev}} = -\int v \, dP \tag{41.7} \]</span></p>
+<h3
+id="iv.-master-comparison-of-thermodynamic-power-and-refrigeration-cycles">IV.
+Master Comparison of Thermodynamic Power and Refrigeration Cycles</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cycle Family</th>
+<th style="text-align: left;">Working Fluid</th>
+<th style="text-align: left;">Key Processes</th>
+<th style="text-align: left;">Thermal Efficiency / COP Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Carnot Cycle</strong></td>
+<td style="text-align: left;">Any</td>
+<td style="text-align: left;">2 Isotherms, 2 Isentropes</td>
+<td style="text-align: left;"><span
+class="math inline">\(\eta_{\text{Carnot}} = 1 - T_L/T_H\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Rankine Cycle</strong></td>
+<td style="text-align: left;">Steam / Vapor</td>
+<td style="text-align: left;">Liquid pump, boiler, turbine,
+condenser</td>
+<td style="text-align: left;"><span
+class="math inline">\(\eta_{\text{th}} = \frac{w_t -
+w_p}{q_{\text{in}}}, \quad \text{BWR} &lt; 0.02\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Brayton Cycle</strong></td>
+<td style="text-align: left;">Gas (Air)</td>
+<td style="text-align: left;">Compressor, combustor, turbine,
+exhaust</td>
+<td style="text-align: left;"><span class="math inline">\(\eta = 1 -
+\frac{1}{r_p^{(k-1)/k}}, \quad \text{BWR} \sim 0.40 - 0.60\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Otto Cycle</strong></td>
+<td style="text-align: left;">Gas (Air)</td>
+<td style="text-align: left;">Isentropic comp, const-volume combust,
+isentropic exp</td>
+<td style="text-align: left;"><span class="math inline">\(\eta = 1 -
+\frac{1}{r^{k-1}}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Diesel Cycle</strong></td>
+<td style="text-align: left;">Gas (Air)</td>
+<td style="text-align: left;">Isentropic comp, const-pressure combust,
+isentropic exp</td>
+<td style="text-align: left;"><span class="math inline">\(\eta = 1 -
+\frac{1}{r^{k-1}}\left[\frac{r_c^k - 1}{k(r_c - 1)}\right]\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Vapor-Compression
+Ref.</strong></td>
+<td style="text-align: left;">Refrigerant</td>
+<td style="text-align: left;">Dry comp, condenser, throttling valve,
+evaporator</td>
+<td style="text-align: left;"><span class="math inline">\(\text{COP}_R =
+\frac{h_1 - h_4}{h_2 - h_1}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Heat Pump System</strong></td>
+<td style="text-align: left;">Refrigerant</td>
+<td style="text-align: left;">Same as refrigeration with indoor
+condenser</td>
+<td style="text-align: left;"><span
+class="math inline">\(\text{COP}_{\text{HP}} = \frac{h_2 - h_3}{h_2 -
+h_1} = \text{COP}_R + 1\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.templates.default <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>r134a <span class="op">=</span> realfluid.Properties(<span class="st">&#39;R134a&#39;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>cycles <span class="op">=</span> [</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;Name&quot;</span>: <span class="st">&quot;Carnot Vapor Cycle&quot;</span>, <span class="st">&quot;Type&quot;</span>: <span class="st">&quot;Theoretical Vapor&quot;</span>, <span class="st">&quot;Efficiency_COP&quot;</span>: <span class="st">&quot;45.4%&quot;</span>, <span class="st">&quot;Key Limitation&quot;</span>: <span class="st">&quot;Compressor cavitation &amp; blade erosion&quot;</span>},</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;Name&quot;</span>: <span class="st">&quot;Superheated Rankine&quot;</span>, <span class="st">&quot;Type&quot;</span>: <span class="st">&quot;Practical Vapor&quot;</span>, <span class="st">&quot;Efficiency_COP&quot;</span>: <span class="st">&quot;39.4%&quot;</span>, <span class="st">&quot;Key Limitation&quot;</span>: <span class="st">&quot;Subcooled liquid boiler entropy gen&quot;</span>},</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;Name&quot;</span>: <span class="st">&quot;Reheat Rankine&quot;</span>, <span class="st">&quot;Type&quot;</span>: <span class="st">&quot;Practical Vapor&quot;</span>, <span class="st">&quot;Efficiency_COP&quot;</span>: <span class="st">&quot;41.7%&quot;</span>, <span class="st">&quot;Key Limitation&quot;</span>: <span class="st">&quot;High boiler capital cost&quot;</span>},</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;Name&quot;</span>: <span class="st">&quot;Regenerative Rankine&quot;</span>, <span class="st">&quot;Type&quot;</span>: <span class="st">&quot;Practical Vapor&quot;</span>, <span class="st">&quot;Efficiency_COP&quot;</span>: <span class="st">&quot;43.1%&quot;</span>, <span class="st">&quot;Key Limitation&quot;</span>: <span class="st">&quot;Multi-heater complexity&quot;</span>},</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;Name&quot;</span>: <span class="st">&quot;Ideal Brayton (rp=8)&quot;</span>, <span class="st">&quot;Type&quot;</span>: <span class="st">&quot;Gas Turbine&quot;</span>, <span class="st">&quot;Efficiency_COP&quot;</span>: <span class="st">&quot;44.8%&quot;</span>, <span class="st">&quot;Key Limitation&quot;</span>: <span class="st">&quot;High BWR (~42%) &amp; high exhaust loss&quot;</span>},</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;Name&quot;</span>: <span class="st">&quot;Regenerative Brayton&quot;</span>, <span class="st">&quot;Type&quot;</span>: <span class="st">&quot;Gas Turbine&quot;</span>, <span class="st">&quot;Efficiency_COP&quot;</span>: <span class="st">&quot;55.6%&quot;</span>, <span class="st">&quot;Key Limitation&quot;</span>: <span class="st">&quot;Limited to low/moderate rp&quot;</span>},</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;Name&quot;</span>: <span class="st">&quot;Otto Cycle (r=8.5)&quot;</span>, <span class="st">&quot;Type&quot;</span>: <span class="st">&quot;Reciprocating SI&quot;</span>, <span class="st">&quot;Efficiency_COP&quot;</span>: <span class="st">&quot;57.5%&quot;</span>, <span class="st">&quot;Key Limitation&quot;</span>: <span class="st">&quot;Knock limit (r &lt;= 10)&quot;</span>},</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;Name&quot;</span>: <span class="st">&quot;Diesel Cycle (r=18)&quot;</span>, <span class="st">&quot;Type&quot;</span>: <span class="st">&quot;Reciprocating CI&quot;</span>, <span class="st">&quot;Efficiency_COP&quot;</span>: <span class="st">&quot;63.2%&quot;</span>, <span class="st">&quot;Key Limitation&quot;</span>: <span class="st">&quot;Heavy mechanical structure&quot;</span>},</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;Name&quot;</span>: <span class="st">&quot;Vapor-Comp Refrigeration&quot;</span>, <span class="st">&quot;Type&quot;</span>: <span class="st">&quot;Refrigeration&quot;</span>, <span class="st">&quot;Efficiency_COP&quot;</span>: <span class="st">&quot;COP_R = 4.58&quot;</span>, <span class="st">&quot;Key Limitation&quot;</span>: <span class="st">&quot;Throttling valve irreversibility&quot;</span>},</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;Name&quot;</span>: <span class="st">&quot;Vapor-Comp Heat Pump&quot;</span>, <span class="st">&quot;Type&quot;</span>: <span class="st">&quot;Heat Pumping&quot;</span>, <span class="st">&quot;Efficiency_COP&quot;</span>: <span class="st">&quot;COP_HP = 8.43&quot;</span>, <span class="st">&quot;Key Limitation&quot;</span>: <span class="st">&quot;Sub-zero outdoor frost&quot;</span>}</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="st">&#39;Cycle Architecture&#39;</span><span class="sc">:&lt;26}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;Domain&#39;</span><span class="sc">:&lt;18}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;Efficiency / COP&#39;</span><span class="sc">:&lt;16}</span><span class="ss"> | </span><span class="sc">{</span><span class="st">&#39;Core Engineering Factor&#39;</span><span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">95</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> cycles:</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>c[<span class="st">&#39;Name&#39;</span>]<span class="sc">:&lt;26}</span><span class="ss"> | </span><span class="sc">{</span>c[<span class="st">&#39;Type&#39;</span>]<span class="sc">:&lt;18}</span><span class="ss"> | </span><span class="sc">{</span>c[<span class="st">&#39;Efficiency_COP&#39;</span>]<span class="sc">:&lt;16}</span><span class="ss"> | </span><span class="sc">{</span>c[<span class="st">&#39;Key Limitation&#39;</span>]<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize heat pump cycle on P-h diagram</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">251</span>] <span class="op">=</span> Quantity(<span class="fl">292.8</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">251</span>] <span class="op">=</span> Quantity(<span class="fl">1.0</span>, <span class="st">&#39;&#39;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">251</span>, r134a)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">252</span>] <span class="op">=</span> Quantity(<span class="fl">800.0</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">252</span>] <span class="op">=</span> s[<span class="dv">251</span>]</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">252</span>, r134a)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">253</span>] <span class="op">=</span> Quantity(<span class="fl">800.0</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">253</span>] <span class="op">=</span> Quantity(<span class="fl">0.0</span>, <span class="st">&#39;&#39;</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">253</span>, r134a)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">254</span>] <span class="op">=</span> Quantity(<span class="fl">292.8</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>h[<span class="dv">254</span>] <span class="op">=</span> h[<span class="dv">253</span>]</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">254</span>, r134a)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>ph41 <span class="op">=</span> r134a.ph_diagram()</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> ph41.ax.lines[:<span class="dv">2</span>]:</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    l.set_color(<span class="st">&#39;#0055ff&#39;</span>)</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    l.set_linewidth(<span class="fl">2.0</span>)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>ph41.ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">&#39;both&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, color<span class="op">=</span><span class="st">&#39;gray&#39;</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>ph41.ax.axhline(<span class="fl">800.0</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>, alpha<span class="op">=</span><span class="fl">0.85</span>)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>ph41.ax.axhline(<span class="fl">292.8</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>, alpha<span class="op">=</span><span class="fl">0.85</span>)</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> st <span class="kw">in</span> [<span class="dv">251</span>, <span class="dv">252</span>, <span class="dv">253</span>, <span class="dv">254</span>]:</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    ph41.plot_state(states[st], label<span class="op">=</span><span class="bu">str</span>(st<span class="op">-</span><span class="dv">250</span>))</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>ph41.plot_process(states[<span class="dv">251</span>], states[<span class="dv">252</span>], path<span class="op">=</span><span class="st">&#39;isentropic&#39;</span>, label<span class="op">=</span><span class="st">&#39;Compressor&#39;</span>)</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>ph41.plot_process(states[<span class="dv">252</span>], states[<span class="dv">253</span>], path<span class="op">=</span><span class="st">&#39;isobaric&#39;</span>, label<span class="op">=</span><span class="st">&#39;Condenser (Heat Indoor)&#39;</span>)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>ph41.plot_process(states[<span class="dv">253</span>], states[<span class="dv">254</span>], path<span class="op">=</span><span class="st">&#39;isenthalpic&#39;</span>, label<span class="op">=</span><span class="st">&#39;Throttle&#39;</span>)</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>ph41.plot_process(states[<span class="dv">254</span>], states[<span class="dv">251</span>], path<span class="op">=</span><span class="st">&#39;isobaric&#39;</span>, label<span class="op">=</span><span class="st">&#39;Evaporator (Outdoor Heat)&#39;</span>)</span></code></pre></div>
+<pre class="text"><code>Cycle Architecture          | Domain             | Efficiency / COP | Core Engineering Factor
+-----------------------------------------------------------------------------------------------
+Carnot Vapor Cycle         | Theoretical Vapor  | 45.4%            | Compressor cavitation &amp; blade erosion
+Superheated Rankine        | Practical Vapor    | 39.4%            | Subcooled liquid boiler entropy gen
+Reheat Rankine             | Practical Vapor    | 41.7%            | High boiler capital cost
+Regenerative Rankine       | Practical Vapor    | 43.1%            | Multi-heater complexity
+Ideal Brayton (rp=8)       | Gas Turbine        | 44.8%            | High BWR (~42%) &amp; high exhaust loss
+Regenerative Brayton       | Gas Turbine        | 55.6%            | Limited to low/moderate rp
+Otto Cycle (r=8.5)         | Reciprocating SI   | 57.5%            | Knock limit (r &lt;= 10)
+Diesel Cycle (r=18)        | Reciprocating CI   | 63.2%            | Heavy mechanical structure
+Vapor-Comp Refrigeration   | Refrigeration      | COP_R = 4.58     | Throttling valve irreversibility
+Vapor-Comp Heat Pump       | Heat Pumping       | COP_HP = 8.43    | Sub-zero outdoor frost</code></pre>
+<figure>
+<img src="images/lecture_41_heat_pump_ph.png"
+alt="Vapor-Compression Heat Pump Cycle on P-h Diagram (Cycles 02)" />
+<figcaption aria-hidden="true">Vapor-Compression Heat Pump Cycle on P-h
+Diagram (Cycles 02)</figcaption>
+</figure>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-r-410a-air-source-heat-pump-capacity-mass-flow-and-textcop_texthp">Practice
+Problem 1 — R-410A Air-Source Heat Pump Capacity, Mass Flow, and <span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span></h3>
+<p>A residential split heat pump using R-410A supplies <span
+class="math inline">\(\dot{Q}_H = 16.0\text{ kW}\)</span> of indoor
+heating on a cold winter day. The outdoor evaporator runs at <span
+class="math inline">\(P_1 = 500\text{ kPa}\)</span> (<span
+class="math inline">\(T_{\text{sat}} = -13.96^\circ\text{C}\)</span>,
+<span class="math inline">\(h_1 = h_g = 416.59\text{ kJ/kg}\)</span>)
+and the indoor condenser runs at <span class="math inline">\(P_2 =
+2.40\text{ MPa}\)</span> (<span class="math inline">\(T_{\text{sat}} =
+39.56^\circ\text{C}\)</span>, <span class="math inline">\(h_3 = h_f =
+265.51\text{ kJ/kg}\)</span>; isentropic compressor exit <span
+class="math inline">\(h_{2s} = 460.68\text{ kJ/kg}\)</span>). For
+compressor isentropic efficiency <span class="math inline">\(\eta_C =
+80.0\%\)</span>, determine actual exit enthalpy <span
+class="math inline">\(h_{2a}\)</span>, refrigerant mass flow rate <span
+class="math inline">\(\dot{m}\)</span>, compressor power <span
+class="math inline">\(\dot{W}_c\)</span>, and heating <span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Actual Compressor State &amp; Specific Heating
+Effect:</strong> <span class="math display">\[h_{2a} = 416.59 +
+\frac{460.68 - 416.59}{0.80} = 471.70\text{ kJ/kg}, \qquad w_c =
+55.10\text{ kJ/kg}\]</span> <span class="math display">\[q_H = h_{2a} -
+h_3 = 471.70 - 265.51 = 206.19\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Required Refrigerant Flow &amp; Power:</strong> <span
+class="math display">\[\dot{m} = \frac{\dot{Q}_H}{q_H} =
+\frac{16.0}{206.19} = 0.0776\text{ kg/s}, \qquad \dot{W}_c = \dot{m} w_c
+= (0.0776)(55.10) = 4.28\text{ kW}\]</span></p></li>
+<li><p><strong>Heat Pump <span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span>:</strong> <span
+class="math display">\[\text{COP}_{\text{HP}} =
+\frac{\dot{Q}_H}{\dot{W}_c} = \frac{16.0}{4.28} = 3.74\]</span> Final
+Result: <strong><span class="math inline">\(h_{2a} = 471.70\text{
+kJ/kg}\)</span>, <span class="math inline">\(\dot{m} = 0.0776\text{
+kg/s}\)</span>, <span class="math inline">\(\dot{W}_c = 4.28\text{
+kW}\)</span>, <span class="math inline">\(\text{COP}_{\text{HP}} =
+3.74\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-transcritical-textco_2-r-744-domestic-water-heating-heat-pump">Practice
+Problem 2 — Transcritical <span
+class="math inline">\(\text{CO}_2\)</span> (R-744) Domestic
+Water-Heating Heat Pump</h3>
+<p>Eco-friendly <span class="math inline">\(\text{CO}_2\)</span>
+heat-pump water heaters operate transcritically above <span
+class="math inline">\(\text{CO}_2\)</span>’s critical point (<span
+class="math inline">\(P_{\text{crit}} = 7.38\text{ MPa}\)</span>, <span
+class="math inline">\(T_{\text{crit}} = 31.1^\circ\text{C}\)</span>). A
+unit circulates <span class="math inline">\(\dot{m}_r = 0.140\text{
+kg/s}\)</span> of <span class="math inline">\(\text{CO}_2\)</span>:
+evaporator saturated vapor exits at <span class="math inline">\(P_1 =
+3.00\text{ MPa}\)</span> (<span class="math inline">\(T_{\text{sat}} =
+-5.55^\circ\text{C}\)</span>, <span class="math inline">\(h_1 =
+433.61\text{ kJ/kg}\)</span>), compressor (<span
+class="math inline">\(\eta_C = 78.0\%\)</span>) discharges to gas-cooler
+pressure <span class="math inline">\(P_2 = 10.0\text{ MPa}\)</span>
+(<span class="math inline">\(h_{2s} = 484.05\text{ kJ/kg}\)</span>), and
+supercritical gas leaves the gas cooler at <span
+class="math inline">\(10.0\text{ MPa},\; 32.0^\circ\text{C}\)</span>
+(<span class="math inline">\(h_3 = 278.36\text{ kJ/kg}\)</span>) before
+throttling. Compute <span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span>, total
+water-heating output <span class="math inline">\(\dot{Q}_H\)</span>, and
+hot-water flow rate <span class="math inline">\(\dot{m}_w\)</span>
+heated from <span class="math inline">\(15^\circ\text{C}\)</span> to
+<span class="math inline">\(65^\circ\text{C}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Actual Compressor Work &amp; Supercritical Gas-Cooler
+Duty:</strong> <span class="math display">\[h_{2a} = 433.61 +
+\frac{484.05 - 433.61}{0.78} = 498.27\text{ kJ/kg}, \qquad w_c =
+64.66\text{ kJ/kg}\]</span> <span class="math display">\[q_H = h_{2a} -
+h_3 = 498.27 - 278.36 = 219.91\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Heat Pump <span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span> &amp; Heating
+Rate:</strong> <span class="math display">\[\text{COP}_{\text{HP}} =
+\frac{219.91}{64.66} = 3.40, \qquad \dot{Q}_H = 0.140(219.91) =
+30.79\text{ kW}\]</span></p></li>
+<li><p><strong>Hot-Water Mass Flow Rate (<span
+class="math inline">\(15^\circ\text{C} \to
+65^\circ\text{C}\)</span>):</strong> <span
+class="math display">\[\dot{m}_w = \frac{30.79}{(4.184)(50.0)} =
+0.1472\text{ kg/s} \; (8.8\text{ L/min})\]</span> Final Result:
+<strong><span class="math inline">\(\text{COP}_{\text{HP}} =
+3.40\)</span>, <span class="math inline">\(\dot{Q}_H = 30.79\text{
+kW}\)</span>, <span class="math inline">\(\dot{m}_w = 8.8\text{
+L/min}\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-sub-freezing-heat-pump-balance-point-auxiliary-electric-strip-sizing">Practice
+Problem 3 — Sub-Freezing Heat-Pump Balance Point &amp; Auxiliary
+Electric Strip Sizing</h3>
+<p>A commercial building at <span class="math inline">\(T_{\text{in}} =
+21^\circ\text{C}\)</span> loses heat to winter air at rate <span
+class="math inline">\(\dot{Q}_{\text{loss}} = UA(T_{\text{in}} -
+T_{\text{out}})\)</span> with <span class="math inline">\(UA =
+0.55\text{ kW/K}\)</span>. On a cold <span
+class="math inline">\(-12^\circ\text{C}\)</span> morning, the installed
+air-source heat pump delivers only <span
+class="math inline">\(\dot{Q}_{\text{HP}} = 11.4\text{ kW}\)</span> of
+heating at <span class="math inline">\(\text{COP}_{\text{HP}} =
+2.15\)</span>, so backup electric resistance strip heaters (<span
+class="math inline">\(\text{COP} = 1.00\)</span>) make up the deficit.
+Calculate total building heating demand <span
+class="math inline">\(\dot{Q}_{\text{load}}\)</span>, required backup
+strip power <span class="math inline">\(\dot{W}_{\text{aux}}\)</span>,
+total electrical draw <span
+class="math inline">\(\dot{W}_{\text{elec}}\)</span>, and the effective
+<strong>combined</strong> system <span
+class="math inline">\(\text{COP}_{\text{sys}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Building Heating Load &amp; Heat Pump Electrical
+Draw:</strong> <span class="math display">\[\dot{Q}_{\text{load}} =
+0.55\left[21 - (-12)\right] = 18.15\text{ kW}, \qquad
+\dot{W}_{\text{HP}} = \frac{11.4}{2.15} = 5.30\text{
+kW}\]</span></p></li>
+<li><p><strong>Required Auxiliary Strip Heater &amp; Total Electrical
+Input:</strong> <span class="math display">\[\dot{W}_{\text{aux}} =
+\dot{Q}_{\text{load}} - \dot{Q}_{\text{HP}} = 18.15 - 11.4 = 6.75\text{
+kW}\]</span> <span class="math display">\[\dot{W}_{\text{tot}} =
+\dot{W}_{\text{HP}} + \dot{W}_{\text{aux}} = 5.30 + 6.75 = 12.05\text{
+kW}\]</span></p></li>
+<li><p><strong>Effective System Heating <span
+class="math inline">\(\text{COP}_{\text{sys}}\)</span>:</strong> <span
+class="math display">\[\text{COP}_{\text{sys}} =
+\frac{\dot{Q}_{\text{load}}}{\dot{W}_{\text{tot}}} = \frac{18.15}{12.05}
+= 1.51\]</span> Final Result: <strong><span
+class="math inline">\(\dot{Q}_{\text{load}} = 18.15\text{ kW}\)</span>,
+<span class="math inline">\(\dot{W}_{\text{aux}} = 6.75\text{
+kW}\)</span>, <span class="math inline">\(\dot{W}_{\text{tot}} =
+12.05\text{ kW}\)</span>, <span
+class="math inline">\(\text{COP}_{\text{sys}} =
+1.51\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-me-200-capstone-synthesis-first-law-cycle-component-dots_textgen-and-second-law-efficiency">Practice
+Problem 4 — ME 200 Capstone Synthesis: First-Law Cycle, Component <span
+class="math inline">\(\dot{S}_{\text{gen}}\)</span>, and Second-Law
+Efficiency</h3>
+<p>An R-134a heat pump heats a <span
+class="math inline">\(22^\circ\text{C}\)</span> building from <span
+class="math inline">\(-5^\circ\text{C}\)</span> outdoor air using <span
+class="math inline">\(\dot{m} = 0.120\text{ kg/s}\)</span>: evaporator
+at <span class="math inline">\(180\text{ kPa}\)</span> (<span
+class="math inline">\(T_{\text{sat}} = -12.71^\circ\text{C}\)</span>,
+<span class="math inline">\(h_1 = 391.02\text{ kJ/kg}\)</span>, <span
+class="math inline">\(s_1 = 1.7353\)</span>), condenser at <span
+class="math inline">\(900\text{ kPa}\)</span> (<span
+class="math inline">\(T_{\text{sat}} = 35.53^\circ\text{C}\)</span>,
+<span class="math inline">\(h_3 = 249.78\text{ kJ/kg}\)</span>, <span
+class="math inline">\(s_3 = 1.1695\)</span>; isentropic <span
+class="math inline">\(h_{2s} = 424.52\text{ kJ/kg}\)</span>). With <span
+class="math inline">\(\eta_C = 80.0\%\)</span> (<span
+class="math inline">\(s_{2a} = 1.7616\)</span>) and TXV exit <span
+class="math inline">\(s_4 = 1.1930\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>: (a) compute <span
+class="math inline">\(\dot{W}_c\)</span>, <span
+class="math inline">\(\dot{Q}_H\)</span>, and actual <span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span>; (b) compute
+internal entropy generation inside the adiabatic compressor (<span
+class="math inline">\(\dot{S}_{\text{gen,comp}}\)</span>) and throttling
+valve (<span class="math inline">\(\dot{S}_{\text{gen,TXV}}\)</span>);
+and (c) compute the Carnot ceiling <span
+class="math inline">\(\text{COP}_{\text{HP,max}}\)</span> between <span
+class="math inline">\(22^\circ\text{C}\)</span> and <span
+class="math inline">\(-5^\circ\text{C}\)</span> and the Second-Law
+efficiency <span class="math inline">\(\eta_{\text{II}} =
+\text{COP}_{\text{HP}} / \text{COP}_{\text{HP,max}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>First-Law Cycle Energy &amp; Actual <span
+class="math inline">\(\text{COP}_{\text{HP}}\)</span>:</strong> <span
+class="math display">\[h_{2a} = 391.02 + \frac{424.52 - 391.02}{0.80} =
+432.89\text{ kJ/kg}\]</span> <span class="math display">\[\dot{W}_c =
+0.120(432.89 - 391.02) = 5.02\text{ kW}, \quad \dot{Q}_H = 0.120(432.89
+- 249.78) = 21.97\text{ kW}, \quad \text{COP}_{\text{HP}} =
+4.37\]</span></p></li>
+<li><p><strong>Component-Level Entropy Generation (<span
+class="math inline">\(\dot{Q} = 0\)</span> for both):</strong> <span
+class="math display">\[\dot{S}_{\text{gen,comp}} = \dot{m}(s_{2a} - s_1)
+= 0.120(1.7616 - 1.7353) = +0.00315\text{ kW/K}\]</span> <span
+class="math display">\[\dot{S}_{\text{gen,TXV}} = \dot{m}(s_4 - s_3) =
+0.120(1.1930 - 1.1695) = +0.00282\text{ kW/K}\]</span></p></li>
+<li><p><strong>Carnot Benchmark &amp; Second-Law Efficiency (<span
+class="math inline">\(T_H = 295.15\text{ K}\)</span>, <span
+class="math inline">\(T_L = 268.15\text{ K}\)</span>):</strong> <span
+class="math display">\[\text{COP}_{\text{HP,max}} = \frac{295.15}{295.15
+- 268.15} = 10.93 \implies \eta_{\text{II}} = \frac{4.37}{10.93} =
+40.0\%\]</span> Final Result: <strong><span
+class="math inline">\(\text{COP}_{\text{HP}} = 4.37\)</span> (<span
+class="math inline">\(\dot{Q}_H = 21.97\text{ kW}\)</span>), <span
+class="math inline">\(\dot{S}_{\text{gen,comp}} = +0.0031\text{
+kW/K}\)</span>, <span class="math inline">\(\dot{S}_{\text{gen,TXV}} =
++0.0028\text{ kW/K}\)</span>, <span
+class="math inline">\(\eta_{\text{II}} =
+40.0\%\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>A heat pump uses work input to deliver heating to a warm space. Its
+performance metric is <span class="math inline">\(\text{COP}_{\text{HP}}
+= q_H / w_c = (q_L + w_c)/w_c = \text{COP}_R + 1\)</span>, meaning a
+heat pump always delivers more heat than the electrical energy consumed
+(<span class="math inline">\(\text{COP}_{\text{HP}} &gt;
+1\)</span>).</li>
+<li>A 4-way reversing valve flips refrigerant flow direction, allowing a
+single installation to provide indoor cooling in summer and indoor
+heating in winter.</li>
+<li>Ground-source (geothermal) heat pumps exchange heat with the ground
+(constant ~10-12 C), avoiding the severe winter capacity drop and
+defrost cycles of air-source units.</li>
+<li>The First Law governs energy quantity (conservation), while the
+Second Law governs energy quality (entropy generation and theoretical
+performance limits).</li>
+<li>All thermodynamic cycles (Rankine, Brayton, Otto, Diesel,
+Refrigeration, Heat Pump) share a unified methodology: state
+identification, component rate balances, and performance evaluation
+relative to Carnot limits.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed., Section 10.6 <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>, Section 3.8.3 <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li>Carl Wassgren, <em>Thermodynamics I</em> YouTube Lecture 140: ‘Heat
+Pump Cycles’ (<code>o98mfpJSNuM</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Carl Wassgren, <em>Thermodynamics I</em> YouTube Lecture 141:
+‘Refrigeration Cycle Example - Cycles 02’ (<code>zZolUolRCXk</code>)
+<span class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+<li>Carl Wassgren, <em>Thermodynamics I</em> YouTube Lecture 152:
+‘Course Wrap up’ (<code>a_yDbTRVhdQ</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_40.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">40. Vapor-Compression Refrigeration Cycles</span></a>
+<a href="bibliography.html" class="nav-card next"><span class="nav-card-label">Next →</span><span class="nav-card-title">Complete Bibliography</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

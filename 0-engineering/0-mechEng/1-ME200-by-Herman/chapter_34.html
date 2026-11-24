@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 34: The Ideal and Actual Rankine Vapor Power Cycle – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_34_rankine_cycle.ipynb" class="dl-btn" download title="Download Chapter 34 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_34_rankine_cycle_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 34 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item active"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_34_rankine_cycle.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_34_rankine_cycle.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_34_rankine_cycle_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1 id="the-ideal-and-actual-rankine-vapor-power-cycle">34. The Ideal
+and Actual Rankine Vapor Power Cycle</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Describe the four thermodynamic processes comprising the Ideal
+Rankine Cycle and trace them on T-s and P-v diagrams.</li>
+<li>Formulate mass, energy, and entropy rate balances for each
+steady-flow component: boiler, turbine, condenser, and pump.</li>
+<li>Calculate cycle thermal efficiency, back work ratio (BWR), specific
+steam consumption (SSC), and heat rate (HR).</li>
+<li>Evaluate the parametric influences of boiler pressure, boiler
+superheat, and condenser pressure via the mean temperature of heat
+addition.</li>
+<li>Incorporate isentropic efficiencies for the turbine and pump to
+evaluate actual Rankine power plant performance.</li>
+</ol>
+<h2 id="architecture-of-the-ideal-rankine-cycle">34.1 Architecture of
+the Ideal Rankine Cycle</h2>
+<p>The Rankine cycle serves as the fundamental thermodynamic blueprint
+for commercial vapor-based electrical power generation worldwide.</p>
+<p><img src="images/fig6RankineCycleTS_web.png"
+alt="Rankine Cycle T-s Diagram" /> <em>Figure 34.1: Complete <span
+class="math inline">\(T\)</span>-<span class="math inline">\(s\)</span>
+diagram of the Rankine vapor power cycle illustrating the liquid-vapor
+saturation dome, pump work (<span class="math inline">\(d \to
+e\)</span>), boiler heating (<span class="math inline">\(e \to a \to
+b\)</span>), ideal (<span class="math inline">\(b \to c\)</span>) and
+actual (<span class="math inline">\(b \to c&#39;\)</span>) turbine
+expansion, and condenser heat rejection (<span class="math inline">\(c
+\to d\)</span>).</em></p>
+<p>The ideal cycle consists of four steady-flow processes:</p>
+<ul>
+<li><strong>Process 1 <span class="math inline">\(\to\)</span> 2
+(Isentropic Pumping):</strong> Saturated liquid water at low pressure
+<span class="math inline">\(P_1 = P_{\text{cond}}\)</span> enters the
+pump and is compressed isentropically to boiler pressure <span
+class="math inline">\(P_2 = P_{\text{boiler}}\)</span> (<span
+class="math inline">\(s_2 = s_1\)</span>).</li>
+<li><strong>Process 2 <span class="math inline">\(\to\)</span> 3
+(Isobaric Heat Addition):</strong> Subcooled liquid enters the steam
+generator (boiler) where it is heated, boiled, and superheated at
+constant pressure <span class="math inline">\(P_2 = P_3\)</span> to peak
+temperature <span class="math inline">\(T_3\)</span>.</li>
+<li><strong>Process 3 <span class="math inline">\(\to\)</span> 4
+(Isentropic Expansion):</strong> High-pressure superheated vapor expands
+isentropically through the turbine to condenser pressure <span
+class="math inline">\(P_4 = P_{\text{cond}}\)</span>, producing shaft
+work (<span class="math inline">\(s_4 = s_3\)</span>).</li>
+<li><strong>Process 4 <span class="math inline">\(\to\)</span> 1
+(Isobaric Heat Rejection):</strong> Exhaust steam from the turbine is
+condensed at constant pressure <span class="math inline">\(P_4 =
+P_1\)</span> into saturated liquid (<span class="math inline">\(x_1 =
+0\)</span>) by transferring heat to cooling water.</li>
+</ul>
+<h2 id="component-steady-flow-energy-balances-performance-metrics">34.2
+Component Steady-Flow Energy Balances &amp; Performance Metrics</h2>
+<p>Applying the First Law of Thermodynamics to each steady-flow
+component (neglecting <span class="math inline">\(\Delta
+\text{ke}\)</span> and <span class="math inline">\(\Delta
+\text{pe}\)</span>):</p>
+<p><strong>Feedwater Pump Work (<span class="math inline">\(1 \to
+2\)</span>):</strong> Because water is nearly incompressible (<span
+class="math inline">\(v_f \approx \text{constant}\)</span>):</p>
+<p><span class="math display">\[ w_p = h_{2s} - h_1 = \int_{P_1}^{P_2} v
+\, dP \approx v_1 (P_2 - P_1) \tag{34.1} \]</span></p>
+<p><strong>Boiler Heat Addition (<span class="math inline">\(2 \to
+3\)</span>):</strong></p>
+<p><span class="math display">\[ q_{\text{in}} = h_3 - h_2 \tag{34.2}
+\]</span></p>
+<p><strong>Turbine Work Output (<span class="math inline">\(3 \to
+4\)</span>):</strong></p>
+<p><span class="math display">\[ w_t = h_3 - h_4 \tag{34.3}
+\]</span></p>
+<p><strong>Condenser Heat Rejection (<span class="math inline">\(4 \to
+1\)</span>):</strong></p>
+<p><span class="math display">\[ q_{\text{out}} = h_4 - h_1 \tag{34.4}
+\]</span></p>
+<p><strong>Cycle Performance Metrics:</strong></p>
+<p><span class="math display">\[ w_{\text{net}} = w_t - w_p =
+q_{\text{in}} - q_{\text{out}} \tag{34.5} \]</span></p>
+<p><span class="math display">\[ \eta_{\text{th}} =
+\frac{w_{\text{net}}}{q_{\text{in}}} = \frac{(h_3 - h_4) - (h_2 -
+h_1)}{h_3 - h_2} = 1 - \frac{h_4 - h_1}{h_3 - h_2} \tag{34.6}
+\]</span></p>
+<p><span class="math display">\[ \text{BWR} = \frac{w_p}{w_t} =
+\frac{h_2 - h_1}{h_3 - h_4} \tag{34.7} \]</span></p>
+<p>The <strong>Specific Steam Consumption</strong> (SSC) and
+<strong>Heat Rate</strong> (HR) are widely used industrial figures of
+merit:</p>
+<p><span class="math display">\[ \text{SSC} =
+\frac{3600}{w_{\text{net}}} \quad
+\left[\frac{\text{kg}}{\text{kW}\cdot\text{h}}\right], \qquad \text{HR}
+= \frac{3600}{\eta_{\text{th}}} \quad
+\left[\frac{\text{kJ}}{\text{kW}\cdot\text{h}}\right] \tag{34.8}
+\]</span></p>
+<h2
+id="parametric-influences-via-mean-temperature-of-heat-addition">34.3
+Parametric Influences via Mean Temperature of Heat Addition</h2>
+<p>The thermal efficiency of the Rankine cycle can be interpreted via
+Carnot equivalence:</p>
+<p><span class="math display">\[ \eta_{\text{th}} \approx 1 -
+\frac{T_{\text{cond}}}{\bar{T}_{\text{in}}}, \qquad \text{where }
+\bar{T}_{\text{in}} = \frac{q_{\text{in}}}{\Delta s} = \frac{h_3 -
+h_2}{s_3 - s_2} \tag{34.9} \]</span></p>
+<ol type="1">
+<li><strong>Lowering Condenser Pressure (<span
+class="math inline">\(P_{\text{cond}}\)</span>):</strong> Lowers <span
+class="math inline">\(T_{\text{cond}}\)</span>, which directly elevates
+<span class="math inline">\(\eta_{\text{th}}\)</span> and enlarges net
+work area. However, lower <span
+class="math inline">\(P_{\text{cond}}\)</span> shifts the turbine exit
+toward lower moisture qualities (<span class="math inline">\(x_4 &lt;
+0.90\)</span>) and is limited by ambient coolant temperatures.</li>
+<li><strong>Superheating Steam to Higher <span
+class="math inline">\(T_3\)</span>:</strong> Raises <span
+class="math inline">\(\bar{T}_{\text{in}}\)</span>, increasing <span
+class="math inline">\(\eta_{\text{th}}\)</span>. Crucially, superheating
+shifts state 4 to the right, raising exit quality (<span
+class="math inline">\(x_4 &gt; 0.90\)</span>) and safeguarding blades
+from droplet erosion.</li>
+<li><strong>Elevating Boiler Pressure (<span
+class="math inline">\(P_{\text{boiler}}\)</span>):</strong> Raises
+saturation temperature and thus elevates <span
+class="math inline">\(\bar{T}_{\text{in}}\)</span>, boosting thermal
+efficiency. However, raising boiler pressure alone shifts state 4 deeper
+into the wet dome, demanding reheating.</li>
+</ol>
+<h2 id="actual-rankine-cycle-with-isentropic-efficiencies">34.4 Actual
+Rankine Cycle with Isentropic Efficiencies</h2>
+<p>In physical turbines and pumps, fluid friction and internal
+irreversibilities generate entropy (<span class="math inline">\(s_e &gt;
+s_i\)</span>).</p>
+<div class="callout callout-definition">
+<p><strong>Definition: Turbine and Pump Isentropic
+Efficiencies</strong></p>
+<p>Turbine isentropic efficiency <span
+class="math inline">\(\eta_t\)</span> and pump isentropic efficiency
+<span class="math inline">\(\eta_p\)</span> account for real
+irreversibilities:</p>
+</div>
+<p><span class="math display">\[ \eta_t = \frac{w_t}{w_{t,s}} =
+\frac{h_3 - h_4}{h_3 - h_{4s}} \implies h_4 = h_3 - \eta_t (h_3 -
+h_{4s}) \tag{34.10} \]</span></p>
+<p><span class="math display">\[ \eta_p = \frac{w_{p,s}}{w_p} =
+\frac{h_{2s} - h_1}{h_2 - h_1} \implies h_2 = h_1 + \frac{v_1 (P_2 -
+P_1)}{\eta_p} \tag{34.11} \]</span></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example Cycles 11: Ideal Superheated Rankine Cycle using kilojoule</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>P_boiler <span class="op">=</span> Quantity(<span class="dv">8</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>P_cond <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>T3 <span class="op">=</span> Quantity(<span class="dv">500</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># State 1: Saturated liquid at condenser pressure</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> water.h(p<span class="op">=</span>P_cond, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>v1 <span class="op">=</span> water.v(p<span class="op">=</span>P_cond, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;m^3/kg&#39;</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># State 2s: Isentropic pump exit</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>w_p_ideal <span class="op">=</span> (v1 <span class="op">*</span> (P_boiler <span class="op">-</span> P_cond)).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>h2s <span class="op">=</span> h1 <span class="op">+</span> w_p_ideal</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># State 3: Superheated vapor at boiler exit</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>h3 <span class="op">=</span> water.h(p<span class="op">=</span>P_boiler, T<span class="op">=</span>T3).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>s3 <span class="op">=</span> water.s(p<span class="op">=</span>P_boiler, T<span class="op">=</span>T3).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># State 4s: Isentropic turbine exit</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>h4s <span class="op">=</span> water.h(p<span class="op">=</span>P_cond, s<span class="op">=</span>s3).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>x4s <span class="op">=</span> <span class="bu">float</span>(water.x(p<span class="op">=</span>P_cond, s<span class="op">=</span>s3))</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>w_t <span class="op">=</span> h3 <span class="op">-</span> h4s</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>w_net <span class="op">=</span> w_t <span class="op">-</span> w_p_ideal</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>q_in <span class="op">=</span> h3 <span class="op">-</span> h2s</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>eta_th <span class="op">=</span> <span class="bu">float</span>(w_net <span class="op">/</span> q_in)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>bwr <span class="op">=</span> <span class="bu">float</span>(w_p_ideal <span class="op">/</span> w_t)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>ssc <span class="op">=</span> <span class="fl">3600.0</span> <span class="op">/</span> w_net.magnitude</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>hr <span class="op">=</span> <span class="fl">3600.0</span> <span class="op">/</span> eta_th</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;=== Ideal Rankine Cycle (Cycles 11) ===&quot;</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 1: h1 = </span><span class="sc">{</span>h1<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 2: h2 = </span><span class="sc">{</span>h2s<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, w_pump = </span><span class="sc">{</span>w_p_ideal<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 3: h3 = </span><span class="sc">{</span>h3<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, s3 = </span><span class="sc">{</span>s3<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/kg.K&quot;</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 4: h4 = </span><span class="sc">{</span>h4s<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, Quality x4 = </span><span class="sc">{</span>x4s<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Turbine Work (w_t):      </span><span class="sc">{</span>w_t<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Net Work (w_net):        </span><span class="sc">{</span>w_net<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat Input (q_in):       </span><span class="sc">{</span>q_in<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Thermal Efficiency:      </span><span class="sc">{</span>eta_th<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%&quot;</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Back Work Ratio (BWR):   </span><span class="sc">{</span>bwr<span class="op">*</span><span class="dv">100</span><span class="sc">:.3f}</span><span class="ss">%&quot;</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Specific Steam Cons.:    </span><span class="sc">{</span>ssc<span class="sc">:.3f}</span><span class="ss"> kg/(kW.h)&quot;</span>)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat Rate (HR):          </span><span class="sc">{</span>hr<span class="sc">:.1f}</span><span class="ss"> kJ/(kW.h)&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Ideal Rankine Cycle (Cycles 11) ===
+State 1: h1 = 191.81 kJ/kg
+State 2: h2 = 199.88 kJ/kg, w_pump = 8.07 kJ/kg
+State 3: h3 = 3399.49 kJ/kg, s3 = 6.7262 kJ/kg.K
+State 4: h4 = 2130.23 kJ/kg, Quality x4 = 0.8104
+Turbine Work (w_t):      1269.26 kJ/kg
+Net Work (w_net):        1261.19 kJ/kg
+Heat Input (q_in):       3199.61 kJ/kg
+Thermal Efficiency:      39.42%
+Back Work Ratio (BWR):   0.636%
+Specific Steam Cons.:    2.854 kg/(kW.h)
+Heat Rate (HR):          9133.0 kJ/(kW.h)</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example Cycles 16: Actual Rankine Cycle with Isentropic Efficiencies using kilojoule</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.templates.default <span class="im">import</span> <span class="op">*</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>eta_t <span class="op">=</span> <span class="fl">0.85</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>eta_p <span class="op">=</span> <span class="fl">0.80</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Actual pump work and state 2</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>w_p_act <span class="op">=</span> w_p_ideal <span class="op">/</span> eta_p</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>h2_act <span class="op">=</span> h1 <span class="op">+</span> w_p_act</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Actual turbine work and state 4</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>w_t_act <span class="op">=</span> eta_t <span class="op">*</span> w_t</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>h4_act <span class="op">=</span> h3 <span class="op">-</span> w_t_act</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>x4_act <span class="op">=</span> <span class="bu">float</span>(water.x(p<span class="op">=</span>P_cond, h<span class="op">=</span>h4_act))</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>w_net_act <span class="op">=</span> w_t_act <span class="op">-</span> w_p_act</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>q_in_act <span class="op">=</span> h3 <span class="op">-</span> h2_act</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>eta_th_act <span class="op">=</span> <span class="bu">float</span>(w_net_act <span class="op">/</span> q_in_act)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>bwr_act <span class="op">=</span> <span class="bu">float</span>(w_p_act <span class="op">/</span> w_t_act)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>ssc_act <span class="op">=</span> <span class="fl">3600.0</span> <span class="op">/</span> w_net_act.magnitude</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Actual Rankine Cycle (Cycles 16) ===&quot;</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Pump Work:               </span><span class="sc">{</span>w_p_act<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg (vs </span><span class="sc">{</span>w_p_ideal<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg ideal)&quot;</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Turbine Work:            </span><span class="sc">{</span>w_t_act<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg (vs </span><span class="sc">{</span>w_t<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg ideal)&quot;</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 4 Enthalpy:        </span><span class="sc">{</span>h4_act<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Turbine Exit Quality:    </span><span class="sc">{</span>x4_act<span class="sc">:.4f}</span><span class="ss"> (up from </span><span class="sc">{</span>x4s<span class="sc">:.4f}</span><span class="ss"> due to entropy generation)&quot;</span>)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Net Work Output:         </span><span class="sc">{</span>w_net_act<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Thermal Efficiency:      </span><span class="sc">{</span>eta_th_act<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%&quot;</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Back Work Ratio (BWR):   </span><span class="sc">{</span>bwr_act<span class="op">*</span><span class="dv">100</span><span class="sc">:.3f}</span><span class="ss">%&quot;</span>)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Specific Steam Cons.:    </span><span class="sc">{</span>ssc_act<span class="sc">:.3f}</span><span class="ss"> kg/(kW.h)&quot;</span>)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize Rankine cycle on T-s diagram with kilojoule</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">1</span>] <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>x[<span class="dv">1</span>] <span class="op">=</span> Quantity(<span class="fl">0.0</span>, <span class="st">&#39;&#39;</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">1</span>, water)</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">2</span>] <span class="op">=</span> Quantity(<span class="dv">8</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">2</span>] <span class="op">=</span> s[<span class="dv">1</span>]</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">2</span>, water)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">3</span>] <span class="op">=</span> Quantity(<span class="dv">8</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>T[<span class="dv">3</span>] <span class="op">=</span> Quantity(<span class="dv">500</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">3</span>, water)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>p[<span class="dv">4</span>] <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>s[<span class="dv">4</span>] <span class="op">=</span> s[<span class="dv">3</span>]</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="dv">4</span>, water)</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>p[<span class="st">&#39;4a&#39;</span>] <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>h[<span class="st">&#39;4a&#39;</span>] <span class="op">=</span> h4_act</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>states.fix(<span class="st">&#39;4a&#39;</span>, water)</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>Ts <span class="op">=</span> water.Ts_diagram()</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> Ts.ax.lines[:<span class="dv">2</span>]:</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    l.set_color(<span class="st">&#39;#0055ff&#39;</span>)</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>    l.set_linewidth(<span class="fl">2.0</span>)</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>Ts.ax.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">&#39;both&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;--&#39;</span>, color<span class="op">=</span><span class="st">&#39;gray&#39;</span>, alpha<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>Ts.plot_isobar(Quantity(<span class="dv">8</span>, <span class="st">&#39;MPa&#39;</span>), label<span class="op">=</span><span class="st">&#39;8 MPa&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>Ts.plot_isobar(Quantity(<span class="dv">10</span>, <span class="st">&#39;kPa&#39;</span>), label<span class="op">=</span><span class="st">&#39;10 kPa&#39;</span>, pos<span class="op">=</span><span class="fl">0.85</span>, color<span class="op">=</span><span class="st">&#39;#00e676&#39;</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> st <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>]:</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>    Ts.plot_state(states[st])</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>Ts.plot_state(states[<span class="st">&#39;4a&#39;</span>], label_loc<span class="op">=</span><span class="st">&#39;east&#39;</span>)</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>Ts.plot_process(states[<span class="dv">1</span>], states[<span class="dv">2</span>], path<span class="op">=</span><span class="st">&#39;isentropic&#39;</span>, arrow<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>Ts.plot_process(states[<span class="dv">2</span>], states[<span class="dv">3</span>], path<span class="op">=</span><span class="st">&#39;isobaric&#39;</span>, label<span class="op">=</span><span class="st">&#39;Boiler&#39;</span>)</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>Ts.plot_process(states[<span class="dv">3</span>], states[<span class="dv">4</span>], path<span class="op">=</span><span class="st">&#39;isentropic&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;dashed&#39;</span>, label<span class="op">=</span><span class="st">&#39;Ideal Turb&#39;</span>)</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>Ts.plot_process(states[<span class="dv">3</span>], states[<span class="st">&#39;4a&#39;</span>], path<span class="op">=</span><span class="st">&#39;nonideal&#39;</span>, label<span class="op">=</span><span class="st">&#39;Actual Turb&#39;</span>, color<span class="op">=</span><span class="st">&#39;red&#39;</span>)</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>Ts.plot_process(states[<span class="st">&#39;4a&#39;</span>], states[<span class="dv">1</span>], path<span class="op">=</span><span class="st">&#39;isobaric&#39;</span>, label<span class="op">=</span><span class="st">&#39;Condenser&#39;</span>)</span></code></pre></div>
+<pre class="text"><code>=== Actual Rankine Cycle (Cycles 16) ===
+Pump Work:               10.09 kJ/kg (vs 8.07 kJ/kg ideal)
+Turbine Work:            1078.87 kJ/kg (vs 1269.26 kJ/kg ideal)
+State 4 Enthalpy:        2320.62 kJ/kg
+Turbine Exit Quality:    0.8900 (up from 0.8104 due to entropy generation)
+Net Work Output:         1068.78 kJ/kg (reduction: 192.41 kJ/kg)
+Thermal Efficiency:      33.42% (drop: 5.99 percentage points)
+Back Work Ratio (BWR):   0.935%
+Specific Steam Cons.:    3.368 kg/(kW.h)</code></pre>
+<figure>
+<img src="images/lecture_34_rankine_ts.png"
+alt="Ideal and Actual Rankine Vapor Power Cycle on T-s Diagram (Cycles 11 &amp; 16)" />
+<figcaption aria-hidden="true">Ideal and Actual Rankine Vapor Power
+Cycle on T-s Diagram (Cycles 11 &amp; 16)</figcaption>
+</figure>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-ideal-vs.-actual-steam-rankine-cycle-analysis-p_3-8text-mpa-t_3-500circtextc">Practice
+Problem 1 — Ideal vs. Actual Steam Rankine Cycle Analysis (<span
+class="math inline">\(P_3 = 8\text{ MPa},\; T_3 =
+500^\circ\text{C}\)</span>)</h3>
+<p>A steam power plant operates on a simple Rankine cycle with steam
+flow <span class="math inline">\(\dot{m} = 42.0\text{ kg/s}\)</span>
+between boiler pressure <span class="math inline">\(P_3 = 8.0\text{
+MPa}\)</span>, <span class="math inline">\(T_3 =
+500^\circ\text{C}\)</span> (<span class="math inline">\(h_3 =
+3399.5\text{ kJ/kg}\)</span>, <span class="math inline">\(s_3 =
+6.7266\text{ kJ}/(\text{kg}\cdot\text{K})\)</span>) and condenser
+pressure <span class="math inline">\(P_4 = 15\text{ kPa}\)</span> (<span
+class="math inline">\(T_{\text{sat}} = 53.97^\circ\text{C}\)</span>,
+<span class="math inline">\(v_1 = 0.001014\text{
+m}^3/\text{kg}\)</span>, <span class="math inline">\(h_1 = h_f =
+225.94\text{ kJ/kg}\)</span>, <span class="math inline">\(h_{fg} =
+2372.3\text{ kJ/kg}\)</span>, isentropic turbine exit <span
+class="math inline">\(h_{4s} = 2179.4\text{ kJ/kg}\)</span>, <span
+class="math inline">\(x_{4s} = 0.8234\)</span>). Compute: (a) thermal
+efficiency of the <strong>ideal</strong> Rankine cycle, and (b) actual
+exit quality <span class="math inline">\(x_{4a}\)</span>, net power
+output <span class="math inline">\(\dot{W}_{\text{net}}\)</span> (MW),
+and actual thermal efficiency <span
+class="math inline">\(\eta_{\text{th,act}}\)</span> if turbine and pump
+isentropic efficiencies are <span class="math inline">\(\eta_T =
+88.0\%\)</span> and <span class="math inline">\(\eta_P =
+80.0\%\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Ideal Rankine Cycle Work &amp; Efficiency:</strong> <span
+class="math display">\[w_{p,s} \approx v_1(P_3 - P_1) = (0.001014)(8000
+- 15) = 8.10\text{ kJ/kg} \implies h_{2s} = 225.94 + 8.10 = 234.04\text{
+kJ/kg}\]</span> <span class="math display">\[w_{t,s} = 3399.5 - 2179.4 =
+1220.1\text{ kJ/kg}, \qquad q_{\text{in,s}} = 3399.5 - 234.04 =
+3165.5\text{ kJ/kg}\]</span> <span
+class="math display">\[\eta_{\text{ideal}} = \frac{1220.1 -
+8.10}{3165.5} = 38.29\%\]</span></p></li>
+<li><p><strong>Actual Pump &amp; Turbine States (<span
+class="math inline">\(\eta_P = 0.80\)</span>, <span
+class="math inline">\(\eta_T = 0.88\)</span>):</strong> <span
+class="math display">\[w_{p,a} = \frac{8.10}{0.80} = 10.12\text{ kJ/kg}
+\implies h_{2a} = 236.07\text{ kJ/kg}\]</span> <span
+class="math display">\[w_{t,a} = 0.88(1220.1) = 1073.7\text{ kJ/kg}
+\implies h_{4a} = 3399.5 - 1073.7 = 2325.8\text{ kJ/kg}\]</span> <span
+class="math display">\[x_{4a} = \frac{2325.8 - 225.94}{2372.3} =
+0.8851\]</span></p></li>
+<li><p><strong>Actual Net Power &amp; Thermal Efficiency:</strong> <span
+class="math display">\[\dot{W}_{\text{net,act}} = \dot{m}(w_{t,a} -
+w_{p,a}) = 42.0(1073.7 - 10.12) = 44669\text{ kW} = 44.67\text{
+MW}\]</span> <span class="math display">\[\eta_{\text{th,act}} =
+\frac{1063.6}{3163.4} = 33.62\%\]</span> Final Result: <strong><span
+class="math inline">\(\eta_{\text{ideal}} = 38.29\%\)</span>, <span
+class="math inline">\(x_{4a} = 0.8851\)</span>, <span
+class="math inline">\(\dot{W}_{\text{net,act}} = 44.67\text{
+MW}\)</span>, <span class="math inline">\(\eta_{\text{th,act}} =
+33.62\%\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-parametric-benefit-moisture-tradeoff-of-condenser-vacuum-reduction">Practice
+Problem 2 — Parametric Benefit &amp; Moisture Tradeoff of Condenser
+Vacuum Reduction</h3>
+<p>An ideal Rankine cycle expands steam from <span
+class="math inline">\(P_3 = 5.0\text{ MPa}\)</span>, <span
+class="math inline">\(T_3 = 460^\circ\text{C}\)</span> (<span
+class="math inline">\(h_3 = 3340.9\text{ kJ/kg}\)</span>, <span
+class="math inline">\(s_3 = 6.8535\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). Compare cycle performance
+between a warm summer condenser at <span class="math inline">\(P_{4,A} =
+50\text{ kPa}\)</span> (<span class="math inline">\(T_{\text{sat}} =
+81.32^\circ\text{C}\)</span>, isentropic <span
+class="math inline">\(x_{4,A} = 0.8863\)</span>, <span
+class="math inline">\(w_{\text{net},A} = 952.7\text{ kJ/kg}\)</span>)
+and a river-cooled winter vacuum of <span class="math inline">\(P_{4,B}
+= 10\text{ kPa}\)</span> (<span class="math inline">\(T_{\text{sat}} =
+45.81^\circ\text{C}\)</span>, <span class="math inline">\(v_f =
+0.001010\text{ m}^3/\text{kg}\)</span>, <span class="math inline">\(h_f
+= 191.81\text{ kJ/kg}\)</span>, <span class="math inline">\(h_{4s,B} =
+2170.7\text{ kJ/kg}\)</span>, <span class="math inline">\(x_{4,B} =
+0.8273\)</span>). Calculate both ideal efficiencies <span
+class="math inline">\(\eta_{\text{th},A}\)</span> and <span
+class="math inline">\(\eta_{\text{th},B}\)</span> and describe the
+moisture-erosion tradeoff.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Case A (<span class="math inline">\(P_{\text{cond}} =
+50\text{ kPa}\)</span>):</strong> Using <span
+class="math inline">\(h_{2,A} = 345.6\text{ kJ/kg}\)</span>: <span
+class="math display">\[q_{\text{in},A} = 3340.9 - 345.6 = 2995.2\text{
+kJ/kg} \implies \eta_{\text{th},A} = 31.81\%\]</span></p></li>
+<li><p><strong>Case B (<span class="math inline">\(P_{\text{cond}} =
+10\text{ kPa}\)</span>):</strong> <span class="math display">\[w_{p,B} =
+(0.001010)(5000 - 10) = 5.04\text{ kJ/kg} \implies h_{2,B} =
+196.85\text{ kJ/kg}\]</span> <span
+class="math display">\[w_{\text{net},B} = (3340.9 - 2170.7) - 5.04 =
+1165.1\text{ kJ/kg}\]</span> <span
+class="math display">\[\eta_{\text{th},B} = \frac{1165.1}{3144.0} =
+37.06\%\]</span></p></li>
+<li><p><strong>Tradeoff Summary:</strong> Dropping condenser pressure
+from <span class="math inline">\(50\text{ kPa}\)</span> to <span
+class="math inline">\(10\text{ kPa}\)</span> lowers <span
+class="math inline">\(T_L\)</span> by <span
+class="math inline">\(35.5\text{ K}\)</span>, boosting thermal
+efficiency by <strong><span class="math inline">\(+5.25\)</span>
+percentage points</strong>, while pulling exhaust quality down slightly
+from <span class="math inline">\(x_4 = 0.886\)</span> to <strong><span
+class="math inline">\(0.827\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-geothermal-organic-rankine-cycle-orc-using-propane-working-fluid">Practice
+Problem 3 — Geothermal Organic Rankine Cycle (ORC) Using Propane Working
+Fluid</h3>
+<p>A binary geothermal Organic Rankine Cycle circulates <span
+class="math inline">\(\dot{m} = 8.50\text{ kg/s}\)</span> of propane
+(<span class="math inline">\(\text{C}_3\text{H}_8\)</span>) between
+<span class="math inline">\(P_{\text{boiler}} = 2.20\text{ MPa}\)</span>
+and <span class="math inline">\(P_{\text{cond}} = 900\text{
+kPa}\)</span>. Liquid propane leaves the condenser saturated at <span
+class="math inline">\(900\text{ kPa}\)</span> (<span
+class="math inline">\(T_{\text{sat}} = 22.81^\circ\text{C}\)</span>,
+<span class="math inline">\(v_1 = 0.002017\text{
+m}^3/\text{kg}\)</span>, <span class="math inline">\(h_1 = 259.17\text{
+kJ/kg}\)</span>), and enters an ideal turbine at <span
+class="math inline">\(2.20\text{ MPa}\)</span>, <span
+class="math inline">\(T_3 = 105^\circ\text{C}\)</span> (<span
+class="math inline">\(h_3 = 736.45\text{ kJ/kg}\)</span>), exhausting
+isentropically at <span class="math inline">\(900\text{ kPa}\)</span>
+with <span class="math inline">\(h_{4s} = 684.60\text{ kJ/kg}\)</span>
+(<span class="math inline">\(T_{4s} = 66.23^\circ\text{C}\)</span>,
+completely dry!). Compute the net power output <span
+class="math inline">\(\dot{W}_{\text{net}}\)</span>, back-work ratio
+<span class="math inline">\(\text{BWR}\)</span>, and ideal ORC thermal
+efficiency <span class="math inline">\(\eta_{\text{th}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Ideal Pump &amp; Boiler State 2:</strong> <span
+class="math display">\[w_p \approx v_1(P_2 - P_1) = (0.002017)(2200 -
+900) = 2.62\text{ kJ/kg} \implies h_2 = 259.17 + 2.62 = 261.79\text{
+kJ/kg}\]</span></p></li>
+<li><p><strong>Turbine Work, Heat Addition, &amp; Net Power:</strong>
+<span class="math display">\[w_t = h_3 - h_4 = 736.45 - 684.60 =
+51.84\text{ kJ/kg}, \qquad q_{\text{in}} = 736.45 - 261.79 =
+474.66\text{ kJ/kg}\]</span> <span
+class="math display">\[\dot{W}_{\text{net}} = 8.50(51.84 - 2.62) =
+418.4\text{ kW}\]</span></p></li>
+<li><p><strong>Back-Work Ratio &amp; ORC Thermal Efficiency:</strong>
+<span class="math display">\[\text{BWR} = \frac{2.62}{51.84} = 5.06\%,
+\qquad \eta_{\text{th}} = \frac{49.22}{474.66} = 10.37\%\]</span> Notice
+propane’s overhang leaves turbine exit dry (<span
+class="math inline">\(T_{4s} = 66.2^\circ\text{C} &gt; T_{\text{sat}} =
+22.8^\circ\text{C}\)</span>), eliminating blade erosion! Final Result:
+<strong><span class="math inline">\(\dot{W}_{\text{net}} = 418.4\text{
+kW}\)</span>, <span class="math inline">\(\text{BWR} = 5.06\%\)</span>,
+<span class="math inline">\(\eta_{\text{th}} =
+10.37\%\)</span></strong>.</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-cooling-water-flow-sizing-for-an-actual-steam-rankine-condenser">Practice
+Problem 4 — Cooling-Water Flow Sizing for an Actual Steam Rankine
+Condenser</h3>
+<p>An actual Rankine plant circulates <span
+class="math inline">\(\dot{m}_s = 28.0\text{ kg/s}\)</span> of steam
+leaving a boiler at <span class="math inline">\(6.0\text{ MPa}\)</span>,
+<span class="math inline">\(480^\circ\text{C}\)</span> (<span
+class="math inline">\(h_3 = 3375.4\text{ kJ/kg}\)</span>, <span
+class="math inline">\(s_3 = 6.8201\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). The steam expands in a turbine
+(<span class="math inline">\(\eta_T = 85.0\%\)</span>) to condenser
+pressure <span class="math inline">\(P_4 = 25\text{ kPa}\)</span>
+(isentropic exit <span class="math inline">\(h_{4s} = 2275.9\text{
+kJ/kg}\)</span>, condensate outlet saturated liquid <span
+class="math inline">\(h_1 = 271.96\text{ kJ/kg}\)</span>). If cooling
+river water (<span class="math inline">\(c_w = 4.184\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) undergoes an <span
+class="math inline">\(8.5^\circ\text{C}\)</span> temperature rise across
+the condenser tubes, find the actual turbine exhaust enthalpy <span
+class="math inline">\(h_{4a}\)</span>, heat rejection rate <span
+class="math inline">\(\dot{Q}_{\text{out}}\)</span> in <span
+class="math inline">\(\text{MW}\)</span>, and required cooling-water
+flow rate <span class="math inline">\(\dot{m}_{\text{cw}}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Actual Turbine Exhaust Enthalpy:</strong> <span
+class="math display">\[h_{4a} = 3375.4 - 0.85(3375.4 - 2275.9) =
+2440.8\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Condenser Heat Rejection Rate (<span
+class="math inline">\(\dot{Q}_{\text{out}} = \dot{m}_s(h_{4a} -
+h_1)\)</span>):</strong> <span
+class="math display">\[\dot{Q}_{\text{out}} = 28.0(2440.8 - 271.96) =
+60728\text{ kW} = 60.73\text{ MW}\]</span></p></li>
+<li><p><strong>Required River Cooling-Water Mass Flow Rate:</strong>
+<span class="math display">\[\dot{m}_{\text{cw}} =
+\frac{\dot{Q}_{\text{out}}}{c_w \Delta T_{\text{cw}}} =
+\frac{60728}{(4.184)(8.5)} = 1708\text{ kg/s}\]</span> Final Result:
+<strong><span class="math inline">\(h_{4a} = 2440.8\text{
+kJ/kg}\)</span>, <span class="math inline">\(\dot{Q}_{\text{out}} =
+60.73\text{ MW}\)</span>, <span
+class="math inline">\(\dot{m}_{\text{cw}} = 1708\text{
+kg/s}\)</span></strong>.</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>The Rankine cycle overcomes the Carnot limitations by condensing
+steam to saturated liquid (x=0) and pumping an incompressible liquid
+rather than a two-phase mixture.</li>
+<li>The four ideal processes are: isentropic pump compression (1-2),
+isobaric boiler heat addition (2-3), isentropic turbine expansion (3-4),
+and isobaric condenser heat rejection (4-1).</li>
+<li>Cycle thermal efficiency is <span
+class="math inline">\(\eta_{\text{th}} = (w_t - w_p) / q_{\text{in}} = 1
+- q_{\text{out}}/q_{\text{in}}\)</span>. The BWR in a steam plant is
+exceptionally low (<span class="math inline">\(&lt;
+1\text{--}2\%\)</span>).</li>
+<li>Thermal efficiency increases when the mean temperature of heat
+addition <span class="math inline">\(\bar{T}_{\text{in}}\)</span>
+increases (via higher boiler pressure or superheat) or when the heat
+rejection temperature <span class="math inline">\(T_C\)</span> decreases
+(via lower condenser pressure).</li>
+<li>Actual cycle performance is degraded by component irreversibilities,
+characterized by turbine isentropic efficiency <span
+class="math inline">\(\eta_t\)</span> and pump isentropic efficiency
+<span class="math inline">\(\eta_p\)</span>.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed., Section 8.2 <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>, Section 3.8.2 <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li>Carl Wassgren, <em>Thermodynamics I</em> YouTube Lecture 133: ‘The
+Rankine Cycle’ (<code>m7Y8Q5OMnpg</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Carl Wassgren, <em>Thermodynamics I</em> YouTube Lecture 134:
+‘Rankine Cycle Example - Cycles 11’ (<code>Ye_WIDL46hg</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+<li>Carl Wassgren, <em>Thermodynamics I</em> YouTube Lecture 135:
+‘Rankine Cycle Example - Cycles 16’ (<code>VXgo-a_EyUo</code>) <span
+class="citation" data-cites="wassgren_youtube">(Wassgren
+2021)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em>, Sections 8.5–8.6 <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_33.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">33. Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_35.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">35. Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>

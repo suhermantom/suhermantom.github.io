@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ch. 33: Introduction to Vapor Power Cycles and the Carnot Vapor Cycle – ME 200: Thermodynamics I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=20261118b">
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax 3 for crisp LaTeX equations -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- Mobile Chapter Sidebar Top Nav -->
+  <div class="top-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle chapter list">📚 Chapters (1–41)</button>
+    <div style="font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;">ME 200 Thermo</div>
+    <div style="width: 40px;"></div>
+  </div>
+
+  <div class="book-layout">
+    <!-- Responsive Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div style="margin-bottom:0.45rem;"><a href="../me200.html" style="font-size:0.78rem; font-weight:700; color:var(--primary); text-decoration:none;">← Back to Course Portal</a></div>
+        <div class="book-badge">ME 200</div>
+        <h1 class="book-title">Thermodynamics I</h1>
+        <div class="book-subtitle">Lecture Notes & Interactive Book</div>
+        <div class="download-links" style="flex-wrap: wrap;">
+          
+          
+          <a href="downloads/Thermodynamics_I_ME200.xml" class="dl-btn" download title="Download JATS XML">📄 XML</a>
+          <a href="notebooks/lecture_33_intro_cycles.ipynb" class="dl-btn" download title="Download Chapter 33 Jupyter Notebook (.ipynb)">🐍 .ipynb</a>
+          <a href="slides/Lecture_33_intro_cycles_Slides_Blank.pdf" class="dl-btn" download title="Download Chapter 33 Blank Slides (PDF)">📑 Slides</a>
+        </div>
+      </div>
+      <div class="sidebar-search">
+        <input type="text" id="sidebar-search-input" class="search-input" placeholder="Search 41 lectures...">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><span class="chapter-num">🏠</span><span>Course Overview</span></a>
+<a href="chapter_01.html" class="nav-item"><span class="chapter-num">01</span><span>Syllabus, Systems, and Fundamental Definitions</span></a>
+<a href="chapter_02.html" class="nav-item"><span class="chapter-num">02</span><span>Specific Volume, Pressure, and Temperature</span></a>
+<a href="chapter_03.html" class="nav-item"><span class="chapter-num">03</span><span>Engineering Problem Solving Methodology and Energy Flow Diagrams</span></a>
+<a href="chapter_04.html" class="nav-item"><span class="chapter-num">04</span><span>Macroscopic and Microscopic Energy & Introduction to Thermodynamic Work</span></a>
+<a href="chapter_05.html" class="nav-item"><span class="chapter-num">05</span><span>Expansion/Compression Work and Other Work Modes</span></a>
+<a href="chapter_06.html" class="nav-item"><span class="chapter-num">06</span><span>Modes of Heat Transfer and the First Law for Closed Systems</span></a>
+<a href="chapter_07.html" class="nav-item"><span class="chapter-num">07</span><span>Properties of a Pure, Simple Compressible Substance: Phases and Property Diagrams</span></a>
+<a href="chapter_08.html" class="nav-item"><span class="chapter-num">08</span><span>Thermodynamic Property Tables and the Quality of Two-Phase Mixtures</span></a>
+<a href="chapter_09.html" class="nav-item"><span class="chapter-num">09</span><span>Enthalpy, Linear Interpolation, and Computer-Aided Property Evaluation</span></a>
+<a href="chapter_10.html" class="nav-item"><span class="chapter-num">10</span><span>The Ideal Gas Model and Compressibility Factor</span></a>
+<a href="chapter_11.html" class="nav-item"><span class="chapter-num">11</span><span>Internal Energy, Enthalpy, Specific Heats of Ideal Gases, and Polytropic Processes</span></a>
+<a href="chapter_12.html" class="nav-item"><span class="chapter-num">12</span><span>The Incompressible Substance Model and Transient Thermal Equilibration</span></a>
+<a href="chapter_13.html" class="nav-item"><span class="chapter-num">13</span><span>Conservation of Mass for Control Volumes (Open Systems)</span></a>
+<a href="chapter_14.html" class="nav-item"><span class="chapter-num">14</span><span>Conservation of Energy for Control Volumes and Flow Work</span></a>
+<a href="chapter_15.html" class="nav-item"><span class="chapter-num">15</span><span>Steady-Flow Engineering Devices: Nozzles and Diffusers</span></a>
+<a href="chapter_16.html" class="nav-item"><span class="chapter-num">16</span><span>Steady-Flow Engineering Devices: Turbines, Compressors, and Pumps</span></a>
+<a href="chapter_17.html" class="nav-item"><span class="chapter-num">17</span><span>Throttling Devices, Heat Exchangers, and Multi-Component System Integration</span></a>
+<a href="chapter_18.html" class="nav-item"><span class="chapter-num">18</span><span>Unsteady Control Volume Analysis (Part 1: Tank Charging) and Closed Cycle Energy Analysis</span></a>
+<a href="chapter_19.html" class="nav-item"><span class="chapter-num">19</span><span>Unsteady Control Volume Analysis (Part 2: Tank Discharging and Transient Vessels)</span></a>
+<a href="chapter_20.html" class="nav-item"><span class="chapter-num">20</span><span>Introduction to the Second Law of Thermodynamics, Heat Engines, and Cycle Statements</span></a>
+<a href="chapter_21.html" class="nav-item"><span class="chapter-num">21</span><span>Refrigerators, Heat Pumps, and Perpetual Motion Machines</span></a>
+<a href="chapter_22.html" class="nav-item"><span class="chapter-num">22</span><span>Reversible and Irreversible Processes & the Carnot Corollaries</span></a>
+<a href="chapter_23.html" class="nav-item"><span class="chapter-num">23</span><span>The Carnot Power and Refrigeration Cycles</span></a>
+<a href="chapter_24.html" class="nav-item"><span class="chapter-num">24</span><span>The Kelvin Temperature Scale and Maximum Performance Measures (Carnot Efficiency & COP)</span></a>
+<a href="chapter_25.html" class="nav-item"><span class="chapter-num">25</span><span>The Clausius Inequality and the Definition of Entropy</span></a>
+<a href="chapter_26.html" class="nav-item"><span class="chapter-num">26</span><span>Entropy Generation and the Increase of Entropy Principle</span></a>
+<a href="chapter_27.html" class="nav-item"><span class="chapter-num">27</span><span>Entropy Balance for Closed Systems (Control Mass)</span></a>
+<a href="chapter_28.html" class="nav-item"><span class="chapter-num">28</span><span>The Fundamental Thermodynamic Property Relations (The T ds Equations)</span></a>
+<a href="chapter_29.html" class="nav-item"><span class="chapter-num">29</span><span>Entropy Change of Incompressible Substances (Solids and Liquids)</span></a>
+<a href="chapter_30.html" class="nav-item"><span class="chapter-num">30</span><span>Entropy Change of an Ideal Gas and Isentropic Processes</span></a>
+<a href="chapter_31.html" class="nav-item"><span class="chapter-num">31</span><span>Isentropic Efficiencies of Steady-Flow Devices (Turbines, Compressors, Pumps, and Nozzles)</span></a>
+<a href="chapter_32.html" class="nav-item"><span class="chapter-num">32</span><span>Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_33.html" class="nav-item active"><span class="chapter-num">33</span><span>Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</span></a>
+<a href="chapter_34.html" class="nav-item"><span class="chapter-num">34</span><span>The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+<a href="chapter_35.html" class="nav-item"><span class="chapter-num">35</span><span>Rankine Cycle Enhancements: Superheat, Supercritical, and Reheat Cycles</span></a>
+<a href="chapter_36.html" class="nav-item"><span class="chapter-num">36</span><span>Regenerative Rankine Cycles: Open and Closed Feedwater Heaters</span></a>
+<a href="chapter_37.html" class="nav-item"><span class="chapter-num">37</span><span>Gas Turbine Power Plants: Air-Standard Analysis and the Brayton Cycle</span></a>
+<a href="chapter_38.html" class="nav-item"><span class="chapter-num">38</span><span>Brayton Cycle Modifications: Regeneration, Reheat, Intercooling, and Combined Cycles</span></a>
+<a href="chapter_39.html" class="nav-item"><span class="chapter-num">39</span><span>Reciprocating Internal Combustion Engines: The Otto, Diesel, and Dual Cycles</span></a>
+<a href="chapter_40.html" class="nav-item"><span class="chapter-num">40</span><span>Vapor-Compression Refrigeration Cycles</span></a>
+<a href="chapter_41.html" class="nav-item"><span class="chapter-num">41</span><span>Heat Pump Systems and Comprehensive Course Synthesis</span></a>
+<a href="bibliography.html" class="nav-item"><span class="chapter-num">📚</span><span>Bibliography</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">🌙 Dark</button>
+        <span style="font-size: 0.75rem; color: var(--text-muted);">v2.0 • 2026</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Reading Area -->
+    <main class="main-content">
+      <div class="chapter-notebook-bar">
+  <div class="chapter-notebook-info">
+    <span>🐍 <strong>Interactive Jupyter Notebook:</strong></span>
+    <code>lecture_33_intro_cycles.ipynb</code>
+  </div>
+  <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+    <a href="notebooks/lecture_33_intro_cycles.ipynb" class="ipynb-dl-btn" download>
+      📥 Download Page as .ipynb (Python Notebook)
+    </a>
+    <a href="slides/Lecture_33_intro_cycles_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
+      📑 Download Blank Slides (PDF)
+    </a>
+  </div>
+</div>
+
+      <h1
+id="introduction-to-vapor-power-cycles-and-the-carnot-vapor-cycle">33.
+Introduction to Vapor Power Cycles and the Carnot Vapor Cycle</h1>
+<p><strong>Term:</strong> Spring 2026<br />
+<strong>Instructor:</strong> Mukhamad Suhermanto<br />
+<strong>Primary References:</strong></p>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed. <span class="citation"
+data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em> <span class="citation" data-cites="wassgren2025">(Wassgren
+2025)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>
+<span class="citation" data-cites="yan2020">(Yan 2022)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em> <span class="citation" data-cites="waitz2008">(Waitz and
+Spakovszky 2008)</span></li>
+</ul>
+<hr />
+<p><strong>Learning Objectives:</strong></p>
+<ol type="1">
+<li>Classify thermodynamic cycles: power vs. refrigeration, vapor
+vs. gas, closed vs. open, and internal vs. external combustion.</li>
+<li>Identify the four primary subsystems and mechanical components of a
+modern steam power plant.</li>
+<li>Analyze the Carnot Vapor Power Cycle on T-s and P-v diagrams and
+evaluate its theoretical thermal efficiency.</li>
+<li>Formulate the Back Work Ratio (<span
+class="math inline">\(\text{BWR}\)</span>) and evaluate open-system flow
+work <span class="math inline">\(w = -\int v\,dP\)</span> for liquids
+versus vapors.</li>
+<li>Identify the three critical engineering limitations that prevent
+practical implementation of the Carnot vapor cycle.</li>
+</ol>
+<h2 id="classification-of-thermodynamic-cycles">33.1 Classification of
+Thermodynamic Cycles</h2>
+<p>A thermodynamic cycle is a sequence of processes that begins and ends
+at the exact same thermodynamic state. The net work and heat
+interactions of the cycle depend on its architecture and working
+fluid.</p>
+<div class="callout callout-definition">
+<p><strong>Definition: Thermodynamic Power Cycle</strong></p>
+<p>A cyclic device whose sole ultimate objective is the continuous
+conversion of thermal energy from a high-temperature heat source into
+net mechanical work or electrical power.</p>
+</div>
+<p>Thermodynamic cycles are systematically categorized across four
+operational criteria:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Classification Basis</th>
+<th style="text-align: left;">Cycle Types</th>
+<th style="text-align: left;">Working Fluid &amp; Distinct
+Characteristics</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Primary Objective</strong></td>
+<td style="text-align: left;"><strong>Power Cycle</strong>
+vs. <strong>Refrigeration / Heat Pump Cycle</strong></td>
+<td style="text-align: left;">Power cycles produce net work output
+(<span class="math inline">\(W_{\text{net}} &gt; 0\)</span>);
+refrigeration and heat pumps consume work (<span
+class="math inline">\(W_{\text{in}} &gt; 0\)</span>) to transfer heat
+from low to high temperatures.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Working Fluid Phase</strong></td>
+<td style="text-align: left;"><strong>Vapor Power Cycle</strong>
+vs. <strong>Gas Power Cycle</strong></td>
+<td style="text-align: left;">Vapor cycles (e.g., Rankine) alternate
+working fluid between liquid and vapor phases; gas cycles (e.g.,
+Brayton, Otto, Diesel) keep the working fluid in the gaseous phase
+throughout.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>System Boundary</strong></td>
+<td style="text-align: left;"><strong>Closed Cycle</strong>
+vs. <strong>Open (Open-Flow) Cycle</strong></td>
+<td style="text-align: left;">In closed cycles, the identical working
+fluid recirculates indefinitely. In open cycles (e.g., internal
+combustion engines, jet engines), fresh air/fuel enters and exhaust
+gases exit to the environment.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Combustion Type</strong></td>
+<td style="text-align: left;"><strong>External Combustion</strong>
+vs. <strong>Internal Combustion</strong></td>
+<td style="text-align: left;">External: heat is transferred across a
+physical boundary from burning fuel/nuclear fuel into the fluid (e.g.,
+steam boilers). Internal: combustion occurs directly inside the working
+fluid itself.</td>
+</tr>
+</tbody>
+</table>
+<p>Steam power generating facilities represent external-combustion,
+closed-loop vapor power cycles operating with four distinct functional
+subsystems:</p>
+<ol type="1">
+<li><strong>Steam Generator (Boiler / Nuclear Reactor):</strong> Heat
+transfer from high-temperature combustion gases or reactor coolant
+vaporizes high-pressure liquid water into steam.</li>
+<li><strong>Turbine (Expansion Engine):</strong> High-pressure,
+high-temperature steam expands across rotating blading, converting fluid
+enthalpy into shaft work.</li>
+<li><strong>Condenser (Heat Rejection Subsystem):</strong> Low-pressure
+exhaust steam from the turbine is condensed into liquid by transferring
+heat to a cooling water loop or ambient air.</li>
+<li><strong>Feedwater Pump (Repressurization Subsystem):</strong> Liquid
+water is compressed from condenser pressure back to boiler operating
+pressure, completing the closed cycle.</li>
+</ol>
+<h2 id="the-carnot-vapor-power-cycle">33.2 The Carnot Vapor Power
+Cycle</h2>
+<p>From the Second Law of Thermodynamics, the Carnot cycle provides the
+theoretical upper limit of thermal efficiency for any power cycle
+operating between a thermal source at absolute temperature <span
+class="math inline">\(T_H\)</span> and a sink at <span
+class="math inline">\(T_L\)</span>.</p>
+<p>Operating entirely within the two-phase saturation dome of a pure
+substance, the Carnot vapor cycle comprises four internally reversible
+processes:</p>
+<ul>
+<li><strong>Process 1 <span class="math inline">\(\to\)</span>
+2:</strong> Reversible, adiabatic (isentropic) expansion through a
+turbine from saturated vapor at <span class="math inline">\(T_H\)</span>
+down to the condenser temperature <span
+class="math inline">\(T_L\)</span> (<span class="math inline">\(s_2 =
+s_1\)</span>).</li>
+<li><strong>Process 2 <span class="math inline">\(\to\)</span>
+3:</strong> Isothermal and isobaric heat rejection in a condenser at
+<span class="math inline">\(T_L\)</span> to an intermediate state of
+quality <span class="math inline">\(x_3\)</span> (<span
+class="math inline">\(T_3 = T_2 = T_L\)</span>).</li>
+<li><strong>Process 3 <span class="math inline">\(\to\)</span>
+4:</strong> Reversible, adiabatic (isentropic) compression of the
+two-phase mixture from state 3 to saturated liquid at <span
+class="math inline">\(T_H\)</span> (<span class="math inline">\(s_4 =
+s_3\)</span>).</li>
+<li><strong>Process 4 <span class="math inline">\(\to\)</span>
+1:</strong> Isothermal and isobaric heat addition in the boiler from
+saturated liquid to saturated vapor at <span
+class="math inline">\(T_H\)</span> (<span class="math inline">\(T_1 =
+T_4 = T_H\)</span>).</li>
+</ul>
+<p>Thermal efficiency of the Carnot vapor cycle is strictly a function
+of the reservoir temperatures:</p>
+<p><span class="math display">\[ \eta_{\text{th,Carnot}} =
+\frac{w_{\text{net}}}{q_{\text{in}}} = 1 -
+\frac{q_{\text{out}}}{q_{\text{in}}} = 1 - \frac{T_L (s_1 - s_4)}{T_H
+(s_1 - s_4)} = 1 - \frac{T_L}{T_H} \tag{33.1} \]</span></p>
+<p>The steady-flow shaft work for any internally reversible, open system
+per unit mass is given by:</p>
+<p><span class="math display">\[ w_{\text{rev}} = -\int v \, dP - \Delta
+\text{ke} - \Delta \text{pe} \tag{33.2} \]</span></p>
+<h2 id="back-work-ratio-and-work-of-liquid-pumping">33.3 Back Work Ratio
+and Work of Liquid Pumping</h2>
+<p>A critical design metric for any power plant is the <strong>Back Work
+Ratio</strong> (BWR), defined as the ratio of pump/compressor work input
+to the turbine work output:</p>
+<div class="callout callout-definition">
+<p><strong>Definition: Back Work Ratio (BWR)</strong></p>
+<p>The fraction of gross turbine work consumed internally by the plant’s
+pumps or compressors:</p>
+</div>
+<p><span class="math display">\[ \text{BWR} =
+\frac{w_{\text{comp/pump,in}}}{w_{\text{turb,out}}} =
+\frac{|w_{\text{in}}|}{w_{\text{out}}} \tag{33.3} \]</span></p>
+<p>In a steady-flow device neglecting kinetic and potential energy
+changes, the reversible work per unit mass is:</p>
+<p><span class="math display">\[ w =
+-\int_{P_{\text{in}}}^{P_{\text{out}}} v \, dP \tag{33.4} \]</span></p>
+<p>Because the specific volume of a liquid is roughly three orders of
+magnitude smaller than that of a vapor (<span class="math inline">\(v_f
+\sim 10^{-3}\text{ m}^3/\text{kg}\)</span> versus <span
+class="math inline">\(v_g \sim 1\text{ m}^3/\text{kg}\)</span> at low
+pressure):</p>
+<ul>
+<li><strong>Vapor power cycles (Rankine):</strong> Liquid water is
+compressed. The work consumed is tiny (<span class="math inline">\(w_p =
+v_f \Delta P \approx 5 - 15\text{ kJ/kg}\)</span>), resulting in <span
+class="math inline">\(\text{BWR} &lt; 0.02\)</span> (<span
+class="math inline">\(1-2\%\)</span>).</li>
+<li><strong>Gas power cycles (Brayton):</strong> The working fluid
+remains a gas (<span class="math inline">\(v \gg v_f\)</span>). The
+compressor consumes <span class="math inline">\(40-60\%\)</span> of the
+turbine’s work (<span class="math inline">\(\text{BWR} \approx 0.40 -
+0.60\)</span>).</li>
+<li><strong>Carnot vapor cycle:</strong> The compressor compresses a wet
+two-phase mixture (<span class="math inline">\(x_3 \approx 0.3 -
+0.4\)</span>). Its specific volume is much larger than pure liquid, so
+BWR escalates to <span class="math inline">\(20-40\%\)</span>!</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Demonstration of Carnot Vapor Cycle States and BWR using kilojoule</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>T_H <span class="op">=</span> Quantity(<span class="dv">300</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>T_L <span class="op">=</span> Quantity(<span class="dv">40</span>, <span class="st">&#39;degC&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Pressures at saturation</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>P_H <span class="op">=</span> water.p(T<span class="op">=</span>T_H, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>P_L <span class="op">=</span> water.p(T<span class="op">=</span>T_L, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Boiler exit (State 1: sat vapor) and inlet (State 4: sat liquid)</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>h1 <span class="op">=</span> water.h(T<span class="op">=</span>T_H, x<span class="op">=</span><span class="dv">1</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> water.s(T<span class="op">=</span>T_H, x<span class="op">=</span><span class="dv">1</span>).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>h4 <span class="op">=</span> water.h(T<span class="op">=</span>T_H, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>s4 <span class="op">=</span> water.s(T<span class="op">=</span>T_H, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;kJ/(kg*K)&#39;</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Isentropic turbine expansion (1 -&gt; 2) and wet compression (3 -&gt; 4)</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>h2 <span class="op">=</span> water.h(T<span class="op">=</span>T_L, s<span class="op">=</span>s1).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>x2 <span class="op">=</span> water.x(T<span class="op">=</span>T_L, s<span class="op">=</span>s1)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>h3 <span class="op">=</span> water.h(T<span class="op">=</span>T_L, s<span class="op">=</span>s4).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>x3 <span class="op">=</span> water.x(T<span class="op">=</span>T_L, s<span class="op">=</span>s4)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>q_in <span class="op">=</span> h1 <span class="op">-</span> h4</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>w_turb <span class="op">=</span> h1 <span class="op">-</span> h2</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>w_comp <span class="op">=</span> h4 <span class="op">-</span> h3</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>w_net <span class="op">=</span> w_turb <span class="op">-</span> w_comp</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>eta_th <span class="op">=</span> <span class="bu">float</span>(w_net <span class="op">/</span> q_in)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>bwr <span class="op">=</span> <span class="bu">float</span>(w_comp <span class="op">/</span> w_turb)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>eta_carnot <span class="op">=</span> <span class="bu">float</span>(<span class="dv">1</span> <span class="op">-</span> T_L.to(<span class="st">&#39;K&#39;</span>) <span class="op">/</span> T_H.to(<span class="st">&#39;K&#39;</span>))</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Boiler Pressure (P_H):           </span><span class="sc">{</span>P_H<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kPa&quot;</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Condenser Pressure (P_L):        </span><span class="sc">{</span>P_L<span class="sc">.</span>magnitude<span class="sc">:.3f}</span><span class="ss"> kPa&quot;</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 1 (Sat Vapor):             h1 = </span><span class="sc">{</span>h1<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, s1 = </span><span class="sc">{</span>s1<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/kg.K&quot;</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 2 (Turbine Exit):          h2 = </span><span class="sc">{</span>h2<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, x2 = </span><span class="sc">{</span><span class="bu">float</span>(x2)<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 3 (Compressor Inlet):      h3 = </span><span class="sc">{</span>h3<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, x3 = </span><span class="sc">{</span><span class="bu">float</span>(x3)<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;State 4 (Sat Liquid):            h4 = </span><span class="sc">{</span>h4<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg, s4 = </span><span class="sc">{</span>s4<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> kJ/kg.K&quot;</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Heat Input (q_in):               </span><span class="sc">{</span>q_in<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Turbine Work (w_turb):           </span><span class="sc">{</span>w_turb<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Compressor Work (w_comp):        </span><span class="sc">{</span>w_comp<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Net Work Output (w_net):         </span><span class="sc">{</span>w_net<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Thermal Efficiency:              </span><span class="sc">{</span>eta_th<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">% (Carnot limit: </span><span class="sc">{</span>eta_carnot<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%)&quot;</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Back Work Ratio (BWR):           </span><span class="sc">{</span>bwr<span class="op">*</span><span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Boiler Pressure (P_H):           8587.90 kPa
+Condenser Pressure (P_L):        7.385 kPa
+State 1 (Sat Vapor):             h1 = 2749.64 kJ/kg, s1 = 5.7059 kJ/kg.K
+State 2 (Turbine Exit):          h2 = 1775.08 kJ/kg, x2 = 0.6681
+State 3 (Compressor Inlet):      h3 = 1007.64 kJ/kg, x3 = 0.3492
+State 4 (Sat Liquid):            h4 = 1345.01 kJ/kg, s4 = 3.2552 kJ/kg.K
+Heat Input (q_in):               1404.63 kJ/kg
+Turbine Work (w_turb):           974.55 kJ/kg
+Compressor Work (w_comp):        337.37 kJ/kg
+Net Work Output (w_net):         637.19 kJ/kg
+Thermal Efficiency:              45.36% (Carnot limit: 45.36%)
+Back Work Ratio (BWR):           34.62%</code></pre>
+<h2
+id="practical-engineering-limitations-of-the-carnot-vapor-cycle">33.4
+Practical Engineering Limitations of the Carnot Vapor Cycle</h2>
+<p>Although thermodynamically optimal, the Carnot vapor cycle is
+impossible to implement in real-world power plants due to three
+insurmountable engineering hurdles:</p>
+<div class="callout callout-caution">
+<p><strong>Caution: Why the Carnot Vapor Cycle Cannot Be
+Built</strong></p>
+<ol type="1">
+<li><strong>Compressor Cavitation and Instability (Process 3 <span
+class="math inline">\(\to\)</span> 4):</strong> State 3 is a two-phase
+liquid-vapor mixture with high moisture (<span class="math inline">\(x_3
+\approx 0.35\)</span>). Compressing a mixture with two distinct phases
+causes violent slugging, cavitation, liquid droplet impingement, and
+rapid mechanical destruction of reciprocating or rotary
+compressors.</li>
+<li><strong>Turbine Blade Erosion (Process 1 <span
+class="math inline">\(\to\)</span> 2):</strong> Expanding saturated
+vapor isentropically deep into the two-phase dome drops the exit quality
+to <span class="math inline">\(x_2 \approx 0.67\)</span>. High-velocity
+steam droplets strike the high-speed turbine rotor blades at hundreds of
+meters per second, causing severe erosion, pitting, and catastrophic
+blade failure. In practical turbine design, vapor quality must remain
+strictly above <span class="math inline">\(90\%\)</span> (<span
+class="math inline">\(x &gt; 0.90\)</span>).</li>
+<li><strong>Pressure Limits on Isothermal Heat Addition (Process 4 <span
+class="math inline">\(\to\)</span> 1):</strong> To keep heat addition
+isothermal while superheating steam above the critical temperature
+(<span class="math inline">\(T_c = 374.14^\circ\text{C}\)</span> for
+water), the pressure would have to decrease continually during heat
+addition, requiring an impossible supercritical pressure-volume
+scheduling across the boiler tubes.</li>
+</ol>
+</div>
+<div class="callout callout-keyidea">
+<p><strong>Key Idea: The Transition to the Rankine Cycle</strong></p>
+<p>To eliminate these three fatal flaws, the practical <strong>Rankine
+Cycle</strong> modifies the Carnot cycle by:</p>
+<ul>
+<li>Condensing steam completely to <strong>saturated liquid</strong>
+(<span class="math inline">\(x=0\)</span>) at the condenser exit,
+replacing the two-phase compressor with a simple liquid feedwater
+pump.</li>
+<li><strong>Superheating</strong> steam well beyond the saturation dome
+prior to turbine entry to ensure dry expansion and protect turbine
+blades.</li>
+</ul>
+</div>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparison of Open-System Flow Work: Liquid Water vs. Steam Vapor using kilojoule</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> kilojoule.realfluid <span class="im">as</span> realfluid</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kilojoule.units <span class="im">import</span> Quantity</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>water <span class="op">=</span> realfluid.Properties(<span class="st">&#39;Water&#39;</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>P_low <span class="op">=</span> Quantity(<span class="dv">10</span>, <span class="st">&#39;kPa&#39;</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>P_high <span class="op">=</span> Quantity(<span class="dv">8</span>, <span class="st">&#39;MPa&#39;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Liquid water pumping (state 1 = sat liquid at 10 kPa)</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>v_liq <span class="op">=</span> water.v(p<span class="op">=</span>P_low, x<span class="op">=</span><span class="dv">0</span>).to(<span class="st">&#39;m^3/kg&#39;</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>w_pump_approx <span class="op">=</span> (v_liq <span class="op">*</span> (P_high <span class="op">-</span> P_low)).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Hypothetical vapor compression across same pressure differential</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>v_vap_in <span class="op">=</span> water.v(p<span class="op">=</span>P_low, x<span class="op">=</span><span class="dv">1</span>).to(<span class="st">&#39;m^3/kg&#39;</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>v_vap_out <span class="op">=</span> water.v(p<span class="op">=</span>P_high, T<span class="op">=</span>Quantity(<span class="dv">500</span>, <span class="st">&#39;degC&#39;</span>)).to(<span class="st">&#39;m^3/kg&#39;</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>v_vap_mean <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> (v_vap_in <span class="op">+</span> v_vap_out)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>w_gas_approx <span class="op">=</span> (v_vap_mean <span class="op">*</span> (P_high <span class="op">-</span> P_low)).to(<span class="st">&#39;kJ/kg&#39;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Liquid specific volume:            v_f  = </span><span class="sc">{</span>v_liq<span class="sc">.</span>magnitude<span class="sc">:.6f}</span><span class="ss"> m^3/kg&quot;</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Vapor specific volume at 10 kPa:   v_g  = </span><span class="sc">{</span>v_vap_in<span class="sc">.</span>magnitude<span class="sc">:.4f}</span><span class="ss"> m^3/kg&quot;</span>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Pumping liquid water work (w_p):   </span><span class="sc">{</span>w_pump_approx<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Compressing vapor work (approx):   </span><span class="sc">{</span>w_gas_approx<span class="sc">.</span>magnitude<span class="sc">:.2f}</span><span class="ss"> kJ/kg&quot;</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Ratio of gas work to liquid work:  </span><span class="sc">{</span><span class="bu">float</span>(w_gas_approx <span class="op">/</span> w_pump_approx)<span class="sc">:.1f}</span><span class="ss">x&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>Liquid specific volume:            v_f  = 0.001010 m^3/kg
+Vapor specific volume at 10 kPa:   v_g  = 14.6702 m^3/kg
+Pumping liquid water work (w_p):   8.07 kJ/kg
+Compressing vapor work (approx):   58766.17 kJ/kg
+Ratio of gas work to liquid work:  7279.7x</code></pre>
+<h2 id="engineering-practice-problems-self-study-exercises">Engineering
+Practice Problems (Self-Study Exercises)</h2>
+<p>Try each problem on paper first using the principles from this
+chapter, then expand the step-by-step solution to check your
+derivation.</p>
+<h3
+id="practice-problem-1-carnot-vapor-cycle-performance-back-work-ratio-inside-the-steam-dome">Practice
+Problem 1 — Carnot Vapor Cycle Performance &amp; Back-Work Ratio Inside
+the Steam Dome</h3>
+<p>An idealized Carnot vapor cycle operates completely under the steam
+saturation dome between <span class="math inline">\(P_H = 4.0\text{
+MPa}\)</span> (<span class="math inline">\(T_H =
+250.35^\circ\text{C}\)</span>, <span class="math inline">\(h_f =
+1087.5\)</span>, <span class="math inline">\(h_g = 2800.8\text{
+kJ/kg}\)</span>, <span class="math inline">\(s_f = 2.7968\)</span>,
+<span class="math inline">\(s_g = 6.0696\)</span>) and <span
+class="math inline">\(P_L = 20\text{ kPa}\)</span> (<span
+class="math inline">\(T_L = 60.06^\circ\text{C}\)</span>, <span
+class="math inline">\(h_f = 251.42\)</span>, <span
+class="math inline">\(h_{fg} = 2357.5\text{ kJ/kg}\)</span>, <span
+class="math inline">\(s_f = 0.8320\)</span>, <span
+class="math inline">\(s_{fg} = 7.0752\)</span>). Saturated liquid leaves
+the boiler inlet at State 2, reaches saturated vapor at State 3, expands
+isentropically in a turbine to State 4, condenses isothermally to State
+1, and is compressed isentropically as a two-phase slurry from State 1
+to State 2. Determine <span class="math inline">\(w_t\)</span>,
+compressor work <span class="math inline">\(w_c\)</span>, back-work
+ratio <span class="math inline">\(\text{BWR} = w_c/w_t\)</span>, and
+Carnot efficiency <span class="math inline">\(\eta_C\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Evaluate State 1 (<span class="math inline">\(s_1 = s_2 =
+2.7968\)</span>) &amp; State 4 (<span class="math inline">\(s_4 = s_3 =
+6.0696\)</span>):</strong> <span class="math display">\[x_1 =
+\frac{2.7968 - 0.8320}{7.0752} = 0.2777 \implies h_1 = 251.42 +
+0.2777(2357.5) = 906.1\text{ kJ/kg}\]</span> <span
+class="math display">\[x_4 = \frac{6.0696 - 0.8320}{7.0752} = 0.7403
+\implies h_4 = 251.42 + 0.7403(2357.5) = 1996.6\text{
+kJ/kg}\]</span></p></li>
+<li><p><strong>Turbine Work, Wet-Compressor Work, &amp; Back-Work
+Ratio:</strong> <span class="math display">\[w_t = h_3 - h_4 = 2800.8 -
+1996.6 = 804.2\text{ kJ/kg}\]</span> <span class="math display">\[w_c =
+h_2 - h_1 = 1087.5 - 906.1 = 181.4\text{ kJ/kg} \implies \text{BWR} =
+\frac{181.4}{804.2} = 0.226 \; (22.6\%)\]</span></p></li>
+<li><p><strong>Net Work &amp; Carnot Efficiency:</strong> <span
+class="math inline">\(q_H = h_3 - h_2 = 1713.3\text{ kJ/kg}\)</span>:
+<span class="math display">\[w_{\text{net}} = 804.2 - 181.4 =
+622.8\text{ kJ/kg}, \qquad \eta_C = \frac{622.8}{1713.3} = 1 -
+\frac{333.21}{523.50} = 36.35\%\]</span> Notice the huge <strong><span
+class="math inline">\(22.6\%\)</span> back-work ratio</strong> (and
+severe droplet erosion at <span class="math inline">\(x_4 =
+0.740\)</span>), explaining why real plants use the <strong>Rankine
+cycle</strong> instead!</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-2-why-real-power-plants-reject-the-carnot-vapor-cycle-pump-vs.-slurry-compressor">Practice
+Problem 2 — Why Real Power Plants Reject the Carnot Vapor Cycle: Pump
+vs. Slurry Compressor</h3>
+<p>At boiler pressure <span class="math inline">\(P_H = 6.0\text{
+MPa}\)</span> (<span class="math inline">\(h_f = 1213.9\text{
+kJ/kg}\)</span>, <span class="math inline">\(s_f = 3.0278\)</span>) and
+condenser pressure <span class="math inline">\(P_L = 10\text{
+kPa}\)</span> (<span class="math inline">\(v_f = 0.001010\text{
+m}^3/\text{kg}\)</span>, <span class="math inline">\(h_f =
+191.81\)</span>, <span class="math inline">\(h_{fg} = 2392.1\text{
+kJ/kg}\)</span>, <span class="math inline">\(s_f = 0.6492\)</span>,
+<span class="math inline">\(s_{fg} = 7.4996\)</span>): (a) compute the
+compressor inlet quality <span class="math inline">\(x_1\)</span> and
+required two-phase compression work <span
+class="math inline">\(w_{c,\text{Carnot}}\)</span> if compression starts
+inside the dome and ends at saturated liquid (<span
+class="math inline">\(6.0\text{ MPa}\)</span>); (b) compare that to
+liquid-only Rankine pumping work <span
+class="math inline">\(w_{p,\text{Rankine}} \approx v_f(P_H -
+P_L)\)</span> starting from saturated liquid at <span
+class="math inline">\(10\text{ kPa}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Carnot Slurry Compressor (<span class="math inline">\(s_1
+= s_f(6\text{ MPa}) = 3.0278\)</span>):</strong> <span
+class="math display">\[x_1 = \frac{3.0278 - 0.6492}{7.4996} = 0.3172
+\implies h_1 = 191.81 + 0.3172(2392.1) = 950.5\text{ kJ/kg}\]</span>
+<span class="math display">\[w_{c,\text{Carnot}} = h_f(6\text{ MPa}) -
+h_1 = 1213.9 - 950.5 = 263.5\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Rankine All-Liquid Feedwater Pump (<span
+class="math inline">\(v_1 = v_f(10\text{ kPa}) =
+0.001010\)</span>):</strong> <span
+class="math display">\[w_{p,\text{Rankine}} \approx v_f(6000 - 10) =
+6.05\text{ kJ/kg}\]</span></p></li>
+<li><p><strong>Comparison:</strong> Carnot’s two-phase compressor
+consumes <strong>44 times</strong> more work (<span
+class="math inline">\(263.5\text{ kJ/kg}\)</span> vs. <span
+class="math inline">\(6.05\text{ kJ/kg}\)</span>) while requiring a
+mechanically impractical wet vapor-liquid compressor!</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-3-preventing-turbine-blade-erosion-via-superheating-above-the-vapor-dome">Practice
+Problem 3 — Preventing Turbine Blade Erosion via Superheating Above the
+Vapor Dome</h3>
+<p>An isentropic steam turbine receives steam at <span
+class="math inline">\(P_3 = 5.0\text{ MPa}\)</span> and expands to
+condenser pressure <span class="math inline">\(P_4 = 15\text{
+kPa}\)</span> (<span class="math inline">\(s_f = 0.7549\)</span>, <span
+class="math inline">\(s_{fg} = 7.2522\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). To protect low-pressure rotor
+blades against water droplet impact erosion, turbine exit quality must
+satisfy <span class="math inline">\(x_4 \ge 0.88\)</span>. Determine the
+minimum required turbine exit entropy <span
+class="math inline">\(s_{4,\min}\)</span> and verify from superheated
+steam data that a boiler exit temperature of <span
+class="math inline">\(T_3 = 555^\circ\text{C}\)</span> (exact threshold:
+<span class="math inline">\(T_{3,\min} = 554.7^\circ\text{C}\)</span>)
+meets this moisture constraint (check entropy at <span
+class="math inline">\(5.0\text{ MPa},\; 450^\circ\text{C}\)</span>
+vs. <span class="math inline">\(400^\circ\text{C}\)</span>).</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Minimum Permissible Exit Entropy (<span
+class="math inline">\(x_4 = 0.88\)</span>):</strong> <span
+class="math display">\[s_{3,\min} = s_{4,\min} = s_f + 0.88\,s_{fg} =
+0.7549 + 0.88(7.2522) = 7.1368\text{
+kJ}/(\text{kg}\cdot\text{K})\]</span></p></li>
+<li><p><strong>Evaluate Superheated Inlet States at <span
+class="math inline">\(P_3 = 5.0\text{ MPa}\)</span>
+(<code>CoolProp</code>):</strong> <span class="math display">\[s(5\text{
+MPa}, 400^\circ\text{C}) = 6.6483 &lt; 7.1368\text{ (too wet!)}, \qquad
+s(5\text{ MPa}, 450^\circ\text{C}) = 6.8210 &gt; 7.1368\text{
+(acceptable)}\]</span></p></li>
+<li><p><strong>Exact Threshold:</strong> Interpolating to <span
+class="math inline">\(s_3 = 7.1368\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span> yields <strong><span
+class="math inline">\(T_{3,\min} = 554.7^\circ\text{C}\)</span></strong>
+(so choosing <span class="math inline">\(450^\circ\text{C}\)</span>
+keeps exit moisture <span class="math inline">\(\le 12\%\)</span>
+safely).</p></li>
+</ol>
+</details>
+<hr />
+<h3
+id="practice-problem-4-mean-temperature-of-heat-addition-t_mh-and-the-rankine-vs.-carnot-gap">Practice
+Problem 4 — Mean Temperature of Heat Addition (<span
+class="math inline">\(T_{m,H}\)</span>) and the Rankine vs. Carnot
+Gap</h3>
+<p>In an ideal Rankine cycle operating between <span
+class="math inline">\(P_{\text{boiler}} = 4.0\text{ MPa}\)</span> (<span
+class="math inline">\(T_{\max} = 450^\circ\text{C} = 723.15\text{
+K}\)</span>) and <span class="math inline">\(P_{\text{cond}} = 10\text{
+kPa}\)</span> (<span class="math inline">\(T_{\text{cond}} =
+45.81^\circ\text{C} = 318.96\text{ K}\)</span>), water enters the boiler
+at State 2 (<span class="math inline">\(h_2 = 195.84\text{
+kJ/kg}\)</span>, <span class="math inline">\(s_2 = 0.6492\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>) and exits as superheated steam at
+State 3 (<span class="math inline">\(h_3 = 3331.2\text{ kJ/kg}\)</span>,
+<span class="math inline">\(s_3 = 6.9386\text{
+kJ}/(\text{kg}\cdot\text{K})\)</span>). Compute the thermodynamic mean
+temperature of heat addition <span class="math inline">\(T_{m,H} = q_H /
+(s_3 - s_2)\)</span>, evaluate <span
+class="math inline">\(\eta_{\text{Rankine}} = 1 - T_L /
+T_{m,H}\)</span>, and explain why it is lower than the peak Carnot
+efficiency <span class="math inline">\(1 - T_L / T_{\max}\)</span>.</p>
+<details>
+<summary>
+<strong>🔍 Click to View Complete Step-by-Step Solution</strong>
+</summary>
+<ol type="1">
+<li><p><strong>Thermodynamic Mean Boiler Temperature (<span
+class="math inline">\(q_H = h_3 - h_2 = \int_2^3
+T\,ds\)</span>):</strong> <span class="math display">\[q_H = 3331.2 -
+195.84 = 3135.3\text{ kJ/kg}, \qquad \Delta s = 6.9386 - 0.6492 =
+6.2894\text{ kJ}/(\text{kg}\cdot\text{K})\]</span> <span
+class="math display">\[T_{m,H} = \frac{q_H}{\Delta s} =
+\frac{3135.3}{6.2894} = 498.51\text{ K} \;
+(225.4^\circ\text{C})\]</span></p></li>
+<li><p><strong>Equivalent Rankine Thermal Efficiency
+vs. Peak-Temperature Carnot Bound:</strong> <span
+class="math display">\[\eta_{\text{Rankine}} = 1 - \frac{T_L}{T_{m,H}} =
+1 - \frac{318.96}{498.51} = 36.02\%\]</span> <span
+class="math display">\[\eta_{\text{Carnot,peak}} = 1 -
+\frac{318.96}{723.15} = 55.89\%\]</span></p></li>
+<li><p><strong>Insight:</strong> Subcooled economizer heating from <span
+class="math inline">\(45.8^\circ\text{C}\)</span> up to <span
+class="math inline">\(T_{\text{sat}}(4\text{ MPa}) =
+250.4^\circ\text{C}\)</span> drags <span
+class="math inline">\(T_{m,H}\)</span> well below <span
+class="math inline">\(T_{\max} = 450^\circ\text{C}\)</span>, opening a
+<span class="math inline">\(19.9\)</span> percentage-point efficiency
+gap (which regeneration in Chapter 36 directly closes!).</p></li>
+</ol>
+</details>
+<h2 id="summary-key-takeaways">Summary &amp; Key Takeaways</h2>
+<ul>
+<li>Thermodynamic cycles are classified by purpose (power producing
+vs. refrigeration/heat pumping), working fluid phase (vapor power
+vs. gas power), and system boundary type (closed vs. open).</li>
+<li>A steam power plant consists of four core subsystems: heat addition
+in the steam generator (boiler), work extraction in the turbine, heat
+rejection in the condenser, and feedwater repressurization in the
+pump.</li>
+<li>The Carnot vapor cycle achieves the theoretical maximum thermal
+efficiency between two thermal reservoirs: <span
+class="math inline">\(\eta_{\text{th,Carnot}} = 1 -
+T_L/T_H\)</span>.</li>
+<li>The Back Work Ratio (<span class="math inline">\(\text{BWR} =
+w_{\text{comp}}/w_{\text{turb}}\)</span>) is governed by specific volume
+via <span class="math inline">\(w_{\text{rev}} = -\int v\,dP\)</span>.
+In vapor cycles, liquid pumping requires minuscule work compared to gas
+compression.</li>
+<li>The Carnot vapor cycle cannot be practically realized due to: (1)
+severe cavitation and erosion during two-phase compression, (2) turbine
+blade erosion at low vapor qualities (x &lt; 0.90), and (3) extreme
+pressures required for isothermal superheating.</li>
+</ul>
+<hr />
+<h2 id="references-suggested-reading-video-lectures">References,
+Suggested Reading &amp; Video Lectures</h2>
+<ul>
+<li>Moran, Shapiro, Boettner, and Bailey, <em>Fundamentals of
+Engineering Thermodynamics</em>, 8th Ed., Sections 8.1–8.2 <span
+class="citation" data-cites="moran2014">(Moran et al. 2014)</span></li>
+<li>Carl Wassgren, <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>, Sections 3.8, 3.8.1–3.8.2 <span class="citation"
+data-cites="wassgren2025">(Wassgren 2025)</span></li>
+<li>Carl Wassgren, <em>Thermodynamics I</em> YouTube Lecture 133: ‘The
+Rankine Cycle’ (<code>m7Y8Q5OMnpg</code>) <span class="citation"
+data-cites="wassgren_youtube">(Wassgren 2021)</span></li>
+<li>Waitz &amp; Spakovszky, <em>16.Unified: Thermodynamics and
+Propulsion</em>, Sections 8.1–8.3 <span class="citation"
+data-cites="waitz2008">(Waitz and Spakovszky 2008)</span></li>
+<li>Claire Yu Yan, <em>Introduction to Engineering Thermodynamics</em>,
+Chapter 8 <span class="citation" data-cites="yan2020">(Yan
+2022)</span></li>
+</ul>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="doc-bibliography">
+<div id="ref-moran2014" class="csl-entry" role="doc-biblioentry">
+Moran, Michael J., Howard N. Shapiro, Daisie D. Boettner, and Margaret
+B. Bailey. 2014. <em>Fundamentals of Engineering Thermodynamics</em>.
+8th ed. Hoboken, NJ: John Wiley &amp; Sons.
+</div>
+<div id="ref-waitz2008" class="csl-entry" role="doc-biblioentry">
+Waitz, Ian A., and Zoltan S. Spakovszky. 2008. <em>16.unified:
+Thermodynamics and Propulsion</em>. Cambridge, MA: MIT OpenCourseWare,
+Massachusetts Institute of Technology.
+</div>
+<div id="ref-wassgren_youtube" class="csl-entry" role="doc-biblioentry">
+Wassgren, Carl. 2021. <em>Thermodynamics <span>I</span> (<span>ME</span>
+200) Video Lecture Series</em>. School of Mechanical Engineering, Purdue
+University. <a
+href="https://www.youtube.com/@cw2306/playlists">https://www.youtube.com/@cw2306/playlists</a>.
+</div>
+<div id="ref-wassgren2025" class="csl-entry" role="doc-biblioentry">
+———. 2025. <em>Notes on Thermodynamics, Fluid Mechanics, and Gas
+Dynamics</em>. West Lafayette, IN: School of Mechanical Engineering,
+Purdue University. <a
+href="https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf">https://engineering.purdue.edu/~wassgren/notes/NotesOnThermodynamicsFluidMechanicsAndGasDynamics_Wassgren.pdf</a>.
+</div>
+<div id="ref-yan2020" class="csl-entry" role="doc-biblioentry">
+Yan, Claire Yu. 2022. <em>Introduction to Engineering
+Thermodynamics</em>. BCcampus Open Education. <a
+href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics">https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-thermodynamics</a>.
+</div>
+</div>
+
+      <div class="chapter-nav-footer">
+<a href="chapter_32.html" class="nav-card prev"><span class="nav-card-label">← Previous Chapter</span><span class="nav-card-title">32. Control Volume Entropy Rate Balance and Internally Reversible Steady-Flow Work</span></a>
+<a href="chapter_34.html" class="nav-card next"><span class="nav-card-label">Next Chapter →</span><span class="nav-card-title">34. The Ideal and Actual Rankine Vapor Power Cycle</span></a>
+</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../../assets/js/main.js?v=20261118b"></script>
+</body>
+</html>
