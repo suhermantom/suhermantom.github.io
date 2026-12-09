@@ -1,0 +1,18 @@
+/* TEMPLATE 4: Warm Sunset. Friendly terracotta & cream, very rounded. Great for art, design & humanities. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700&display=swap');
+:root {
+  --font-sans: 'Nunito', sans-serif;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --bg-page: #fff7f0; --bg-surface: #ffffff; --bg-subtle: #ffeede; --bg-header: rgba(255,247,240,.94);
+  --text-main: #3b1f14; --text-secondary: #5a372a; --text-muted: #8f6e5f;
+  --border-color: #f4d9c6; --border-strong: #e8bfa3;
+  --accent-primary: #d9480f; --accent-primary-hover: #b53a0a; --accent-primary-soft: #ffe3d2;
+  --radius-sm: 12px; --radius-md: 20px; --radius-lg: 28px;
+}
+[data-theme="dark"] {
+  --bg-page: #1f120d; --bg-surface: #2a1a13; --bg-subtle: #38231a; --bg-header: rgba(31,18,13,.94);
+  --text-main: #ffeede; --text-secondary: #f1d3bf; --text-muted: #c19f8c;
+  --border-color: #4a2f23; --border-strong: #6a4434;
+  --accent-primary: #ff8a4c; --accent-primary-hover: #ffa874; --accent-primary-soft: rgba(255,138,76,.15);
+}
+.btn-primary { color: #fff; } [data-theme="dark"] .btn-primary { color: #2a1208; }

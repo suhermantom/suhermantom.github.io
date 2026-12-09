@@ -1,0 +1,18 @@
+/* TEMPLATE 5: Forest Green. Calm, natural, trustworthy. Great for environmental, bio & health majors. */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Lato:wght@400;700&display=swap');
+:root {
+  --font-sans: 'Lato', sans-serif;
+  --font-display: 'Merriweather', Georgia, serif;
+  --bg-page: #f4f8f3; --bg-surface: #ffffff; --bg-subtle: #e6efe4; --bg-header: rgba(244,248,243,.94);
+  --text-main: #14261a; --text-secondary: #2c4333; --text-muted: #5f7a67;
+  --border-color: #d3e2d0; --border-strong: #b3cbb0;
+  --accent-primary: #2f7d4f; --accent-primary-hover: #226039; --accent-primary-soft: #dcf0e2;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+}
+[data-theme="dark"] {
+  --bg-page: #0c1610; --bg-surface: #13211a; --bg-subtle: #1c3026; --bg-header: rgba(12,22,16,.94);
+  --text-main: #eaf5ec; --text-secondary: #c5dccb; --text-muted: #8fae98;
+  --border-color: #223a2c; --border-strong: #335540;
+  --accent-primary: #5fd08a; --accent-primary-hover: #8ae3ac; --accent-primary-soft: rgba(95,208,138,.15);
+}
+.btn-primary { color: #fff; } [data-theme="dark"] .btn-primary { color: #06210f; }

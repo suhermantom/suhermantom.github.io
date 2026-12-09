@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" role="img" aria-labelledby="s2-pipe-title s2-pipe-desc">
+  <title id="s2-pipe-title">Session 2 Real Case Pipeline: suhermantom_creative Raw JPEGs to Fast WebP Portfolio</title>
+  <desc id="s2-pipe-desc">Four-step workflow from this morning's overhaul: 1. Organize 44 camera JPEGs (426.42 MB) into 6 semantic folders under jpegs_for_web; 2. Batch convert with Python Pillow (exif_transpose, 1920px, WebP quality=84) to 14.03 MB (-96.7%); 3. Build Two-Pillar Gallery (Portraits and Art &amp; Editorial), collection deep links, and native dialog lightbox; 4. Exclude raw JPEGs in publisher and verify Linux casing.</desc>
+  <defs>
+    <marker id="arrow-s2" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#8E6F3E"/>
+    </marker>
+    <filter id="s2-shadow" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="540" rx="16" fill="#FAF9F6"/>
+  <rect x="0" y="0" width="1280" height="52" rx="16" fill="#111111"/>
+  <rect x="0" y="32" width="1280" height="20" fill="#111111"/>
+  <rect x="0" y="52" width="1280" height="4" fill="#DAAA00"/>
+  <text x="32" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#CFB991">REVISED SUHERMANTOM_CREATIVE PIPELINE: RAW JPEGs (426.4 MB) → WEBP GALLERY (14.0 MB)</text>
+  <text x="1248" y="34" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#EBD99F">44 Works • 96.7% Smaller</text>
+
+  <!-- Step 1 -->
+  <g filter="url(#s2-shadow)">
+    <rect x="24" y="80" width="282" height="366" rx="12" fill="#FFFFFF" stroke="#C4BFC0" stroke-width="1.5"/>
+    <rect x="24" y="80" width="282" height="46" rx="12" fill="#111111"/>
+    <rect x="24" y="108" width="282" height="18" fill="#111111"/>
+    <circle cx="52" cy="103" r="14" fill="#DAAA00"/>
+    <text x="52" y="108" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#000000">1</text>
+    <text x="76" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Classify by Folder</text>
+
+    <text x="42" y="150" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#8E6F3E">jpegs_for_web/ (426.42 MB)</text>
+    <rect x="42" y="162" width="246" height="94" rx="8" fill="#FBF6E8" stroke="#CFB991" stroke-width="1.2"/>
+    <text x="54" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">Pillar 1: Portraits (6)</text>
+    <text x="54" y="206" font-family="Consolas, monospace" font-size="11.5" fill="#555960">├─ personal_portraits/ (3)</text>
+    <text x="54" y="226" font-family="Consolas, monospace" font-size="11.5" fill="#555960">└─ family_portraits/   (3)</text>
+    <text x="54" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8E6F3E">Pillar inspired by visualsbypreet.com</text>
+
+    <rect x="42" y="268" width="246" height="122" rx="8" fill="#F5F1E6" stroke="#C4BFC0" stroke-width="1.2"/>
+    <text x="54" y="290" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#111111">Pillar 2: Art &amp; Editorial (38)</text>
+    <text x="54" y="312" font-family="Consolas, monospace" font-size="11.5" fill="#555960">├─ building/   (13 works)</text>
+    <text x="54" y="332" font-family="Consolas, monospace" font-size="11.5" fill="#555960">├─ city_walk/  (13 works)</text>
+    <text x="54" y="352" font-family="Consolas, monospace" font-size="11.5" fill="#555960">├─ nature/     (6 works)</text>
+    <text x="54" y="372" font-family="Consolas, monospace" font-size="11.5" fill="#555960">└─ two-tones/  (6 works)</text>
+
+    <text x="165" y="424" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#111111">Folder names = Gallery filters!</text>
+  </g>
+
+  <line x1="312" y1="262" x2="338" y2="262" stroke="#8E6F3E" stroke-width="3" marker-end="url(#arrow-s2)"/>
+
+  <!-- Step 2 -->
+  <g filter="url(#s2-shadow)">
+    <rect x="344" y="80" width="282" height="366" rx="12" fill="#FFFFFF" stroke="#C4BFC0" stroke-width="1.5"/>
+    <rect x="344" y="80" width="282" height="46" rx="12" fill="#111111"/>
+    <rect x="344" y="108" width="282" height="18" fill="#111111"/>
+    <circle cx="372" cy="103" r="14" fill="#DAAA00"/>
+    <text x="372" y="108" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#000000">2</text>
+    <text x="396" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Python + Pillow → WebP</text>
+
+    <rect x="362" y="146" width="246" height="162" rx="8" fill="#161616"/>
+    <text x="374" y="168" font-family="Consolas, monospace" font-size="11.5" fill="#DDB945">from PIL import Image, ImageOps</text>
+    <text x="374" y="192" font-family="Consolas, monospace" font-size="11" fill="#FAF9F6">with Image.open(src) as im:</text>
+    <text x="374" y="212" font-family="Consolas, monospace" font-size="11" fill="#EBD99F">  im = ImageOps.exif_transpose(im)</text>
+    <text x="374" y="232" font-family="Consolas, monospace" font-size="11" fill="#FAF9F6">  im = im.convert("RGB")</text>
+    <text x="374" y="252" font-family="Consolas, monospace" font-size="11" fill="#FAF9F6">  im.thumbnail((1920, 1920))</text>
+    <text x="374" y="272" font-family="Consolas, monospace" font-size="11" fill="#DDB945">  im.save(dst, "WEBP",</text>
+    <text x="374" y="290" font-family="Consolas, monospace" font-size="11" fill="#DDB945">          quality=84, method=6)</text>
+
+    <rect x="362" y="324" width="246" height="104" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+    <text x="485" y="348" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#065F46">web_optimized/ = 14.03 MB</text>
+    <text x="485" y="370" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#064E3B">• 96.7% smaller (426 MB → 14 MB)</text>
+    <text x="485" y="390" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#064E3B">• Zero sideways portrait rotation</text>
+    <text x="485" y="410" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#064E3B">• Or browser tool: squoosh.app</text>
+  </g>
+
+  <line x1="632" y1="262" x2="658" y2="262" stroke="#8E6F3E" stroke-width="3" marker-end="url(#arrow-s2)"/>
+
+  <!-- Step 3 -->
+  <g filter="url(#s2-shadow)">
+    <rect x="664" y="80" width="282" height="366" rx="12" fill="#FFFFFF" stroke="#C4BFC0" stroke-width="1.5"/>
+    <rect x="664" y="80" width="282" height="46" rx="12" fill="#111111"/>
+    <rect x="664" y="108" width="282" height="18" fill="#111111"/>
+    <circle cx="692" cy="103" r="14" fill="#DAAA00"/>
+    <text x="692" y="108" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#000000">3</text>
+    <text x="716" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Gallery &amp; &lt;dialog&gt;</text>
+
+    <rect x="682" y="146" width="246" height="106" rx="8" fill="#FBF6E8" stroke="#8E6F3E" stroke-width="1.2"/>
+    <text x="694" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#111111">Editorial UI &amp; Filters</text>
+    <text x="694" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#555960">• 2 Pillar Cards + 6 Strip Buttons</text>
+    <text x="694" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#555960">• URL params: ?collection=building</text>
+    <text x="694" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#555960">• Masonry grid + width/height attrs</text>
+    <text x="694" y="242" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#555960">• fetchpriority="high" / loading="lazy"</text>
+
+    <rect x="682" y="266" width="246" height="162" rx="8" fill="#161616"/>
+    <text x="694" y="288" font-family="Consolas, monospace" font-size="11.5" fill="#DDB945">&lt;dialog id="lightbox-dialog"</text>
+    <text x="694" y="306" font-family="Consolas, monospace" font-size="11.5" fill="#DDB945">        closedby="any"&gt;</text>
+    <text x="694" y="328" font-family="Consolas, monospace" font-size="11" fill="#FAF9F6">  &lt;img id="lightbox-img"&gt;</text>
+    <text x="694" y="346" font-family="Consolas, monospace" font-size="11" fill="#FAF9F6">  ‹ Prev | Next › | ↗ Full | ✕</text>
+    <text x="694" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#EBD99F">Zero third-party JS plugins;</text>
+    <text x="694" y="388" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#EBD99F">Esc, backdrop click &amp; URL</text>
+    <text x="694" y="406" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#EBD99F">deep-linking (?item=DSCF...)</text>
+  </g>
+
+  <line x1="952" y1="262" x2="978" y2="262" stroke="#8E6F3E" stroke-width="3" marker-end="url(#arrow-s2)"/>
+
+  <!-- Step 4 -->
+  <g filter="url(#s2-shadow)">
+    <rect x="984" y="80" width="272" height="366" rx="12" fill="#FFFFFF" stroke="#881337" stroke-width="2"/>
+    <rect x="984" y="80" width="272" height="46" rx="12" fill="#881337"/>
+    <rect x="984" y="108" width="272" height="18" fill="#881337"/>
+    <circle cx="1012" cy="103" r="14" fill="#DAAA00"/>
+    <text x="1012" y="108" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#000000">4</text>
+    <text x="1036" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Link &amp; Push Safely</text>
+
+    <rect x="1000" y="146" width="240" height="88" rx="8" fill="#FDF2F4" stroke="#881337" stroke-width="1.2"/>
+    <text x="1012" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#881337">A. Wire Top Navbar</text>
+    <text x="1012" y="188" font-family="Consolas, monospace" font-size="11" fill="#111111">Photo ▾ → ?collection=building</text>
+    <text x="1012" y="206" font-family="Consolas, monospace" font-size="11" fill="#111111">         → ?collection=city_walk</text>
+    <text x="1012" y="224" font-family="Consolas, monospace" font-size="11" fill="#111111">         → ?collection=two-tones</text>
+
+    <rect x="1000" y="248" width="240" height="92" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+    <text x="1012" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">B. Exclude Raw JPEGs</text>
+    <text x="1012" y="290" font-family="Consolas, monospace" font-size="11" fill="#7F1D1D">NEVER upload jpegs_for_web/</text>
+    <text x="1012" y="308" font-family="Consolas, monospace" font-size="11" fill="#7F1D1D">exclude_names={"jpegs_for_web"}</text>
+    <text x="1012" y="326" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7F1D1D">Keeps repo lean &amp; fast</text>
+
+    <rect x="1000" y="354" width="240" height="74" rx="8" fill="#111111"/>
+    <text x="1120" y="378" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#DDB945">python verify_site.py (0 err)</text>
+    <text x="1120" y="398" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#FAF9F6">git add . &amp;&amp; git push</text>
+    <text x="1120" y="416" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#EBD99F">Check Linux lowercase + Ctrl+F5</text>
+  </g>
+
+  <!-- Bottom note -->
+  <rect x="24" y="468" width="1232" height="52" rx="8" fill="#F5F1E6" stroke="#CFB991" stroke-width="1"/>
+  <text x="640" y="499" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#111111">
+    Live Reference: suhermantom.github.io/suhermantom_creative/  •  Design Inspiration: visualsbypreet.com  •  Starter Gallery: creative/index.html
+  </text>
+</svg>

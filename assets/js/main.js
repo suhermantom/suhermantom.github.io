@@ -5,10 +5,19 @@
  */
 
 (function () {
-  // 1. Apply saved or system theme immediately
+  // 1. Apply saved or system theme immediately (and sync system preference changes when no manual override is saved)
+  const colorSchemeQuery = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
   const savedTheme = localStorage.getItem('suhermantom-theme') || localStorage.getItem('thermo-theme') ||
-    (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    (colorSchemeQuery && colorSchemeQuery.matches ? 'dark' : 'light');
   document.documentElement.setAttribute('data-theme', savedTheme);
+  if (colorSchemeQuery && colorSchemeQuery.addEventListener) {
+    colorSchemeQuery.addEventListener('change', (e) => {
+      if (!localStorage.getItem('suhermantom-theme') && !localStorage.getItem('thermo-theme')) {
+        const next = e.matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+      }
+    });
+  }
 
   /**
    * Compute relative path prefix (`./`, `../`, `../../`, `../../../`) back to site root
@@ -89,9 +98,10 @@
     const p = prefix || './';
     const path = window.location.pathname.toLowerCase();
     const isEng = path.includes('0-engineering');
+    const isPro = path.includes('/professional/') || path.includes('professional/');
     const isPhoto = path.includes('suhermantom_creative');
     const isBlogs = path.includes('/blogs/') || path.endsWith('/blogs') || path.includes('blogs/index.html');
-    const isHome = !isEng && !isPhoto && !isBlogs;
+    const isHome = !isEng && !isPro && !isPhoto && !isBlogs;
 
     const mechCourses = [
       renderCourseWithWeeks(p, {
@@ -194,6 +204,26 @@
       })
     ].join('');
 
+    const proCourses = [
+      renderCourseWithWeeks(p, {
+        title: '🌐 Personal Web, Dynamic CV &amp; Photo',
+        ariaLabel: 'Personal Website, Dynamic CV and Photography Portfolio',
+        hubHref: 'professional/12-student-web-training/index.html',
+        bookHref: 'professional/12-student-web-training/presentation/index.html',
+        baseDir: 'professional/12-student-web-training/',
+        extras: [
+          ['🏠 Course Hub', 'index.html'],
+          ['🧩 Starter Website Template', 'student-starter-template/index.html'],
+          ['📄 Typst CV Source (.typ)', 'student-starter-template/cv/cv_student.typ']
+        ],
+        weeks: [
+          ['Session 1', 'Web &amp; Dynamic Typst CV', 'presentation/session1.html'],
+          ['Session 2', 'Photo Portfolio &amp; WebP', 'presentation/session2.html'],
+          ['Prep Deck', 'Narrative Photography', 'session2-narrative-photography-prep/index.html']
+        ]
+      })
+    ].join('');
+
     return `
       <div class="container nav-container">
         <a href="${p}index.html" class="brand-logo">
@@ -204,11 +234,11 @@
           </span>
         </a>
 
-        <nav aria-label="Primary Navigation">
+        <nav aria-label="Primary">
           <ul class="nav-links" id="nav-links">
             <!-- 1. Home / CV -->
             <li class="nav-item-dropdown">
-              <button type="button" class="nav-link ${isHome ? 'active' : ''}" data-dropdown-toggle aria-expanded="false">
+              <button type="button" class="nav-link ${isHome ? 'active' : ''}" ${isHome ? 'aria-current="page"' : ''} data-dropdown-toggle aria-expanded="false">
                 <span>Home / CV</span> <span class="caret-icon">▾</span>
               </button>
               <ul class="dropdown-menu">
@@ -231,7 +261,7 @@
 
             <!-- 2. STEM -->
             <li class="nav-item-dropdown nav-item-stem">
-              <button type="button" class="nav-link ${isEng ? 'active' : ''}" data-dropdown-toggle aria-expanded="false">
+              <button type="button" class="nav-link ${isEng ? 'active' : ''}" ${isEng ? 'aria-current="page"' : ''} data-dropdown-toggle aria-expanded="false">
                 <span>STEM</span> <span class="caret-icon">▾</span>
               </button>
               <ul class="dropdown-menu">
@@ -276,14 +306,39 @@
               </ul>
             </li>
 
+            <!-- 2b. Pro -->
+            <li class="nav-item-dropdown">
+              <button type="button" class="nav-link ${isPro ? 'active' : ''}" ${isPro ? 'aria-current="page"' : ''} data-dropdown-toggle aria-expanded="false">
+                <span>Pro</span> <span class="caret-icon">▾</span>
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="${p}professional/index.html" class="dropdown-item">💼 All Professional Courses</a></li>
+                <li class="dropdown-divider"></li>
+                ${proCourses}
+              </ul>
+            </li>
+
             <!-- 3. Photo -->
-            <li>
-              <a href="${p}suhermantom_creative/index.html" class="nav-link ${isPhoto ? 'active' : ''}">Photo (TBD)</a>
+            <li class="nav-item-dropdown">
+              <button type="button" class="nav-link ${isPhoto ? 'active' : ''}" ${isPhoto ? 'aria-current="page"' : ''} data-dropdown-toggle aria-expanded="false">
+                <span>Photo</span> <span class="caret-icon">▾</span>
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="${p}suhermantom_creative/index.html" class="dropdown-item">🖼️ All Works (44)</a></li>
+                <li class="dropdown-divider"></li>
+                <li><a href="${p}suhermantom_creative/index.html?collection=personal_portraits" class="dropdown-item">👤 Portraits — Personal (3)</a></li>
+                <li><a href="${p}suhermantom_creative/index.html?collection=family_portraits" class="dropdown-item">👨‍👩‍👧 Portraits — Family (3)</a></li>
+                <li class="dropdown-divider"></li>
+                <li><a href="${p}suhermantom_creative/index.html?collection=building" class="dropdown-item">🏛️ Art — Architecture (13)</a></li>
+                <li><a href="${p}suhermantom_creative/index.html?collection=city_walk" class="dropdown-item">🚶 Art — City Walk (13)</a></li>
+                <li><a href="${p}suhermantom_creative/index.html?collection=nature" class="dropdown-item">🌿 Art — Nature (6)</a></li>
+                <li><a href="${p}suhermantom_creative/index.html?collection=two-tones" class="dropdown-item">◐ Art — Two-Tones (6)</a></li>
+              </ul>
             </li>
 
             <!-- 4. Blogs -->
             <li>
-              <a href="${p}blogs/index.html" class="nav-link ${isBlogs ? 'active' : ''}">Blogs (TBD)</a>
+              <a href="${p}blogs/index.html" class="nav-link ${isBlogs ? 'active' : ''}" ${isBlogs ? 'aria-current="page"' : ''}>Blogs</a>
             </li>
 
             <!-- 5. Contact -->
@@ -337,7 +392,9 @@
     { match: ['PreCalculus_and_Calculus_I_for_Engineering_and_Science_Students/', 'course-1-math.html'], hub: ['course-1-math.html', 'PreCalculus_and_Calculus_I_for_Engineering_and_Science_Students/index.html'], title: 'Pre-Calculus and Calculus I for Engineering and Science Students' },
     { match: ['Heat_and_Mass_Transfer/', 'course-2-heat-transfer.html'], hub: ['Heat_and_Mass_Transfer/index.html', 'course-2-heat-transfer.html'], title: 'Heat and Mass Transfer' },
     { match: ['Fluid_Mechanics/', 'course-6-fluid-mechanics.html'], hub: ['course-6-fluid-mechanics.html', 'Fluid_Mechanics/index.html'], title: 'Fluid Mechanics' },
-    { match: ['course-4-kilojoule.html'], hub: ['course-4-kilojoule.html'], title: 'Computational Thermodynamics with kilojoule' }
+    { match: ['course-4-kilojoule.html'], hub: ['course-4-kilojoule.html'], title: 'Computational Thermodynamics with kilojoule' },
+    { match: ['professional/12-student-web-training/'], hub: ['professional/12-student-web-training/index.html'], title: 'Personal Website, Dynamic CV & Photo Portfolio' },
+    { match: ['professional/'], hub: ['professional/index.html'], title: 'Professional & Career Development Courses' }
   ];
 
   function escapeHTML(s) {

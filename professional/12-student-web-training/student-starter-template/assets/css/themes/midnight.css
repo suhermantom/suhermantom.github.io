@@ -1,0 +1,12 @@
+/* TEMPLATE 3: Midnight Tech. Dark by default with neon accents. Great for engineering & CS. */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root, [data-theme="light"], [data-theme="dark"] {
+  --font-sans: 'Space Grotesk', 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --bg-page: #0b0f1a; --bg-surface: #131a2b; --bg-subtle: #1b2540; --bg-header: rgba(11,15,26,.92);
+  --text-main: #e8ecf8; --text-secondary: #c3cbe3; --text-muted: #8c97b8;
+  --border-color: #232f52; --border-strong: #35467a;
+  --accent-primary: #22d3ee; --accent-primary-hover: #67e8f9; --accent-primary-soft: rgba(34,211,238,.14);
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px;
+}
+.btn-primary { color: #04121a; box-shadow: 0 0 18px rgba(34,211,238,.35); }

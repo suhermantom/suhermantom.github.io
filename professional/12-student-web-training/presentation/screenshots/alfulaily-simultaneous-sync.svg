@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" role="img" aria-labelledby="sync-title sync-desc">
+  <title id="sync-title">Simultaneous Editing Real Case: Alfu_Laily_PhD_github.io-project Typst CV and Web HTML</title>
+  <desc id="sync-desc">Two-pane synchronization diagram showing cv_alfu_laily_PhD/cv_laily.typ compiling to cv_laily_20261115.pdf on the left, mirrored to index.html (#peer-reviewed DOI badges and #cv-section dual HTML/PDF tabs) on the right, verified via verify_site.py and localhost:8080.</desc>
+  <defs>
+    <marker id="arrow-maroon" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#881337"/>
+    </marker>
+    <filter id="sync-shadow" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="540" rx="16" fill="#FAF9F6"/>
+  <!-- Top banner -->
+  <rect x="0" y="0" width="1280" height="52" rx="16" fill="#111111"/>
+  <rect x="0" y="32" width="1280" height="20" fill="#111111"/>
+  <rect x="0" y="52" width="1280" height="4" fill="#881337"/>
+  <text x="32" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#EBD99F">REAL CASE STUDY: Alfu_Laily_PhD_github.io-project — SIMULTANEOUS TYPST + HTML SYNC</text>
+  <text x="1248" y="34" text-anchor="end" font-family="Consolas, monospace" font-size="13" fill="#FDA4AF">alfulaily.github.io</text>
+
+  <!-- LEFT PANE: Typst Source -> Compiled PDF -->
+  <g filter="url(#sync-shadow)">
+    <rect x="24" y="76" width="570" height="388" rx="12" fill="#FFFFFF" stroke="#881337" stroke-width="2"/>
+    <rect x="24" y="76" width="570" height="44" rx="12" fill="#881337"/>
+    <rect x="24" y="102" width="570" height="18" fill="#881337"/>
+    <text x="44" y="104" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#FFFFFF">LEFT PANE: cv_alfu_laily_PhD/cv_laily.typ</text>
+
+    <!-- Code block inside Left Pane -->
+    <rect x="42" y="136" width="534" height="198" rx="8" fill="#161616"/>
+    <text x="58" y="160" font-family="Consolas, monospace" font-size="12" fill="#9D9795">// 1. Global accent links &amp; scannable keywords</text>
+    <text x="58" y="180" font-family="Consolas, monospace" font-size="12.5" fill="#FAF9F6">#show link: set text(fill: rgb("#881337"))</text>
+    <text x="58" y="202" font-family="Consolas, monospace" font-size="12.5" fill="#FAF9F6">=== Published</text>
+    <text x="58" y="222" font-family="Consolas, monospace" font-size="12" fill="#FAF9F6">3. <tspan fill="#DDB945" font-weight="bold">*Laily A*</tspan>, Schwab-Reese L, ... <tspan fill="#DDB945" font-weight="bold">2026</tspan>; 12:e79720.</text>
+    <text x="58" y="242" font-family="Consolas, monospace" font-size="12" fill="#FDA4AF">   #link("https://doi.org/10.2196/79720")[doi: 10.2196/79720]</text>
+    <text x="58" y="268" font-family="Consolas, monospace" font-size="12" fill="#9D9795">// 2. Position with #underline + Education with #h(1fr)</text>
+    <text x="58" y="288" font-family="Consolas, monospace" font-size="12" fill="#FAF9F6">#cv_entry("8/2025 - 8/2027", "Purdue School of Nursing",</text>
+    <text x="58" y="308" font-family="Consolas, monospace" font-size="12" fill="#FAF9F6">  "Postdoctoral Researcher", [- #underline[mHealth] TB ...])</text>
+
+    <!-- Compile Step Box -->
+    <rect x="42" y="348" width="534" height="100" rx="8" fill="#FDF2F4" stroke="#881337" stroke-width="1.2"/>
+    <text x="58" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#881337">Compile Command (Tinymist Auto-Export or CLI):</text>
+    <rect x="58" y="384" width="502" height="28" rx="6" fill="#111111"/>
+    <text x="70" y="403" font-family="Consolas, monospace" font-size="12.5" fill="#EBD99F">typst compile cv_laily.typ cv_laily_20261115.pdf</text>
+    <text x="58" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#555960">Generates compiled PDF → linked by Download button &amp; PDF Viewer tab</text>
+  </g>
+
+  <!-- Center Sync Arrow -->
+  <rect x="598" y="218" width="84" height="58" rx="10" fill="#111111" stroke="#DAAA00" stroke-width="1.5"/>
+  <text x="640" y="242" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#DAAA00">SYNC</text>
+  <text x="640" y="260" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#FFFFFF">1-to-1 Data</text>
+  <line x1="600" y1="286" x2="676" y2="286" stroke="#881337" stroke-width="3" marker-end="url(#arrow-maroon)"/>
+
+  <!-- RIGHT PANE: index.html Plugged Into Web -->
+  <g filter="url(#sync-shadow)">
+    <rect x="686" y="76" width="570" height="388" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <rect x="686" y="76" width="570" height="44" rx="12" fill="#111111"/>
+    <rect x="686" y="102" width="570" height="18" fill="#111111"/>
+    <text x="706" y="104" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#CFB991">RIGHT PANE: index.html (Web CV + Embedded PDF)</text>
+
+    <!-- Block A: #peer-reviewed -->
+    <rect x="704" y="136" width="534" height="140" rx="8" fill="#FBF6E8" stroke="#8E6F3E" stroke-width="1.2"/>
+    <text x="720" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111111">Target 1 — #peer-reviewed Articles (24 total: 17 Pub + 7 Review)</text>
+    <rect x="720" y="168" width="502" height="94" rx="6" fill="#161616"/>
+    <text x="732" y="190" font-family="Consolas, monospace" font-size="11.5" fill="#FAF9F6">&lt;li&gt;&lt;strong&gt;Laily A&lt;/strong&gt;, Schwab-Reese L... &lt;em&gt;JMIR...&lt;/em&gt; 2026.</text>
+    <text x="732" y="210" font-family="Consolas, monospace" font-size="11.5" fill="#DDB945">  &lt;a class="doi-link" href="https://doi.org/10.2196/79720"</text>
+    <text x="732" y="230" font-family="Consolas, monospace" font-size="11.5" fill="#FDA4AF">     target="_blank" rel="noopener"&gt;🔗 doi: 10.2196/79720 ↗&lt;/a&gt;</text>
+    <text x="732" y="250" font-family="Consolas, monospace" font-size="11.5" fill="#FAF9F6">&lt;/li&gt;</text>
+
+    <!-- Block B: #cv-section Dual Tabs -->
+    <rect x="704" y="290" width="534" height="158" rx="8" fill="#F5F1E6" stroke="#C4BFC0" stroke-width="1.2"/>
+    <text x="720" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#111111">Target 2 — #cv-section Dual-View Switcher (assets/js/main.js)</text>
+
+    <!-- Tab 1 box -->
+    <rect x="720" y="328" width="244" height="106" rx="8" fill="#FFFFFF" stroke="#881337" stroke-width="1.5"/>
+    <text x="734" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#881337">Tab 1: Interactive HTML CV</text>
+    <text x="734" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#333333">• Education &amp; 8 Positions</text>
+    <text x="734" y="388" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#333333">• Native &lt;details&gt; accordions:</text>
+    <text x="734" y="405" font-family="Consolas, monospace" font-size="10.8" fill="#555960">  23 Awards • 28 Pres • 9 Labs</text>
+    <text x="734" y="421" font-family="Consolas, monospace" font-size="10.8" fill="#555960">  20 Service • 12 Trainings</text>
+
+    <!-- Tab 2 box -->
+    <rect x="978" y="328" width="244" height="106" rx="8" fill="#111111"/>
+    <text x="992" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#CFB991">Tab 2: Embedded PDF Viewer</text>
+    <text x="992" y="372" font-family="Consolas, monospace" font-size="11" fill="#FAF9F6">&lt;iframe src="./cv_alfu_laily_PhD/</text>
+    <text x="992" y="390" font-family="Consolas, monospace" font-size="11" fill="#DDB945">  cv_laily_20261115.pdf"&gt;</text>
+    <text x="992" y="416" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#EBD99F">+ Top Download CV (PDF) button</text>
+  </g>
+
+  <!-- Bottom Verification Bar -->
+  <rect x="24" y="480" width="1232" height="44" rx="8" fill="#111111"/>
+  <text x="640" y="507" text-anchor="middle" font-family="Consolas, monospace" font-size="13.5" fill="#EBD99F">
+    Verify Before Push:  python verify_site.py (0 Errors)  →  python -m http.server 8080 (Ctrl+F5 Check)  →  git push origin main
+  </text>
+</svg>

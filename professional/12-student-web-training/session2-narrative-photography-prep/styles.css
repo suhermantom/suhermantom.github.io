@@ -1,0 +1,1435 @@
+/* ============================================================================
+   Making Photographs That Speak — Leica & Magnum Monograph Presentation Theme
+   16:9 Fixed Design Canvas (1600 x 900) scaled cleanly to any projector.
+   ============================================================================ */
+
+:root {
+  --charcoal: #141413;
+  --charcoal-elevated: #1c1b19;
+  --charcoal-border: rgba(245, 242, 235, 0.14);
+  --charcoal-muted: #a6a198;
+
+  --paper: #f5f2eb;
+  --paper-elevated: #ece7dc;
+  --paper-ink: #1a1918;
+  --paper-muted: #625d54;
+  --paper-border: rgba(26, 25, 24, 0.14);
+
+  --accent: #c88a3b;
+  --accent-soft: rgba(200, 138, 59, 0.16);
+  --accent-line: rgba(200, 138, 59, 0.45);
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --stage-w: 1600px;
+  --stage-h: 900px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0b0b0a;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive 16:9 Stage Container
+   --------------------------------------------------------------------------- */
+.viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0b0b0a;
+}
+
+.stage {
+  position: relative;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  transform-origin: center center;
+  overflow: hidden;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.65);
+}
+
+/* ---------------------------------------------------------------------------
+   Slide Base & Themes
+   --------------------------------------------------------------------------- */
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 64px 84px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.slide.theme-charcoal {
+  background-color: var(--charcoal);
+  color: var(--paper);
+}
+
+.slide.theme-paper {
+  background-color: var(--paper);
+  color: var(--paper-ink);
+}
+
+.slide.layout-fullbleed {
+  padding: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Typography Hierarchy (Projected-stage legible, body >= 20px)
+   --------------------------------------------------------------------------- */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.slide-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--charcoal-border);
+}
+
+.theme-paper .slide-header {
+  border-bottom-color: var(--paper-border);
+}
+
+.slide-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slide-title {
+  font-family: var(--font-serif);
+  font-size: 54px;
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+
+.slide-subtitle {
+  font-family: var(--font-sans);
+  font-size: 21px;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--charcoal-muted);
+}
+
+.theme-paper .slide-subtitle {
+  color: var(--paper-muted);
+}
+
+.slide-num-tag {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-style: italic;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.body-text {
+  font-size: 22px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.muted {
+  color: var(--charcoal-muted);
+}
+
+.theme-paper .muted {
+  color: var(--paper-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Slide 1: Title Slide & Slide 14: Closing Challenge
+   --------------------------------------------------------------------------- */
+.cover-frame {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 64px;
+  border: 1px solid var(--charcoal-border);
+}
+
+.cover-frame::before,
+.cover-frame::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+.cover-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.cover-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: 98px;
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin-top: 24px;
+  max-width: 1120px;
+}
+
+.cover-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.cover-rule {
+  width: 96px;
+  height: 2px;
+  background: var(--accent);
+  margin: 34px 0 28px;
+}
+
+.cover-subtitle {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--charcoal-muted);
+  max-width: 920px;
+}
+
+.cover-meta {
+  margin-top: 56px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--charcoal-muted);
+}
+
+.cover-meta .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------------------------------------------------------------------------
+   Section Dividers (Slides 6 & 10)
+   --------------------------------------------------------------------------- */
+.divider-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 1180px;
+  padding-left: 24px;
+  border-left: 2px solid var(--accent);
+}
+
+.divider-title {
+  font-family: var(--font-serif);
+  font-size: 84px;
+  font-weight: 400;
+  line-height: 1.05;
+  margin-top: 18px;
+}
+
+.divider-sub {
+  margin-top: 26px;
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--charcoal-muted);
+  max-width: 780px;
+  line-height: 1.45;
+}
+
+/* ---------------------------------------------------------------------------
+   Museum Photo Slot & Graceful Fallback Placeholder
+   --------------------------------------------------------------------------- */
+.photo-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  height: 100%;
+}
+
+.photo-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: #0d0d0c;
+  border: 1px solid var(--charcoal-border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-paper .photo-frame {
+  background: #e8e2d5;
+  border-color: var(--paper-border);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-frame.contain {
+  background: #0b0b0a;
+  padding: 10px;
+}
+
+.theme-paper .photo-frame.contain {
+  background: #e7e1d3;
+  padding: 10px;
+}
+
+.photo-frame.contain img {
+  object-fit: contain;
+  background: transparent;
+}
+
+.source-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-line);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.source-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Museum Passe-Partout Fallback when image file isn't added yet */
+.museum-placeholder {
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #22211e 0%, #141413 100%);
+}
+
+.theme-paper .museum-placeholder {
+  background: radial-gradient(circle at 50% 42%, #f1ece1 0%, #e4ded0 100%);
+}
+
+.museum-mat {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--accent-line);
+  outline: 1px solid rgba(245, 242, 235, 0.08);
+  outline-offset: -10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 34px;
+  gap: 12px;
+}
+
+.theme-paper .museum-mat {
+  outline-color: rgba(26, 25, 24, 0.08);
+}
+
+.museum-tag {
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.museum-filename {
+  font-family: "Consolas", "Fira Code", monospace;
+  font-size: 16px;
+  color: var(--paper);
+  background: rgba(200, 138, 59, 0.14);
+  border: 1px solid var(--accent-line);
+  padding: 6px 12px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.storyboard-grid .museum-filename {
+  font-size: 14px;
+  padding: 5px 10px;
+}
+
+.theme-paper .museum-filename {
+  color: var(--paper-ink);
+}
+
+.museum-rec {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--charcoal-muted);
+  max-width: 460px;
+}
+
+.theme-paper .museum-rec {
+  color: var(--paper-muted);
+}
+
+.photo-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.photo-caption-title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--paper);
+}
+
+.theme-paper .photo-caption-title {
+  color: var(--paper-ink);
+}
+
+.photo-attribution {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--charcoal-muted);
+  text-align: right;
+}
+
+.theme-paper .photo-attribution {
+  color: var(--paper-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Slide 2: Hook Split Comparison (>= 65% photo canvas)
+   --------------------------------------------------------------------------- */
+.split-photos {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  margin-top: 26px;
+}
+
+.plate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.plate-badge.is-narrative {
+  color: var(--accent);
+}
+
+.plate-badge.is-snapshot {
+  color: var(--charcoal-muted);
+}
+
+.plate-note {
+  font-size: 20px;
+  color: var(--charcoal-muted);
+  line-height: 1.35;
+}
+
+/* ---------------------------------------------------------------------------
+   Slide 3: Paradigm Shift — Iconic Narrative Diagram
+   --------------------------------------------------------------------------- */
+.paradigm-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 44px;
+}
+
+.paradigm-contrast {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.paradigm-card {
+  padding: 26px 32px;
+  border-top: 2px solid var(--paper-border);
+}
+
+.paradigm-card.highlight {
+  border-top-color: var(--accent);
+  background: var(--paper-elevated);
+}
+
+.paradigm-card h3 {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.paradigm-card p {
+  font-size: 21px;
+  color: var(--paper-muted);
+  line-height: 1.45;
+}
+
+.narrative-diagram {
+  display: grid;
+  grid-template-columns: 1fr 70px 1.25fr 70px 1fr;
+  align-items: center;
+  gap: 0;
+}
+
+.diagram-node {
+  padding: 34px 28px;
+  border: 1px dashed rgba(26, 25, 24, 0.28);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.diagram-node.is-center {
+  border: 2px solid var(--accent);
+  background: var(--charcoal);
+  color: var(--paper);
+  padding: 42px 32px;
+  box-shadow: 0 18px 40px rgba(20, 20, 19, 0.16);
+}
+
+.diagram-node .node-step {
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.diagram-node h4 {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.diagram-node p {
+  font-size: 20px;
+  line-height: 1.38;
+  color: var(--paper-muted);
+}
+
+.diagram-node.is-center p {
+  color: var(--charcoal-muted);
+}
+
+.diagram-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 34px;
+  font-weight: 300;
+}
+
+/* ---------------------------------------------------------------------------
+   Slide 4: Studium vs. Punctum
+   --------------------------------------------------------------------------- */
+.theory-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 56px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.theory-divider {
+  width: 1px;
+  height: 76%;
+  background: var(--paper-border);
+}
+
+.theory-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.theory-word {
+  font-family: var(--font-serif);
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.theory-col.is-punctum .theory-word {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.theory-def {
+  font-size: 24px;
+  line-height: 1.45;
+  color: var(--paper-ink);
+}
+
+.theory-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.theory-list li {
+  font-size: 21px;
+  color: var(--paper-muted);
+  padding-left: 22px;
+  position: relative;
+}
+
+.theory-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 9px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.barthes-quote {
+  padding-top: 22px;
+  border-top: 1px solid var(--paper-border);
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-style: italic;
+  color: var(--paper-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+/* ---------------------------------------------------------------------------
+   Slide 5: 4 Pillars Editorial Grid
+   --------------------------------------------------------------------------- */
+.pillars-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 30px;
+  margin-top: 32px;
+}
+
+.pillar-card {
+  background: var(--paper-elevated);
+  border-top: 2px solid var(--accent);
+  padding: 34px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pillar-num {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-style: italic;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.pillar-title {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.pillar-desc {
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--paper-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Slides 7 & 8: Case Studies (Image-forward >= 65% canvas)
+   --------------------------------------------------------------------------- */
+.case-layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 44px;
+  margin-top: 26px;
+}
+
+.case-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 16px;
+  border-right: 1px solid var(--charcoal-border);
+}
+
+.creator-handle {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 18px;
+}
+
+.callout-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.callout-item strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 29px;
+  font-weight: 500;
+  color: var(--paper);
+  margin-bottom: 4px;
+}
+
+.callout-item span {
+  display: block;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--charcoal-muted);
+}
+
+.case-takeaway {
+  padding-top: 20px;
+  border-top: 1px solid var(--charcoal-border);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-style: italic;
+  color: var(--accent);
+  line-height: 1.35;
+}
+
+.case-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Slide 9: Side-by-Side Comparison Table
+   --------------------------------------------------------------------------- */
+.compare-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.editorial-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 21px;
+}
+
+.editorial-table th,
+.editorial-table td {
+  padding: 24px 26px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--paper-border);
+  line-height: 1.42;
+}
+
+.editorial-table thead th {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 600;
+  border-bottom: 2px solid var(--paper-ink);
+  padding-bottom: 18px;
+}
+
+.editorial-table thead th.col-label {
+  width: 22%;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  vertical-align: bottom;
+}
+
+.editorial-table thead th span {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--paper-muted);
+  margin-top: 4px;
+}
+
+.editorial-table tbody td.row-label {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 28px;
+}
+
+.editorial-table tbody tr:last-child td {
+  border-bottom: none;
+  background: var(--paper-elevated);
+}
+
+/* ---------------------------------------------------------------------------
+   Slides 11a, 11b, 11c: Masters Gallery
+   --------------------------------------------------------------------------- */
+.masters-duo {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 38px;
+  margin-top: 24px;
+}
+
+.master-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.master-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.master-name {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.master-mechanic {
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.master-note {
+  font-size: 20px;
+  color: var(--charcoal-muted);
+  line-height: 1.38;
+}
+
+.master-solo {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 44px;
+  margin-top: 24px;
+  align-items: stretch;
+}
+
+.master-solo-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  padding-left: 28px;
+  border-left: 1px solid var(--charcoal-border);
+}
+
+.master-solo-copy .master-name {
+  font-size: 56px;
+  line-height: 1.04;
+}
+
+.master-solo-copy p {
+  font-size: 23px;
+  line-height: 1.5;
+  color: var(--charcoal-muted);
+}
+
+.master-solo-copy blockquote {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-style: italic;
+  color: var(--paper);
+  line-height: 1.35;
+  padding-top: 18px;
+  border-top: 1px solid var(--accent-line);
+}
+
+/* ---------------------------------------------------------------------------
+   Slide 12: Micro-Sequencing (3-Frame Story Arc)
+   --------------------------------------------------------------------------- */
+.storyboard-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 34px 1fr 34px 1fr;
+  align-items: stretch;
+  margin-top: 28px;
+}
+
+.story-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.story-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 28px;
+  padding-bottom: 92px;
+}
+
+.story-step {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.story-step .num {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.story-step .label {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.story-role {
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.story-desc {
+  font-size: 20px;
+  color: var(--paper-muted);
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------------------
+   Slide 13: Full-Bleed Live Exercise ("Read the Frame")
+   --------------------------------------------------------------------------- */
+.exercise-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #0c0c0b;
+}
+
+.exercise-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.exercise-photo .photo-frame {
+  border: none;
+  height: 100%;
+}
+
+.exercise-scrim-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 34px 64px 56px;
+  background: linear-gradient(to bottom, rgba(20, 20, 19, 0.88) 0%, rgba(20, 20, 19, 0) 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.exercise-title-group h2 {
+  font-family: var(--font-serif);
+  font-size: 52px;
+  font-weight: 500;
+  color: var(--paper);
+  margin-top: 4px;
+}
+
+.exercise-controls {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.reveal-btn {
+  background: rgba(20, 20, 19, 0.78);
+  color: var(--paper);
+  border: 1px solid var(--accent);
+  padding: 10px 20px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.reveal-btn:hover {
+  background: var(--accent);
+  color: var(--charcoal);
+}
+
+.exercise-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 52px 64px 66px;
+  background: linear-gradient(to top, rgba(20, 20, 19, 0.96) 35%, rgba(20, 20, 19, 0) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prompt-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.prompt-card {
+  background: rgba(20, 20, 19, 0.84);
+  border: 1px solid var(--charcoal-border);
+  border-top: 2px solid var(--accent);
+  padding: 20px 24px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  backdrop-filter: blur(8px);
+}
+
+.prompt-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.prompt-card .p-num {
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.prompt-card .p-q {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--paper);
+  line-height: 1.2;
+}
+
+.exercise-footer-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  color: var(--charcoal-muted);
+  letter-spacing: 0.05em;
+}
+
+/* ---------------------------------------------------------------------------
+   Slide 14: Closing Challenge
+   --------------------------------------------------------------------------- */
+.challenge-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.challenge-lines span {
+  font-family: var(--font-serif);
+  font-size: 76px;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.challenge-lines span.accent-line {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.challenge-footer {
+  margin-top: 48px;
+  padding-top: 26px;
+  border-top: 1px solid var(--charcoal-border);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  color: var(--charcoal-muted);
+}
+
+.challenge-qa {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-style: italic;
+  color: var(--paper);
+}
+
+/* ---------------------------------------------------------------------------
+   Progress Bar & Subtle Gallery HUD
+   --------------------------------------------------------------------------- */
+.progress-track {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(245, 242, 235, 0.08);
+  z-index: 30;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hud {
+  position: fixed;
+  left: 24px;
+  right: 24px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 25;
+  opacity: 0.28;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.hud:hover,
+body.hud-awake .hud {
+  opacity: 0.92;
+}
+
+.hud-left,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  background: rgba(20, 20, 19, 0.78);
+  border: 1px solid rgba(245, 242, 235, 0.14);
+  padding: 6px 12px;
+  border-radius: 4px;
+  backdrop-filter: blur(8px);
+}
+
+.hud-counter {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hud-label {
+  font-size: 13px;
+  color: var(--charcoal-muted);
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hud-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.hud-btn:hover {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+.hud-text-btn {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------------------------
+   Presenter Notes Drawer (N)
+   --------------------------------------------------------------------------- */
+.notes-drawer {
+  position: fixed;
+  left: 50%;
+  bottom: 58px;
+  transform: translateX(-50%) translateY(20px);
+  width: min(920px, calc(100vw - 48px));
+  max-height: 36vh;
+  background: rgba(20, 20, 19, 0.96);
+  border: 1px solid var(--accent-line);
+  color: var(--paper);
+  padding: 20px 26px;
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  user-select: text;
+}
+
+.notes-drawer.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--charcoal-border);
+}
+
+.notes-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.notes-body p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #ddd8ce;
+  margin-bottom: 8px;
+}
+
+/* ---------------------------------------------------------------------------
+   Slide Index Overlay (G)
+   --------------------------------------------------------------------------- */
+.index-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 11, 10, 0.92);
+  backdrop-filter: blur(10px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.index-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.index-panel {
+  width: min(1160px, 100%);
+  max-height: 86vh;
+  background: var(--charcoal);
+  border: 1px solid var(--charcoal-border);
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+}
+
+.index-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--charcoal-border);
+}
+
+.index-header h2 {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 500;
+  color: var(--paper);
+  margin-top: 4px;
+}
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.index-item {
+  background: var(--charcoal-elevated);
+  border: 1px solid var(--charcoal-border);
+  padding: 16px 18px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--paper);
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.index-item:hover,
+.index-item.current {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.index-item .idx-num {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.index-item .idx-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+/* ---------------------------------------------------------------------------
+   Print / PDF Export Support
+   --------------------------------------------------------------------------- */
+@media print {
+  html,
+  body {
+    overflow: visible;
+    height: auto;
+    background: #fff;
+  }
+  .hud,
+  .progress-track,
+  .notes-drawer,
+  .index-overlay {
+    display: none !important;
+  }
+  .viewport {
+    position: static;
+    display: block;
+    background: #fff;
+  }
+  .stage {
+    width: 1600px !important;
+    height: auto !important;
+    transform: none !important;
+    box-shadow: none;
+  }
+  .slide {
+    position: relative;
+    height: 900px;
+    opacity: 1 !important;
+    pointer-events: auto;
+    page-break-after: always;
+    break-after: page;
+  }
+}

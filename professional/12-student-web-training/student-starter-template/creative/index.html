@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Profile &amp; Creative Portfolio | Mukhamad Suhermanto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <!-- TEMPLATE: must match the template chosen in index.html -->
+  <link id="theme-css" rel="stylesheet" href="../assets/css/themes/classic.css">
+</head>
+<body>
+
+  <!-- Persistent Sticky Top Menu Bar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-mark">MS</span>
+        <span>
+          Mukhamad Suhermanto
+          <span class="brand-sub">Engineering Sustainable Futures | Coding | Visual Stories</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home / CV</a></li>
+          <li><a href="../index.html#courses-lab" class="nav-link">Courses &amp; Lab</a></li>
+          <li><a href="./index.html" class="nav-link active">Creative Portfolio</a></li>
+          <li><a href="#craft-connect" class="nav-link">Craft &amp; Connect</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <button class="theme-toggle" id="theme-toggle-btn" type="button">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Interactive Gallery Style Switcher -->
+    <section class="hero-section">
+      <div class="container">
+        <span class="badge badge-indigo">Photography &amp; Visual Storytelling &bull; 4 Interactive Gallery Layouts</span>
+        <h1 class="hero-title">Photography &amp; Visual Stories</h1>
+        <p class="hero-subtitle">
+          Let your photographs speak first in fast, crystal-clear <code>WebP</code> resolution&mdash;pair visual series with short craft or film/recipe notes so audiences experience your eye, light, and style.
+          <strong>Try clicking the 4 sample layout buttons below</strong> to preview how your gallery can look!
+        </p>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+          <a href="#creative-gallery" class="btn btn-primary">&#x1F5BC;&#xFE0F; Explore Frames</a>
+          <a href="#craft-connect" class="btn btn-secondary">&#x2709;&#xFE0F; Connect / Collaborate</a>
+        </div>
+
+        <!-- 4 Interactive Sample Layout Switchers -->
+        <div class="sample-switcher" role="group" aria-label="Choose Creative Page Layout Sample">
+          <button type="button" class="sample-btn active" data-gallery-sample="gallery-masonry">
+            <strong>Sample 1: Masonry Grid</strong>
+            <span>Natural vertical/horizontal aspect ratios (Default)</span>
+          </button>
+          <button type="button" class="sample-btn" data-gallery-sample="gallery-bento">
+            <strong>Sample 2: Uniform Bento Cards</strong>
+            <span>Clean equal-height tiles for projects &amp; labs</span>
+          </button>
+          <button type="button" class="sample-btn" data-gallery-sample="gallery-story">
+            <strong>Sample 3: Editorial Story Feed</strong>
+            <span>Side-by-side photo + field notes &amp; story</span>
+          </button>
+          <button type="button" class="sample-btn" data-gallery-sample="gallery-polaroid">
+            <strong>Sample 4: Polaroid Print Cards</strong>
+            <span>Classic white framed prints with bottom captions</span>
+          </button>
+        </div>
+
+        <p id="sample-layout-desc" style="font-size: 0.9rem; color: var(--accent-primary); font-weight: 600;">
+          Sample 1 (Masonry Columns): Preserves natural vertical and horizontal photo aspect ratios—ideal for street, travel, and architectural photography.
+        </p>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" style="font-size: 1.4rem;">Optimized Frames (<code>web_optimized/</code>)</h2>
+          </div>
+          <!-- Category Filter Pills -->
+          <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary" data-category-filter="all">All Frames (12)</button>
+            <button type="button" class="btn btn-secondary" data-category-filter="street">☀️ Light &amp; Street (4)</button>
+            <button type="button" class="btn btn-secondary" data-category-filter="landscape">🏔️ Landscapes &amp; Nature (4)</button>
+            <button type="button" class="btn btn-secondary" data-category-filter="architecture">🏛️ Campus &amp; Architecture (4)</button>
+          </div>
+        </div>
+
+        <!-- Gallery Container (Class switches dynamically between gallery-masonry, gallery-bento, gallery-story, gallery-polaroid) -->
+        <div id="creative-gallery" class="gallery-masonry">
+
+          <figure class="photo-card" data-category="street">
+            <img src="./web_optimized/DSCF0554.webp" alt="Golden Hour Reflections" loading="lazy">
+            <figcaption class="photo-overlay">
+              <div class="photo-title">01 • Golden Hour Reflections</div>
+              <div class="photo-meta">Series I: Light &amp; Street • Fujifilm X-Series • WebP Optimized</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="street">
+            <img src="./web_optimized/DSCF0828.webp" alt="Evening Sidewalk Shadows" loading="lazy">
+            <figcaption class="photo-overlay">
+              <div class="photo-title">02 • Evening Sidewalk Geometry</div>
+              <div class="photo-meta">Series I: Light &amp; Street • Natural Contrast Study</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="street">
+            <img src="./web_optimized/DSCF0837.webp" alt="Quiet Morning Commute" loading="lazy">
+            <figcaption class="photo-overlay">
+              <div class="photo-title">03 • Quiet Morning Commute</div>
+              <div class="photo-meta">Series I: Light &amp; Street • Candid Documentary Frame</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="street">
+            <img src="./web_optimized/DSCF0870.webp" alt="Warm Streetlamp Glow" loading="lazy">
+            <figcaption class="photo-overlay">
+              <div class="photo-title">04 • Warm Dusk Atmosphere</div>
+              <div class="photo-meta">Series I: Light &amp; Street • Low-Light Handheld</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="landscape">
+            <img src="./web_optimized/DSCF0897.webp" alt="Autumn Horizon Trail" loading="lazy">
+            <figcaption class="photo-overlay">
+              <div class="photo-title">05 • Horizon &amp; Open Sky</div>
+              <div class="photo-meta">Series II: Landscapes &amp; Nature • Field Excursion</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="landscape">
+            <img src="./web_optimized/DSCF1002.webp" alt="Waterfront Mist" loading="lazy">
+            <figcaption class="photo-overlay">
+              <div class="photo-title">06 • Calm Waterfront Mist</div>
+              <div class="photo-meta">Series II: Landscapes &amp; Nature • Environmental Study</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="landscape">
+            <img src="./web_optimized/DSCF1004.webp" alt="Canopy Sunlight" loading="lazy">
+            <figcaption class="photo-overlay">
+              <div class="photo-title">07 • Forest Canopy &amp; Light Rays</div>
+              <div class="photo-meta">Series II: Landscapes &amp; Nature • Botanical Walk</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="landscape">
+            <img src="./web_optimized/DSCF1025.webp" alt="Winding River Valley" loading="lazy">
+            <figcaption class="photo-overlay">
+              <div class="photo-title">08 • Afternoon Overlook</div>
+              <div class="photo-meta">Series II: Landscapes &amp; Nature • Wide Angle Frame</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="architecture">
+            <img src="./web_optimized/DSCF1035.webp" alt="Brick & Steel Facade" loading="lazy">
+            <figcaption class="photo-overlay">
+              <div class="photo-title">09 • Brick &amp; Structural Steel</div>
+              <div class="photo-meta">Series III: Campus &amp; Architecture • Engineering Mall</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="architecture">
+            <img src="./web_optimized/DSCF1138.webp" alt="Symmetrical Courtyard" loading="lazy">
+            <figcaption class="photo-overlay">
+              <div class="photo-title">10 • Courtyard Perspective Lines</div>
+              <div class="photo-meta">Series III: Campus &amp; Architecture • Architectural Study</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="architecture">
+            <img src="./web_optimized/DSCF1395.webp" alt="Modern Glass Atrium" loading="lazy">
+            <figcaption class="photo-overlay">
+              <div class="photo-title">11 • Glass &amp; Daylight Atrium</div>
+              <div class="photo-meta">Series III: Campus &amp; Architecture • Interior Geometry</div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card" data-category="architecture">
+            <img src="./web_optimized/DSCF1440.webp" alt="Twilight Campus Tower" loading="lazy">
+            <figcaption class="photo-overlay">
+              <div class="photo-title">12 • Twilight Bell Tower Silhouette</div>
+              <div class="photo-meta">Series III: Campus &amp; Architecture • Blue Hour</div>
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Voice, Craft Notes & Connect Section -->
+    <section class="section" id="craft-connect" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-gold">Creative Photography Portfolio</span>
+            <h2 class="section-title">Visual Voice, Craft Notes &amp; Connect</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Lead with your photographs, share the light, gear, or color recipes behind your frames, and keep a warm door open for collaborations, exhibitions, or print inquiries.
+            </p>
+          </div>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="badge badge-primary" style="align-self: flex-start;">Series: Light &amp; Street</span>
+            <h3>Light &amp; Street</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Unscripted everyday moments, golden-hour geometry, and quiet campus corners captured through patient observation.</p>
+          </article>
+          <article class="service-card">
+            <span class="badge badge-emerald" style="align-self: flex-start;">Notes: Color &amp; Film Recipes</span>
+            <h3>Color &amp; Film Recipes</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Custom in-camera simulations, Lightroom tone curves, and minimalist color grading notes so visitors understand how you craft a mood.</p>
+          </article>
+          <article class="service-card">
+            <span class="badge badge-indigo" style="align-self: flex-start;">Stories: Curated Series</span>
+            <h3>Curated Visual Series</h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Focused 8&ndash;12 photo essays organized by theme, travel diary, or lab documentary rather than a noisy social feed.</p>
+          </article>
+        </div>
+
+        <div class="booking-banner">
+          <div>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.25rem;">Connect, Print Inquiries &amp; Collaborations</h3>
+            <p style="font-size: 0.92rem; color: var(--text-secondary);">
+              Keep your portfolio centered on your craft while giving fellow creatives, curators, and collaborators a simple, ad-free way to reach you.
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.7rem; flex-wrap: wrap;">
+            <a href="mailto:msuherma@purdue.edu?subject=Photography%20Collaboration%20or%20Print%20Inquiry" class="btn btn-primary">&#x2709;&#xFE0F; Say Hello / Collaborate</a>
+            <a href="mailto:msuherma@purdue.edu" class="btn btn-secondary">msuherma@purdue.edu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+    <button type="button" class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous">‹</button>
+    <div style="text-align: center;">
+      <img src="" alt="" class="lightbox-img" id="lightbox-img">
+      <div style="margin-top: 0.85rem; color: #f8fafc;">
+        <div id="lightbox-title" style="font-weight: 700; font-size: 1.05rem;"></div>
+        <div id="lightbox-meta" style="font-size: 0.82rem; color: #94a3b8;"></div>
+      </div>
+    </div>
+    <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next">›</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <strong>Mukhamad Suhermanto</strong> • Photo Profile &amp; Creative Portfolio (References: <a href="https://alfulaily.github.io" target="_blank" rel="noopener">Alfu Laily, PhD</a> &amp; <a href="https://suhermantom.github.io" target="_blank" rel="noopener">Mukhamad Suhermanto</a>)
+      </div>
+      <div>
+        <a href="../index.html">← Back to Main CV Page</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/template-picker.js"></script>
+</body>
+</html>

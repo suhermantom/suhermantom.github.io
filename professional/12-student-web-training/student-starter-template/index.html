@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- STEP 1: Change your name in the <title> below -->
+  <title>Mukhamad Suhermanto | Academic CV &amp; Creative Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/main.css">
+  <!-- TEMPLATE: change the word after themes/ to classic, minimal, midnight, sunset or forest (do the same in creative/index.html) -->
+  <link id="theme-css" rel="stylesheet" href="./assets/css/themes/classic.css">
+</head>
+<body>
+
+  <!-- Persistent Sticky Top Menu Bar (Stays on top while scrolling) -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="./index.html" class="brand-logo">
+        <!-- STEP 2: Change your initials & subtitle below -->
+        <span class="brand-mark">MS</span>
+        <span>
+          Mukhamad Suhermanto
+          <span class="brand-sub">Engineering Sustainable Futures | Coding | AI-Accelerated</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="./index.html" class="nav-link active">Home / CV</a></li>
+          <li><a href="#courses-lab" class="nav-link">Courses &amp; Lab</a></li>
+          <li><a href="./creative/index.html" class="nav-link">Creative Portfolio</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <button class="theme-toggle" id="theme-toggle-btn" type="button">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Profile Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-primary">Purdue University • Academic Profile &amp; Portfolio</span>
+          <!-- STEP 3: Change your headline & bio below -->
+          <h1 class="hero-title">Mukhamad Suhermanto</h1>
+          <p class="hero-subtitle">
+            PhD Candidate in <strong>Sustainability Engineering &amp; Environmental Engineering (SEE)</strong> at Purdue University. Bridging mechanical &amp; thermal systems, Python-aided engineering computation, and visual storytelling.
+          </p>
+
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="./cv/Student_CV.pdf" class="btn btn-primary" download>
+              📥 Download CV (PDF)
+            </a>
+            <a href="./cv/cv_student.typ" class="btn btn-secondary" download>
+              📄 Download Typst Source (.typ)
+            </a>
+            <a href="./creative/index.html" class="btn btn-secondary">
+              📸 Explore Creative Portfolio →
+            </a>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="profile-avatar">MS</div>
+          <h2 style="font-size: 1.15rem; font-family: var(--font-display);">Mukhamad Suhermanto</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+            PhD Candidate • Purdue University (SEE)
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.85rem; text-align: left; border-top: 1px solid var(--border-color); padding-top: 0.85rem;">
+            <div>📍 <strong>Location:</strong> West Lafayette, IN</div>
+            <div>✉️ <strong>Email:</strong> <a href="mailto:msuherma@purdue.edu">msuherma@purdue.edu</a></div>
+            <div>💻 <strong>GitHub:</strong> <a href="https://github.com/suhermantom" target="_blank" rel="noopener">@suhermantom</a></div>
+            <div>🆔 <strong>ORCID:</strong> <a href="https://orcid.org/0000-0003-1871-280X" target="_blank" rel="noopener">0000-0003-1871-280X</a></div>
+            <div>🎓 <strong>Scholar:</strong> <a href="https://scholar.google.com/citations?user=nMGxzLwAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar Profile</a></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Curriculum Vitae Section (Mapped to cv/Student_CV.pdf & cv/cv_student.typ) -->
+    <section class="section" id="cv-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-emerald">Built with Typst • Zero LaTeX Hassle</span>
+            <h2 class="section-title">Curriculum Vitae (CV)</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Switch between the interactive web summary and the embedded PDF compiled directly from <code>cv/cv_student.typ</code>.
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.6rem;">
+            <a href="./cv/Student_CV.pdf" class="btn btn-primary" download>📥 Download CV (PDF)</a>
+          </div>
+        </div>
+
+        <div class="cv-shell">
+          <div class="cv-toolbar">
+            <div class="cv-tabs">
+              <button type="button" class="cv-tab-btn active" data-cv-tab="html-preview">📋 Interactive HTML CV</button>
+              <button type="button" class="cv-tab-btn" data-cv-tab="pdf-viewer">📑 Embedded PDF Viewer</button>
+            </div>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Source: <code>cv/cv_student.typ</code> → <code>cv/Student_CV.pdf</code></span>
+          </div>
+
+          <!-- Tab 1: Interactive HTML CV (Synced 1:1 with cv/cv_student.typ) -->
+          <div class="cv-pane active" data-cv-pane="html-preview">
+            <!-- STEP 4: Edit Education entries (mirroring #cv_entry in cv/cv_student.typ) -->
+            <div class="cv-block">
+              <h3 class="cv-block-title">Education</h3>
+              <div class="cv-item">
+                <div class="cv-item-header">
+                  <span>Purdue University, West Lafayette, Indiana, USA</span>
+                  <span>2018 – Present (3.85/4.00 | PhD Candidate)</span>
+                </div>
+                <div class="cv-item-sub">School of Sustainability Engineering &amp; Environmental Engineering (SEE) • Major: Environmental and Ecological Engineering</div>
+                <p style="font-size: 0.9rem; margin-top: 0.35rem;">Research areas: quantitative sustainability (<u>Life Cycle Assessment</u>), dynamic <u>Material Flow Analysis</u>, and Python-aided thermal systems.</p>
+              </div>
+              <div class="cv-item">
+                <div class="cv-item-header">
+                  <span>Kocaeli University, Izmit, Kocaeli, Turkiye</span>
+                  <span>2014 – 2016 (3.49/4.00 | M.Eng)</span>
+                </div>
+                <div class="cv-item-sub">School of Engineering • Major: Automotive Engineering</div>
+              </div>
+              <div class="cv-item">
+                <div class="cv-item-header">
+                  <span>State University of Malang, Malang, East Java, Indonesia</span>
+                  <span>2008 – 2013 (3.73/4.00 | B.Ed)</span>
+                </div>
+                <div class="cv-item-sub">School of Engineering Education • Major: Automotive Engineering Education</div>
+              </div>
+            </div>
+
+            <!-- STEP 5: Edit Positions & Achievements (mirroring #cv_entry & #gray_cv_entry) -->
+            <div class="cv-block">
+              <h3 class="cv-block-title">Professional Positions</h3>
+              <div class="cv-item">
+                <div class="cv-item-header">
+                  <span>Teaching Assistant &amp; Lead Teaching Assistant — ME 200 Thermodynamics I</span>
+                  <span>2021 – Present</span>
+                </div>
+                <div class="cv-item-sub">Purdue University — School of Mechanical Engineering</div>
+                <p style="font-size: 0.9rem; margin-top: 0.35rem;"><em>Courseware &amp; Open Textbooks:</em> Authored interactive HTML/Python thermodynamics modules, <u>Manim animations</u>, and downloadable <u>Jupyter notebooks</u>. Coordinated 6–13 TAs per semester.</p>
+              </div>
+              <div class="cv-item">
+                <div class="cv-item-header">
+                  <span>Graduate Assistant (Multimedia &amp; Web Workflow)</span>
+                  <span>2024 – 2025</span>
+                </div>
+                <div class="cv-item-sub">Purdue University — Asian American and Asian Resource and Cultural Center</div>
+                <p style="font-size: 0.9rem; margin-top: 0.35rem;"><em>Web Training &amp; Curriculum:</em> Designed hands-on <u>GitHub Pages &amp; Typst CV</u> training modules and multimedia workflows.</p>
+              </div>
+            </div>
+
+            <!-- STEP 6: Edit Publications & Clickable DOI Links (mirroring #striped_list + #link in cv/cv_student.typ) -->
+            <div class="cv-block">
+              <h3 class="cv-block-title">Peer-Reviewed Journal Articles (Sample Clickable DOI Format — Replace With Yours)</h3>
+              <div class="cv-item">
+                <div class="cv-item-header">
+                  <span>Performance Evaluation of an Automotive Air Conditioning and Heat Pump System Using R1234yf and R134a</span>
+                  <span>2021</span>
+                </div>
+                <div class="cv-item-sub">Aral MC, <strong>Suhermanto M</strong>, Hosoz M • <em>Science and Technology for the Built Environment</em>, 27(1):44–60</div>
+                <a class="doi-pill" href="https://scholar.google.com/citations?user=nMGxzLwAAAAJ&amp;hl=en" target="_blank" rel="noopener">🔗 Google Scholar Record</a>
+              </div>
+              <div class="cv-item">
+                <div class="cv-item-header">
+                  <span>Examining Artificial Intelligence Chatbots' Responses in Providing Human Papillomavirus Vaccine Information for Young Adults</span>
+                  <span>2026</span>
+                </div>
+                <div class="cv-item-sub"><strong>Laily A</strong>, Schwab-Reese L, Davish M, et al. • <em>JMIR Public Health Surveill</em>, 12:e79720 (Sample DOI from <a href="https://alfulaily.github.io" target="_blank" rel="noopener">alfulaily.github.io</a>)</div>
+                <a class="doi-pill" href="https://doi.org/10.2196/79720" target="_blank" rel="noopener">🔗 doi: 10.2196/79720</a>
+              </div>
+              <div class="cv-item">
+                <div class="cv-item-header">
+                  <span>Exploring Non-metropolitan/Metropolitan Disparities in Vaccination Confidence and Uptake among Adults in Indiana</span>
+                  <span>2026</span>
+                </div>
+                <div class="cv-item-sub"><strong>Laily A</strong>, Schwab-Reese L, Head KJ, Zimet GD, Kasting ML • <em>Vaccine X</em>, 30:100820 (Sample DOI from <a href="https://alfulaily.github.io" target="_blank" rel="noopener">alfulaily.github.io</a>)</div>
+                <a class="doi-pill" href="https://doi.org/10.1016/j.jvacx.2026.100820" target="_blank" rel="noopener">🔗 doi: 10.1016/j.jvacx.2026.100820</a>
+              </div>
+            </div>
+
+            <div class="cv-block" style="margin-bottom: 0;">
+              <h3 class="cv-block-title">Achievements, Technical Skills &amp; Languages</h3>
+              <div class="cv-item">
+                <div class="cv-item-header">
+                  <span>Best PhD Presenter — International Symposium on Sustainable Systems &amp; Technology (ISSST)</span>
+                  <span>2022</span>
+                </div>
+                <div class="cv-item-sub">Pittsburgh, PA • Fulbright Scholar (2018–2021) • YTB Turkish Government Scholarship (2013–2016)</div>
+              </div>
+              <div class="cv-item">
+                <div class="cv-item-header">
+                  <span>Technical Skills &amp; Languages</span>
+                  <span>Typst #grid &amp; Multi-Column</span>
+                </div>
+                <p style="font-size: 0.9rem; margin-top: 0.25rem;">
+                  <strong>Programming &amp; Web:</strong> Python, NumPy, SciPy, Brightway2, Typst, LaTeX, HTML/CSS/JS, GitHub Pages.<br>
+                  <strong>Engineering &amp; Design:</strong> Engineering Equation Solver (EES), Manim, Matplotlib, Pillow (WebP).<br>
+                  <strong>Languages:</strong> English, Bahasa Indonesia, Javanese, Turkish, Arabic.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Embedded PDF Viewer -->
+          <div class="cv-pane" data-cv-pane="pdf-viewer">
+            <object data="./cv/Student_CV.pdf" type="application/pdf" class="pdf-frame">
+              <div style="padding: 2rem; text-align: center; color: #ffffff;">
+                <p style="margin-bottom: 1rem;">Your browser does not support inline PDF viewing.</p>
+                <a href="./cv/Student_CV.pdf" class="btn btn-primary" download>📥 Click Here to Download Student_CV.pdf</a>
+              </div>
+            </object>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPTIONAL FOR LECTURERS, TEACHERS, FACULTY & RESEARCHERS: Courses with Python Code & Research Lab Showcase -->
+    <section class="section" id="courses-lab" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="badge badge-indigo">For Educators, Faculty &amp; Researchers (Optional Block)</span>
+            <h2 class="section-title">Courses (with Python Code) &amp; Research Lab</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Share distinct course modules with embedded Python examples or showcase your research lab, team, and open positions—inspired by <a href="https://suhermantom.github.io" target="_blank" rel="noopener">suhermantom.github.io</a> and <a href="https://alfulaily.github.io" target="_blank" rel="noopener">alfulaily.github.io</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="badge badge-primary" style="align-self: flex-start;">Interactive Course Sample</span>
+            <h3>ME 200 / Data Lab: Thermal &amp; Sensor Analysis in Python</h3>
+            <p style="font-size: 0.92rem; color: var(--text-secondary);">
+              Create a dedicated course page with syllabi, worked Python examples, and downloadable Jupyter notebooks (<code>.ipynb</code>) so students can run labs in one click.
+            </p>
+            <pre class="code-snippet"><code># Sample Course Snippet: Thermal Efficiency Check
+import numpy as np
+
+T_hot, T_cold = 450.0, 300.0  # Kelvin
+eta_carnot = 1.0 - (T_cold / T_hot)
+print(f"Max Carnot Efficiency: {eta_carnot:.1%}")</code></pre>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: auto;">
+              <a href="#cv-section" class="btn btn-primary">📓 View Course Syllabus</a>
+              <a href="https://suhermantom.github.io/0-engineering/index.html" target="_blank" rel="noopener" class="btn btn-secondary">🔗 See Live Course Portal</a>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <span class="badge badge-emerald" style="align-self: flex-start;">Research Lab Showcase</span>
+            <h3>Thermal &amp; Sustainable Systems Lab (Group Page)</h3>
+            <p style="font-size: 0.92rem; color: var(--text-secondary);">
+              Highlight your lab mission, current student researchers, funded projects, and peer-reviewed publications with clickable DOI links so prospective students and collaborators can reach you fast.
+            </p>
+            <ul style="padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.35rem;">
+              <li><strong>Focus Areas:</strong> Clean energy hardware, public health data &amp; community systems</li>
+              <li><strong>Open Roles:</strong> Recruiting 2 undergraduate researchers for Fall/Spring</li>
+              <li><strong>Lab Outputs:</strong> Open datasets, Typst reports &amp; DOI-indexed papers</li>
+            </ul>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: auto;">
+              <a href="mailto:msuherma@purdue.edu?subject=Lab%20Inquiry" class="btn btn-primary">✉️ Join / Contact Lab</a>
+              <a href="https://alfulaily.github.io/#peer-reviewed" target="_blank" rel="noopener" class="btn btn-secondary">🔗 See DOI Publications Sample</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <strong>Mukhamad Suhermanto</strong> • Built with Typst &amp; GitHub Pages (Live references: <a href="https://alfulaily.github.io" target="_blank" rel="noopener">Alfu Laily, PhD</a> &amp; <a href="https://suhermantom.github.io" target="_blank" rel="noopener">Mukhamad Suhermanto</a>)
+      </div>
+      <div style="display: flex; gap: 1.25rem;">
+        <a href="mailto:msuherma@purdue.edu">✉️ msuherma@purdue.edu</a>
+        <a href="./creative/index.html">📸 Creative Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/template-picker.js"></script>
+</body>
+</html>

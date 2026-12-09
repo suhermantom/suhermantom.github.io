@@ -1,0 +1,210 @@
+:root{
+  --purdue-black:#000000;
+  --purdue-gold:#CFB991;
+  --purdue-aged:#8E6F3E;
+  --purdue-rush:#DAAA00;
+  --purdue-field:#DDB945;
+  --purdue-dust:#EBD99F;
+  --purdue-steel:#555960;
+  --purdue-cool-gray:#6F727B;
+  --purdue-railway:#9D9795;
+  --purdue-steam:#C4BFC0;
+  --font-display:'United Sans','Franklin Gothic Heavy','Franklin Gothic Demi',Impact,Arial,sans-serif;
+  --font-sans:'Acumin Pro','Franklin Gothic Medium','Franklin Gothic Book','Franklin Gothic',Arial,sans-serif;
+  --font-serif:'Source Serif 4','Source Serif Pro',Georgia,serif;
+  --font-mono:'Fira Code',Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--purdue-black);font-family:var(--font-sans);color:var(--purdue-black);overflow:hidden}
+.slide{display:none;position:absolute;inset:0;padding:4.8vh 6.5vw 8.5vh;background:linear-gradient(135deg,#FAF9F6,#F5F1E6);border-top:1.1vh solid var(--purdue-black);box-shadow:inset 0 .45vh 0 0 var(--purdue-gold);flex-direction:column;justify-content:center}
+.slide.active{display:flex}
+.slide.title{background:radial-gradient(circle at top right,#1F1D18 0%,var(--purdue-black) 65%);color:#FFFFFF;border-top:1.2vh solid var(--purdue-rush);box-shadow:inset 0 .4vh 0 0 var(--purdue-gold);text-align:center;align-items:center}
+.slide.section{background:linear-gradient(135deg,var(--purdue-black) 0%,var(--purdue-steel) 100%);color:#FFFFFF;border-top:none;border-left:2vw solid var(--purdue-gold);box-shadow:inset .4vw 0 0 0 var(--purdue-rush)}
+h1{font-family:var(--font-display);font-size:5.4vh;line-height:1.12;letter-spacing:.01em;margin-bottom:2vh}
+h2{font-family:var(--font-sans);font-size:4.2vh;font-weight:700;margin-bottom:2.8vh;padding-bottom:1vh;color:var(--purdue-black);border-bottom:.35vh solid var(--purdue-gold)}
+.slide.title h2,.slide.section h2{font-family:var(--font-sans);color:var(--purdue-gold);border-bottom:none;padding-bottom:0;letter-spacing:.04em;text-transform:uppercase;font-size:2.8vh;margin-bottom:1.8vh}
+.slide.section h2{color:var(--purdue-dust)}
+.slide.title h1{font-size:7vh;color:#FFFFFF}
+.slide.section h1{font-size:6.4vh;color:#FFFFFF}
+.slide.title p,.slide.section p{font-family:var(--font-serif);color:var(--purdue-dust)}
+p,li{font-size:2.9vh;line-height:1.48}
+ul,ol{padding-left:2.2vw}li{margin-bottom:1.1vh}
+.small{font-family:var(--font-serif);font-size:2.2vh;color:var(--purdue-cool-gray)}
+.slide.title .small,.slide.section .small{color:var(--purdue-dust)}
+code,pre{font-family:var(--font-mono);background:#111111;color:#FAF9F6;border-radius:8px;border:1px solid var(--purdue-steel)}
+code{padding:.1em .38em;font-size:.9em;color:var(--purdue-gold)}
+.slide:not(.title):not(.section) code{background:#EFECE3;color:var(--purdue-black);border-color:var(--purdue-steam)}
+pre{padding:2vh 1.5vw;font-size:2.35vh;margin:1.8vh 0;white-space:pre-wrap;color:#FAF9F6;border-left:.6vh solid var(--purdue-gold)}
+pre code{background:transparent;color:#FAF9F6;border:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:2.45vh;background:#FFFFFF}
+th,td{border:1px solid var(--purdue-steam);padding:1.15vh 1vw;text-align:left}
+th{background:var(--purdue-black);color:var(--purdue-gold);font-weight:700;letter-spacing:.02em}
+tr:nth-child(even) td{background:#F7F4EC}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+.cols-media{grid-template-columns:1.85fr 1fr;gap:2.4vw;align-items:center}
+.cols-media .shot{margin:0}
+.cols-media .shot img{width:100%;max-height:66vh;object-fit:contain}
+.cols-media li,.cols-media p{font-size:2.45vh;line-height:1.45}
+.cols-media pre{font-size:2vh;padding:1.4vh 1.1vw}
+.cols-media table{font-size:2.05vh}
+.box{background:#FFFFFF;border:1px solid var(--purdue-steam);border-left:1vh solid var(--purdue-aged);padding:2vh 2vw;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.task{background:#FBF6E8;border:1px solid var(--purdue-gold);border-left:1vh solid var(--purdue-rush);padding:2vh 2vw;border-radius:10px;font-size:2.9vh;color:var(--purdue-black)}
+.badge{display:inline-block;background:var(--purdue-black);color:var(--purdue-gold);padding:.4vh 1vw;border-radius:99px;font-size:2.1vh;font-weight:700;margin-bottom:2vh}
+.chips{display:flex;gap:1.2vw;flex-wrap:wrap;margin-top:2vh}
+.chip{padding:1.4vh 1.6vw;border-radius:10px;color:#FFFFFF;font-weight:700;font-size:2.5vh}
+/* Floating Navigation Pill, Progress Bar, Notes Drawer & Overview Grid (spring2027_MultimediaTeam standard) */
+.deck-ui{
+  position:fixed;
+  bottom:14px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(20,20,22,0.92);
+  border:1px solid rgba(207,185,145,0.4);
+  padding:6px 12px;
+  border-radius:999px;
+  color:#FFFFFF;
+  font-size:12px;
+  z-index:50;
+  backdrop-filter:blur(8px);
+  box-shadow:0 8px 24px rgba(0,0,0,0.4);
+  opacity:0.86;
+  transition:opacity .2s ease;
+}
+.deck-ui:hover{opacity:1}
+.deck-ui button,.deck-ui a{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.16);
+  color:#F4EFE6;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  text-decoration:none;
+  font-family:inherit;
+}
+.deck-ui button:hover,.deck-ui a:hover{
+  background:var(--purdue-gold);
+  color:var(--purdue-black);
+}
+.deck-counter{
+  font-variant-numeric:tabular-nums;
+  font-weight:700;
+  color:var(--purdue-gold);
+  padding:0 6px;
+}
+.deck-progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--purdue-aged),var(--purdue-rush),var(--purdue-gold));
+  z-index:60;
+  transition:width .2s ease;
+}
+.notes{display:none}
+.notes-drawer{
+  position:fixed;
+  right:16px;
+  bottom:62px;
+  width:min(440px,90vw);
+  max-height:36vh;
+  background:rgba(20,20,22,0.96);
+  color:#F4EFE6;
+  border:1px solid var(--purdue-gold);
+  border-radius:10px;
+  padding:14px 16px;
+  z-index:55;
+  overflow-y:auto;
+  display:none;
+  box-shadow:0 12px 32px rgba(0,0,0,0.5);
+  font-size:14px;
+  line-height:1.48;
+}
+.notes-drawer.open{display:block}
+.notes-drawer p{font-size:14px;line-height:1.48;margin-bottom:8px;color:#F4EFE6}
+.notes-drawer-title{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--purdue-gold);
+  margin-bottom:8px;
+}
+.overview-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(12,12,14,0.95);
+  z-index:70;
+  display:none;
+  flex-direction:column;
+  padding:24px 32px;
+  overflow-y:auto;
+}
+.overview-overlay.open{display:flex}
+.overview-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#FFFFFF;
+  margin-bottom:18px;
+  font-size:15px;
+}
+.overview-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:14px;
+}
+.overview-card{
+  background:#1C1C20;
+  border:1px solid #35353B;
+  border-radius:8px;
+  padding:12px 14px;
+  color:#EAE6DC;
+  cursor:pointer;
+  text-align:left;
+  font-family:inherit;
+}
+.overview-card:hover,.overview-card.current{
+  border-color:var(--purdue-gold);
+  background:#25221C;
+}
+.overview-card .ov-num{
+  font-size:11px;
+  font-weight:800;
+  color:var(--purdue-gold);
+  margin-bottom:4px;
+}
+.overview-card .ov-title{
+  font-size:13.5px;
+  font-weight:700;
+  line-height:1.3;
+}
+a{color:var(--purdue-aged);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+a:hover{color:var(--purdue-black)}
+.slide.title a,.slide.section a{color:var(--purdue-dust)}
+@page{size:13.3333in 7.5in;margin:0}
+@media print{
+  html,body{width:13.3333in!important;height:auto!important;overflow:visible!important;background:#FFFFFF!important}
+  .slide{display:flex!important;position:relative!important;width:13.3333in!important;height:7.5in!important;page-break-after:always!important;break-after:page!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .slide:last-of-type{page-break-after:auto!important;break-after:auto!important}
+  .deck-ui,.deck-progress,.notes-drawer,.overview-overlay{display:none!important}
+}
+
+.shot{margin:0 0 1.5vh}
+.shot img{max-width:100%;max-height:44vh;border-radius:8px;border:1px solid var(--purdue-steam);box-shadow:0 6px 18px rgba(0,0,0,.18);display:block}
+.shot-wide{margin:0 0 1.2vh;text-align:center}
+.shot-wide img{width:100%;max-height:55vh;object-fit:contain;background:#FFFFFF;padding:.6vh;margin:0 auto}
+.shot figcaption{font-family:var(--font-serif);font-size:1.9vh;color:var(--purdue-cool-gray);margin-top:.6vh}
+.ph{border:.4vh dashed var(--purdue-aged);border-radius:10px;background:#FBF6E8;color:var(--purdue-steel);padding:5vh 2vw;font-size:2.2vh;text-align:center;line-height:1.5}
+.loop{display:flex;align-items:center;gap:1vw;flex-wrap:wrap}
+.loop .st{color:#FFFFFF;font-weight:800;font-size:2.9vh;padding:2vh 1.6vw;border-radius:12px;text-align:center;border:1px solid rgba(0,0,0,.15)}
+.loop .st small{font-weight:500;font-size:2vh}
+.loop span{font-size:4vh;color:var(--purdue-aged);font-weight:700}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw}
+.thumbs-4{grid-template-columns:repeat(4,1fr)}
+.thumbs figure{margin:0;text-align:center;font-size:2.2vh;font-weight:600;color:var(--purdue-steel)}
+.thumbs img{width:100%;border-radius:8px;border:1px solid var(--purdue-steam);box-shadow:0 4px 12px rgba(0,0,0,.18)}
