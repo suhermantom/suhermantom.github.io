@@ -41,11 +41,11 @@ th,td{border:1px solid var(--purdue-steam);padding:1.15vh 1vw;text-align:left}
 th{background:var(--purdue-black);color:var(--purdue-gold);font-weight:700;letter-spacing:.02em}
 tr:nth-child(even) td{background:#F7F4EC}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
-.cols-media{grid-template-columns:1.85fr 1fr;gap:2.4vw;align-items:center}
+.cols-media{display:grid;grid-template-columns:2.1fr 1fr;gap:2.2vw;align-items:center}
 .cols-media .shot{margin:0}
-.cols-media .shot img{width:100%;max-height:66vh;object-fit:contain}
-.cols-media li,.cols-media p{font-size:2.45vh;line-height:1.45}
-.cols-media pre{font-size:2vh;padding:1.4vh 1.1vw}
+.cols-media .shot img{width:100%;max-height:66vh;object-fit:contain;margin:0 auto}
+.cols-media li,.cols-media p{font-size:2.35vh;line-height:1.42}
+.cols-media pre{font-size:1.85vh;padding:1.2vh 1vw;margin:1vh 0}
 .cols-media table{font-size:2.05vh}
 .box{background:#FFFFFF;border:1px solid var(--purdue-steam);border-left:1vh solid var(--purdue-aged);padding:2vh 2vw;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
 .task{background:#FBF6E8;border:1px solid var(--purdue-gold);border-left:1vh solid var(--purdue-rush);padding:2vh 2vw;border-radius:10px;font-size:2.9vh;color:var(--purdue-black)}
@@ -197,14 +197,24 @@ a:hover{color:var(--purdue-black)}
 .shot{margin:0 0 1.5vh}
 .shot img{max-width:100%;max-height:44vh;border-radius:8px;border:1px solid var(--purdue-steam);box-shadow:0 6px 18px rgba(0,0,0,.18);display:block}
 .shot-wide{margin:0 0 1.2vh;text-align:center}
-.shot-wide img{width:100%;max-height:55vh;object-fit:contain;background:#FFFFFF;padding:.6vh;margin:0 auto}
+.shot-wide img{width:100%;max-height:62vh;object-fit:contain;background:#FFFFFF;padding:.6vh;margin:0 auto}
 .shot figcaption{font-family:var(--font-serif);font-size:1.9vh;color:var(--purdue-cool-gray);margin-top:.6vh}
 .ph{border:.4vh dashed var(--purdue-aged);border-radius:10px;background:#FBF6E8;color:var(--purdue-steel);padding:5vh 2vw;font-size:2.2vh;text-align:center;line-height:1.5}
 .loop{display:flex;align-items:center;gap:1vw;flex-wrap:wrap}
 .loop .st{color:#FFFFFF;font-weight:800;font-size:2.9vh;padding:2vh 1.6vw;border-radius:12px;text-align:center;border:1px solid rgba(0,0,0,.15)}
 .loop .st small{font-weight:500;font-size:2vh}
 .loop span{font-size:4vh;color:var(--purdue-aged);font-weight:700}
-.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw}
-.thumbs-4{grid-template-columns:repeat(4,1fr)}
-.thumbs figure{margin:0;text-align:center;font-size:2.2vh;font-weight:600;color:var(--purdue-steel)}
-.thumbs img{width:100%;border-radius:8px;border:1px solid var(--purdue-steam);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2vw;align-items:start}
+.thumbs-2{grid-template-columns:repeat(2,1fr);gap:1.8vw}
+.thumbs-3{grid-template-columns:repeat(3,1fr);gap:1.4vw}
+.thumbs-4{grid-template-columns:repeat(4,1fr);gap:1.1vw}
+.thumbs figure{margin:0;text-align:center;font-size:2.1vh;font-weight:600;color:var(--purdue-steel)}
+.thumbs img{width:100%;max-height:46vh;object-fit:contain;background:#FFFFFF;border-radius:8px;border:1px solid var(--purdue-steam);box-shadow:0 4px 12px rgba(0,0,0,.18);display:block;margin:0 auto .5vh}
+.thumbs-2 img{max-height:53vh}
+.thumbs-3 img{max-height:48vh}
+.thumbs-4 img{max-height:46vh}
+.media-bar{margin-top:1.2vh;padding:1.3vh 1.8vw}
+.media-bar p,.media-bar li{font-size:2.25vh;line-height:1.38;margin-bottom:.45vh}
+.media-bar pre{font-size:1.9vh;padding:1vh 1.2vw;margin:.7vh 0}
+.dl-pill{display:inline-flex;align-items:center;gap:.45em;padding:.38em .85em;border-radius:999px;background:var(--purdue-black);color:#EBD99F;font-weight:700;font-size:2.1vh;text-decoration:none;border:2px solid var(--purdue-gold);box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.dl-pill:hover{background:#881337;color:#FFFFFF;border-color:#FFFFFF}

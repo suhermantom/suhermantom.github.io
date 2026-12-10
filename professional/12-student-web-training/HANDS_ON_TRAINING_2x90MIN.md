@@ -20,7 +20,7 @@
 ├── presentation/
 │   ├── index.html                           <-- Presentations Hub (web slides + .pptx downloads)
 │   ├── session1.html                        <-- Session 1 web slides (28 slides • 3 Goals, AI+Overleaf SVG, ME 200 & Theme Edit)
-│   ├── session2.html                        <-- Session 2 web slides (28 slides • Standalone Onboarding + 5 Gallery Formats)
+│   ├── session2.html                        <-- Session 2 web slides (32 slides • Scratch-to-Live SVG, Slide 4 Playbook, convert_to_webp.py & Photo Build)
 │   ├── Session1_Personal_Web_and_Dynamic_CV.pptx
 │   ├── Session2_Photo_Profile_and_Portfolio.pptx
 │   ├── screenshots/                         <-- Step-by-step SVGs & live case study screenshots
