@@ -315,6 +315,17 @@
                 <li><a href="${p}professional/index.html" class="dropdown-item">💼 All Professional Courses</a></li>
                 <li class="dropdown-divider"></li>
                 ${proCourses}
+                <li class="dropdown-divider"></li>
+                <li class="dropdown-submenu">
+                  <button type="button" class="dropdown-sub-trigger" data-submenu-toggle aria-expanded="false">
+                    <span>🏛️ AAARCC</span> <span class="caret-icon">▸</span>
+                  </button>
+                  <ul class="dropdown-submenu-list">
+                    <li><a href="${p}professional/aaarcc/index.html" class="dropdown-item">📂 AAARCC Overview</a></li>
+                    <li class="dropdown-divider"></li>
+                    <li><a href="${p}professional/aaarcc/multimedia_fall2026_documentation.html" class="dropdown-item">📊 Multimedia DataViz</a></li>
+                  </ul>
+                </li>
               </ul>
             </li>
 
@@ -394,6 +405,7 @@
     { match: ['Fluid_Mechanics/', 'course-6-fluid-mechanics.html'], hub: ['course-6-fluid-mechanics.html', 'Fluid_Mechanics/index.html'], title: 'Fluid Mechanics' },
     { match: ['course-4-kilojoule.html'], hub: ['course-4-kilojoule.html'], title: 'Computational Thermodynamics with kilojoule' },
     { match: ['professional/12-student-web-training/'], hub: ['professional/12-student-web-training/index.html'], title: 'Personal Website, Dynamic CV & Photo Portfolio' },
+    { match: ['professional/aaarcc/'], hub: ['professional/aaarcc/index.html'], title: 'AAARCC Creative Multimedia & Programs' },
     { match: ['professional/'], hub: ['professional/index.html'], title: 'Professional & Career Development Courses' }
   ];
 

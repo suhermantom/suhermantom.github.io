@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multimedia DataViz | AAARCC Creative Multimedia Initiative (Fall 2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    /* =========================================================================
+       STRICT OFFICIAL PURDUE UNIVERSITY BRAND STUDIO VISUAL IDENTITY PALETTE
+       https://www.purdue.edu/brand-studio/brand/visual-identity/
+       ========================================================================= */
+    :root {
+      --black: #000000;
+      --boilermaker-gold: #CFB991;
+      --white: #FFFFFF;
+      --aged: #8E6F3E;
+      --rush: #DAAA00;
+      --field: #DDB945;
+      --dust: #EBD99F;
+      --steel: #555960;
+      --cool-gray: #6F727B;
+      --railway-gray: #9D9795;
+      --steam: #C4BFC0;
+
+      --font-head: 'Franklin Gothic Medium Cond', 'Franklin Gothic Condensed', 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --font-body: 'Aptos', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .kicker, .kpi-val, .pill-btn, .nav-link, .ack-name {
+      font-family: var(--font-head);
+      letter-spacing: 0.02em;
+    }
+
+    /* Sticky Purdue Header & Nav */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--black);
+      border-bottom: 4px solid var(--boilermaker-gold);
+    }
+    .top-bar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.68rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 30px;
+      background: linear-gradient(180deg, var(--rush) 0%, var(--boilermaker-gold) 100%);
+      border-radius: 2px;
+    }
+    .brand-title { font-family: var(--font-head); font-size: 1.18rem; text-transform: uppercase; color: var(--white); }
+    .brand-sub { font-size: 0.76rem; color: var(--boilermaker-gold); display: block; line-height: 1.1; }
+    .nav-links { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+    .nav-link {
+      color: var(--steam);
+      text-decoration: none;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      padding: 0.34rem 0.68rem;
+      border-radius: 5px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-link:hover { background: var(--aged); color: var(--white); }
+
+    /* Hero Section */
+    .hero {
+      background: var(--black);
+      color: var(--white);
+      border-bottom: 6px solid var(--rush);
+      padding: 2.75rem 1.5rem 2.5rem;
+    }
+    .hero-inner { max-width: 1320px; margin: 0 auto; }
+    .hero .kicker {
+      color: var(--boilermaker-gold);
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 3.15rem);
+      line-height: 1.06;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      max-width: 1050px;
+    }
+    .hero-lead {
+      max-width: 880px;
+      color: var(--dust);
+      font-size: 1.04rem;
+      margin-bottom: 1.75rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.95rem;
+    }
+    .kpi-card {
+      background: #0d0d0d;
+      border: 1px solid var(--aged);
+      border-top: 4px solid var(--boilermaker-gold);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+    }
+    .kpi-card.accent { border-top-color: var(--rush); }
+    .kpi-val { font-size: 2.1rem; color: var(--white); line-height: 1.1; }
+    .kpi-label {
+      font-family: var(--font-head);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--boilermaker-gold);
+      margin-top: 0.25rem;
+    }
+    .kpi-sub { font-size: 0.79rem; color: var(--steam); margin-top: 0.2rem; }
+
+    /* Main Container & Sections */
+    main { max-width: 1320px; margin: 0 auto; padding: 2.2rem 1.5rem 4rem; }
+    section { margin-bottom: 3.4rem; scroll-margin-top: 76px; }
+    .sec-head {
+      border-bottom: 2px solid var(--steam);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .sec-head .kicker { color: var(--aged); font-size: 0.92rem; text-transform: uppercase; }
+    .sec-head h2 { font-size: 1.95rem; text-transform: uppercase; color: var(--black); line-height: 1.1; }
+    .sec-head p { color: var(--steel); font-size: 0.96rem; margin-top: 0.25rem; max-width: 920px; }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .grid-wide-left { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.25rem; }
+    .grid-wide-right { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.25rem; }
+    @media (max-width: 960px) {
+      .grid-2, .grid-3, .grid-wide-left, .grid-wide-right { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--steam);
+      border-top: 4px solid var(--black);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow);
+    }
+    .card.gold-top { border-top-color: var(--aged); }
+    .card.rush-top { border-top-color: var(--rush); }
+    .card.dust-card {
+      background: var(--dust);
+      border-color: var(--boilermaker-gold);
+      border-top: 4px solid var(--black);
+    }
+    .card.dark-card {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--aged);
+      border-top: 4px solid var(--rush);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+    .card h3 { font-size: 1.25rem; text-transform: uppercase; color: var(--black); }
+    .card.dark-card h3 { color: var(--boilermaker-gold); }
+    .card-sub { font-size: 0.85rem; color: var(--cool-gray); margin-top: 0.12rem; }
+    .card.dark-card .card-sub { color: var(--steam); }
+
+    /* Story Bullet Cards */
+    .story-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem; }
+    .story-list li {
+      padding: 0.75rem 0.95rem;
+      background: #faf8f4;
+      border: 1px solid #e6e0d4;
+      border-left: 4px solid var(--aged);
+      border-radius: 6px;
+      font-size: 0.93rem;
+      color: var(--black);
+    }
+    .story-list li strong { color: var(--black); }
+
+    /* Toggle Pills */
+    .controls-stack { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
+    .pill-group { display: inline-flex; gap: 0.25rem; background: #f4f2ee; padding: 0.2rem; border-radius: 7px; border: 1px solid var(--steam); }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--steel);
+      padding: 0.28rem 0.65rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill-btn.active { background: var(--black); color: var(--boilermaker-gold); }
+    .pill-btn:hover:not(.active) { background: var(--dust); color: var(--black); }
+
+    /* Insight Callout Banner */
+    .insight-box {
+      background: var(--dust);
+      border: 1px solid var(--boilermaker-gold);
+      border-left: 5px solid var(--black);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin-top: 1.05rem;
+      font-size: 0.92rem;
+      color: var(--black);
+    }
+    .insight-tag {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      background: var(--black);
+      color: var(--boilermaker-gold);
+      padding: 0.12rem 0.5rem;
+      border-radius: 4px;
+      margin-right: 0.45rem;
+    }
+
+    .chart-wrap { position: relative; width: 100%; height: 325px; }
+    .chart-wrap.tall { height: 365px; }
+    .chart-wrap.short { height: 270px; }
+
+    /* Heatmap Table */
+    .heatmap-wrap { overflow-x: auto; }
+    .hm-table { width: 100%; border-collapse: separate; border-spacing: 3px; font-size: 0.82rem; }
+    .hm-table th { font-family: var(--font-head); color: var(--steel); font-weight: 600; padding: 0.3rem 0.2rem; text-align: center; }
+    .hm-table td.day-lbl { font-family: var(--font-head); font-size: 0.9rem; color: var(--black); padding-right: 0.5rem; white-space: nowrap; text-align: right; }
+    .hm-cell { text-align: center; padding: 0.48rem 0.25rem; border-radius: 4px; font-weight: 600; min-width: 40px; transition: transform 0.1s; }
+    .hm-cell:hover { transform: scale(1.08); outline: 2px solid var(--black); cursor: default; }
+
+    /* Searchable Event Explorer Table */
+    .table-controls { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem; align-items: center; }
+    .table-controls input, .table-controls select {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      padding: 0.48rem 0.75rem;
+      border: 1px solid var(--steam);
+      border-radius: 6px;
+      color: var(--black);
+      background: var(--white);
+    }
+    .table-controls input { flex: 1; min-width: 210px; }
+    .table-scroll { max-height: 360px; overflow-y: auto; border: 1px solid var(--steam); border-radius: 6px; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    table.data-table thead th {
+      position: sticky;
+      top: 0;
+      background: var(--black);
+      color: var(--boilermaker-gold);
+      font-family: var(--font-head);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+    }
+    table.data-table tbody td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #eceae6; color: var(--black); }
+    table.data-table tbody tr:hover { background: #faf7f0; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      background: var(--dust);
+      color: var(--black);
+      border: 1px solid var(--boilermaker-gold);
+    }
+    .badge.dark { background: var(--black); color: var(--boilermaker-gold); border-color: var(--black); }
+
+    /* Workflow 4-Stage Grid */
+    .workflow-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    @media (max-width: 960px) { .workflow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 580px) { .workflow-grid { grid-template-columns: 1fr; } }
+    .wf-step { border: 1px solid var(--steam); border-radius: var(--radius); overflow: hidden; background: var(--white); display: flex; flex-direction: column; }
+    .wf-top { background: var(--black); color: var(--white); padding: 0.78rem 1rem; }
+    .wf-step:nth-child(2) .wf-top { background: var(--aged); }
+    .wf-step:nth-child(3) .wf-top { background: var(--rush); color: var(--black); }
+    .wf-step:nth-child(4) .wf-top { background: var(--steel); }
+    .wf-num { font-family: var(--font-head); font-size: 0.84rem; opacity: 0.85; text-transform: uppercase; }
+    .wf-title { font-family: var(--font-head); font-size: 1.22rem; text-transform: uppercase; }
+    .wf-body { padding: 0.92rem 1rem; font-size: 0.89rem; color: var(--steel); flex: 1; }
+    .wf-body strong { color: var(--black); }
+
+    /* Acknowledgment Section */
+    .ack-partners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-bottom: 1.25rem; }
+    @media (max-width: 720px) { .ack-partners { grid-template-columns: 1fr; } }
+    .ack-partner-card {
+      background: var(--black);
+      color: var(--white);
+      border: 1px solid var(--aged);
+      border-left: 6px solid var(--rush);
+      border-radius: 9px;
+      padding: 1.15rem 1.35rem;
+    }
+    .ack-partner-card .kicker { color: var(--boilermaker-gold); font-size: 0.85rem; text-transform: uppercase; }
+    .ack-partner-card h3 { color: var(--white); font-size: 1.45rem; text-transform: uppercase; margin-top: 0.2rem; }
+    .ack-partner-card p { color: var(--dust); font-size: 0.89rem; margin-top: 0.35rem; }
+
+    .photog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.9rem;
+    }
+    .photog-pill {
+      background: #faf8f4;
+      border: 1px solid var(--boilermaker-gold);
+      border-left: 4px solid var(--black);
+      border-radius: 7px;
+      padding: 0.72rem 0.95rem;
+    }
+    .ack-name { font-size: 1.05rem; color: var(--black); text-transform: uppercase; line-height: 1.15; }
+    .ack-role { font-size: 0.78rem; color: var(--aged); margin-top: 0.15rem; }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      color: var(--steam);
+      border-top: 4px solid var(--boilermaker-gold);
+      padding: 1.8rem 1.5rem;
+      font-size: 0.86rem;
+    }
+    .footer-inner { max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    footer strong { color: var(--boilermaker-gold); }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand-mark" href="#top">
+        <span class="brand-dot"></span>
+        <div>
+          <span class="brand-title">AAARCC Creative Multimedia</span>
+          <span class="brand-sub">Purdue University &bull; 2026 Visual Archive</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link" href="./index.html">&larr; AAARCC</a>
+        <a class="nav-link" href="#part1">1. How It Started</a>
+        <a class="nav-link" href="#part2">2. Practice</a>
+        <a class="nav-link" href="#part3">3. Event Portfolio</a>
+        <a class="nav-link" href="#part4">4. Community Archives</a>
+        <a class="nav-link" href="#part5">5. Gear &amp; Storage</a>
+        <a class="nav-link" href="#part6">6. Acknowledgment</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO & HEADLINE KPIs -->
+  <div id="top" class="hero">
+    <div class="hero-inner">
+      <div class="kicker">Purdue University &bull; Asian American and Asian Resource and Cultural Center</div>
+      <h1>AAARCC Creative Multimedia Initiative: Fall 2026 Visual Archive of Documenting Community at Scale</h1>
+      <p class="hero-lead">
+        An interactive, data-driven look at how the AAARCC's student-led Creative Multimedia initiative documented
+        <strong>138 events</strong> from June 3–November 30, 2026, generated <strong>211,988 SmugMug photo downloads</strong>,
+        and built a <strong>$0 automated workflow</strong> that shrinks camera files by 64.6% while preserving 100% full-resolution masters.
+      </p>
+      <div class="kpi-grid" id="kpiGrid"></div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- =================================================================== -->
+    <!-- PART 1: HOW IT STARTED                                              -->
+    <!-- =================================================================== -->
+    <section id="part1">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Part 1 &bull; Origin Story</div>
+          <h2>How It Started</h2>
+          <p>The group started when students asked for a place to learn and practice photography at AAARCC.</p>
+        </div>
+      </div>
+
+      <div class="grid-wide-right">
+        <div class="card dust-card">
+          <div class="card-header">
+            <div>
+              <h3>Started by Students</h3>
+              <div class="card-sub">From a student request to a weekly photography group</div>
+            </div>
+          </div>
+          <ul class="story-list">
+            <li>Students asked to learn mirrorless cameras and practice photography together during AAARCC events.</li>
+            <li>We began holding weekly Multimedia Team meetings so students and staff could review photos, test gear, and plan coverage for upcoming events.</li>
+            <li>Weekly coordination averaged <strong>5.5 attendees</strong> (peaking at <strong>8</strong> on Oct 2), keeping student photographers aligned across overlapping Fall events.</li>
+          </ul>
+        </div>
+
+        <div class="card gold-top">
+          <div class="card-header">
+            <div>
+              <h3>Weekly Multimedia Team Meetings</h3>
+              <div class="card-sub">Student assistants and AAARCC staff attendance (Aug 28 – Nov 6, 2026)</div>
+            </div>
+            <span class="badge dark">Avg 5.5 / week &bull; Peak 8</span>
+          </div>
+          <div class="chart-wrap short"><canvas id="meetingsChart"></canvas></div>
+          <div class="insight-box">
+            <span class="insight-tag">Note</span>
+            Attendance held steady between 4 and 8 people each Friday, with student assistants making up most of every meeting.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PART 2: PRACTICE THROUGH CAPTURING PHOTOS AT EVENTS                 -->
+    <!-- =================================================================== -->
+    <section id="part2">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Part 2 &bull; Practice &amp; Documentation</div>
+          <h2>Practice Through Capturing Photos at Events</h2>
+          <p>Event photography gave students a live setting to practice while giving AAARCC an organized archive and programming data.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Real Events as Practice</h3>
+              <div class="card-sub">Learning exposure, framing, and indoor lighting on site</div>
+            </div>
+          </div>
+          <p style="font-size: 0.94rem; color: var(--steel); margin-bottom: 0.85rem;">
+            Students learn by shooting real AAARCC events: cultural festivals, lectures, garden harvests, and language sessions. They practice framing portraits, shooting in dim rooms without harsh flash, and dividing coverage with other photographers.
+          </p>
+          <div class="insight-box" style="margin-top: 0;">
+            <span class="insight-tag">Outcome</span>
+            Students leave with published work in their portfolios, and AAARCC gains high-resolution photos plus event records across <strong>138 documented events</strong>.
+          </div>
+        </div>
+
+        <div class="card dark-card">
+          <div class="card-header">
+            <div>
+              <h3>What the Archive Gives AAARCC</h3>
+              <div class="card-sub">Organized visual records and programming metrics</div>
+            </div>
+          </div>
+          <ul class="story-list">
+            <li>Consistent photo records across all <strong>7 AAARCC programs and initiatives</strong>, covering both large festivals and regular weekly sessions.</li>
+            <li>Multi-photographer coverage of our largest events, with the top five events totaling <strong>3,138 photos</strong>.</li>
+            <li>Timestamp and download data (<strong>211,988 SmugMug downloads</strong>) showing when center activity peaks and which galleries people return to most.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PART 3: AAARCC EVENT PHOTOGRAPHY PORTFOLIO                          -->
+    <!-- =================================================================== -->
+    <section id="part3">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Part 3 &bull; AAARCC Event Photography Portfolio</div>
+          <h2>What We Capture: AAARCC Signature Programs and Initiatives</h2>
+          <p>Switch metrics to compare total photos, event counts, and video clips across AAARCC programs and initiatives.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 id="catChartHeading">Documentation by Program or Initiative</h3>
+              <div class="card-sub" id="catChartSub">Switch between Photos, Events, or Videos, or view by Student Life Competency</div>
+            </div>
+            <div class="controls-stack">
+              <div class="pill-group" id="catViewGroup">
+                <button class="pill-btn active" data-view="program">By Program</button>
+                <button class="pill-btn" data-view="competency">By Competency</button>
+              </div>
+              <div class="pill-group" id="catMetricGroup">
+                <button class="pill-btn active" data-metric="unique_photos">Photos</button>
+                <button class="pill-btn" data-metric="events_count">Events</button>
+                <button class="pill-btn" data-metric="video_clips">Videos</button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="catChart"></canvas></div>
+          <div class="insight-box">
+            <span class="insight-tag">Key Insights</span>
+            <strong>Cultural and Welcome Festivals</strong> account for <strong>37.7%</strong> of all archived photos from 11 events.
+            <strong>Garden and Cookbook</strong> had the most sessions (<strong>31 events</strong>, with the most photos from Friendsgiving Lunch),
+            and <strong>Lunch &amp; Learn, Book Talk, Scholar in Residence</strong> had the most video clips (<strong>166</strong>).
+          </div>
+        </div>
+
+        <div class="card gold-top">
+          <div class="card-header">
+            <div>
+              <h3>Top 10 Most Photographed Events</h3>
+              <div class="card-sub">Note: Total photos per initiative/program include contributions from multiple photographers and multiple event sessions.</div>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="top10Chart"></canvas></div>
+          <div class="insight-box">
+            <span class="insight-tag">Teamwork at Scale</span>
+            Our top five most photographed events total <strong>3,138 photos</strong> from <strong>11 student and guest photographers</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly Photography Volume (Line explicitly IN FRONT of bars) -->
+      <div class="card" style="margin-top: 1.25rem;">
+        <div class="card-header">
+          <div>
+            <h3>Monthly Photography Volume &amp; Event Cadence</h3>
+            <div class="card-sub">Stacked by AAARCC program/initiative (bars) with monthly events documented (gold line in front)</div>
+          </div>
+          <span class="badge dark">34 Events/Month (Sep–Nov)</span>
+        </div>
+        <div class="chart-wrap tall"><canvas id="monthlyChart"></canvas></div>
+        <div class="insight-box">
+          <span class="insight-tag">Monthly Trend</span>
+          Photo volume jumped <strong>36&times;</strong> from July to August (2,716 photos) during Fall Welcome. Event coverage then stayed at exactly <strong>34 documented events</strong> per month in September, October, and November.
+        </div>
+      </div>
+
+      <!-- Campus Activity Heatmap -->
+      <div class="card gold-top" style="margin-top: 1.25rem;">
+        <div class="card-header">
+          <div>
+            <h3>Campus Activity Heatmap: Day of Week &times; Hour of Day (8 AM – 8 PM)</h3>
+            <div class="card-sub">Based on 9,020 EXIF camera timestamps &bull; Hover any cell for the exact photo count</div>
+          </div>
+          <span class="badge">71.6% Wed–Fri &bull; Sunday = 0</span>
+        </div>
+        <div class="heatmap-wrap" id="heatmapContainer"></div>
+        <div class="insight-box">
+          <span class="insight-tag">Peak Hours</span>
+          Most shooting happens Wednesday through Friday (<strong>71.6%</strong>). Two recurring windows stand out:
+          <strong>Thursday at 12:00 PM</strong> (846 photos during Lunch &amp; Learn) and <strong>Friday from 3:00 to 5:00 PM</strong>
+          (1,543 photos during Language &amp; Conversation Practice, Multimedia Team meetings, and Friday festivals).
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PART 4: COMMUNITY ARCHIVES                                          -->
+    <!-- =================================================================== -->
+    <section id="part4">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Part 4 &bull; Community Archives</div>
+          <h2>Post-Production, Automated Workflow &amp; Public SmugMug Reach</h2>
+          <p>Taking pictures is only one step. Students learn post-production and sharing, and staff learn how to run our automated workflow.</p>
+        </div>
+      </div>
+
+      <!-- 4-Stage Automated Workflow -->
+      <div class="workflow-grid" style="margin-bottom: 1.25rem;">
+        <div class="wf-step">
+          <div class="wf-top"><div class="wf-num">Stage 1</div><div class="wf-title">Capture</div></div>
+          <div class="wf-body">Students shoot events on the <strong>Fujifilm X-M5</strong> and <strong>DJI Osmo Pocket 3</strong>, saving untouched full-size files (~9.3 MB each) to SD cards.</div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-top"><div class="wf-num">Stage 2</div><div class="wf-title">Sort &amp; Name</div></div>
+          <div class="wf-body">Mixed SD cards get sorted by date with the <strong>Calendar Sorter</strong> script. Staff then spend about 30 seconds naming each event folder.</div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-top"><div class="wf-num">Stage 3</div><div class="wf-title">Automated Workflow</div></div>
+          <div class="wf-body">The main script first saves upright copies under 4 MB into a separate folder (-64.6% average), then stamps the date and event name onto the untouched originals (<strong>80.2%</strong> adoption).</div>
+        </div>
+        <div class="wf-step">
+          <div class="wf-top"><div class="wf-num">Stage 4</div><div class="wf-title">Share &amp; Archive</div></div>
+          <div class="wf-body">Smaller copies go straight to <strong>MS Teams, Canva, and Marq</strong> for flyers and social posts. Renamed full-resolution originals go to <strong>SmugMug</strong> for public access.</div>
+        </div>
+      </div>
+
+      <!-- Daily Photo Downloads + Most Downloaded Galleries -->
+      <div class="grid-wide-left">
+        <div class="card rush-top">
+          <div class="card-header">
+            <div>
+              <h3 id="dlChartTitle">Daily Photo Downloads (183 Days) &amp; 7-Day Moving Average</h3>
+              <div class="card-sub">Jun 1 – Nov 30, 2026 &bull; 211,988 total downloads &bull; Peak day: Oct 2 (15,049)</div>
+            </div>
+            <div class="pill-group" id="dlViewGroup">
+              <button class="pill-btn active" data-view="daily">Daily (183d)</button>
+              <button class="pill-btn" data-view="monthly">Monthly</button>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="dlMonthlyChart"></canvas></div>
+          <div class="insight-box">
+            <span class="insight-tag">Download Pattern</span>
+            Downloads averaged <strong>1,158.4 per day</strong> (median <strong>481</strong>). The largest single-day totals came right after major events:
+            <strong>Oct 2 (15,049 on Fall Festival)</strong>, <strong>Aug 20 (13,317 after Boiler Gold Rush)</strong>, and <strong>Aug 22 (7,190)</strong>.
+          </div>
+        </div>
+
+        <div class="card gold-top">
+          <div class="card-header">
+            <div>
+              <h3>Most Downloaded Photo Galleries</h3>
+              <div class="card-sub">Excludes '#2026 Fall Flyers' (non-photograph folder)</div>
+            </div>
+            <div class="pill-group" id="popToggleGroup">
+              <button class="pill-btn active" data-n="5">Top 5</button>
+              <button class="pill-btn" data-n="10">Top 10</button>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="popChart"></canvas></div>
+          <div class="insight-box">
+            <span class="insight-tag">Top Galleries</span>
+            Across <strong>544 photo galleries</strong> (190,307 downloads), the <strong>top five account for 32.9%</strong> (62,660 downloads).
+            <strong>AAARCC &amp; Global Programs Fall Festival</strong> leads with <strong>19,624</strong>, and <strong>BGR Day 1 &amp; Day 2</strong> combine for <strong>25,935</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Archive Explorer -->
+      <div class="card" style="margin-top: 1.25rem;">
+        <div class="card-header">
+          <div>
+            <h3>Interactive Archive Explorer (All 138 Documented Events)</h3>
+            <div class="card-sub">Search by event title or filter by program type</div>
+          </div>
+          <span class="badge dark" id="evCountBadge">138 events</span>
+        </div>
+        <div class="table-controls">
+          <input type="text" id="evSearch" placeholder="Search events (e.g., Fall Festival, Lunch, Garden, Mahjong)..." />
+          <select id="evCatFilter">
+            <option value="ALL">All Programs</option>
+          </select>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Event Name</th>
+                <th>Program / Initiative</th>
+                <th class="num">Photos</th>
+                <th class="num">Videos</th>
+                <th class="num">RAWs</th>
+                <th class="num">Size (GB)</th>
+              </tr>
+            </thead>
+            <tbody id="evTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PART 5: NEXT STEP — GEAR AND STORAGE DOCUMENTATION                  -->
+    <!-- =================================================================== -->
+    <section id="part5">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Part 5 &bull; Next Step</div>
+          <h2>Next Step: Gear and Storage Documentation</h2>
+          <p>Students have been honing their skills. To keep up with their growing skills, we need better gear and a stronger storage system.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Camera Ecosystem</h3>
+              <div class="card-sub">94.0% Fujifilm mirrorless (&lt;0.1% smartphone)</div>
+            </div>
+          </div>
+          <div class="chart-wrap short"><canvas id="camChart"></canvas></div>
+        </div>
+
+        <div class="card gold-top">
+          <div class="card-header">
+            <div>
+              <h3>Lens &amp; Portrait Craft</h3>
+              <div class="card-sub">60.9% fast primes &bull; 64.3% indoor light</div>
+            </div>
+          </div>
+          <div class="chart-wrap short"><canvas id="lensChart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Framing by Program</h3>
+              <div class="card-sub">62.5% Landscape vs. 37.5% Portrait</div>
+            </div>
+          </div>
+          <div class="chart-wrap short"><canvas id="orientChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 1.25rem;">
+        <div class="card gold-top">
+          <div class="card-header">
+            <div>
+              <h3>Where the 161.4 GB Lives on the LaCie Drive</h3>
+              <div class="card-sub">Full-resolution photos, RAW files, and 4K video fill storage fast</div>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="storageChart"></canvas></div>
+          <div class="insight-box">
+            <span class="insight-tag">Storage Plan</span>
+            Clean full-resolution photos (<strong>81.5 GB</strong>), RAW files (<strong>31.3 GB</strong>), and 4K video/audio (<strong>27.7 GB</strong>) reached <strong>161.4 GB</strong> in six months. Adding multi-drive or cloud backup and clearing <strong>4 oversized JPGs (12.2 GB)</strong> will give the team room to grow.
+          </div>
+        </div>
+
+        <div class="card rush-top">
+          <div class="card-header">
+            <div>
+              <h3>Before vs. After Compression</h3>
+              <div class="card-sub">40 matched batches average -64.6% (9.31 &rarr; 3.30 MB, all under 4.0 MB)</div>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="compChart"></canvas></div>
+          <div class="insight-box">
+            <span class="insight-tag">File Efficiency</span>
+            All <strong>2,155 sharing copies</strong> take just <strong>6.9 GB</strong> total while the originals stay untouched. That workflow will carry directly into newer cameras, strobes, and RAW editing in Spring 2027.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PART 6: ACKNOWLEDGMENT                                              -->
+    <!-- =================================================================== -->
+    <section id="part6">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Part 6 &bull; Acknowledgment</div>
+          <h2>Thank You to Everyone Who Made This Possible</h2>
+          <p>This work comes from university support, AAARCC staff guidance, and the students and staff who picked up cameras all semester.</p>
+        </div>
+      </div>
+
+      <div class="ack-partners">
+        <div class="ack-partner-card">
+          <div class="kicker">University Support</div>
+          <h3>Office of the Vice Provost for Student Life</h3>
+          <p>Thank you for supporting student learning and funding AAARCC programming across Purdue.</p>
+        </div>
+        <div class="ack-partner-card">
+          <div class="kicker">Center Leadership &amp; Coordination</div>
+          <h3>AAARCC Staff</h3>
+          <p>Thank you for mentoring student photographers, scheduling event coverage, and running the archival workflow each week.</p>
+        </div>
+      </div>
+
+      <div class="card gold-top" style="margin-bottom: 1.25rem;">
+        <div class="card-header">
+          <div>
+            <h3>Creative Multimedia Student Photographers (14)</h3>
+            <div class="card-sub">Student photographers who documented events across Summer and Fall 2026</div>
+          </div>
+          <span class="badge dark">Student Team</span>
+        </div>
+        <div class="photog-grid" id="studentPhotogGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>AAARCC Staff Photographers (3)</h3>
+            <div class="card-sub">Staff members who also photographed and filmed events alongside students</div>
+          </div>
+          <span class="badge">Staff Photographers</span>
+        </div>
+        <div class="photog-grid" id="staffPhotogGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>Purdue University &bull; Asian American and Asian Resource and Cultural Center (AAARCC)</strong> &mdash; Creative Multimedia Initiative</div>
+      <div>Archive Window: June 3 – November 30, 2026 &bull; SmugMug Downloads: June 1 – November 30, 2026</div>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = {"metrics": {"year": "2026", "generated_at": "2026-12-03 12:45:16", "date_window_short": "Jun 3 – Nov 30, 2026", "date_window_long": "June 3 – November 30, 2026", "total_unique_photos": 9598, "archived_unique_photos": 9476, "staging_unique_photos": 122, "events_count": 138, "categories_count": 7, "video_clips": 301, "audio_tracks": 71, "raw_count": 810, "raw_gb": 31.3, "total_files": 13370, "total_folders": 264, "total_gb": 161.4, "clean_orig_gb": 81.5, "clean_orig_pct": 50.5, "minimized_count": 2155, "minimized_gb": 6.9, "minimized_pct": 4.3, "qc_oversized_count": 4, "qc_oversized_gb": 12.23, "qc_oversized_events": {"2026.08.26_Express-Fest": 1, "2026.08.24_Bali_Beats": 3}, "matched_batches_count": 40, "avg_orig_mb": 9.31, "avg_min_mb": 3.3, "compression_reduction_pct": 64.6, "max_compression_pct": 85, "archived_jpg_count": 9389, "renamed_jpg_count": 7533, "naming_adoption_pct": 80.2, "top5_events": [{"event_name": "Boiler Gold Rush (BGR) 2026", "unique_photos": 751, "video_clips": 60, "total_raw_count": 51, "multi_cam": true}, {"event_name": "Express-Fest", "unique_photos": 672, "video_clips": 0, "total_raw_count": 0, "multi_cam": true}, {"event_name": "Global Fest: Lion & Dragon Dances", "unique_photos": 671, "video_clips": 38, "total_raw_count": 0, "multi_cam": true}, {"event_name": "AAARCC Fall Festival", "unique_photos": 554, "video_clips": 24, "total_raw_count": 0, "multi_cam": true}, {"event_name": "Scholar-in-Residence: Mahjong w/ Jennie Mak", "unique_photos": 490, "video_clips": 2, "total_raw_count": 482, "multi_cam": false}], "top5_photos_sum": 3138, "top5_share_pct": 33.1, "top5_multicam_count": 4, "leaders": {"volume_category": "Signature Festivals & Cultural Events", "volume_share_pct": 37.7, "volume_events": 11, "volume_photos": 3576, "volume_avg": 325.1, "frequency_category": "Garden, Harvest & Culinary Community", "frequency_events": 31, "video_category": "Lunch & Learn, Lectures & Talks", "video_clips": 166, "portrait_category": "Garden, Harvest & Culinary Community", "portrait_pct": 52.4}, "temporal": {"exif_timestamped_count": 9020, "wed_fri_pct": 71.6, "sunday_count": 0, "thu_12pm_count": 846, "fri_3_5pm_count": 1543, "meetings_count": 11, "meetings_avg": 5.5, "meetings_max": 8}, "craft": {"fuji_pct": 94.0, "xm5_pct": 79.6, "prime_pct": 60.9, "indoor_iso_pct": 64.3, "bokeh_pct": 27.8, "landscape_pct": 62.5, "portrait_pct": 37.5}}, "categories": [{"category": "Cultural and Welcome Festivals", "events_count": "11", "unique_photos": "3576", "photo_share_pct": "37.7", "avg_photos_per_event": "325.1", "jpg_png_count": "3524", "standalone_raw_count": "52", "total_raw_files": "99", "video_clips": "129", "audio_tracks": "60", "landscape_count": "2322", "portrait_count": "1202", "portrait_pct": "34.1", "naming_adoption_pct": "70.9", "total_gb": "63.09", "top_event_name": "Boiler Gold Rush (BGR) 2026", "top_event_photos": "751", "raw_category": "Signature Festivals & Cultural Events"}, {"category": "Lunch & Learn, Book Talk, Scholar in Residence", "events_count": "22", "unique_photos": "1886", "photo_share_pct": "19.9", "avg_photos_per_event": "85.7", "jpg_png_count": "1870", "standalone_raw_count": "16", "total_raw_files": "482", "video_clips": "166", "audio_tracks": "11", "landscape_count": "1194", "portrait_count": "676", "portrait_pct": "36.1", "naming_adoption_pct": "94.9", "total_gb": "39.98", "top_event_name": "Scholar-in-Residence: Mahjong w/ Jennie Mak", "top_event_photos": "490", "raw_category": "Lunch & Learn, Lectures & Talks"}, {"category": "Garden and Cookbook", "events_count": "31", "unique_photos": "1137", "photo_share_pct": "12.0", "avg_photos_per_event": "36.7", "jpg_png_count": "1121", "standalone_raw_count": "16", "total_raw_files": "48", "video_clips": "2", "audio_tracks": "0", "landscape_count": "534", "portrait_count": "587", "portrait_pct": "52.4", "naming_adoption_pct": "60.1", "total_gb": "13.6", "top_event_name": "Friendsgiving Lunch", "top_event_photos": "181", "raw_category": "Garden, Harvest & Culinary Community"}, {"category": "Daily Visitors & Staff Support", "events_count": "21", "unique_photos": "970", "photo_share_pct": "10.2", "avg_photos_per_event": "46.2", "jpg_png_count": "970", "standalone_raw_count": "0", "total_raw_files": "36", "video_clips": "3", "audio_tracks": "0", "landscape_count": "568", "portrait_count": "402", "portrait_pct": "41.4", "naming_adoption_pct": "83.0", "total_gb": "10.75", "top_event_name": "Maria Whipple Farewell", "top_event_photos": "183", "raw_category": "Team Operations, Workshops & Center Life"}, {"category": "Language & Conversation Practice", "events_count": "23", "unique_photos": "952", "photo_share_pct": "10.0", "avg_photos_per_event": "41.4", "jpg_png_count": "950", "standalone_raw_count": "2", "total_raw_files": "58", "video_clips": "0", "audio_tracks": "0", "landscape_count": "632", "portrait_count": "318", "portrait_pct": "33.5", "naming_adoption_pct": "93.7", "total_gb": "12.17", "top_event_name": "Language Conversation Vietnamese Spring Roll", "top_event_photos": "139", "raw_category": "Language & Conversation Practice"}, {"category": "Campus Outreach and Tabling", "events_count": "18", "unique_photos": "599", "photo_share_pct": "6.3", "avg_photos_per_event": "33.3", "jpg_png_count": "598", "standalone_raw_count": "1", "total_raw_files": "66", "video_clips": "1", "audio_tracks": "0", "landscape_count": "394", "portrait_count": "204", "portrait_pct": "34.1", "naming_adoption_pct": "94.5", "total_gb": "7.94", "top_event_name": "Tabling at BoilerConnect Birthday Bash", "top_event_photos": "75", "raw_category": "Campus Outreach, Tabling & Liaisons"}, {"category": "Facility Tours and Presentations", "events_count": "12", "unique_photos": "356", "photo_share_pct": "3.8", "avg_photos_per_event": "29.7", "jpg_png_count": "356", "standalone_raw_count": "0", "total_raw_files": "12", "video_clips": "0", "audio_tracks": "0", "landscape_count": "228", "portrait_count": "128", "portrait_pct": "36.0", "naming_adoption_pct": "91.9", "total_gb": "3.86", "top_event_name": "Brazilian Honor College Visit", "top_event_photos": "83", "raw_category": "Campus Visits, Tours & Delegations"}], "competencies": [{"category": "Arts and Culture", "unique_photos": 5753, "events_count": 64, "video_clips": 132}, {"category": "Leadership, Engagement, and Community", "unique_photos": 1886, "events_count": 22, "video_clips": 166}, {"category": "Well-being", "unique_photos": 1837, "events_count": 52, "video_clips": 3}], "events": [{"date": "2026-06-03", "name": "Summer vibe at our center", "cat": "Daily Visitors & Staff Support", "competency": "Well-being", "photos": 16, "videos": 0, "raws": 0, "multi": "No", "gb": 0.114}, {"date": "2026-06-04", "name": "Cooking today ft.Loura and friends", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 40, "videos": 0, "raws": 0, "multi": "Yes", "gb": 0.544}, {"date": "2026-06-04", "name": "Kale Chips By Pam", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 10, "videos": 0, "raws": 0, "multi": "No", "gb": 0.16}, {"date": "2026-06-04", "name": "Totebags printing Lamiya", "cat": "Daily Visitors & Staff Support", "competency": "Well-being", "photos": 12, "videos": 0, "raws": 0, "multi": "No", "gb": 0.191}, {"date": "2026-06-05", "name": "Visiting Indonesian Fulbright Scholars UIC", "cat": "Facility Tours and Presentations", "competency": "Arts and Culture", "photos": 5, "videos": 0, "raws": 0, "multi": "No", "gb": 0.081}, {"date": "2026-06-10", "name": "Chris Student Farm Fertilizer for Hydroponics", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 15, "videos": 0, "raws": 0, "multi": "No", "gb": 0.114}, {"date": "2026-06-10", "name": "Harvest and Lavender", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 12, "videos": 0, "raws": 0, "multi": "No", "gb": 0.09}, {"date": "2026-06-10", "name": "Kimchi Soup and more by Nguyen", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 18, "videos": 0, "raws": 0, "multi": "No", "gb": 0.122}, {"date": "2026-06-10", "name": "Professionals Visit", "cat": "Facility Tours and Presentations", "competency": "Arts and Culture", "photos": 11, "videos": 0, "raws": 0, "multi": "No", "gb": 0.079}, {"date": "2026-06-10", "name": "Summer Undergrad visit", "cat": "Facility Tours and Presentations", "competency": "Arts and Culture", "photos": 39, "videos": 0, "raws": 0, "multi": "No", "gb": 0.349}, {"date": "2026-06-10", "name": "student veggies pickup", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 5, "videos": 0, "raws": 0, "multi": "No", "gb": 0.037}, {"date": "2026-06-19", "name": "cleaning and camera learning", "cat": "Daily Visitors & Staff Support", "competency": "Well-being", "photos": 46, "videos": 0, "raws": 0, "multi": "No", "gb": 0.478}, {"date": "2026-06-19", "name": "karaoke time", "cat": "Daily Visitors & Staff Support", "competency": "Well-being", "photos": 42, "videos": 0, "raws": 0, "multi": "No", "gb": 0.305}, {"date": "2026-06-19", "name": "summer cooking", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 73, "videos": 2, "raws": 0, "multi": "No", "gb": 0.644}, {"date": "2026-07-24", "name": "summer eating and dancing", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 28, "videos": 0, "raws": 0, "multi": "No", "gb": 0.395}, {"date": "2026-07-30", "name": "Lunch with our community", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 46, "videos": 0, "raws": 0, "multi": "No", "gb": 0.732}, {"date": "2026-08-04", "name": "Purdue Promise Tour", "cat": "Facility Tours and Presentations", "competency": "Arts and Culture", "photos": 44, "videos": 0, "raws": 0, "multi": "No", "gb": 0.659}, {"date": "2026-08-05", "name": "Totebags printing Herman", "cat": "Daily Visitors & Staff Support", "competency": "Well-being", "photos": 24, "videos": 0, "raws": 0, "multi": "No", "gb": 0.297}, {"date": "2026-08-05", "name": "harvest this week", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 41, "videos": 0, "raws": 0, "multi": "No", "gb": 0.608}, {"date": "2026-08-06", "name": "Thursday FoodFest", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 100, "videos": 0, "raws": 0, "multi": "No", "gb": 0.851}, {"date": "2026-08-07", "name": "Alumna Visit Neha", "cat": "Facility Tours and Presentations", "competency": "Arts and Culture", "photos": 14, "videos": 0, "raws": 0, "multi": "Yes", "gb": 0.072}, {"date": "2026-08-10", "name": "BGR Supers Training", "cat": "Daily Visitors & Staff Support", "competency": "Well-being", "photos": 4, "videos": 0, "raws": 0, "multi": "No", "gb": 0.064}, {"date": "2026-08-11", "name": "Student Life Fall Kick-Off", "cat": "Cultural and Welcome Festivals", "competency": "Arts and Culture", "photos": 210, "videos": 0, "raws": 0, "multi": "No", "gb": 3.359}, {"date": "2026-08-12", "name": "Ebelin's Baby Shower", "cat": "Daily Visitors & Staff Support", "competency": "Well-being", "photos": 96, "videos": 0, "raws": 0, "multi": "No", "gb": 1.539}, {"date": "2026-08-13", "name": "Harvest with alumna students", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 36, "videos": 0, "raws": 0, "multi": "No", "gb": 0.577}, {"date": "2026-08-13", "name": "Thursday Lunch together", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 24, "videos": 0, "raws": 0, "multi": "No", "gb": 0.38}, {"date": "2026-08-14", "name": "CAPS Tour", "cat": "Facility Tours and Presentations", "competency": "Arts and Culture", "photos": 8, "videos": 0, "raws": 0, "multi": "No", "gb": 0.129}, {"date": "2026-08-16", "name": "AAARCC Boiler Gold Rush (BGR) Day 1 & 2", "cat": "Cultural and Welcome Festivals", "competency": "Arts and Culture", "photos": 751, "videos": 60, "raws": 51, "multi": "Yes", "gb": 14.805}, {"date": "2026-08-18", "name": "Veggies", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 2, "videos": 0, "raws": 0, "multi": "No", "gb": 0.032}, {"date": "2026-08-24", "name": "1stDay", "cat": "Cultural and Welcome Festivals", "competency": "Arts and Culture", "photos": 90, "videos": 0, "raws": 0, "multi": "Yes", "gb": 0.774}, {"date": "2026-08-24", "name": "BGR Bali Beats Gamelan", "cat": "Cultural and Welcome Festivals", "competency": "Arts and Culture", "photos": 216, "videos": 0, "raws": 0, "multi": "No", "gb": 13.582}, {"date": "2026-08-26", "name": "AAARCC, LCC, & NAECC Express Fest", "cat": "Cultural and Welcome Festivals", "competency": "Arts and Culture", "photos": 672, "videos": 0, "raws": 0, "multi": "Yes", "gb": 4.716}, {"date": "2026-08-28", "name": "Multimedia Team meeting 1", "cat": "Daily Visitors & Staff Support", "competency": "Arts and Culture", "photos": 77, "videos": 0, "raws": 0, "multi": "Yes", "gb": 0.494}, {"date": "2026-08-28", "name": "Tabling BCC", "cat": "Campus Outreach and Tabling", "competency": "Arts and Culture", "photos": 72, "videos": 0, "raws": 0, "multi": "No", "gb": 0.616}, {"date": "2026-08-28", "name": "Tabling Dudley Purdue Polytechnic", "cat": "Campus Outreach and Tabling", "competency": "Arts and Culture", "photos": 52, "videos": 0, "raws": 0, "multi": "No", "gb": 0.385}, {"date": "2026-08-31", "name": "Maria Whipple Farewell Gathering at AAARCC", "cat": "Daily Visitors & Staff Support", "competency": "Well-being", "photos": 183, "videos": 0, "raws": 0, "multi": "Yes", "gb": 2.134}, {"date": "2026-09-02", "name": "CAPS liaison", "cat": "Campus Outreach and Tabling", "competency": "Well-being", "photos": 47, "videos": 0, "raws": 0, "multi": "No", "gb": 0.349}, {"date": "2026-09-02", "name": "CARE liaison", "cat": "Campus Outreach and Tabling", "competency": "Well-being", "photos": 33, "videos": 0, "raws": 0, "multi": "No", "gb": 0.241}, {"date": "2026-09-02", "name": "Teabags fruits activities", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 19, "videos": 0, "raws": 0, "multi": "No", "gb": 0.141}, {"date": "2026-09-02", "name": "language and conversation", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 3, "videos": 0, "raws": 0, "multi": "No", "gb": 0.022}, {"date": "2026-09-03", "name": "LNL Dr Monica Trieu", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 91, "videos": 11, "raws": 0, "multi": "Yes", "gb": 1.508}, {"date": "2026-09-03", "name": "Yess Fest", "cat": "Cultural and Welcome Festivals", "competency": "Arts and Culture", "photos": 40, "videos": 0, "raws": 0, "multi": "No", "gb": 0.305}, {"date": "2026-09-04", "name": "Multimedia meeting", "cat": "Daily Visitors & Staff Support", "competency": "Arts and Culture", "photos": 50, "videos": 0, "raws": 0, "multi": "No", "gb": 0.562}, {"date": "2026-09-08", "name": "Veggie Harvest", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 40, "videos": 0, "raws": 0, "multi": "No", "gb": 0.577}, {"date": "2026-09-09", "name": "Book Discussion Dada Docot Town of Dollars", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 35, "videos": 0, "raws": 0, "multi": "No", "gb": 0.262}, {"date": "2026-09-09", "name": "language and conversation", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 3, "videos": 0, "raws": 0, "multi": "No", "gb": 0.046}, {"date": "2026-09-10", "name": "LNL Jason Doty", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 95, "videos": 0, "raws": 0, "multi": "No", "gb": 0.713}, {"date": "2026-09-11", "name": "CCO Liaison", "cat": "Campus Outreach and Tabling", "competency": "Well-being", "photos": 27, "videos": 0, "raws": 0, "multi": "No", "gb": 0.193}, {"date": "2026-09-11", "name": "language and conversation", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 39, "videos": 0, "raws": 0, "multi": "Yes", "gb": 0.362}, {"date": "2026-09-14", "name": "Multimedia Team Auto-Shots Lab", "cat": "Daily Visitors & Staff Support", "competency": "Arts and Culture", "photos": 117, "videos": 1, "raws": 0, "multi": "Yes", "gb": 0.939}, {"date": "2026-09-14", "name": "language and conversation", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 14, "videos": 0, "raws": 0, "multi": "No", "gb": 0.103}, {"date": "2026-09-16", "name": "CAPS Liaison with Manasi", "cat": "Campus Outreach and Tabling", "competency": "Well-being", "photos": 21, "videos": 0, "raws": 0, "multi": "No", "gb": 0.154}, {"date": "2026-09-16", "name": "Eggplant Harvest - with Gaizel", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 4, "videos": 0, "raws": 0, "multi": "No", "gb": 0.029}, {"date": "2026-09-16", "name": "New Flash Tool Trial with Aditya", "cat": "Daily Visitors & Staff Support", "competency": "Well-being", "photos": 10, "videos": 0, "raws": 0, "multi": "No", "gb": 0.075}, {"date": "2026-09-16", "name": "Dr. Dada Docot: Book Talk", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 139, "videos": 0, "raws": 0, "multi": "No", "gb": 1.03}, {"date": "2026-09-17", "name": "Dr Dada Docot Class Presentation and Tour", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 10, "videos": 0, "raws": 0, "multi": "Yes", "gb": 0.082}, {"date": "2026-09-17", "name": "Lunch & Learn: Jorge (Harambee)", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 114, "videos": 38, "raws": 0, "multi": "No", "gb": 3.423}, {"date": "2026-09-18", "name": "Language & Conversation", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 52, "videos": 0, "raws": 0, "multi": "No", "gb": 0.388}, {"date": "2026-09-19", "name": "Global Fest: Lion & Dragon Dances", "cat": "Cultural and Welcome Festivals", "competency": "Arts and Culture", "photos": 671, "videos": 38, "raws": 0, "multi": "Yes", "gb": 7.454}, {"date": "2026-09-21", "name": "Language & Conversation", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 13, "videos": 0, "raws": 0, "multi": "No", "gb": 0.097}, {"date": "2026-09-21", "name": "tabling-Purdue-Mall-CAPS", "cat": "Campus Outreach and Tabling", "competency": "Arts and Culture", "photos": 25, "videos": 0, "raws": 0, "multi": "No", "gb": 0.186}, {"date": "2026-09-22", "name": "Garden Harvest (Sep 22)", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 143, "videos": 0, "raws": 0, "multi": "No", "gb": 1.047}, {"date": "2026-09-23", "name": "LNL with PPA -Cristy Gosney, MFA", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 67, "videos": 0, "raws": 0, "multi": "No", "gb": 0.485}, {"date": "2026-09-24", "name": "Lunch & Learn: Abi Bruno", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 128, "videos": 29, "raws": 0, "multi": "No", "gb": 2.166}, {"date": "2026-09-25", "name": "Language and Conversation Practice", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 13, "videos": 0, "raws": 0, "multi": "No", "gb": 0.094}, {"date": "2026-09-25", "name": "Multimedia Team Meeting", "cat": "Daily Visitors & Staff Support", "competency": "Arts and Culture", "photos": 48, "videos": 0, "raws": 0, "multi": "Yes", "gb": 0.252}, {"date": "2026-09-26", "name": "AAARCC Leadership Retreat", "cat": "Cultural and Welcome Festivals", "competency": "Arts and Culture", "photos": 241, "videos": 7, "raws": 0, "multi": "No", "gb": 2.345}, {"date": "2026-09-30", "name": "LNL NAECC", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 16, "videos": 6, "raws": 0, "multi": "No", "gb": 0.281}, {"date": "2026-09-30", "name": "PSFB Visit", "cat": "Facility Tours and Presentations", "competency": "Arts and Culture", "photos": 70, "videos": 0, "raws": 0, "multi": "No", "gb": 0.541}, {"date": "2026-09-30", "name": "Tabling Well-being at COREC", "cat": "Campus Outreach and Tabling", "competency": "Arts and Culture", "photos": 71, "videos": 0, "raws": 0, "multi": "No", "gb": 0.525}, {"date": "2026-10-01", "name": "KIAT Korean Students Visit", "cat": "Facility Tours and Presentations", "competency": "Arts and Culture", "photos": 48, "videos": 0, "raws": 0, "multi": "No", "gb": 0.346}, {"date": "2026-10-01", "name": "LNL Quan Melissa Rupal Gather. Lead. Transform", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 74, "videos": 15, "raws": 0, "multi": "No", "gb": 1.067}, {"date": "2026-10-02", "name": "AAARCC & Global Programs Fall Festival", "cat": "Cultural and Welcome Festivals", "competency": "Arts and Culture", "photos": 554, "videos": 24, "raws": 0, "multi": "Yes", "gb": 11.962}, {"date": "2026-10-02", "name": "Language & Conversation Practice (Oct 2)", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 41, "videos": 0, "raws": 0, "multi": "Yes", "gb": 0.281}, {"date": "2026-10-05", "name": "Language Conversation Practice", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 36, "videos": 0, "raws": 0, "multi": "No", "gb": 0.395}, {"date": "2026-10-06", "name": "Garden Harvest", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 11, "videos": 0, "raws": 0, "multi": "No", "gb": 0.153}, {"date": "2026-10-06", "name": "major minor more PMU tabling", "cat": "Campus Outreach and Tabling", "competency": "Arts and Culture", "photos": 12, "videos": 0, "raws": 0, "multi": "No", "gb": 0.155}, {"date": "2026-10-07", "name": "alumni visit", "cat": "Facility Tours and Presentations", "competency": "Arts and Culture", "photos": 9, "videos": 0, "raws": 0, "multi": "No", "gb": 0.111}, {"date": "2026-10-07", "name": "tabling Luau Earhart Dining Hall", "cat": "Campus Outreach and Tabling", "competency": "Arts and Culture", "photos": 34, "videos": 0, "raws": 0, "multi": "No", "gb": 0.298}, {"date": "2026-10-08", "name": "LNL Jong-un Choi", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 83, "videos": 41, "raws": 0, "multi": "No", "gb": 2.493}, {"date": "2026-10-08", "name": "liaison CAPS", "cat": "Campus Outreach and Tabling", "competency": "Well-being", "photos": 9, "videos": 0, "raws": 0, "multi": "No", "gb": 0.069}, {"date": "2026-10-08", "name": "liaison CARE", "cat": "Campus Outreach and Tabling", "competency": "Well-being", "photos": 24, "videos": 0, "raws": 0, "multi": "No", "gb": 0.184}, {"date": "2026-10-09", "name": "Language Conversation Practice", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 65, "videos": 0, "raws": 0, "multi": "No", "gb": 0.479}, {"date": "2026-10-09", "name": "Multimedia Team Meeting", "cat": "Daily Visitors & Staff Support", "competency": "Arts and Culture", "photos": 37, "videos": 0, "raws": 0, "multi": "No", "gb": 0.266}, {"date": "2026-10-12", "name": "Language Conversation Practice", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 2, "videos": 0, "raws": 0, "multi": "No", "gb": 0.014}, {"date": "2026-10-13", "name": "Student Farm Pick-up", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 2, "videos": 0, "raws": 0, "multi": "No", "gb": 0.014}, {"date": "2026-10-15", "name": "Introducing Purdue", "cat": "Facility Tours and Presentations", "competency": "Arts and Culture", "photos": 5, "videos": 0, "raws": 0, "multi": "No", "gb": 0.025}, {"date": "2026-10-15", "name": "LNL Knowledge Lab Tour", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 101, "videos": 21, "raws": 0, "multi": "No", "gb": 1.833}, {"date": "2026-10-16", "name": "Language Conversation Practice Gimbap Making", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 83, "videos": 0, "raws": 0, "multi": "No", "gb": 0.757}, {"date": "2026-10-16", "name": "staff lunch", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 18, "videos": 0, "raws": 0, "multi": "No", "gb": 0.135}, {"date": "2026-10-19", "name": "language and conversation practice", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 18, "videos": 0, "raws": 0, "multi": "No", "gb": 0.168}, {"date": "2026-10-20", "name": "2026 Fall Veggie Deliveries", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 1, "videos": 0, "raws": 0, "multi": "No", "gb": 0.008}, {"date": "2026-10-22", "name": "CAPS Liaison Hours", "cat": "Campus Outreach and Tabling", "competency": "Well-being", "photos": 24, "videos": 0, "raws": 0, "multi": "No", "gb": 0.178}, {"date": "2026-10-22", "name": "Lunch and Learn with Coree Burton", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 45, "videos": 0, "raws": 0, "multi": "No", "gb": 0.371}, {"date": "2026-10-23", "name": "Multimedia Team Meeting (Oct 23)", "cat": "Daily Visitors & Staff Support", "competency": "Arts and Culture", "photos": 118, "videos": 0, "raws": 0, "multi": "Yes", "gb": 0.769}, {"date": "2026-10-23", "name": "language conversation and practice", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 60, "videos": 0, "raws": 0, "multi": "No", "gb": 0.44}, {"date": "2026-10-26", "name": "language conversation and practice", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 22, "videos": 0, "raws": 0, "multi": "No", "gb": 0.153}, {"date": "2026-10-27", "name": "Garden", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 9, "videos": 0, "raws": 0, "multi": "No", "gb": 0.13}, {"date": "2026-10-27", "name": "gardening", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 16, "videos": 0, "raws": 16, "multi": "No", "gb": 0.869}, {"date": "2026-10-29", "name": "Garden Turnover", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 80, "videos": 0, "raws": 0, "multi": "Yes", "gb": 1.033}, {"date": "2026-10-29", "name": "Lunch & Learn: Phoebe Pham", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 82, "videos": 0, "raws": 0, "multi": "Yes", "gb": 0.551}, {"date": "2026-10-30", "name": "Halloween at AAARCC", "cat": "Cultural and Welcome Festivals", "competency": "Arts and Culture", "photos": 100, "videos": 0, "raws": 48, "multi": "Yes", "gb": 3.562}, {"date": "2026-10-30", "name": "LCP: Korean Dance & Practice (Oct 30)", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 106, "videos": 0, "raws": 56, "multi": "Yes", "gb": 4.232}, {"date": "2026-10-30", "name": "Multimedia Team Meeting", "cat": "Daily Visitors & Staff Support", "competency": "Arts and Culture", "photos": 21, "videos": 0, "raws": 8, "multi": "Yes", "gb": 0.591}, {"date": "2026-11-02", "name": "Dia de Las Muertos Tabling", "cat": "Campus Outreach and Tabling", "competency": "Arts and Culture", "photos": 37, "videos": 1, "raws": 37, "multi": "No", "gb": 1.904}, {"date": "2026-11-02", "name": "Language and Conversation Practice", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 25, "videos": 0, "raws": 1, "multi": "No", "gb": 0.373}, {"date": "2026-11-02", "name": "staffs", "cat": "Daily Visitors & Staff Support", "competency": "Well-being", "photos": 28, "videos": 1, "raws": 28, "multi": "No", "gb": 1.293}, {"date": "2026-11-04", "name": "Liaison Hours with CAPS", "cat": "Campus Outreach and Tabling", "competency": "Well-being", "photos": 11, "videos": 0, "raws": 0, "multi": "No", "gb": 0.084}, {"date": "2026-11-04", "name": "Scholar-in-Residence: Mahjong w/ Jennie Mak", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 490, "videos": 2, "raws": 482, "multi": "No", "gb": 21.089}, {"date": "2026-11-05", "name": "Book Series with Megha Anwer", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 32, "videos": 0, "raws": 0, "multi": "No", "gb": 0.237}, {"date": "2026-11-05", "name": "LNL Series with LEAD", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 108, "videos": 0, "raws": 0, "multi": "No", "gb": 0.811}, {"date": "2026-11-06", "name": "Language & Conversation Practice (Nov 6)", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 59, "videos": 0, "raws": 0, "multi": "Yes", "gb": 0.415}, {"date": "2026-11-06", "name": "Multimedia Team Meeting", "cat": "Daily Visitors & Staff Support", "competency": "Arts and Culture", "photos": 4, "videos": 0, "raws": 0, "multi": "No", "gb": 0.029}, {"date": "2026-11-06", "name": "Staffs Hotpot Time", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 46, "videos": 0, "raws": 0, "multi": "No", "gb": 0.33}, {"date": "2026-11-09", "name": "Language and Conversation Practice", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 68, "videos": 0, "raws": 0, "multi": "No", "gb": 0.484}, {"date": "2026-11-11", "name": "CCO CAPS Presentation", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 45, "videos": 0, "raws": 0, "multi": "No", "gb": 0.343}, {"date": "2026-11-11", "name": "Gardening Harvest", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 31, "videos": 0, "raws": 0, "multi": "No", "gb": 0.224}, {"date": "2026-11-11", "name": "Staffs Tours", "cat": "Facility Tours and Presentations", "competency": "Arts and Culture", "photos": 20, "videos": 0, "raws": 12, "multi": "No", "gb": 0.892}, {"date": "2026-11-12", "name": "LNL Megha Anwer", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 58, "videos": 0, "raws": 0, "multi": "No", "gb": 0.427}, {"date": "2026-11-12", "name": "VSA Vietnamese Spring Roll Making", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 32, "videos": 0, "raws": 32, "multi": "No", "gb": 2.074}, {"date": "2026-11-13", "name": "Language and Conversation Practice", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 51, "videos": 0, "raws": 0, "multi": "Yes", "gb": 0.56}, {"date": "2026-11-13", "name": "Multimedia Team Meeting", "cat": "Daily Visitors & Staff Support", "competency": "Arts and Culture", "photos": 5, "videos": 0, "raws": 0, "multi": "Yes", "gb": 0.052}, {"date": "2026-11-14", "name": "Jade Collective End Semester Recital", "cat": "Cultural and Welcome Festivals", "competency": "Arts and Culture", "photos": 31, "videos": 0, "raws": 0, "multi": "No", "gb": 0.223}, {"date": "2026-11-16", "name": "Brazilian Honor College Visit", "cat": "Facility Tours and Presentations", "competency": "Arts and Culture", "photos": 83, "videos": 0, "raws": 0, "multi": "No", "gb": 0.579}, {"date": "2026-11-16", "name": "CCO Liaison Hours", "cat": "Campus Outreach and Tabling", "competency": "Well-being", "photos": 15, "videos": 0, "raws": 0, "multi": "No", "gb": 0.108}, {"date": "2026-11-16", "name": "Language and Conversation Practice", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 28, "videos": 0, "raws": 0, "multi": "No", "gb": 0.196}, {"date": "2026-11-16", "name": "Tabling at BoilerConnect Birthday Bash", "cat": "Campus Outreach and Tabling", "competency": "Arts and Culture", "photos": 75, "videos": 0, "raws": 29, "multi": "No", "gb": 2.24}, {"date": "2026-11-17", "name": "OWL Liaison Hour", "cat": "Campus Outreach and Tabling", "competency": "Well-being", "photos": 10, "videos": 0, "raws": 0, "multi": "No", "gb": 0.071}, {"date": "2026-11-17", "name": "Veggies Harvest and Pantry", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 11, "videos": 0, "raws": 0, "multi": "No", "gb": 0.084}, {"date": "2026-11-18", "name": "Study Abroad Presentation", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 15, "videos": 0, "raws": 0, "multi": "No", "gb": 0.112}, {"date": "2026-11-19", "name": "NAECC Lunch and Learn", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 46, "videos": 0, "raws": 0, "multi": "No", "gb": 0.327}, {"date": "2026-11-19", "name": "Veggies Harvest Hydroponics", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 43, "videos": 0, "raws": 0, "multi": "No", "gb": 0.294}, {"date": "2026-11-20", "name": "Multimedia Meeting", "cat": "Daily Visitors & Staff Support", "competency": "Arts and Culture", "photos": 14, "videos": 1, "raws": 0, "multi": "No", "gb": 0.179}, {"date": "2026-11-20", "name": "Language and Conversation Practice", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 12, "videos": 0, "raws": 1, "multi": "No", "gb": 0.138}, {"date": "2026-11-23", "name": "AAARCC & NAECC Friendsgiving", "cat": "Garden and Cookbook", "competency": "Well-being", "photos": 181, "videos": 0, "raws": 0, "multi": "Yes", "gb": 1.175}, {"date": "2026-11-24", "name": "Holiday Decorating", "cat": "Daily Visitors & Staff Support", "competency": "Well-being", "photos": 18, "videos": 0, "raws": 0, "multi": "No", "gb": 0.129}, {"date": "2026-11-30", "name": "Data Presentation by Pam", "cat": "Lunch & Learn, Book Talk, Scholar in Residence", "competency": "Leadership, Engagement, and Community", "photos": 12, "videos": 3, "raws": 0, "multi": "No", "gb": 0.371}, {"date": "2026-11-30", "name": "Language Conversation Vietnamese Spring Roll", "cat": "Language & Conversation Practice", "competency": "Arts and Culture", "photos": 139, "videos": 0, "raws": 0, "multi": "No", "gb": 1.976}], "top10_events": [{"rank": "1", "event_date": "2026-08-16", "event_name": "AAARCC Boiler Gold Rush (BGR) Day 1 & 2", "category": "Cultural and Welcome Festivals", "unique_photos": "751", "video_clips": "60", "total_raw_count": "51", "multi_photographer_or_cam": "Yes", "total_event_gb": "14.805"}, {"rank": "2", "event_date": "2026-08-26", "event_name": "AAARCC, LCC, & NAECC Express Fest", "category": "Cultural and Welcome Festivals", "unique_photos": "672", "video_clips": "0", "total_raw_count": "0", "multi_photographer_or_cam": "Yes", "total_event_gb": "4.716"}, {"rank": "3", "event_date": "2026-09-19", "event_name": "Global Fest: Lion & Dragon Dances", "category": "Cultural and Welcome Festivals", "unique_photos": "671", "video_clips": "38", "total_raw_count": "0", "multi_photographer_or_cam": "Yes", "total_event_gb": "7.454"}, {"rank": "4", "event_date": "2026-10-02", "event_name": "AAARCC & Global Programs Fall Festival", "category": "Cultural and Welcome Festivals", "unique_photos": "554", "video_clips": "24", "total_raw_count": "0", "multi_photographer_or_cam": "Yes", "total_event_gb": "11.962"}, {"rank": "5", "event_date": "2026-11-04", "event_name": "Scholar-in-Residence: Mahjong w/ Jennie Mak", "category": "Lunch & Learn, Book Talk, Scholar in Residence", "unique_photos": "490", "video_clips": "2", "total_raw_count": "482", "multi_photographer_or_cam": "No", "total_event_gb": "21.089"}, {"rank": "6", "event_date": "2026-09-26", "event_name": "AAARCC Leadership Retreat", "category": "Cultural and Welcome Festivals", "unique_photos": "241", "video_clips": "7", "total_raw_count": "0", "multi_photographer_or_cam": "No", "total_event_gb": "2.345"}, {"rank": "7", "event_date": "2026-08-24", "event_name": "BGR Bali Beats Gamelan", "category": "Cultural and Welcome Festivals", "unique_photos": "216", "video_clips": "0", "total_raw_count": "0", "multi_photographer_or_cam": "No", "total_event_gb": "13.582"}, {"rank": "8", "event_date": "2026-08-11", "event_name": "Student Life Fall Kick-Off", "category": "Cultural and Welcome Festivals", "unique_photos": "210", "video_clips": "0", "total_raw_count": "0", "multi_photographer_or_cam": "No", "total_event_gb": "3.359"}, {"rank": "9", "event_date": "2026-08-31", "event_name": "Maria Whipple Farewell Gathering at AAARCC", "category": "Daily Visitors & Staff Support", "unique_photos": "183", "video_clips": "0", "total_raw_count": "0", "multi_photographer_or_cam": "Yes", "total_event_gb": "2.134"}, {"rank": "10", "event_date": "2026-11-23", "event_name": "AAARCC & NAECC Friendsgiving", "category": "Garden and Cookbook", "unique_photos": "181", "video_clips": "0", "total_raw_count": "0", "multi_photographer_or_cam": "Yes", "total_event_gb": "1.175"}], "monthly": [{"month": "2026-06", "month_label": "Jun 2026", "events_count": 14, "total_unique_photos": 344, "Cultural and Welcome Festivals": 0, "Lunch & Learn, Book Talk, Scholar in Residence": 0, "Garden and Cookbook": 173, "Daily Visitors & Staff Support": 116, "Language & Conversation Practice": 0, "Campus Outreach and Tabling": 0, "Facility Tours and Presentations": 55}, {"month": "2026-07", "month_label": "Jul 2026", "events_count": 2, "total_unique_photos": 74, "Cultural and Welcome Festivals": 0, "Lunch & Learn, Book Talk, Scholar in Residence": 0, "Garden and Cookbook": 74, "Daily Visitors & Staff Support": 0, "Language & Conversation Practice": 0, "Campus Outreach and Tabling": 0, "Facility Tours and Presentations": 0}, {"month": "2026-08", "month_label": "Aug 2026", "events_count": 20, "total_unique_photos": 2716, "Cultural and Welcome Festivals": 1939, "Lunch & Learn, Book Talk, Scholar in Residence": 0, "Garden and Cookbook": 203, "Daily Visitors & Staff Support": 384, "Language & Conversation Practice": 0, "Campus Outreach and Tabling": 124, "Facility Tours and Presentations": 66}, {"month": "2026-09", "month_label": "Sep 2026", "events_count": 34, "total_unique_photos": 2509, "Cultural and Welcome Festivals": 952, "Lunch & Learn, Book Talk, Scholar in Residence": 695, "Garden and Cookbook": 206, "Daily Visitors & Staff Support": 225, "Language & Conversation Practice": 137, "Campus Outreach and Tabling": 224, "Facility Tours and Presentations": 70}, {"month": "2026-10", "month_label": "Oct 2026", "events_count": 34, "total_unique_photos": 1950, "Cultural and Welcome Festivals": 654, "Lunch & Learn, Book Talk, Scholar in Residence": 385, "Garden and Cookbook": 137, "Daily Visitors & Staff Support": 176, "Language & Conversation Practice": 433, "Campus Outreach and Tabling": 103, "Facility Tours and Presentations": 62}, {"month": "2026-11", "month_label": "Nov 2026", "events_count": 34, "total_unique_photos": 1883, "Cultural and Welcome Festivals": 31, "Lunch & Learn, Book Talk, Scholar in Residence": 806, "Garden and Cookbook": 344, "Daily Visitors & Staff Support": 69, "Language & Conversation Practice": 382, "Campus Outreach and Tabling": 148, "Facility Tours and Presentations": 103}], "heatmap": [{"day_of_week": "Monday", "08:00": "0", "09:00": "17", "10:00": "3", "11:00": "25", "12:00": "166", "13:00": "234", "14:00": "64", "15:00": "257", "16:00": "146", "17:00": "86", "18:00": "12", "19:00": "26", "20:00": "0", "day_total_8am_8pm": "1036"}, {"day_of_week": "Tuesday", "08:00": "0", "09:00": "59", "10:00": "45", "11:00": "52", "12:00": "16", "13:00": "211", "14:00": "114", "15:00": "37", "16:00": "34", "17:00": "20", "18:00": "8", "19:00": "16", "20:00": "0", "day_total_8am_8pm": "612"}, {"day_of_week": "Wednesday", "08:00": "0", "09:00": "11", "10:00": "56", "11:00": "159", "12:00": "203", "13:00": "340", "14:00": "397", "15:00": "342", "16:00": "367", "17:00": "199", "18:00": "66", "19:00": "66", "20:00": "10", "day_total_8am_8pm": "2216"}, {"day_of_week": "Thursday", "08:00": "4", "09:00": "24", "10:00": "49", "11:00": "117", "12:00": "846", "13:00": "287", "14:00": "198", "15:00": "223", "16:00": "255", "17:00": "5", "18:00": "0", "19:00": "32", "20:00": "0", "day_total_8am_8pm": "2040"}, {"day_of_week": "Friday", "08:00": "0", "09:00": "7", "10:00": "49", "11:00": "6", "12:00": "158", "13:00": "68", "14:00": "134", "15:00": "712", "16:00": "485", "17:00": "346", "18:00": "118", "19:00": "112", "20:00": "10", "day_total_8am_8pm": "2205"}, {"day_of_week": "Saturday", "08:00": "29", "09:00": "110", "10:00": "60", "11:00": "38", "12:00": "4", "13:00": "0", "14:00": "0", "15:00": "46", "16:00": "195", "17:00": "300", "18:00": "40", "19:00": "89", "20:00": "0", "day_total_8am_8pm": "911"}, {"day_of_week": "Sunday", "08:00": "0", "09:00": "0", "10:00": "0", "11:00": "0", "12:00": "0", "13:00": "0", "14:00": "0", "15:00": "0", "16:00": "0", "17:00": "0", "18:00": "0", "19:00": "0", "20:00": "0", "day_total_8am_8pm": "0"}], "meetings": [{"event": "Team Meeting 1", "date": "28-Aug", "student_assistants": "4", "aaarcc_staff": "1", "total_attendees": "5"}, {"event": "Team Meeting 2", "date": "4-Sep", "student_assistants": "4", "aaarcc_staff": "1", "total_attendees": "5"}, {"event": "Team Meeting 3", "date": "11-Sep", "student_assistants": "4", "aaarcc_staff": "1", "total_attendees": "5"}, {"event": "Team Meeting 4", "date": "18-Sep", "student_assistants": "4", "aaarcc_staff": "1", "total_attendees": "5"}, {"event": "Team Meeting 5", "date": "25-Sep", "student_assistants": "5", "aaarcc_staff": "1", "total_attendees": "6"}, {"event": "Team Meeting 6", "date": "2-Oct", "student_assistants": "7", "aaarcc_staff": "1", "total_attendees": "8"}, {"event": "Team Meeting 7", "date": "9-Oct", "student_assistants": "4", "aaarcc_staff": "1", "total_attendees": "5"}, {"event": "Team Meeting 8", "date": "16-Oct", "student_assistants": "5", "aaarcc_staff": "1", "total_attendees": "6"}, {"event": "Team Meeting 9", "date": "23-Oct", "student_assistants": "5", "aaarcc_staff": "1", "total_attendees": "6"}, {"event": "Team Meeting 10", "date": "30-Oct", "student_assistants": "4", "aaarcc_staff": "1", "total_attendees": "5"}, {"event": "Team Meeting 11", "date": "6-Nov", "student_assistants": "3", "aaarcc_staff": "1", "total_attendees": "4"}], "cameras": [{"camera_group": "Fujifilm X-M5 (Primary)", "photo_count": "7469", "share_pct": "79.6"}, {"camera_group": "Fujifilm X-T1", "photo_count": "1146", "share_pct": "12.2"}, {"camera_group": "Other / Edited Exports", "photo_count": "369", "share_pct": "3.9"}, {"camera_group": "Fujifilm X-S10", "photo_count": "208", "share_pct": "2.2"}, {"camera_group": "Canon EOS R50", "photo_count": "173", "share_pct": "1.8"}, {"camera_group": "External & Guest Pros", "photo_count": "24", "share_pct": "0.3"}], "lenses": [{"lens_group": "15-45mm Kit Zoom", "photo_count": "3385", "share_pct": "37.8"}, {"lens_group": "56mm f/1.7 Prime", "photo_count": "3264", "share_pct": "36.4"}, {"lens_group": "33mm f/1.4 Prime", "photo_count": "1257", "share_pct": "14.0"}, {"lens_group": "56mm f/1.8 Prime", "photo_count": "880", "share_pct": "9.8"}, {"lens_group": "Other Lenses", "photo_count": "126", "share_pct": "1.4"}, {"lens_group": "Canon 24-50 / 10-18mm", "photo_count": "48", "share_pct": "0.5"}], "orientation": [{"category": "Garden and Cookbook", "landscape_count": "534", "portrait_count": "587", "landscape_pct": "47.6", "portrait_pct": "52.4"}, {"category": "Daily Visitors & Staff Support", "landscape_count": "568", "portrait_count": "402", "landscape_pct": "58.6", "portrait_pct": "41.4"}, {"category": "Lunch & Learn, Book Talk, Scholar in Residence", "landscape_count": "1194", "portrait_count": "676", "landscape_pct": "63.9", "portrait_pct": "36.1"}, {"category": "Facility Tours and Presentations", "landscape_count": "228", "portrait_count": "128", "landscape_pct": "64.0", "portrait_pct": "36.0"}, {"category": "Cultural and Welcome Festivals", "landscape_count": "2322", "portrait_count": "1202", "landscape_pct": "65.9", "portrait_pct": "34.1"}, {"category": "Campus Outreach and Tabling", "landscape_count": "394", "portrait_count": "204", "landscape_pct": "65.9", "portrait_pct": "34.1"}, {"category": "Language & Conversation Practice", "landscape_count": "632", "portrait_count": "318", "landscape_pct": "66.5", "portrait_pct": "33.5"}], "compression": [{"event_date": "ALL_MATCHED", "event_name": "ALL 40 MATCHED BATCHES AVG", "minimized_copies_matched": "1648", "avg_orig_mb": "9.31", "avg_min_mb": "3.3", "compression_reduction_pct": "64.6"}, {"event_date": "2026-11-30", "event_name": "Data Presentation by Pam", "minimized_copies_matched": "12", "avg_orig_mb": "22.46", "avg_min_mb": "3.39", "compression_reduction_pct": "84.9"}, {"event_date": "2026-11-12", "event_name": "VSA Vietnamese Spring Roll Making", "minimized_copies_matched": "32", "avg_orig_mb": "12.14", "avg_min_mb": "2.54", "compression_reduction_pct": "79.1"}, {"event_date": "2026-11-11", "event_name": "Staffs Tours", "minimized_copies_matched": "20", "avg_orig_mb": "12.1", "avg_min_mb": "2.62", "compression_reduction_pct": "78.3"}, {"event_date": "2026-10-06", "event_name": "Garden Harvest", "minimized_copies_matched": "11", "avg_orig_mb": "14.25", "avg_min_mb": "3.48", "compression_reduction_pct": "75.6"}, {"event_date": "2026-10-29", "event_name": "Garden Turnover", "minimized_copies_matched": "41", "avg_orig_mb": "13.23", "avg_min_mb": "3.4", "compression_reduction_pct": "74.3"}, {"event_date": "2026-10-05", "event_name": "Language Conversation Practice", "minimized_copies_matched": "36", "avg_orig_mb": "11.23", "avg_min_mb": "3.0", "compression_reduction_pct": "73.3"}, {"event_date": "2026-10-06", "event_name": "major minor more PMU tabling", "minimized_copies_matched": "12", "avg_orig_mb": "13.21", "avg_min_mb": "3.55", "compression_reduction_pct": "73.1"}], "storage": [{"storage_category": "Full-Res Event Photos (clean JPG/PNG)", "file_count": "9385", "size_gb": "81.52", "share_pct": "50.5"}, {"storage_category": "Pro RAW Negatives (.RAF & .CR3)", "file_count": "810", "size_gb": "31.33", "share_pct": "19.4"}, {"storage_category": "4K Video & Audio (clips + .WAV)", "file_count": "439", "size_gb": "26.77", "share_pct": "16.6"}, {"storage_category": "Oversized/Padded JPGs (Data QC Flag)", "file_count": "4", "size_gb": "12.23", "share_pct": "7.6"}, {"storage_category": "Minimized Sharing Copies (<4 MB)", "file_count": "2155", "size_gb": "6.92", "share_pct": "4.3"}, {"storage_category": "Unsorted Staging & Misc Files", "file_count": "577", "size_gb": "2.64", "share_pct": "1.6"}], "dl_daily": [{"date": "2026-06-01", "downloads": 44}, {"date": "2026-06-02", "downloads": 62}, {"date": "2026-06-03", "downloads": 340}, {"date": "2026-06-04", "downloads": 41}, {"date": "2026-06-05", "downloads": 122}, {"date": "2026-06-06", "downloads": 20}, {"date": "2026-06-07", "downloads": 10}, {"date": "2026-06-08", "downloads": 7}, {"date": "2026-06-09", "downloads": 59}, {"date": "2026-06-10", "downloads": 871}, {"date": "2026-06-11", "downloads": 320}, {"date": "2026-06-12", "downloads": 100}, {"date": "2026-06-13", "downloads": 29}, {"date": "2026-06-14", "downloads": 8}, {"date": "2026-06-15", "downloads": 108}, {"date": "2026-06-16", "downloads": 8}, {"date": "2026-06-17", "downloads": 6}, {"date": "2026-06-18", "downloads": 3416}, {"date": "2026-06-19", "downloads": 491}, {"date": "2026-06-20", "downloads": 39}, {"date": "2026-06-21", "downloads": 4}, {"date": "2026-06-22", "downloads": 34}, {"date": "2026-06-23", "downloads": 804}, {"date": "2026-06-24", "downloads": 242}, {"date": "2026-06-25", "downloads": 102}, {"date": "2026-06-26", "downloads": 958}, {"date": "2026-06-27", "downloads": 26}, {"date": "2026-06-28", "downloads": 21}, {"date": "2026-06-29", "downloads": 653}, {"date": "2026-06-30", "downloads": 63}, {"date": "2026-07-01", "downloads": 187}, {"date": "2026-07-02", "downloads": 129}, {"date": "2026-07-03", "downloads": 19}, {"date": "2026-07-04", "downloads": 15}, {"date": "2026-07-05", "downloads": 11}, {"date": "2026-07-06", "downloads": 8}, {"date": "2026-07-07", "downloads": 6}, {"date": "2026-07-08", "downloads": 469}, {"date": "2026-07-09", "downloads": 6}, {"date": "2026-07-10", "downloads": 7}, {"date": "2026-07-11", "downloads": 14}, {"date": "2026-07-12", "downloads": 1387}, {"date": "2026-07-13", "downloads": 97}, {"date": "2026-07-14", "downloads": 25}, {"date": "2026-07-15", "downloads": 38}, {"date": "2026-07-16", "downloads": 115}, {"date": "2026-07-17", "downloads": 24}, {"date": "2026-07-18", "downloads": 10}, {"date": "2026-07-19", "downloads": 9}, {"date": "2026-07-20", "downloads": 575}, {"date": "2026-07-21", "downloads": 11}, {"date": "2026-07-22", "downloads": 88}, {"date": "2026-07-23", "downloads": 415}, {"date": "2026-07-24", "downloads": 583}, {"date": "2026-07-25", "downloads": 334}, {"date": "2026-07-26", "downloads": 6}, {"date": "2026-07-27", "downloads": 129}, {"date": "2026-07-28", "downloads": 767}, {"date": "2026-07-29", "downloads": 2595}, {"date": "2026-07-30", "downloads": 399}, {"date": "2026-07-31", "downloads": 296}, {"date": "2026-08-01", "downloads": 252}, {"date": "2026-08-02", "downloads": 8}, {"date": "2026-08-03", "downloads": 12}, {"date": "2026-08-04", "downloads": 408}, {"date": "2026-08-05", "downloads": 1228}, {"date": "2026-08-06", "downloads": 2097}, {"date": "2026-08-07", "downloads": 3267}, {"date": "2026-08-08", "downloads": 64}, {"date": "2026-08-09", "downloads": 756}, {"date": "2026-08-10", "downloads": 534}, {"date": "2026-08-11", "downloads": 85}, {"date": "2026-08-12", "downloads": 646}, {"date": "2026-08-13", "downloads": 455}, {"date": "2026-08-14", "downloads": 840}, {"date": "2026-08-15", "downloads": 13}, {"date": "2026-08-16", "downloads": 265}, {"date": "2026-08-17", "downloads": 2396}, {"date": "2026-08-18", "downloads": 107}, {"date": "2026-08-19", "downloads": 5343}, {"date": "2026-08-20", "downloads": 13317}, {"date": "2026-08-21", "downloads": 4304}, {"date": "2026-08-22", "downloads": 7190}, {"date": "2026-08-23", "downloads": 794}, {"date": "2026-08-24", "downloads": 3092}, {"date": "2026-08-25", "downloads": 764}, {"date": "2026-08-26", "downloads": 1873}, {"date": "2026-08-27", "downloads": 447}, {"date": "2026-08-28", "downloads": 1610}, {"date": "2026-08-29", "downloads": 1147}, {"date": "2026-08-30", "downloads": 763}, {"date": "2026-08-31", "downloads": 1853}, {"date": "2026-09-01", "downloads": 380}, {"date": "2026-09-02", "downloads": 1348}, {"date": "2026-09-03", "downloads": 1787}, {"date": "2026-09-04", "downloads": 2604}, {"date": "2026-09-05", "downloads": 405}, {"date": "2026-09-06", "downloads": 209}, {"date": "2026-09-07", "downloads": 276}, {"date": "2026-09-08", "downloads": 80}, {"date": "2026-09-09", "downloads": 481}, {"date": "2026-09-10", "downloads": 240}, {"date": "2026-09-11", "downloads": 1307}, {"date": "2026-09-12", "downloads": 220}, {"date": "2026-09-13", "downloads": 186}, {"date": "2026-09-14", "downloads": 1822}, {"date": "2026-09-15", "downloads": 578}, {"date": "2026-09-16", "downloads": 1449}, {"date": "2026-09-17", "downloads": 2990}, {"date": "2026-09-18", "downloads": 3376}, {"date": "2026-09-19", "downloads": 500}, {"date": "2026-09-20", "downloads": 680}, {"date": "2026-09-21", "downloads": 2430}, {"date": "2026-09-22", "downloads": 4552}, {"date": "2026-09-23", "downloads": 2155}, {"date": "2026-09-24", "downloads": 2865}, {"date": "2026-09-25", "downloads": 3425}, {"date": "2026-09-26", "downloads": 5118}, {"date": "2026-09-27", "downloads": 2075}, {"date": "2026-09-28", "downloads": 4453}, {"date": "2026-09-29", "downloads": 1589}, {"date": "2026-09-30", "downloads": 550}, {"date": "2026-10-01", "downloads": 3075}, {"date": "2026-10-02", "downloads": 15049}, {"date": "2026-10-03", "downloads": 4581}, {"date": "2026-10-04", "downloads": 1308}, {"date": "2026-10-05", "downloads": 2324}, {"date": "2026-10-06", "downloads": 147}, {"date": "2026-10-07", "downloads": 1227}, {"date": "2026-10-08", "downloads": 2276}, {"date": "2026-10-09", "downloads": 2652}, {"date": "2026-10-10", "downloads": 1468}, {"date": "2026-10-11", "downloads": 115}, {"date": "2026-10-12", "downloads": 1319}, {"date": "2026-10-13", "downloads": 584}, {"date": "2026-10-14", "downloads": 1692}, {"date": "2026-10-15", "downloads": 2284}, {"date": "2026-10-16", "downloads": 1441}, {"date": "2026-10-17", "downloads": 144}, {"date": "2026-10-18", "downloads": 465}, {"date": "2026-10-19", "downloads": 1153}, {"date": "2026-10-20", "downloads": 407}, {"date": "2026-10-21", "downloads": 1192}, {"date": "2026-10-22", "downloads": 1635}, {"date": "2026-10-23", "downloads": 1739}, {"date": "2026-10-24", "downloads": 745}, {"date": "2026-10-25", "downloads": 35}, {"date": "2026-10-26", "downloads": 1221}, {"date": "2026-10-27", "downloads": 813}, {"date": "2026-10-28", "downloads": 304}, {"date": "2026-10-29", "downloads": 449}, {"date": "2026-10-30", "downloads": 3541}, {"date": "2026-10-31", "downloads": 423}, {"date": "2026-11-01", "downloads": 412}, {"date": "2026-11-02", "downloads": 403}, {"date": "2026-11-03", "downloads": 601}, {"date": "2026-11-04", "downloads": 384}, {"date": "2026-11-05", "downloads": 2477}, {"date": "2026-11-06", "downloads": 4148}, {"date": "2026-11-07", "downloads": 1075}, {"date": "2026-11-08", "downloads": 251}, {"date": "2026-11-09", "downloads": 1438}, {"date": "2026-11-10", "downloads": 2446}, {"date": "2026-11-11", "downloads": 1545}, {"date": "2026-11-12", "downloads": 1511}, {"date": "2026-11-13", "downloads": 1144}, {"date": "2026-11-14", "downloads": 185}, {"date": "2026-11-15", "downloads": 1064}, {"date": "2026-11-16", "downloads": 1690}, {"date": "2026-11-17", "downloads": 55}, {"date": "2026-11-18", "downloads": 1590}, {"date": "2026-11-19", "downloads": 2995}, {"date": "2026-11-20", "downloads": 528}, {"date": "2026-11-21", "downloads": 63}, {"date": "2026-11-22", "downloads": 202}, {"date": "2026-11-23", "downloads": 1546}, {"date": "2026-11-24", "downloads": 3555}, {"date": "2026-11-25", "downloads": 311}, {"date": "2026-11-26", "downloads": 7}, {"date": "2026-11-27", "downloads": 12}, {"date": "2026-11-28", "downloads": 35}, {"date": "2026-11-29", "downloads": 18}, {"date": "2026-11-30", "downloads": 647}], "dl_monthly": [{"month": "2026-06", "month_label": "Jun 2026", "days": "30", "total_downloads": "9008", "share_pct": "4.2", "daily_mean": "300.3", "daily_median": "60.5", "daily_std": "651.2", "daily_min": "4", "daily_max": "3416", "peak_date": "2026-06-18"}, {"month": "2026-07", "month_label": "Jul 2026", "days": "31", "total_downloads": "8774", "share_pct": "4.1", "daily_mean": "283.0", "daily_median": "88", "daily_std": "525.6", "daily_min": "6", "daily_max": "2595", "peak_date": "2026-07-29"}, {"month": "2026-08", "month_label": "Aug 2026", "days": "31", "total_downloads": "55930", "share_pct": "26.4", "daily_mean": "1804.2", "daily_median": "764", "daily_std": "2723.0", "daily_min": "8", "daily_max": "13317", "peak_date": "2026-08-20"}, {"month": "2026-09", "month_label": "Sep 2026", "days": "30", "total_downloads": "50130", "share_pct": "23.6", "daily_mean": "1671", "daily_median": "1398.5", "daily_std": "1458.7", "daily_min": "80", "daily_max": "5118", "peak_date": "2026-09-26"}, {"month": "2026-10", "month_label": "Oct 2026", "days": "31", "total_downloads": "55808", "share_pct": "26.3", "daily_mean": "1800.3", "daily_median": "1227", "daily_std": "2685.0", "daily_min": "35", "daily_max": "15049", "peak_date": "2026-10-02"}, {"month": "2026-11", "month_label": "Nov 2026", "days": "30", "total_downloads": "32338", "share_pct": "15.3", "daily_mean": "1077.9", "daily_median": "624.0", "daily_std": "1113.6", "daily_min": "7", "daily_max": "4148", "peak_date": "2026-11-06"}], "dl_total": {"month": "TOTAL", "month_label": "Jun–Nov 2026", "days": "183", "total_downloads": "211988", "share_pct": "100.0", "daily_mean": "1158.4", "daily_median": "481", "daily_std": "1870.2", "daily_min": "4", "daily_max": "15049", "peak_date": "2026-10-02"}, "pop_top10": [{"rank": 1, "name": "2026.10.02_Fall_Festival", "downloads": 19624, "share": 10.3}, {"rank": 2, "name": "BGR26-Day1", "downloads": 15370, "share": 8.1}, {"rank": 3, "name": "BGR26-Day2", "downloads": 10565, "share": 5.6}, {"rank": 4, "name": "2026.09.19 Global Fest Lion and Dragon Dances", "downloads": 9270, "share": 4.9}, {"rank": 5, "name": "2026.09.26 Leadership Retreat", "downloads": 7831, "share": 4.1}, {"rank": 6, "name": "2026.08.26_Express-Fest", "downloads": 6706, "share": 3.5}, {"rank": 7, "name": "10.3.2024. - Fall Festival", "downloads": 4246, "share": 2.2}, {"rank": 8, "name": "2026.11.04_Scholar_in_Residence_Mahjong_with_Jennie_Mak", "downloads": 4238, "share": 2.2}, {"rank": 9, "name": "Tanvir Rasheed & Mukhamad Suhermanto", "downloads": 2949, "share": 1.5}, {"rank": 10, "name": "2026.08.26_Express-Fest_by_Campos_Design_Photo", "downloads": 2556, "share": 1.3}], "pop_gallery_count": 544, "pop_total_dl": 190307, "student_photographers": ["Abhishek Kumar Reddy Chappidi", "Aditya Muhammad Nur", "Arman Mohammadi", "Athul Chakkithara Dharmarajan", "Bryan Joseph Shaw", "Hal Jiahao Yu", "Harley Chou", "Huu Bao Nguyen Le", "Karthik Seelam Sreenivas", "M. Tanvir Rasheed", "Mason Chung", "Mukhamad Suhermanto", "Nicholas Barake", "Reann Risos"], "staff_photographers": ["Pam K. Sari", "Samantha Huang", "Evelynn E. S. Bretz"]};
+
+    // Strictly Official Purdue Brand Studio Visual Identity Colors ONLY
+    const PURDUE = {
+      black: '#000000',
+      gold: '#CFB991',
+      white: '#FFFFFF',
+      aged: '#8E6F3E',
+      rush: '#DAAA00',
+      field: '#DDB945',
+      dust: '#EBD99F',
+      steel: '#555960',
+      coolGray: '#6F727B',
+      railway: '#9D9795',
+      steam: '#C4BFC0'
+    };
+
+    const CAT_COLORS = {
+      'Cultural and Welcome Festivals': PURDUE.black,
+      'Lunch & Learn, Book Talk, Scholar in Residence': PURDUE.aged,
+      'Garden and Cookbook': PURDUE.rush,
+      'Daily Visitors & Staff Support': PURDUE.steel,
+      'Language & Conversation Practice': PURDUE.coolGray,
+      'Campus Outreach and Tabling': PURDUE.gold,
+      'Facility Tours and Presentations': PURDUE.railway,
+      // Competency colors
+      'Arts and Culture': PURDUE.black,
+      'Well-being': PURDUE.rush,
+      'Leadership, Engagement, and Community': PURDUE.aged
+    };
+
+    const POP_DISPLAY = {
+      '2026.10.02_Fall_Festival': 'AAARCC & Global Programs Fall Festival',
+      'BGR26-Day1': 'AAARCC BGR — Day 1',
+      'BGR26-Day2': 'AAARCC BGR — Day 2',
+      '2026.09.19 Global Fest Lion and Dragon Dances': 'Global Fest: Lion & Dragon Dances',
+      '2026.09.26 Leadership Retreat': 'AAARCC Leadership Retreat',
+      '2026.08.26_Express-Fest': 'AAARCC, LCC, & NAECC Express Fest',
+      '10.3.2024. - Fall Festival': 'Fall Festival (2024)',
+      '2026.11.04_Scholar_in_Residence_Mahjong_with_Jennie_Mak': 'Scholar-in-Residence: Mahjong',
+      'Tanvir Rasheed & Mukhamad Suhermanto': 'Tanvir & Mukhamad Gallery',
+      '2026.08.26_Express-Fest_by_Campos_Design_Photo': 'Express Fest (Guest Photo)'
+    };
+
+    Chart.defaults.font.family = "'Aptos', 'Inter', sans-serif";
+    Chart.defaults.color = PURDUE.black;
+
+    // 0. HERO KPI CARDS
+    const M = DATA.metrics;
+    const kpis = [
+      { val: M.total_unique_photos.toLocaleString(), lbl: 'Unique Photos', sub: `${M.archived_unique_photos.toLocaleString()} archived + ${M.staging_unique_photos} staging`, accent: true },
+      { val: M.events_count, lbl: 'Events Documented', sub: `${M.categories_count} AAARCC programs & initiatives` },
+      { val: M.video_clips, lbl: 'Video Clips Filmed', sub: `+ ${M.audio_tracks} wireless audio tracks` },
+      { val: Number(DATA.dl_total.total_downloads).toLocaleString(), lbl: 'SmugMug Downloads', sub: `Mean ${Number(DATA.dl_total.daily_mean).toLocaleString()}/day (183 days)`, accent: true },
+      { val: `${M.total_gb} GB`, lbl: 'Total Archive Size', sub: `${M.total_files.toLocaleString()} files &bull; ${M.raw_count} RAWs` },
+      { val: `-${M.compression_reduction_pct}%`, lbl: 'Avg File Size Saved', sub: `${M.naming_adoption_pct}% standardized naming` }
+    ];
+    document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+      <div class="kpi-card ${k.accent ? 'accent' : ''}">
+        <div class="kpi-val">${k.val}</div>
+        <div class="kpi-label">${k.lbl}</div>
+        <div class="kpi-sub">${k.sub}</div>
+      </div>
+    `).join('');
+
+    // PART 1: WEEKLY MULTIMEDIA TEAM MEETINGS
+    new Chart(document.getElementById('meetingsChart'), {
+      type: 'bar',
+      data: {
+        labels: DATA.meetings.map(m => m.date),
+        datasets: [
+          { label: 'Student Assistants', data: DATA.meetings.map(m => Number(m.student_assistants)), backgroundColor: PURDUE.black, stack: 'att', borderRadius: 3 },
+          { label: 'AAARCC Staff', data: DATA.meetings.map(m => Number(m.aaarcc_staff)), backgroundColor: PURDUE.gold, stack: 'att', borderRadius: 3 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } },
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, max: 10, title: { display: true, text: 'Attendees', font: { weight: 'bold' } }, grid: { color: '#eceae6' } }
+        }
+      }
+    });
+
+    // PART 3A: DOCUMENTATION BY PROGRAM OR INITIATIVE (WITH OPTIONAL COMPETENCY TOGGLE)
+    let catChart;
+    let curCatView = 'program';
+    let curCatMetric = 'unique_photos';
+
+    function renderCatChart() {
+      const src = curCatView === 'program' ? DATA.categories : DATA.competencies;
+      const sorted = [...src].sort((a, b) => Number(b[curCatMetric]) - Number(a[curCatMetric]));
+      const labels = sorted.map(c => c.category);
+      const values = sorted.map(c => Number(c[curCatMetric]));
+      const colors = sorted.map(c => CAT_COLORS[c.category] || PURDUE.steel);
+      const axisTitle = curCatMetric === 'unique_photos' ? 'Unique Archived Photos' : (curCatMetric === 'events_count' ? 'Events Documented' : 'Video Clips Filmed');
+
+      document.getElementById('catChartHeading').textContent =
+        curCatView === 'program' ? 'Documentation by Program or Initiative' : 'Documentation by Student Life Competency';
+
+      if (catChart) catChart.destroy();
+      catChart = new Chart(document.getElementById('catChart'), {
+        type: 'bar',
+        data: { labels, datasets: [{ label: axisTitle, data: values, backgroundColor: colors, borderRadius: 5 }] },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: '#eceae6' }, title: { display: true, text: axisTitle, font: { weight: 'bold' } } },
+            y: { grid: { display: false }, ticks: { font: { weight: '600', size: 11 } } }
+          }
+        }
+      });
+    }
+    renderCatChart();
+
+    document.querySelectorAll('#catViewGroup .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catViewGroup .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        curCatView = btn.dataset.view;
+        renderCatChart();
+      });
+    });
+    document.querySelectorAll('#catMetricGroup .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catMetricGroup .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        curCatMetric = btn.dataset.metric;
+        renderCatChart();
+      });
+    });
+
+    // PART 3B: TOP 10 MOST PHOTOGRAPHED EVENTS (RENAMED CONSISTENTLY)
+    new Chart(document.getElementById('top10Chart'), {
+      type: 'bar',
+      data: {
+        labels: DATA.top10_events.map(e => e.event_name.length > 36 ? e.event_name.slice(0, 34) + '…' : e.event_name),
+        datasets: [{
+          label: 'Unique Photos',
+          data: DATA.top10_events.map(e => Number(e.unique_photos)),
+          backgroundColor: DATA.top10_events.map(e => CAT_COLORS[e.category] || PURDUE.black),
+          borderRadius: 5
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: items => DATA.top10_events[items[0].dataIndex].event_name,
+              label: ctx => `${ctx.raw.toLocaleString()} unique photos`
+            }
+          }
+        },
+        scales: {
+          x: { grid: { color: '#eceae6' }, title: { display: true, text: 'Unique Photos', font: { weight: 'bold' } } },
+          y: { grid: { display: false }, ticks: { font: { weight: '600', size: 10.5 } } }
+        }
+      }
+    });
+
+    // PART 3C: MONTHLY PHOTOGRAPHY VOLUME & EVENT CADENCE (Line explicitly IN FRONT: order 0 vs bars order 2)
+    const progKeys = DATA.categories.map(c => c.category);
+    new Chart(document.getElementById('monthlyChart'), {
+      data: {
+        labels: DATA.monthly.map(m => m.month_label),
+        datasets: [
+          {
+            type: 'line',
+            label: 'Events Documented',
+            data: DATA.monthly.map(m => Number(m.events_count)),
+            borderColor: PURDUE.rush,
+            backgroundColor: PURDUE.white,
+            borderWidth: 3.2,
+            pointRadius: 6.5,
+            pointBackgroundColor: PURDUE.white,
+            pointBorderColor: PURDUE.black,
+            pointBorderWidth: 2.2,
+            tension: 0.15,
+            yAxisID: 'y1',
+            order: 0
+          },
+          ...progKeys.map(pk => ({
+            type: 'bar',
+            label: pk,
+            data: DATA.monthly.map(m => Number(m[pk] || 0)),
+            backgroundColor: CAT_COLORS[pk] || PURDUE.steel,
+            stack: 'photos',
+            yAxisID: 'y',
+            order: 2
+          }))
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, position: 'left', title: { display: true, text: 'Unique Photos', font: { weight: 'bold' } }, grid: { color: '#eceae6' } },
+          y1: { position: 'right', min: 0, max: 42, title: { display: true, text: 'Events Documented', color: PURDUE.aged, font: { weight: 'bold' } }, grid: { drawOnChartArea: false }, ticks: { color: PURDUE.aged } }
+        }
+      }
+    });
+
+    // PART 3D: CAMPUS ACTIVITY HEATMAP
+    const hours = ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
+    const hShort = ['8a','9a','10a','11a','12p','1p','2p','3p','4p','5p','6p','7p','8p'];
+    function hmStyle(v) {
+      if (v === 0) return 'background:#f7f6f3; color:#c4bfc0;';
+      if (v < 120) return `background:${PURDUE.dust}; color:${PURDUE.black};`;
+      if (v < 260) return `background:${PURDUE.gold}; color:${PURDUE.black};`;
+      if (v < 450) return `background:${PURDUE.field}; color:${PURDUE.black};`;
+      if (v < 700) return `background:${PURDUE.aged}; color:${PURDUE.white};`;
+      return `background:${PURDUE.black}; color:${PURDUE.gold};`;
+    }
+    let hmHtml = '<table class="hm-table"><thead><tr><th></th>' + hShort.map(h => `<th>${h}</th>`).join('') + '<th>Total</th></tr></thead><tbody>';
+    DATA.heatmap.forEach(row => {
+      hmHtml += `<tr><td class="day-lbl">${row.day_of_week.slice(0,3)}</td>`;
+      hours.forEach((h, idx) => {
+        const v = Number(row[h] || 0);
+        hmHtml += `<td class="hm-cell" style="${hmStyle(v)}" title="${row.day_of_week} at ${hShort[idx]}: ${v.toLocaleString()} photos">${v || '·'}</td>`;
+      });
+      hmHtml += `<td class="day-lbl" style="padding-left:0.5rem;">${Number(row.day_total_8am_8pm).toLocaleString()}</td></tr>`;
+    });
+    hmHtml += '</tbody></table>';
+    document.getElementById('heatmapContainer').innerHTML = hmHtml;
+
+    // PART 4A: DAILY (DEFAULT) & MONTHLY SMUGMUG DOWNLOADS (Lines IN FRONT: order 0 vs bars order 2)
+    let dlChart;
+    const dlDailyVals = DATA.dl_daily.map(d => d.downloads);
+    const dlRoll7 = dlDailyVals.map((_, i) => {
+      const slice = dlDailyVals.slice(Math.max(0, i - 6), i + 1);
+      return Math.round(slice.reduce((a, b) => a + b, 0) / slice.length);
+    });
+    const dlTotals = DATA.dl_monthly.map(m => Number(m.total_downloads));
+    const dlMax = Math.max(...dlTotals);
+
+    function renderDlChart(view) {
+      if (dlChart) dlChart.destroy();
+      const titleEl = document.getElementById('dlChartTitle');
+      if (view === 'daily') {
+        titleEl.textContent = 'Daily Photo Downloads (183 Days) & 7-Day Moving Average';
+        dlChart = new Chart(document.getElementById('dlMonthlyChart'), {
+          data: {
+            labels: DATA.dl_daily.map(d => d.date),
+            datasets: [
+              {
+                type: 'line',
+                label: '7-Day Moving Avg',
+                data: dlRoll7,
+                borderColor: PURDUE.rush,
+                backgroundColor: PURDUE.white,
+                borderWidth: 2.8,
+                pointRadius: 0,
+                pointHoverRadius: 5,
+                pointHoverBackgroundColor: PURDUE.white,
+                pointHoverBorderColor: PURDUE.black,
+                tension: 0.25,
+                order: 0
+              },
+              {
+                type: 'bar',
+                label: 'Daily Downloads',
+                data: dlDailyVals,
+                backgroundColor: dlDailyVals.map(v => v >= 5000 ? PURDUE.black : (v >= 2000 ? PURDUE.aged : PURDUE.gold)),
+                barPercentage: 1.0,
+                categoryPercentage: 0.92,
+                order: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'bottom' } },
+            scales: {
+              x: { grid: { display: false }, ticks: { maxTicksLimit: 7, callback: function(val) { const l = this.getLabelForValue(val); return l ? l.slice(5) : ''; } } },
+              y: { position: 'left', title: { display: true, text: 'Daily Photo Downloads', font: { weight: 'bold' } }, grid: { color: '#eceae6' } }
+            }
+          }
+        });
+      } else {
+        titleEl.textContent = 'Monthly Photo Downloads & Daily Mean';
+        dlChart = new Chart(document.getElementById('dlMonthlyChart'), {
+          data: {
+            labels: DATA.dl_monthly.map(m => m.month_label),
+            datasets: [
+              {
+                type: 'line',
+                label: 'Daily Mean',
+                data: DATA.dl_monthly.map(m => Number(m.daily_mean)),
+                borderColor: PURDUE.rush,
+                backgroundColor: PURDUE.white,
+                borderWidth: 3.2,
+                pointRadius: 6,
+                pointBackgroundColor: PURDUE.white,
+                pointBorderColor: PURDUE.black,
+                pointBorderWidth: 2.2,
+                yAxisID: 'y1',
+                order: 0
+              },
+              {
+                type: 'bar',
+                label: 'Monthly Downloads',
+                data: dlTotals,
+                backgroundColor: dlTotals.map(v => v === dlMax ? PURDUE.black : (v >= 40000 ? PURDUE.aged : PURDUE.gold)),
+                borderRadius: 5,
+                yAxisID: 'y',
+                order: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } },
+            scales: {
+              x: { grid: { display: false } },
+              y: { position: 'left', title: { display: true, text: 'Monthly Downloads', font: { weight: 'bold' } }, grid: { color: '#eceae6' } },
+              y1: { position: 'right', title: { display: true, text: 'Daily Mean', color: PURDUE.aged, font: { weight: 'bold' } }, grid: { drawOnChartArea: false }, ticks: { color: PURDUE.aged } }
+            }
+          }
+        });
+      }
+    }
+    renderDlChart('daily');
+    document.querySelectorAll('#dlViewGroup .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#dlViewGroup .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderDlChart(btn.dataset.view);
+      });
+    });
+
+    // PART 4B: MOST DOWNLOADED PHOTO GALLERIES (EXCL. #2026 FALL FLYERS)
+    let popChart;
+    function renderPopChart(n) {
+      const slice = DATA.pop_top10.slice(0, n);
+      const palette = [PURDUE.black, PURDUE.aged, PURDUE.rush, PURDUE.steel, PURDUE.gold, PURDUE.coolGray, PURDUE.field, PURDUE.railway, PURDUE.dust, PURDUE.steam];
+      if (popChart) popChart.destroy();
+      popChart = new Chart(document.getElementById('popChart'), {
+        type: 'bar',
+        data: {
+          labels: slice.map(r => `${r.rank}. ${POP_DISPLAY[r.name] || r.name}`),
+          datasets: [{
+            label: 'Photo Downloads',
+            data: slice.map(r => r.downloads),
+            backgroundColor: slice.map((_, i) => palette[i % palette.length]),
+            borderRadius: 5
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => `${ctx.raw.toLocaleString()} downloads (${slice[ctx.dataIndex].share}% of all photo galleries)` } }
+          },
+          scales: {
+            x: { grid: { color: '#eceae6' }, title: { display: true, text: 'Total Downloads', font: { weight: 'bold' } } },
+            y: { grid: { display: false }, ticks: { font: { weight: '600', size: 10.5 } } }
+          }
+        }
+      });
+    }
+    renderPopChart(5);
+    document.querySelectorAll('#popToggleGroup .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#popToggleGroup .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPopChart(Number(btn.dataset.n));
+      });
+    });
+
+    // PART 4C: INTERACTIVE ARCHIVE EXPLORER (FILTER BY PROGRAM TYPE / ALL PROGRAMS)
+    const catFilter = document.getElementById('evCatFilter');
+    DATA.categories.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.category;
+      opt.textContent = `${c.category} (${c.events_count})`;
+      catFilter.appendChild(opt);
+    });
+    function renderEventTable() {
+      const q = document.getElementById('evSearch').value.trim().toLowerCase();
+      const cat = catFilter.value;
+      const filtered = DATA.events.filter(e =>
+        (cat === 'ALL' || e.cat === cat) &&
+        (!q || e.name.toLowerCase().includes(q) || e.cat.toLowerCase().includes(q) || e.date.includes(q))
+      ).sort((a, b) => b.date.localeCompare(a.date));
+
+      document.getElementById('evCountBadge').textContent = `${filtered.length} event${filtered.length === 1 ? '' : 's'}`;
+      document.getElementById('evTableBody').innerHTML = filtered.map(e => `
+        <tr>
+          <td style="white-space:nowrap;">${e.date}</td>
+          <td><strong>${e.name}</strong> ${e.multi === 'Yes' ? '<span class="badge">Multi-Cam</span>' : ''}</td>
+          <td>${e.cat}</td>
+          <td class="num"><strong>${e.photos.toLocaleString()}</strong></td>
+          <td class="num">${e.videos || '—'}</td>
+          <td class="num">${e.raws || '—'}</td>
+          <td class="num">${e.gb.toFixed(2)}</td>
+        </tr>
+      `).join('');
+    }
+    document.getElementById('evSearch').addEventListener('input', renderEventTable);
+    catFilter.addEventListener('change', renderEventTable);
+    renderEventTable();
+
+    // PART 5: GEAR, CRAFT, FRAMING, STORAGE & COMPRESSION
+    new Chart(document.getElementById('camChart'), {
+      type: 'doughnut',
+      data: {
+        labels: DATA.cameras.map(c => c.camera_group),
+        datasets: [{ data: DATA.cameras.map(c => Number(c.photo_count)), backgroundColor: [PURDUE.gold, PURDUE.black, PURDUE.aged, PURDUE.rush, PURDUE.steel, PURDUE.steam], borderColor: PURDUE.white, borderWidth: 2 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 10.5 } } } } }
+    });
+
+    new Chart(document.getElementById('lensChart'), {
+      type: 'bar',
+      data: {
+        labels: DATA.lenses.map(l => l.lens_group),
+        datasets: [{ label: 'Photos', data: DATA.lenses.map(l => Number(l.photo_count)), backgroundColor: [PURDUE.steel, PURDUE.black, PURDUE.rush, PURDUE.aged, PURDUE.gold, PURDUE.steam], borderRadius: 4 }]
+      },
+      options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { color: '#eceae6' } }, y: { grid: { display: false }, ticks: { font: { size: 10.5, weight: '600' } } } } }
+    });
+
+    new Chart(document.getElementById('orientChart'), {
+      type: 'bar',
+      data: {
+        labels: DATA.orientation.map(o => o.category.replace('Lunch & Learn, Book Talk, Scholar in Residence', 'Lunch & Learn / Talks').replace('Language & Conversation Practice', 'Language & Conv.')),
+        datasets: [
+          { label: 'Landscape %', data: DATA.orientation.map(o => Number(o.landscape_pct)), backgroundColor: PURDUE.black, stack: 'o' },
+          { label: 'Portrait %', data: DATA.orientation.map(o => Number(o.portrait_pct)), backgroundColor: PURDUE.gold, stack: 'o' }
+        ]
+      },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 10.5 } } } },
+        scales: { x: { stacked: true, max: 100, grid: { color: '#eceae6' } }, y: { stacked: true, grid: { display: false }, ticks: { font: { size: 10, weight: '600' } } } }
+      }
+    });
+
+    new Chart(document.getElementById('storageChart'), {
+      type: 'bar',
+      data: {
+        labels: DATA.storage.map(s => s.storage_category),
+        datasets: [{ label: 'Storage (GB)', data: DATA.storage.map(s => Number(s.size_gb)), backgroundColor: [PURDUE.black, PURDUE.aged, PURDUE.steel, PURDUE.steam, PURDUE.rush, PURDUE.gold], borderRadius: 5 }]
+      },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { x: { grid: { color: '#eceae6' }, title: { display: true, text: 'Storage Used (GB)', font: { weight: 'bold' } } }, y: { grid: { display: false }, ticks: { font: { size: 10.5, weight: '600' } } } }
+      }
+    });
+
+    new Chart(document.getElementById('compChart'), {
+      type: 'bar',
+      data: {
+        labels: DATA.compression.map(c => c.event_name.length > 26 ? c.event_name.slice(0, 24) + '…' : c.event_name),
+        datasets: [
+          { label: 'Original JPG Avg (MB)', data: DATA.compression.map(c => Number(c.avg_orig_mb)), backgroundColor: PURDUE.black, borderRadius: 4 },
+          { label: 'Minimized Copy Avg (MB)', data: DATA.compression.map(c => Number(c.avg_min_mb)), backgroundColor: PURDUE.rush, borderRadius: 4 }
+        ]
+      },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } },
+        scales: { x: { grid: { color: '#eceae6' }, title: { display: true, text: 'Average File Size (MB)', font: { weight: 'bold' } } }, y: { grid: { display: false }, ticks: { font: { size: 10.5, weight: '600' } } } }
+      }
+    });
+
+    // PART 6: ACKNOWLEDGMENT — STUDENT (14) & STAFF (3) PHOTOGRAPHERS
+    document.getElementById('studentPhotogGrid').innerHTML = DATA.student_photographers.map(name => `
+      <div class="photog-pill">
+        <div class="ack-name">${name}</div>
+        <div class="ack-role">Student Photographer</div>
+      </div>
+    `).join('');
+
+    document.getElementById('staffPhotogGrid').innerHTML = DATA.staff_photographers.map(name => `
+      <div class="photog-pill" style="border-left-color: var(--aged);">
+        <div class="ack-name">${name}</div>
+        <div class="ack-role">AAARCC Staff Photographer</div>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>
