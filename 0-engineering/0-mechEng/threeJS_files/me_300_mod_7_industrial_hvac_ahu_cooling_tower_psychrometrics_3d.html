@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ME 300 Mod. 7 — Industrial HVAC AHU &amp; Induced-Draft Cooling Tower 3D</title>
+
+  <!-- ES Module Import Map for Three.js 0.160.0 and OrbitControls -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & STUDIO THEMES (Light Matte-Clay & Dark Architectural CAD)
+       ========================================================================= */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+      --bg-canvas: #efede8;
+      --hud-bg: rgba(251, 250, 247, 0.88);
+      --hud-border: rgba(44, 48, 56, 0.14);
+      --hud-shadow: 0 8px 26px rgba(28, 32, 38, 0.08);
+      --text-primary: #1e232a;
+      --text-secondary: #555e6c;
+      --text-muted: #7c8594;
+      --accent: #0e7490;
+      --accent-soft: rgba(14, 116, 144, 0.12);
+      --btn-bg: rgba(255, 255, 255, 0.85);
+      --btn-hover: rgba(255, 255, 255, 0.99);
+      --btn-active-bg: #1e232a;
+      --btn-active-text: #ffffff;
+      --slider-track: rgba(44, 48, 56, 0.16);
+      --divider: rgba(44, 48, 56, 0.10);
+      --label-bg: rgba(251, 250, 247, 0.92);
+      --label-text: #1e232a;
+      --label-dot: #0e7490;
+      --canvas-bg: rgba(255, 255, 255, 0.84);
+      --kpi-bg: rgba(14, 116, 144, 0.07);
+      --kpi-border: rgba(14, 116, 144, 0.22);
+
+      --cool-fg: #0369a1;
+      --cool-bg: rgba(14, 165, 233, 0.16);
+      --em-fg:   #047857;
+      --em-bg:   rgba(16, 185, 129, 0.16);
+      --amb-fg:  #b45309;
+      --amb-bg:  rgba(245, 158, 11, 0.16);
+      --hot-fg:  #c2410c;
+      --hot-bg:  rgba(249, 115, 22, 0.16);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0f141c;
+      --hud-bg: rgba(18, 25, 36, 0.86);
+      --hud-border: rgba(148, 163, 184, 0.20);
+      --hud-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --btn-bg: rgba(30, 41, 59, 0.82);
+      --btn-hover: rgba(51, 65, 85, 0.96);
+      --btn-active-bg: #38bdf8;
+      --btn-active-text: #0f172a;
+      --slider-track: rgba(148, 163, 184, 0.25);
+      --divider: rgba(148, 163, 184, 0.14);
+      --label-bg: rgba(15, 23, 42, 0.90);
+      --label-text: #e2e8f0;
+      --label-dot: #38bdf8;
+      --canvas-bg: rgba(15, 23, 42, 0.80);
+      --kpi-bg: rgba(56, 189, 248, 0.10);
+      --kpi-border: rgba(56, 189, 248, 0.26);
+
+      --cool-fg: #38bdf8;
+      --cool-bg: rgba(56, 189, 248, 0.20);
+      --em-fg:   #34d399;
+      --em-bg:   rgba(52, 211, 153, 0.20);
+      --amb-fg:  #fbbf24;
+      --amb-bg:  rgba(251, 191, 36, 0.20);
+      --hot-fg:  #fb923c;
+      --hot-bg:  rgba(251, 146, 60, 0.20);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       FROSTED-GLASS HUD PANELS (Compact for Fullscreen & 580px-tall Iframe)
+       ========================================================================= */
+    .hud-panel {
+      position: fixed;
+      z-index: 20;
+      background: var(--hud-bg);
+      backdrop-filter: blur(11px);
+      -webkit-backdrop-filter: blur(11px);
+      border: 1px solid var(--hud-border);
+      border-radius: 12px;
+      box-shadow: var(--hud-shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Top-Left Title & Mode Switcher */
+    #hud-title {
+      top: 10px;
+      left: 10px;
+      padding: 7px 11px;
+      width: 286px;
+    }
+
+    .title-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .course-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .status-pill.cool { background: var(--cool-bg); color: var(--cool-fg); }
+    .status-pill.em   { background: var(--em-bg);   color: var(--em-fg); }
+    .status-pill.amb  { background: var(--amb-bg);  color: var(--amb-fg); }
+    .status-pill.hot  { background: var(--hot-bg);  color: var(--hot-fg); }
+
+    .status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    #hud-title h1 {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .seg-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      background: var(--slider-track);
+      padding: 2.5px;
+      border-radius: 8px;
+    }
+
+    .seg-btn {
+      padding: 4px 4px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover { color: var(--text-primary); }
+
+    .seg-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Top-Right Compact Toolbar */
+    #hud-toolbar {
+      top: 10px;
+      right: 10px;
+      padding: 5px 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--accent);
+    }
+
+    .tool-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    .tool-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Bottom-Left Interactive Controls Card */
+    #hud-controls {
+      bottom: 10px;
+      left: 10px;
+      width: 286px;
+      padding: 8px 11px;
+      max-height: calc(100vh - 122px);
+      overflow-y: auto;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .panel-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .collapse-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 9.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .collapse-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    #controls-body {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #hud-controls.collapsed #controls-body { display: none; }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+
+    .chip-btn {
+      padding: 3.5px 2px;
+      font-size: 8.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .chip-btn:hover { border-color: var(--accent); background: var(--btn-hover); }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--slider-track);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .psy-note {
+      font-size: 8.8px;
+      color: var(--text-secondary);
+      line-height: 1.32;
+      padding-top: 4px;
+      border-top: 1px solid var(--divider);
+    }
+
+    /* Bottom-Right Live Telemetry & 2-Tab Psychrometric Diagrams Card */
+    #hud-telemetry {
+      bottom: 10px;
+      right: 10px;
+      width: 318px;
+      padding: 8px 11px;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 5px;
+    }
+
+    .kpi-card {
+      background: var(--kpi-bg);
+      border: 1px solid var(--kpi-border);
+      border-radius: 7px;
+      padding: 4px 6px;
+    }
+
+    .kpi-lbl {
+      font-size: 7.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.22;
+      white-space: nowrap;
+    }
+
+    .kpi-num.cool { color: var(--cool-fg); }
+    .kpi-num.em   { color: var(--em-fg); }
+    .kpi-num.amb  { color: var(--amb-fg); }
+    .kpi-num.hot  { color: var(--hot-fg); }
+
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .info-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3.5px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .tab-btn {
+      padding: 3.5px 5px;
+      border-radius: 6px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    #diag-canvas {
+      display: block;
+      width: 100%;
+      height: 124px;
+      border-radius: 8px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--hud-border);
+    }
+
+    /* =========================================================================
+       3D-PROJECTED ENGINEERING CALLOUT LABELS
+       ========================================================================= */
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .callout-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2.5px 7px;
+      border-radius: 999px;
+      background: var(--label-bg);
+      border: 1px solid var(--hud-border);
+      color: var(--label-text);
+      font-size: 9.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.16s ease;
+    }
+
+    .callout-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--label-dot);
+      flex-shrink: 0;
+    }
+
+    /* Compact responsive adjustments for 580px-tall embedded iframes */
+    @media (max-height: 620px), (max-width: 900px) {
+      #hud-title { width: 250px; padding: 6px 9px; }
+      #hud-title h1 { font-size: 11.5px; margin-bottom: 4px; }
+      #hud-controls { width: 250px; padding: 6px 9px; }
+      #hud-telemetry { width: 278px; padding: 6px 9px; }
+      .kpi-num { font-size: 10.5px; }
+      #diag-canvas { height: 96px; }
+      .tool-btn { padding: 4px 6px; font-size: 9.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D WebGL Viewport -->
+  <div id="canvas-container"></div>
+
+  <!-- Floating 3D Engineering Callout Labels -->
+  <div id="labels-layer"></div>
+
+  <!-- Top-Left Title & Mode Switcher -->
+  <div id="hud-title" class="hud-panel">
+    <div class="title-top">
+      <span class="course-tag">ME 300 · Mod 7 · Psychrometrics</span>
+      <span id="status-pill" class="status-pill cool">
+        <span class="status-dot"></span>
+        <span id="status-txt">Dehumidifying</span>
+      </span>
+    </div>
+    <h1>HVAC AHU &amp; Wet Cooling Tower</h1>
+    <div class="seg-2" role="tablist">
+      <button id="mode-ahu" class="seg-btn active" type="button">1. HVAC AHU Duct</button>
+      <button id="mode-tower" class="seg-btn" type="button">2. Wet Cooling Tower</button>
+    </div>
+  </div>
+
+  <!-- Top-Right Compact Toolbar -->
+  <div id="hud-toolbar" class="hud-panel">
+    <button id="btn-play" class="tool-btn active" type="button" title="Play / Pause Flow Animation">
+      <svg id="icon-play" viewBox="0 0 24 24" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+      <svg id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+      <span id="txt-play">Pause</span>
+    </button>
+
+    <button id="btn-cutaway" class="tool-btn active" type="button" title="Toggle Casing Cutaway">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v9l6 3"></path></svg>
+      <span>Cutaway</span>
+    </button>
+
+    <button id="btn-labels" class="tool-btn active" type="button" title="Toggle 3D Callout Labels">
+      <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+      <span>Labels</span>
+    </button>
+
+    <button id="btn-theme" class="tool-btn" type="button" title="Toggle Light / Dark Theme">
+      <svg id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <svg id="icon-sun" viewBox="0 0 24 24" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      <span id="txt-theme">Dark</span>
+    </button>
+
+    <button id="btn-reset" class="tool-btn" type="button" title="Reset Camera View">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+      <span>Reset</span>
+    </button>
+  </div>
+
+  <!-- Bottom-Left Interactive Controls Card -->
+  <div id="hud-controls" class="hud-panel">
+    <div class="panel-header" id="controls-toggle">
+      <span class="panel-title">Psychrometric Air Controls</span>
+      <button class="collapse-btn" id="collapse-label" type="button">Hide</button>
+    </div>
+    <div id="controls-body">
+      <!-- Climate Quick Presets -->
+      <div class="preset-row">
+        <button class="chip-btn" data-preset="humid" type="button">Humid Summer</button>
+        <button class="chip-btn" data-preset="arid" type="button">Hot Desert</button>
+        <button class="chip-btn" data-preset="mild" type="button">Mild Spring</button>
+      </div>
+
+      <!-- Inlet Dry-Bulb Temp T_db -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>Ambient Dry-Bulb T<sub>db</sub></span>
+          <span class="control-val" id="val-tdb">34.0 °C</span>
+        </div>
+        <input id="slider-tdb" type="range" min="15" max="45" step="0.5" value="34.0" />
+      </div>
+
+      <!-- Inlet Relative Humidity φ -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>Relative Humidity φ</span>
+          <span class="control-val" id="val-rh">70%</span>
+        </div>
+        <input id="slider-rh" type="range" min="10" max="95" step="1" value="70" />
+      </div>
+
+      <!-- Air Volumetric Flow Rate -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>Air Flow Rate V̇<sub>air</sub></span>
+          <span class="control-val" id="val-vdot">6.0 m³/s</span>
+        </div>
+        <input id="slider-vdot" type="range" min="2.0" max="15.0" step="0.5" value="6.0" />
+      </div>
+
+      <!-- Mode-Specific Control 1: AHU Cooling Coil Temp OR Tower Hot Water Temp -->
+      <div class="control-group" id="grp-ahu-coil">
+        <div class="control-top">
+          <span>Cooling Coil Temp T<sub>coil</sub></span>
+          <span class="control-val" id="val-tcoil">11.0 °C</span>
+        </div>
+        <input id="slider-tcoil" type="range" min="5" max="22" step="0.5" value="11.0" />
+      </div>
+
+      <div class="control-group" id="grp-ahu-reheat">
+        <div class="control-top">
+          <span>Reheat Supply Temp T<sub>sup</sub></span>
+          <span class="control-val" id="val-tsup">21.0 °C</span>
+        </div>
+        <input id="slider-tsup" type="range" min="12" max="28" step="0.5" value="21.0" />
+      </div>
+
+      <div class="control-group" id="grp-ct-twin" style="display:none;">
+        <div class="control-top">
+          <span>Hot Water Inlet T<sub>w,in</sub></span>
+          <span class="control-val" id="val-twin">42.0 °C</span>
+        </div>
+        <input id="slider-twin" type="range" min="32" max="52" step="0.5" value="42.0" />
+      </div>
+
+      <div class="psy-note" id="psy-note">
+        <strong>AHU Mode:</strong> Warm humid air cools below T<sub>dp</sub>, condensing water into the drip pan, then reheats at constant ω to comfortable RH.
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Live Telemetry & 2-Tab Psychrometric Diagrams Card -->
+  <div id="hud-telemetry" class="hud-panel">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-lbl">Humidity ω<sub>1</sub></div>
+        <div class="kpi-num cool" id="t-w1">23.7 g/kg</div>
+        <div class="kpi-sub" id="t-w2">Out: 8.2 g/kg</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Dew Point T<sub>dp</sub></div>
+        <div class="kpi-num cool" id="t-tdp">27.8 °C</div>
+        <div class="kpi-sub" id="t-pv">P_v = 3.73 kPa</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Wet Bulb T<sub>wb</sub></div>
+        <div class="kpi-num em" id="t-twb">29.2 °C</div>
+        <div class="kpi-sub" id="t-h1">h₁ = 95.2 kJ/kg</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl" id="lbl-mw">Condensate ṁ<sub>w</sub></div>
+        <div class="kpi-num cool" id="t-mw">0.104 kg/s</div>
+        <div class="kpi-sub" id="t-mwl">6.2 L/min</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl" id="lbl-q1">Cooling Q̇<sub>cool</sub></div>
+        <div class="kpi-num amb" id="t-q1">425 kW</div>
+        <div class="kpi-sub" id="t-q1sub">Latent 62%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl" id="lbl-q2">Supply RH φ<sub>3</sub></div>
+        <div class="kpi-num em" id="t-q2">52.6%</div>
+        <div class="kpi-sub" id="t-q2sub">Q̇_rh = 68 kW</div>
+      </div>
+    </div>
+
+    <div class="info-strip">
+      <span id="strip-left">Dry Air ṁ_a = 6.72 kg/s</span>
+      <span id="strip-right">P_atm = 101.3 kPa</span>
+    </div>
+
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="psych" type="button">Psychrometric Chart</button>
+      <button class="tab-btn" data-tab="energy" type="button" id="tab-2-btn">Sensible / Latent</button>
+    </div>
+    <canvas id="diag-canvas" width="296" height="124"></canvas>
+  </div>
+
+  <!-- =========================================================================
+       THREE.JS 3D PSYCHROMETRIC AHU & WET COOLING TOWER ENGINE
+       ========================================================================= -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    /* -------------------------------------------------------------------------
+       1. EXACT ASHRAE PSYCHROMETRIC SOLVER (P_atm = 101.325 kPa)
+       ------------------------------------------------------------------------- */
+    const P_ATM = 101.325; // kPa
+    const CP_A  = 1.005;   // kJ/(kg·K) dry air
+    const CP_V  = 1.860;   // kJ/(kg·K) water vapor
+    const CP_W  = 4.186;   // kJ/(kg·K) liquid water
+    const H_FG0 = 2501.3;  // kJ/kg latent heat at 0 °C
+    const R_A   = 0.28705; // kJ/(kg·K)
+
+    // Saturation vapor pressure of water (kPa) via Buck/Magnus equation
+    function pSatWater(T_C) {
+      return 0.61094 * Math.exp((17.625 * T_C) / (T_C + 243.04));
+    }
+
+    // Humidity ratio ω (kg_w / kg_da) from vapor pressure Pv (kPa)
+    function omegaFromPv(Pv) {
+      const pSafe = Math.max(0.001, Math.min(P_ATM * 0.92, Pv));
+      return 0.62198 * (pSafe / (P_ATM - pSafe));
+    }
+
+    function omegaSat(T_C) {
+      return omegaFromPv(pSatWater(T_C));
+    }
+
+    // Dew-point temperature (°C) from vapor pressure Pv (kPa)
+    function dewPointFromPv(Pv) {
+      const pSafe = Math.max(0.05, Pv);
+      const lnR = Math.log(pSafe / 0.61094);
+      return (243.04 * lnR) / (17.625 - lnR);
+    }
+
+    // Moist-air specific enthalpy (kJ / kg dry air)
+    function enthalpyAir(T_C, w) {
+      return CP_A * T_C + w * (H_FG0 + CP_V * T_C);
+    }
+
+    // Moist-air specific volume (m³ / kg dry air)
+    function specVolAir(T_C, w) {
+      return (R_A * (T_C + 273.15) / P_ATM) * (1.0 + 1.6078 * w);
+    }
+
+    // Exact adiabatic saturation wet-bulb temperature T_wb (°C) via bisection
+    function solveWetBulb(T_db, w) {
+      const h1 = enthalpyAir(T_db, w);
+      let lo = -10.0, hi = T_db;
+      for (let i = 0; i < 32; i++) {
+        const mid = 0.5 * (lo + hi);
+        const ws = omegaSat(mid);
+        const hs = enthalpyAir(mid, ws);
+        // Adiabatic saturation balance: h1 + (ws - w)*cp_w*Twb = hs
+        const lhs = h1 + (ws - w) * CP_W * mid;
+        if (lhs > hs) lo = mid; else hi = mid;
+      }
+      return 0.5 * (lo + hi);
+    }
+
+    function evalMoistAir(T_db, rhPct) {
+      const phi = Math.max(0.01, Math.min(1.0, rhPct / 100.0));
+      const Pg = pSatWater(T_db);
+      const Pv = phi * Pg;
+      const w = omegaFromPv(Pv);
+      const Tdp = dewPointFromPv(Pv);
+      const Twb = solveWetBulb(T_db, w);
+      const h = enthalpyAir(T_db, w);
+      const v = specVolAir(T_db, w);
+      return { T: T_db, rh: phi * 100.0, Pg, Pv, w, Tdp, Twb, h, v };
+    }
+
+    // Mode 1: Industrial HVAC AHU (Cooling, Dehumidification & Reheat)
+    function solveAHU(Tdb, rhPct, Vdot, Tcoil, Tsup) {
+      const s1 = evalMoistAir(Tdb, rhPct);
+      const ma = Vdot / s1.v; // kg dry air / s
+
+      const T2 = Math.min(Tdb, Tcoil);
+      const dehumidifying = T2 < s1.Tdp - 0.05;
+      let s2;
+      if (dehumidifying) {
+        s2 = evalMoistAir(T2, 100.0);
+      } else {
+        const Pv2 = s1.Pv;
+        const rh2 = Math.min(100.0, (Pv2 / pSatWater(T2)) * 100.0);
+        s2 = evalMoistAir(T2, rh2);
+      }
+
+      const mCond = Math.max(0, ma * (s1.w - s2.w)); // kg/s liquid condensate
+      const Q_cool_tot = Math.max(0, ma * (s1.h - s2.h) - mCond * CP_W * T2);
+      const Q_sens = Math.max(0, ma * (CP_A + s1.w * CP_V) * (s1.T - s2.T));
+      const Q_lat  = Math.max(0, Q_cool_tot - Q_sens);
+      const latentPct = Q_cool_tot > 0.1 ? (Q_lat / Q_cool_tot) * 100.0 : 0.0;
+
+      // Reheat (2 -> 3) at constant ω3 = ω2
+      const T3 = Math.max(T2, Tsup);
+      const Pv3 = (s2.w * P_ATM) / (0.62198 + s2.w);
+      const rh3 = Math.min(100.0, (Pv3 / pSatWater(T3)) * 100.0);
+      const s3 = evalMoistAir(T3, rh3);
+      const Q_reheat = Math.max(0, ma * (s3.h - s2.h));
+
+      return {
+        mode: 'ahu', ma, Vdot, s1, s2, s3,
+        dehumidifying, mCond,
+        Q_cool_tot, Q_sens, Q_lat, latentPct, Q_reheat
+      };
+    }
+
+    // Mode 2: Induced-Draft Counter-Flow Wet Cooling Tower
+    function solveCoolingTower(Tdb, rhPct, Vdot, Tw_in) {
+      // Scale air volume for industrial cooling tower capacity (~4x AHU duct flow)
+      const V_ct = Vdot * 4.5; // 9 .. 67.5 m³/s
+      const s1 = evalMoistAir(Tdb, rhPct);
+      const ma = V_ct / s1.v;  // kg_da / s
+      const mw_in = 22.0;      // kg/s hot condenser water entering top
+
+      // Thermodynamic wet-bulb limit: water cannot cool below ambient T_wb
+      const maxRange = Math.max(1.5, Tw_in - s1.Twb);
+      // Counter-flow tower effectiveness depends on air-to-water flow ratio G/L
+      const GL = ma / mw_in;
+      const effTower = Math.max(0.28, Math.min(0.84, 0.78 * (1.0 - Math.exp(-0.95 * GL))));
+      const range = maxRange * effTower;
+      const Tw_out = Math.max(s1.Twb + 1.8, Tw_in - range);
+      const approach = Tw_out - s1.Twb;
+
+      // Required enthalpy rise of air stream from exact water-side energy balance
+      const Q_water = mw_in * CP_W * (Tw_in - Tw_out); // kW
+      const h2_target = s1.h + Q_water / Math.max(0.5, ma);
+
+      // Solve exit saturated air temperature T_a2 (at 98% RH) matching h2_target
+      let lo = s1.Twb, hi = Math.min(62.0, Tw_in + 2.0);
+      for (let i = 0; i < 30; i++) {
+        const mid = 0.5 * (lo + hi);
+        if (evalMoistAir(mid, 98.0).h < h2_target) lo = mid; else hi = mid;
+      }
+      const Ta_out = 0.5 * (lo + hi);
+      const s2 = evalMoistAir(Ta_out, 98.0);
+
+      // Exact makeup water replacing evaporation
+      const mMakeup = Math.max(0, ma * (s2.w - s1.w)); // kg/s
+      const evapPct = (mMakeup / mw_in) * 100.0;
+      const Q_rej = ma * (s2.h - s1.h);
+      const Q_sens = ma * CP_A * (s2.T - s1.T);
+      const Q_lat  = Math.max(0, Q_rej - Q_sens);
+      const evapSharePct = Q_rej > 0.1 ? Math.min(100, Math.max(0, (Q_lat / Q_rej) * 100.0)) : 80.0;
+
+      return {
+        mode: 'tower', ma, Vdot: V_ct, mw_in,
+        s1, s2, Tw_in, Tw_out, range, approach, effTower,
+        mMakeup, evapPct, Q_rej, Q_sens, Q_lat, evapSharePct
+      };
+    }
+
+    const state = {
+      mode: 'ahu',       // 'ahu' | 'tower'
+      Tdb: 34.0,         // °C
+      rh: 70,            // %
+      Vdot: 6.0,         // m³/s
+      Tcoil: 11.0,       // °C (AHU)
+      Tsup: 21.0,        // °C (AHU)
+      Tw_in: 42.0,       // °C (Cooling Tower)
+      isPlaying: true,
+      cutaway: true,
+      showLabels: true,
+      theme: 'light',
+      diagTab: 'psych',  // 'psych' | 'energy'
+      res: null
+    };
+
+    function recompute() {
+      state.res = state.mode === 'ahu'
+        ? solveAHU(state.Tdb, state.rh, state.Vdot, state.Tcoil, state.Tsup)
+        : solveCoolingTower(state.Tdb, state.rh, state.Vdot, state.Tw_in);
+    }
+    recompute();
+
+    /* -------------------------------------------------------------------------
+       2. THREE.JS SCENE, CAMERA, RENDERER & ORBIT CONTROLS
+       ------------------------------------------------------------------------- */
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xefede8);
+
+    const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 120);
+    const CAM_PRESETS = {
+      ahu:   { pos: new THREE.Vector3(0.65, 3.05, 9.55), target: new THREE.Vector3(0.0, 1.55, 0.0) },
+      tower: { pos: new THREE.Vector3(2.85, 3.85, 9.65), target: new THREE.Vector3(0.0, 2.15, 0.0) }
+    };
+    camera.position.copy(CAM_PRESETS.ahu.pos);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(CAM_PRESETS.ahu.target);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 4.2;
+    controls.maxDistance = 19.0;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.update();
+
+    let camLerpActive = false;
+    const camGoalPos = new THREE.Vector3();
+    const camGoalTgt = new THREE.Vector3();
+    function transitionCam(m) {
+      camGoalPos.copy(CAM_PRESETS[m].pos);
+      camGoalTgt.copy(CAM_PRESETS[m].target);
+      camLerpActive = true;
+    }
+
+    /* -------------------------------------------------------------------------
+       3. STUDIO LIGHTING, PLINTH & MATTE-CLAY ARCHITECTURAL MATERIALS
+       ------------------------------------------------------------------------- */
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd8d3c8, 0.96);
+    hemiLight.position.set(0, 16, 0);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.24);
+    keyLight.position.set(8, 14, 10);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -8;
+    keyLight.shadow.camera.right = 8;
+    keyLight.shadow.camera.top = 8;
+    keyLight.shadow.camera.bottom = -4;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdce8f8, 0.56);
+    fillLight.position.set(-8, 6, 5);
+    scene.add(fillLight);
+
+    let gridHelper = new THREE.GridHelper(26, 26, 0xc8c3b8, 0xdcd8ce);
+    gridHelper.position.y = -0.24;
+    scene.add(gridHelper);
+
+    const shadowFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(36, 36),
+      new THREE.ShadowMaterial({ opacity: 0.11 })
+    );
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.position.y = -0.242;
+    shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
+
+    const edgeMaterials = [];
+    function makeEdgeMat(opacity = 0.28) {
+      const m = new THREE.LineBasicMaterial({ color: 0x2c3038, transparent: true, opacity });
+      edgeMaterials.push(m);
+      return m;
+    }
+    const stdEdgeMat = makeEdgeMat(0.28);
+    const fineEdgeMat = makeEdgeMat(0.16);
+
+    function addEdges(mesh, threshold = 22, mat = stdEdgeMat) {
+      const line = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, threshold), mat);
+      mesh.add(line);
+      return line;
+    }
+
+    const mats = {
+      plinth: new THREE.MeshStandardMaterial({ color: 0xe3dfd7, roughness: 0.88, metalness: 0.04 }),
+      clay: new THREE.MeshStandardMaterial({ color: 0xdad5cc, roughness: 0.78, metalness: 0.06 }),
+      galv: new THREE.MeshStandardMaterial({ color: 0xc2cbd4, roughness: 0.45, metalness: 0.52 }),
+      steelDark: new THREE.MeshStandardMaterial({ color: 0x3b4452, roughness: 0.48, metalness: 0.52 }),
+      aluminum: new THREE.MeshStandardMaterial({ color: 0xd0d7e0, roughness: 0.32, metalness: 0.74 }),
+      brass: new THREE.MeshStandardMaterial({ color: 0xc9a252, roughness: 0.32, metalness: 0.78 }),
+      copper: new THREE.MeshStandardMaterial({ color: 0xc26a3d, roughness: 0.30, metalness: 0.78 }),
+      filterPleat: new THREE.MeshStandardMaterial({ color: 0xede9de, roughness: 0.90, metalness: 0.02 }),
+      fillPack: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.72, metalness: 0.18 }),
+      pipeCold: new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.40, metalness: 0.42 }),
+      pipeHot: new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.40, metalness: 0.42 }),
+      pipeDrain: new THREE.MeshStandardMaterial({ color: 0x0e7490, roughness: 0.44, metalness: 0.45 }),
+      coolCoil: new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.35, roughness: 0.32, metalness: 0.55 }),
+      reheatCoil: new THREE.MeshStandardMaterial({ color: 0xea580c, emissive: 0xdc2626, emissiveIntensity: 0.48, roughness: 0.34, metalness: 0.50 }),
+      waterPool: new THREE.MeshPhysicalMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.20, transparent: true, opacity: 0.78, roughness: 0.12 }),
+      glass: new THREE.MeshPhysicalMaterial({ color: 0xe6f4f8, transparent: true, opacity: 0.22, roughness: 0.08, depthWrite: false })
+    };
+
+    const UP_AXIS = new THREE.Vector3(0, 1, 0);
+    function orientCyl(mesh, pA, pB) {
+      const d = new THREE.Vector3().subVectors(pB, pA);
+      if (d.length() < 1e-5) return;
+      mesh.position.copy(pA).addScaledVector(d, 0.5);
+      mesh.quaternion.setFromUnitVectors(UP_AXIS, d.normalize());
+    }
+
+    function buildRigidPipe(parent, waypoints, radius, mat) {
+      const pts = waypoints.map((p) => new THREE.Vector3(...p));
+      const grp = new THREE.Group();
+      parent.add(grp);
+      for (let i = 0; i < pts.length - 1; i++) {
+        const pA = pts[i], pB = pts[i + 1];
+        const l = pA.distanceTo(pB);
+        const seg = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, l, 14), mat);
+        orientCyl(seg, pA, pB); seg.castShadow = true; grp.add(seg);
+        if (l > 0.3) {
+          const dir = new THREE.Vector3().subVectors(pB, pA).normalize();
+          [0.08, l - 0.08].forEach((off) => {
+            const flg = new THREE.Mesh(new THREE.CylinderGeometry(radius * 1.42, radius * 1.42, 0.04, 14), mats.steelDark);
+            flg.position.copy(pA).addScaledVector(dir, off);
+            flg.quaternion.setFromUnitVectors(UP_AXIS, dir);
+            grp.add(flg);
+          });
+        }
+        if (i > 0) {
+          const elb = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.18, 12, 10), mat);
+          elb.position.copy(pts[i]); grp.add(elb);
+        }
+      }
+      // Hex brass nuts at ports
+      [[pts[0], pts[1]], [pts[pts.length - 1], pts[pts.length - 2]]].forEach(([pt, nb]) => {
+        const dir = new THREE.Vector3().subVectors(nb, pt).normalize();
+        const nut = new THREE.Mesh(new THREE.CylinderGeometry(radius * 1.75, radius * 1.75, 0.07, 6), mats.brass);
+        nut.position.copy(pt).addScaledVector(dir, 0.04);
+        nut.quaternion.setFromUnitVectors(UP_AXIS, dir);
+        grp.add(nut);
+      });
+      return grp;
+    }
+
+    const frontCovers = [];
+
+    /* =========================================================================
+       4. MODE 1: CUTAWAY INDUSTRIAL HVAC AIR-HANDLING UNIT (AHU DUCT)
+       ========================================================================= */
+    const ahuGroup = new THREE.Group();
+    scene.add(ahuGroup);
+
+    const ahuPlinth = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.24, 3.2), mats.plinth);
+    ahuPlinth.position.set(0, -0.12, 0); ahuPlinth.receiveShadow = true; ahuPlinth.castShadow = true;
+    addEdges(ahuPlinth, 15); ahuGroup.add(ahuPlinth);
+
+    const DUCT_Y = 1.56;
+    const DUCT_L = 6.6;
+    const DUCT_H = 1.62;
+    const DUCT_D = 1.52;
+
+    // Steel Cradle Legs supporting AHU Casing
+    [-2.55, 0.0, 2.55].forEach((lx) => {
+      [-0.65, 0.65].forEach((lz) => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.14, DUCT_Y - DUCT_H / 2, 0.14), mats.steelDark);
+        leg.position.set(lx, (DUCT_Y - DUCT_H / 2) / 2, lz); leg.castShadow = true; addEdges(leg, 18); ahuGroup.add(leg);
+      });
+    });
+
+    // Cutaway Sheet-Metal AHU Cabinet (Back, Top, Bottom Open Front + Toggleable Front Panel)
+    const aBack = new THREE.Mesh(new THREE.BoxGeometry(DUCT_L, DUCT_H, 0.10), mats.clay);
+    aBack.position.set(0, DUCT_Y, -DUCT_D / 2); aBack.castShadow = true; addEdges(aBack, 18); ahuGroup.add(aBack);
+    const aTop = new THREE.Mesh(new THREE.BoxGeometry(DUCT_L, 0.10, DUCT_D), mats.clay);
+    aTop.position.set(0, DUCT_Y + DUCT_H / 2, 0); aTop.castShadow = true; addEdges(aTop, 18); ahuGroup.add(aTop);
+    const aBot = new THREE.Mesh(new THREE.BoxGeometry(DUCT_L, 0.10, DUCT_D), mats.clay);
+    aBot.position.set(0, DUCT_Y - DUCT_H / 2, 0); aBot.receiveShadow = true; addEdges(aBot, 18); ahuGroup.add(aBot);
+
+    const aFrontCover = new THREE.Mesh(new THREE.BoxGeometry(DUCT_L, DUCT_H, 0.08), mats.clay);
+    aFrontCover.position.set(0, DUCT_Y, DUCT_D / 2); aFrontCover.visible = false; addEdges(aFrontCover, 18); ahuGroup.add(aFrontCover);
+    frontCovers.push(aFrontCover);
+
+    // Flanged Intake & Supply Duct Collars
+    [-DUCT_L / 2, DUCT_L / 2].forEach((fx) => {
+      const flg = new THREE.Mesh(new THREE.BoxGeometry(0.12, DUCT_H + 0.18, DUCT_D + 0.18), mats.steelDark);
+      flg.position.set(fx, DUCT_Y, 0); addEdges(flg, 18); ahuGroup.add(flg);
+    });
+
+    // 1. Inlet Damper Louvers (x = -3.15) & Pleated Air Filter Bank (x = -2.35)
+    for (let i = -2; i <= 2; i++) {
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.035, DUCT_D - 0.18), mats.steelDark);
+      blade.position.set(-3.12, DUCT_Y + i * 0.26, 0); blade.rotation.z = 0.22; ahuGroup.add(blade);
+    }
+    for (let i = -5; i <= 5; i++) {
+      const pleat = new THREE.Mesh(new THREE.BoxGeometry(0.14, DUCT_H - 0.18, 0.045), mats.filterPleat);
+      pleat.position.set(-2.38, DUCT_Y, i * 0.12); pleat.rotation.y = (i % 2 === 0 ? 0.35 : -0.35);
+      ahuGroup.add(pleat);
+    }
+
+    // 2. Chilled-Water Cooling & Dehumidifying Coil Bank (x = -0.85)
+    for (let r = 0; r < 6; r++) {
+      const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, DUCT_D - 0.22, 12), mats.coolCoil);
+      tube.rotation.x = Math.PI / 2;
+      tube.position.set(-0.85, DUCT_Y - 0.52 + r * 0.21, 0);
+      ahuGroup.add(tube);
+    }
+    for (let f = -5; f <= 5; f++) {
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(0.28, DUCT_H - 0.26, 0.014), mats.aluminum);
+      fin.position.set(-0.85, DUCT_Y + 0.04, f * 0.12); ahuGroup.add(fin);
+    }
+    // Rigid Blue Chilled-Water Supply & Return Pipes on Rear of Cooling Coil
+    buildRigidPipe(ahuGroup, [[-0.85, 0.15, -1.35], [-0.85, 0.15, -0.82], [-0.85, DUCT_Y - 0.45, -0.82]], 0.055, mats.pipeCold);
+    buildRigidPipe(ahuGroup, [[-0.85, DUCT_Y + 0.45, -0.82], [-0.85, DUCT_Y + 0.45, -1.35], [-0.85, 0.15, -1.35]], 0.055, mats.pipeCold);
+
+    // 3. Stainless Condensate Drip Pan + Drain Trap Pipe directly beneath Cooling Coil
+    const dripPan = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.10, DUCT_D - 0.16), mats.steelDark);
+    dripPan.position.set(-0.85, DUCT_Y - DUCT_H / 2 + 0.09, 0); addEdges(dripPan, 18); ahuGroup.add(dripPan);
+    const panWater = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.045, DUCT_D - 0.26), mats.waterPool);
+    panWater.position.set(-0.85, DUCT_Y - DUCT_H / 2 + 0.13, 0); ahuGroup.add(panWater);
+
+    // Rigid Condensate Drain Pipe exiting floor of AHU into collection bucket
+    buildRigidPipe(ahuGroup, [[-0.85, DUCT_Y - DUCT_H / 2 + 0.02, 0.45], [-0.85, 0.28, 0.45], [-0.85, 0.28, 1.05]], 0.036, mats.pipeDrain);
+    const condTank = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.44, 20), mats.glass);
+    condTank.position.set(-0.85, 0.22, 1.15); addEdges(condTank, 24, fineEdgeMat); ahuGroup.add(condTank);
+    const condFill = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.24, 18), mats.waterPool);
+    condFill.position.set(-0.85, 0.14, 1.15); ahuGroup.add(condFill);
+
+    // Animated Falling Condensate Droplets dripping from Cooling Coil into Drip Pan
+    const DROP_COUNT = 55;
+    const dropMesh = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.028, 6, 6),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.90 }),
+      DROP_COUNT
+    );
+    ahuGroup.add(dropMesh);
+    const dropParts = Array.from({ length: DROP_COUNT }, () => ({
+      x: -0.85 + (Math.random() - 0.5) * 0.24,
+      y: Math.random(),
+      z: (Math.random() - 0.5) * (DUCT_D - 0.35),
+      spd: 0.65 + Math.random() * 0.55
+    }));
+
+    // 4. Finned Reheat Coil Bank (x = +0.75) + Rigid Red Hot-Water Pipes
+    for (let r = 0; r < 5; r++) {
+      const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, DUCT_D - 0.22, 12), mats.reheatCoil);
+      tube.rotation.x = Math.PI / 2;
+      tube.position.set(0.75, DUCT_Y - 0.45 + r * 0.22, 0);
+      ahuGroup.add(tube);
+    }
+    buildRigidPipe(ahuGroup, [[0.75, 0.15, -1.35], [0.75, 0.15, -0.82], [0.75, DUCT_Y - 0.40, -0.82]], 0.052, mats.pipeHot);
+    buildRigidPipe(ahuGroup, [[0.75, DUCT_Y + 0.40, -0.82], [0.75, DUCT_Y + 0.40, -1.35], [0.75, 0.15, -1.35]], 0.052, mats.pipeHot);
+
+    // 5. Cutaway Supply Blower Fan (x = +2.25)
+    const ahuFanHub = new THREE.Group();
+    ahuFanHub.position.set(2.25, DUCT_Y, 0);
+    ahuGroup.add(ahuFanHub);
+    const fanShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.35, 16), mats.steelDark);
+    fanShaft.rotation.z = Math.PI / 2; ahuFanHub.add(fanShaft);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const b = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.56, 0.18), mats.aluminum);
+      b.position.set(0, Math.cos(a) * 0.35, Math.sin(a) * 0.35);
+      b.rotation.x = a; b.rotation.y = 0.42;
+      ahuFanHub.add(b);
+    }
+
+    // 220 Animated Moist-Air Stream Particles inside AHU Duct
+    const AHU_AIR_COUNT = 220;
+    const ahuAirMesh = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.046, 8, 6),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.84 }),
+      AHU_AIR_COUNT
+    );
+    ahuGroup.add(ahuAirMesh);
+    const ahuAirParts = Array.from({ length: AHU_AIR_COUNT }, (_, i) => ({
+      x: -3.55 + (i / AHU_AIR_COUNT) * 7.4,
+      yOff: (Math.random() - 0.5) * (DUCT_H - 0.36),
+      zOff: (Math.random() - 0.5) * (DUCT_D - 0.36),
+      ph: Math.random() * Math.PI * 2
+    }));
+
+    /* =========================================================================
+       5. MODE 2: CUTAWAY INDUCED-DRAFT WET COOLING TOWER
+       ========================================================================= */
+    const towerGroup = new THREE.Group();
+    towerGroup.visible = false;
+    scene.add(towerGroup);
+
+    const ctPlinth = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.24, 5.2), mats.plinth);
+    ctPlinth.position.set(0, -0.12, 0); ctPlinth.receiveShadow = true; ctPlinth.castShadow = true;
+    addEdges(ctPlinth, 15); towerGroup.add(ctPlinth);
+
+    const CT_W = 3.1, CT_H = 4.25, CT_D = 3.1;
+
+    // 1. Cold-Water Collection Basin at Base (y = 0..0.68)
+    const basinWalls = [
+      [0, 0.34, -CT_D / 2, CT_W, 0.68, 0.14],
+      [-CT_W / 2, 0.34, 0, 0.14, 0.68, CT_D],
+      [CT_W / 2, 0.34, 0, 0.14, 0.68, CT_D]
+    ];
+    basinWalls.forEach(([x, y, z, w, h, d]) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mats.clay);
+      m.position.set(x, y, z); m.castShadow = true; addEdges(m, 18); towerGroup.add(m);
+    });
+    const basinFrontGlass = new THREE.Mesh(new THREE.BoxGeometry(CT_W - 0.14, 0.62, 0.05), mats.glass);
+    basinFrontGlass.position.set(0, 0.34, CT_D / 2 - 0.04); towerGroup.add(basinFrontGlass);
+
+    const basinWater = new THREE.Mesh(new THREE.BoxGeometry(CT_W - 0.26, 0.44, CT_D - 0.26), mats.waterPool);
+    basinWater.position.set(0, 0.26, 0); towerGroup.add(basinWater);
+
+    // 2. Cutaway Upper Tower Casing (Open Front revealing Fill Packing, Sprays & Drift Eliminators)
+    const ctBack = new THREE.Mesh(new THREE.BoxGeometry(CT_W, CT_H - 0.68, 0.14), mats.clay);
+    ctBack.position.set(0, 0.68 + (CT_H - 0.68) / 2, -CT_D / 2); ctBack.castShadow = true; addEdges(ctBack, 18); towerGroup.add(ctBack);
+
+    [-CT_W / 2, CT_W / 2].forEach((sx) => {
+      // Upper solid side wall above air-intake louvers
+      const sideUp = new THREE.Mesh(new THREE.BoxGeometry(0.14, CT_H - 1.55, CT_D), mats.clay);
+      sideUp.position.set(sx, 1.55 + (CT_H - 1.55) / 2, 0); sideUp.castShadow = true; addEdges(sideUp, 18); towerGroup.add(sideUp);
+      // Lower Air-Intake Louver Blades (y = 0.72 .. 1.48)
+      for (let l = 0; l < 4; l++) {
+        const louv = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04, CT_D - 0.35), mats.steelDark);
+        louv.position.set(sx, 0.82 + l * 0.20, 0);
+        louv.rotation.z = sx < 0 ? -0.45 : 0.45;
+        towerGroup.add(louv);
+      }
+    });
+
+    const ctFrontCover = new THREE.Mesh(new THREE.BoxGeometry(CT_W, CT_H - 0.68, 0.10), mats.clay);
+    ctFrontCover.position.set(0, 0.68 + (CT_H - 0.68) / 2, CT_D / 2); ctFrontCover.visible = false;
+    addEdges(ctFrontCover, 18); towerGroup.add(ctFrontCover);
+    frontCovers.push(ctFrontCover);
+
+    // 3. Structured Corrugated Fill Packing Zone (y = 1.65 .. 2.75)
+    for (let layer = 0; layer < 4; layer++) {
+      for (let s = -5; s <= 5; s++) {
+        const slat = new THREE.Mesh(new THREE.BoxGeometry(CT_W - 0.38, 0.20, 0.035), mats.fillPack);
+        slat.position.set(0, 1.78 + layer * 0.25, s * 0.23);
+        slat.rotation.x = layer % 2 === 0 ? 0.32 : -0.32;
+        towerGroup.add(slat);
+      }
+    }
+
+    // 4. Overhead Hot-Water Distribution Header & Brass Spray Nozzles (y = 3.18)
+    buildRigidPipe(towerGroup, [
+      [-2.45, 0.22, 0], [-1.92, 0.22, 0], [-1.92, 3.22, 0], [1.25, 3.22, 0]
+    ], 0.085, mats.pipeHot);
+
+    for (let nx = -1.0; nx <= 1.0; nx += 0.5) {
+      for (let nz = -0.8; nz <= 0.8; nz += 0.8) {
+        const branch = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.75, 10), mats.pipeHot);
+        branch.rotation.x = Math.PI / 2; branch.position.set(nx, 3.22, 0);
+        if (nz === 0) towerGroup.add(branch);
+        const noz = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.12, 10), mats.brass);
+        noz.position.set(nx, 3.12, nz); towerGroup.add(noz);
+      }
+    }
+
+    // Cold-Water Basin Outlet Pipe (Right) & Float-Controlled Makeup Water Pipe (Front-Right)
+    buildRigidPipe(towerGroup, [[1.55, 0.28, -0.45], [2.65, 0.28, -0.45]], 0.085, mats.pipeCold);
+    buildRigidPipe(towerGroup, [[1.55, 0.42, 0.65], [2.45, 0.42, 0.65], [2.45, 0.12, 0.65]], 0.048, mats.pipeDrain);
+
+    // 5. Chevron Drift Eliminators (y = 3.68)
+    for (let d = -5; d <= 5; d++) {
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.22, CT_D - 0.35), mats.aluminum);
+      blade.position.set(d * 0.24, 3.68, 0); blade.rotation.z = 0.42;
+      towerGroup.add(blade);
+    }
+
+    // 6. Top Fan Deck, Cylindrical Shroud & Spinning 6-Blade Induced-Draft Axial Fan
+    const ctRoof = new THREE.Mesh(new THREE.BoxGeometry(CT_W + 0.16, 0.12, CT_D + 0.16), mats.steelDark);
+    ctRoof.position.set(0, CT_H, 0); addEdges(ctRoof, 18); towerGroup.add(ctRoof);
+
+    const fanShroud = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.28, 0.72, 32, 1, true), mats.clay);
+    fanShroud.position.set(0, CT_H + 0.36, 0); addEdges(fanShroud, 25); towerGroup.add(fanShroud);
+
+    const ctFanHub = new THREE.Group();
+    ctFanHub.position.set(0, CT_H + 0.28, 0);
+    towerGroup.add(ctFanHub);
+    const ctHubCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.22, 18), mats.steelDark);
+    ctFanHub.add(ctHubCyl);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const b = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.035, 0.24), mats.aluminum);
+      b.position.set(Math.cos(a) * 0.62, 0, Math.sin(a) * 0.62);
+      b.rotation.y = -a; b.rotation.x = 0.32;
+      ctFanHub.add(b);
+    }
+
+    // Animated Falling Water Spray Droplets (180 instances: orange-warm top -> cool-blue bottom)
+    const SPRAY_COUNT = 180;
+    const sprayMesh = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.036, 6, 6),
+      new THREE.MeshBasicMaterial({ color: 0xffffff }),
+      SPRAY_COUNT
+    );
+    towerGroup.add(sprayMesh);
+    const sprayParts = Array.from({ length: SPRAY_COUNT }, () => ({
+      x: (Math.random() - 0.5) * 2.45,
+      y: Math.random(),
+      z: (Math.random() - 0.5) * 2.45,
+      spd: 0.42 + Math.random() * 0.38
+    }));
+
+    // Animated Rising Moist Air & Saturated Exhaust Plume (140 instances)
+    const PLUME_COUNT = 140;
+    const plumeMesh = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.085, 8, 6),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.58 }),
+      PLUME_COUNT
+    );
+    towerGroup.add(plumeMesh);
+    const plumeParts = Array.from({ length: PLUME_COUNT }, (_, i) => ({
+      u: i / PLUME_COUNT,
+      side: i % 2 === 0 ? -1 : 1,
+      a: Math.random() * Math.PI * 2,
+      r: 0.15 + Math.random() * 0.85
+    }));
+
+    /* -------------------------------------------------------------------------
+       6. LIVE 2-TAB 2D CANVAS DIAGRAMS (Psychrometric Chart & Energy Breakdown)
+       ------------------------------------------------------------------------- */
+    const diagCanvas = document.getElementById('diag-canvas');
+    const dCtx = diagCanvas.getContext('2d');
+
+    function drawDiagram(tracerU) {
+      const w = diagCanvas.width, h = diagCanvas.height;
+      const isDark = state.theme === 'dark';
+      dCtx.clearRect(0, 0, w, h);
+
+      const padL = 26, padR = 24, padT = 10, padB = 16;
+      const pw = w - padL - padR, ph = h - padT - padB;
+
+      dCtx.strokeStyle = isDark ? 'rgba(148,163,184,0.35)' : 'rgba(44,48,56,0.28)';
+      dCtx.lineWidth = 1;
+      dCtx.beginPath();
+      dCtx.moveTo(padL, padT); dCtx.lineTo(padL, h - padB); dCtx.lineTo(w - padR, h - padB);
+      dCtx.stroke();
+
+      dCtx.fillStyle = isDark ? '#94a3b8' : '#555e6c';
+      dCtx.font = '600 8px Inter, sans-serif';
+      const r = state.res;
+
+      if (state.diagTab === 'psych') {
+        // TAB 1: LIVE ASHRAE PSYCHROMETRIC CHART (ω g/kg vs T_db °C)
+        const tMin = 0, tMax = 50;
+        const wMax = 0.046; // 46 g/kg
+        const mx = (T) => padL + Math.max(0, Math.min(1, (T - tMin) / (tMax - tMin))) * pw;
+        const my = (om) => padT + (1 - Math.max(0, Math.min(1, om / wMax))) * ph;
+
+        dCtx.fillText('ω', w - padR + 5, padT + 7);
+        dCtx.fillText('T_db (0..50 °C)', w - 78, h - 3);
+
+        // Draw right-side ω axis
+        dCtx.beginPath(); dCtx.moveTo(w - padR, padT); dCtx.lineTo(w - padR, h - padB); dCtx.stroke();
+
+        // Constant-RH Curves (20%, 40%, 60%, 80%, 100%)
+        [20, 40, 60, 80, 100].forEach((rhVal) => {
+          dCtx.beginPath();
+          let started = false;
+          for (let T = tMin; T <= tMax; T += 1.0) {
+            const om = omegaFromPv((rhVal / 100.0) * pSatWater(T));
+            if (om > wMax) break;
+            const x = mx(T), y = my(om);
+            if (!started) { dCtx.moveTo(x, y); started = true; } else dCtx.lineTo(x, y);
+          }
+          dCtx.strokeStyle = rhVal === 100
+            ? (isDark ? '#38bdf8' : '#0284c7')
+            : (isDark ? 'rgba(148,163,184,0.22)' : 'rgba(44,48,56,0.16)');
+          dCtx.lineWidth = rhVal === 100 ? 1.6 : 0.9;
+          dCtx.stroke();
+        });
+
+        // Subtle Constant Wet-Bulb Diagonal Lines (15, 25, 35 °C)
+        dCtx.save();
+        dCtx.setLineDash([2, 3]);
+        dCtx.strokeStyle = isDark ? 'rgba(52,211,153,0.25)' : 'rgba(4,120,87,0.20)';
+        [15, 25, 35].forEach((twb) => {
+          const wSat = omegaSat(twb);
+          if (wSat <= wMax) {
+            const hSat = enthalpyAir(twb, wSat);
+            const tDry0 = Math.min(tMax, hSat / CP_A);
+            dCtx.beginPath();
+            dCtx.moveTo(mx(twb), my(wSat));
+            dCtx.lineTo(mx(tDry0), my(0));
+            dCtx.stroke();
+          }
+        });
+        dCtx.restore();
+
+        if (r.mode === 'ahu') {
+          // AHU Process Path: 1 -> (Dew Point) -> 2 -> 3
+          const path = [{ T: r.s1.T, w: r.s1.w }];
+          if (r.dehumidifying) {
+            path.push({ T: r.s1.Tdp, w: r.s1.w });
+            for (let i = 1; i <= 8; i++) {
+              const Tc = r.s1.Tdp + (i / 8) * (r.s2.T - r.s1.Tdp);
+              path.push({ T: Tc, w: omegaSat(Tc) });
+            }
+          } else {
+            path.push({ T: r.s2.T, w: r.s2.w });
+          }
+          path.push({ T: r.s3.T, w: r.s3.w });
+
+          dCtx.beginPath();
+          path.forEach((pt, i) => i === 0 ? dCtx.moveTo(mx(pt.T), my(pt.w)) : dCtx.lineTo(mx(pt.T), my(pt.w)));
+          dCtx.strokeStyle = '#f97316';
+          dCtx.lineWidth = 2.0;
+          dCtx.stroke();
+
+          // State Dots 1, 2, 3
+          const pts3 = [
+            { s: r.s1, col: '#f97316', lbl: '1' },
+            { s: r.s2, col: '#0ea5e9', lbl: '2' },
+            { s: r.s3, col: '#10b981', lbl: '3' }
+          ];
+          dCtx.font = 'bold 8px JetBrains Mono, monospace';
+          pts3.forEach(({ s, col, lbl }) => {
+            const x = mx(s.T), y = my(s.w);
+            dCtx.beginPath(); dCtx.arc(x, y, 3.2, 0, Math.PI * 2);
+            dCtx.fillStyle = col; dCtx.fill();
+            dCtx.fillStyle = isDark ? '#f1f5f9' : '#1e232a';
+            dCtx.fillText(lbl, x + 4, y - 3);
+          });
+
+          // Animated tracer dot
+          const fIdx = tracerU * (path.length - 1);
+          const i0 = Math.floor(fIdx), i1 = Math.min(path.length - 1, i0 + 1), fr = fIdx - i0;
+          dCtx.beginPath();
+          dCtx.arc(
+            mx(path[i0].T + fr * (path[i1].T - path[i0].T)),
+            my(path[i0].w + fr * (path[i1].w - path[i0].w)),
+            2.8, 0, Math.PI * 2
+          );
+          dCtx.fillStyle = '#f59e0b'; dCtx.fill();
+        } else {
+          // Cooling Tower Air Path: Ambient 1 -> Warm Saturated Exhaust 2
+          dCtx.beginPath();
+          dCtx.moveTo(mx(r.s1.T), my(r.s1.w));
+          dCtx.lineTo(mx(r.s2.T), my(r.s2.w));
+          dCtx.strokeStyle = '#10b981';
+          dCtx.lineWidth = 2.1;
+          dCtx.stroke();
+
+          // Vertical markers for T_wb (wet-bulb limit) & T_w,out & T_w,in
+          [
+            { T: r.s1.Twb, col: '#0ea5e9' },
+            { T: r.Tw_out, col: '#10b981' },
+            { T: r.Tw_in,  col: '#f97316' }
+          ].forEach(({ T, col }) => {
+            dCtx.save(); dCtx.setLineDash([2, 2]);
+            dCtx.strokeStyle = col; dCtx.lineWidth = 1.1;
+            dCtx.beginPath(); dCtx.moveTo(mx(T), h - padB); dCtx.lineTo(mx(T), h - padB - 18); dCtx.stroke();
+            dCtx.restore();
+          });
+
+          const x1 = mx(r.s1.T), y1 = my(r.s1.w);
+          const x2 = mx(r.s2.T), y2 = my(r.s2.w);
+          dCtx.beginPath(); dCtx.arc(x1, y1, 3.2, 0, Math.PI * 2); dCtx.fillStyle = '#f59e0b'; dCtx.fill();
+          dCtx.beginPath(); dCtx.arc(x2, y2, 3.4, 0, Math.PI * 2); dCtx.fillStyle = '#0ea5e9'; dCtx.fill();
+
+          const tx = x1 + tracerU * (x2 - x1), ty = y1 + tracerU * (y2 - y1);
+          dCtx.beginPath(); dCtx.arc(tx, ty, 2.8, 0, Math.PI * 2); dCtx.fillStyle = '#10b981'; dCtx.fill();
+        }
+      } else {
+        // TAB 2: ENERGY BREAKDOWN (AHU) OR COUNTER-FLOW THERMAL PROFILE (COOLING TOWER)
+        if (r.mode === 'ahu') {
+          dCtx.fillText('kW', 5, padT + 7);
+          const bars = [
+            { lbl: 'Sensible', val: r.Q_sens,   col: '#0ea5e9' },
+            { lbl: 'Latent',   val: r.Q_lat,    col: '#0284c7' },
+            { lbl: 'Tot Cool', val: r.Q_cool_tot, col: '#0e7490' },
+            { lbl: 'Reheat',   val: r.Q_reheat, col: '#f97316' }
+          ];
+          const maxV = Math.max(50, r.Q_cool_tot * 1.15, r.Q_reheat * 1.15);
+          const bw = pw / (bars.length * 1.65);
+          bars.forEach((b, i) => {
+            const x = padL + 12 + i * (pw / bars.length);
+            const bh = Math.max(2, (b.val / maxV) * ph);
+            dCtx.fillStyle = b.col;
+            dCtx.fillRect(x, h - padB - bh, bw, bh);
+            dCtx.fillStyle = isDark ? '#e2e8f0' : '#1e232a';
+            dCtx.font = 'bold 7.5px JetBrains Mono, monospace';
+            dCtx.fillText(`${Math.round(b.val)}`, x, h - padB - bh - 3);
+            dCtx.fillStyle = isDark ? '#94a3b8' : '#555e6c';
+            dCtx.font = '600 7.5px Inter, sans-serif';
+            dCtx.fillText(b.lbl, x - 2, h - 3);
+          });
+        } else {
+          // Counter-Flow Water T vs Air Wet-Bulb T across Tower Height (Bottom z=0 -> Top z=1)
+          const tMin = Math.max(5, r.s1.Twb - 4), tMax = Math.max(54, r.Tw_in + 4);
+          const mx = (z) => padL + z * pw;
+          const my = (T) => padT + (1 - Math.max(0, Math.min(1, (T - tMin) / (tMax - tMin)))) * ph;
+
+          dCtx.fillText('T °C', 3, padT + 7);
+          dCtx.fillText('Tower Height (Bot → Top)', w - 108, h - 3);
+
+          // Water line (Top T_w,in -> Bottom T_w,out)
+          dCtx.strokeStyle = '#f97316'; dCtx.lineWidth = 2.0;
+          dCtx.beginPath(); dCtx.moveTo(mx(0), my(r.Tw_out)); dCtx.lineTo(mx(1), my(r.Tw_in)); dCtx.stroke();
+
+          // Air Wet-Bulb line (Bottom T_wb,1 -> Top T_a,out)
+          dCtx.strokeStyle = '#0ea5e9'; dCtx.lineWidth = 2.0;
+          dCtx.beginPath(); dCtx.moveTo(mx(0), my(r.s1.Twb)); dCtx.lineTo(mx(1), my(r.s2.T)); dCtx.stroke();
+
+          // Highlighted Approach Gap at Bottom (z=0)
+          dCtx.strokeStyle = '#10b981'; dCtx.lineWidth = 2.2;
+          dCtx.beginPath(); dCtx.moveTo(mx(0.03), my(r.Tw_out)); dCtx.lineTo(mx(0.03), my(r.s1.Twb)); dCtx.stroke();
+
+          dCtx.font = 'bold 7.5px JetBrains Mono, monospace';
+          dCtx.fillStyle = '#10b981';
+          dCtx.fillText(`Appr=${r.approach.toFixed(1)}K`, mx(0.06), (my(r.Tw_out) + my(r.s1.Twb)) / 2 + 3);
+          dCtx.fillStyle = '#f97316';
+          dCtx.fillText(`Water ${r.Tw_in.toFixed(0)}→${r.Tw_out.toFixed(1)}°C`, mx(0.45), padT + 9);
+        }
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       7. FLOATING 3D ENGINEERING CALLOUT LABELS
+       ------------------------------------------------------------------------- */
+    const labelsLayer = document.getElementById('labels-layer');
+    const CALLOUTS = {
+      ahu: [
+        { text: 'Inlet Humid Air (T_db, φ₁)', pos: new THREE.Vector3(-2.95, DUCT_Y + 1.05, 0) },
+        { text: 'Cooling & Dehumidifying Coil', pos: new THREE.Vector3(-0.85, DUCT_Y + 1.05, 0) },
+        { text: 'Condensate Drip Pan (ṁ_w)', pos: new THREE.Vector3(-0.85, 0.55, 1.15) },
+        { text: 'Reheat Coil (ω = const)', pos: new THREE.Vector3(0.75, DUCT_Y + 1.05, 0) },
+        { text: 'Supply Blower (State 3)', pos: new THREE.Vector3(2.45, DUCT_Y + 1.05, 0) }
+      ],
+      tower: [
+        { text: 'Induced-Draft Fan & Plume', pos: new THREE.Vector3(0.0, CT_H + 1.15, 0) },
+        { text: 'Hot Water Spray Nozzles (T_w,in)', pos: new THREE.Vector3(-1.35, 3.45, 0.35) },
+        { text: 'Counter-Flow Fill Packing', pos: new THREE.Vector3(0.0, 2.25, 1.45) },
+        { text: 'Ambient Air Intake Louvers', pos: new THREE.Vector3(-1.85, 1.15, 0.35) },
+        { text: 'Cold Basin & Makeup Water (ṁ_w)', pos: new THREE.Vector3(1.85, 0.58, 0.65) }
+      ]
+    };
+
+    const calloutEls = Array.from({ length: 5 }, () => {
+      const el = document.createElement('div');
+      el.className = 'callout-label';
+      el.innerHTML = `<span class="callout-dot"></span><span class="c-txt"></span>`;
+      labelsLayer.appendChild(el);
+      return el;
+    });
+
+    const hudIds = ['hud-title', 'hud-toolbar', 'hud-controls', 'hud-telemetry'];
+    const projV = new THREE.Vector3();
+
+    function updateCallouts() {
+      if (!state.showLabels) { labelsLayer.style.display = 'none'; return; }
+      labelsLayer.style.display = 'block';
+      const defs = CALLOUTS[state.mode];
+      const w = window.innerWidth, h = window.innerHeight;
+      const hudRects = hudIds.map((id) => document.getElementById(id).getBoundingClientRect());
+
+      defs.forEach((def, idx) => {
+        const el = calloutEls[idx];
+        el.querySelector('.c-txt').textContent = def.text;
+        projV.copy(def.pos).project(camera);
+        if (projV.z > 1) { el.style.opacity = '0'; return; }
+        const px = (projV.x * 0.5 + 0.5) * w;
+        const py = (-projV.y * 0.5 + 0.5) * h;
+        el.style.left = `${px}px`; el.style.top = `${py}px`;
+        const r = el.getBoundingClientRect();
+        let ov = false;
+        for (const hr of hudRects) {
+          if (!(r.right < hr.left - 4 || r.left > hr.right + 4 || r.bottom < hr.top - 4 || r.top > hr.bottom + 4)) {
+            ov = true; break;
+          }
+        }
+        el.style.opacity = ov ? '0' : '1';
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       8. HUD TELEMETRY & INTERACTIVE CONTROLS WIRING
+       ------------------------------------------------------------------------- */
+    function updateAll() {
+      // Clamp Tsup >= Tcoil in AHU mode
+      if (state.Tsup < state.Tcoil) {
+        state.Tsup = state.Tcoil;
+        document.getElementById('slider-tsup').value = state.Tsup;
+      }
+
+      recompute();
+      const r = state.res;
+
+      // Control readouts
+      document.getElementById('val-tdb').textContent   = `${state.Tdb.toFixed(1)} °C`;
+      document.getElementById('val-rh').textContent    = `${state.rh}%`;
+      document.getElementById('val-vdot').textContent  = state.mode === 'ahu'
+        ? `${state.Vdot.toFixed(1)} m³/s`
+        : `${r.Vdot.toFixed(1)} m³/s`;
+      document.getElementById('val-tcoil').textContent = `${state.Tcoil.toFixed(1)} °C`;
+      document.getElementById('val-tsup').textContent  = `${state.Tsup.toFixed(1)} °C`;
+      document.getElementById('val-twin').textContent  = `${state.Tw_in.toFixed(1)} °C`;
+
+      // Common Ambient Psychrometric KPIs
+      document.getElementById('t-w1').textContent  = `${(r.s1.w * 1000).toFixed(1)} g/kg`;
+      document.getElementById('t-tdp').textContent = `${r.s1.Tdp.toFixed(1)} °C`;
+      document.getElementById('t-pv').textContent  = `P_v = ${r.s1.Pv.toFixed(2)} kPa`;
+      document.getElementById('t-twb').textContent = `${r.s1.Twb.toFixed(1)} °C`;
+      document.getElementById('t-h1').textContent  = `h₁ = ${r.s1.h.toFixed(1)} kJ/kg`;
+      document.getElementById('strip-left').textContent = `Dry Air ṁ_a = ${r.ma.toFixed(2)} kg/s`;
+
+      const pill = document.getElementById('status-pill');
+      const pTxt = document.getElementById('status-txt');
+
+      if (r.mode === 'ahu') {
+        document.getElementById('t-w2').textContent    = `Out: ${(r.s3.w * 1000).toFixed(1)} g/kg`;
+        document.getElementById('lbl-mw').innerHTML    = 'Condensate ṁ<sub>w</sub>';
+        document.getElementById('t-mw').textContent    = `${r.mCond.toFixed(3)} kg/s`;
+        document.getElementById('t-mwl').textContent   = `${(r.mCond * 60).toFixed(1)} L/min`;
+        document.getElementById('lbl-q1').innerHTML    = 'Cooling Q̇<sub>cool</sub>';
+        document.getElementById('t-q1').textContent    = `${r.Q_cool_tot.toFixed(0)} kW`;
+        document.getElementById('t-q1sub').textContent = `Latent ${Math.round(r.latentPct)}%`;
+        document.getElementById('lbl-q2').innerHTML    = 'Supply RH φ<sub>3</sub>';
+        document.getElementById('t-q2').textContent    = `${r.s3.rh.toFixed(1)}%`;
+        document.getElementById('t-q2sub').textContent = `Q̇_rh = ${r.Q_reheat.toFixed(0)} kW`;
+        document.getElementById('strip-right').textContent = `Supply: ${r.s3.T.toFixed(1)}°C / ${Math.round(r.s3.rh)}% RH`;
+
+        if (r.dehumidifying) {
+          pill.className = 'status-pill cool'; pTxt.textContent = 'Dehumidifying (T_coil < T_dp)';
+        } else {
+          pill.className = 'status-pill amb'; pTxt.textContent = 'Sensible Cooling Only';
+        }
+        document.getElementById('psy-note').innerHTML = r.dehumidifying
+          ? `<strong>Dehumidifying Active:</strong> T<sub>coil</sub> (${state.Tcoil}°C) &lt; T<sub>dp</sub> (${r.s1.Tdp.toFixed(1)}°C) → water condenses at ${(r.mCond * 60).toFixed(1)} L/min.`
+          : `<strong>Sensible Cooling Only:</strong> T<sub>coil</sub> ≥ T<sub>dp</sub> → no condensation (ω constant, ṁ<sub>cond</sub> = 0).`;
+
+        // Scale Reheat glow & Condensate tank water level
+        mats.reheatCoil.emissiveIntensity = 0.15 + Math.min(1.0, r.Q_reheat / 140) * 0.95;
+        condFill.visible = r.dehumidifying;
+        panWater.visible = r.dehumidifying;
+      } else {
+        document.getElementById('t-w2').textContent    = `Plume: ${(r.s2.w * 1000).toFixed(1)} g/kg`;
+        document.getElementById('lbl-mw').innerHTML    = 'Makeup ṁ<sub>w</sub>';
+        document.getElementById('t-mw').textContent    = `${r.mMakeup.toFixed(3)} kg/s`;
+        document.getElementById('t-mwl').textContent   = `${(r.mMakeup * 60).toFixed(1)} L/min (${r.evapPct.toFixed(1)}%)`;
+        document.getElementById('lbl-q1').innerHTML    = 'Water Out T<sub>w,out</sub>';
+        document.getElementById('t-q1').textContent    = `${r.Tw_out.toFixed(1)} °C`;
+        document.getElementById('t-q1sub').textContent = `Range ${r.range.toFixed(1)} K`;
+        document.getElementById('lbl-q2').innerHTML    = 'Approach ΔT';
+        document.getElementById('t-q2').textContent    = `${r.approach.toFixed(1)} K`;
+        document.getElementById('t-q2sub').textContent = `Q̇ = ${(r.Q_rej / 1000).toFixed(2)} MW`;
+        document.getElementById('strip-right').textContent = `Evap Heat Share: ${Math.round(r.evapSharePct)}%`;
+
+        if (r.approach < 5.0) {
+          pill.className = 'status-pill em'; pTxt.textContent = 'High-Eff. Evaporative Cooling';
+        } else if (state.rh > 80) {
+          pill.className = 'status-pill amb'; pTxt.textContent = 'High Ambient RH Limits Cooling';
+        } else {
+          pill.className = 'status-pill cool'; pTxt.textContent = 'Counter-Flow Tower Active';
+        }
+        document.getElementById('psy-note').innerHTML = `<strong>Wet-Bulb Limit:</strong> Water cools from ${state.Tw_in.toFixed(1)}°C → ${r.Tw_out.toFixed(1)}°C (approaching T<sub>wb</sub> = ${r.s1.Twb.toFixed(1)}°C); ${Math.round(r.evapSharePct)}% of heat rejected by evaporation.`;
+      }
+    }
+
+    function setMode(m) {
+      state.mode = m;
+      const isAhu = m === 'ahu';
+      ahuGroup.visible = isAhu;
+      towerGroup.visible = !isAhu;
+
+      document.getElementById('mode-ahu').classList.toggle('active', isAhu);
+      document.getElementById('mode-tower').classList.toggle('active', !isAhu);
+      document.getElementById('grp-ahu-coil').style.display = isAhu ? 'flex' : 'none';
+      document.getElementById('grp-ahu-reheat').style.display = isAhu ? 'flex' : 'none';
+      document.getElementById('grp-ct-twin').style.display = isAhu ? 'none' : 'flex';
+      document.getElementById('tab-2-btn').textContent = isAhu ? 'Sensible / Latent' : 'Tower T Profile';
+
+      transitionCam(m);
+      updateAll();
+    }
+
+    document.getElementById('mode-ahu').addEventListener('click', () => setMode('ahu'));
+    document.getElementById('mode-tower').addEventListener('click', () => setMode('tower'));
+
+    const CLIMATE_PRESETS = {
+      humid: { Tdb: 35.0, rh: 78 },
+      arid:  { Tdb: 40.0, rh: 18 },
+      mild:  { Tdb: 24.0, rh: 52 }
+    };
+    document.querySelectorAll('.chip-btn[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = CLIMATE_PRESETS[btn.dataset.preset];
+        state.Tdb = p.Tdb; state.rh = p.rh;
+        document.getElementById('slider-tdb').value = p.Tdb;
+        document.getElementById('slider-rh').value = p.rh;
+        updateAll();
+      });
+    });
+
+    document.getElementById('slider-tdb').addEventListener('input',   (e) => { state.Tdb = parseFloat(e.target.value); updateAll(); });
+    document.getElementById('slider-rh').addEventListener('input',    (e) => { state.rh = parseInt(e.target.value, 10); updateAll(); });
+    document.getElementById('slider-vdot').addEventListener('input',  (e) => { state.Vdot = parseFloat(e.target.value); updateAll(); });
+    document.getElementById('slider-tcoil').addEventListener('input', (e) => { state.Tcoil = parseFloat(e.target.value); updateAll(); });
+    document.getElementById('slider-tsup').addEventListener('input',  (e) => { state.Tsup = parseFloat(e.target.value); updateAll(); });
+    document.getElementById('slider-twin').addEventListener('input',  (e) => { state.Tw_in = parseFloat(e.target.value); updateAll(); });
+
+    document.querySelectorAll('.tab-btn[data-tab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.diagTab = b.dataset.tab;
+        document.querySelectorAll('.tab-btn[data-tab]').forEach((x) => x.classList.toggle('active', x === b));
+      });
+    });
+
+    document.getElementById('controls-toggle').addEventListener('click', () => {
+      const p = document.getElementById('hud-controls');
+      p.classList.toggle('collapsed');
+      document.getElementById('collapse-label').textContent = p.classList.contains('collapsed') ? 'Show' : 'Hide';
+    });
+
+    const btnPlay = document.getElementById('btn-play');
+    btnPlay.addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      btnPlay.classList.toggle('active', state.isPlaying);
+      document.getElementById('icon-play').style.display = state.isPlaying ? 'none' : 'block';
+      document.getElementById('icon-pause').style.display = state.isPlaying ? 'block' : 'none';
+      document.getElementById('txt-play').textContent = state.isPlaying ? 'Pause' : 'Play';
+    });
+
+    const btnCut = document.getElementById('btn-cutaway');
+    btnCut.addEventListener('click', () => {
+      state.cutaway = !state.cutaway;
+      btnCut.classList.toggle('active', state.cutaway);
+      frontCovers.forEach((m) => (m.visible = !state.cutaway));
+    });
+
+    const btnLbl = document.getElementById('btn-labels');
+    btnLbl.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      btnLbl.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => transitionCam(state.mode));
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const next = state.theme === 'light' ? 'dark' : 'light';
+      state.theme = next;
+      document.documentElement.setAttribute('data-theme', next);
+      const isDark = next === 'dark';
+      document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
+      document.getElementById('icon-sun').style.display = isDark ? 'block' : 'none';
+      document.getElementById('txt-theme').textContent = isDark ? 'Light' : 'Dark';
+
+      scene.background.setHex(isDark ? 0x0f141c : 0xefede8);
+      hemiLight.color.setHex(isDark ? 0xcbd5e1 : 0xffffff);
+      hemiLight.groundColor.setHex(isDark ? 0x1e293b : 0xd8d3c8);
+      mats.plinth.color.setHex(isDark ? 0x1e293b : 0xe3dfd7);
+      mats.clay.color.setHex(isDark ? 0x334155 : 0xdad5cc);
+      scene.remove(gridHelper);
+      gridHelper = new THREE.GridHelper(26, 26, isDark ? 0x334155 : 0xc8c3b8, isDark ? 0x1e293b : 0xdcd8ce);
+      gridHelper.position.y = -0.24;
+      scene.add(gridHelper);
+
+      edgeMaterials.forEach((m) => {
+        m.color.setHex(isDark ? 0x7dd3fc : 0x2c3038);
+        m.opacity = isDark ? 0.34 : 0.26;
+      });
+    });
+
+    /* -------------------------------------------------------------------------
+       9. ANIMATION LOOP (AHU Air & Condensate, Cooling Tower Sprays & Plume)
+       ------------------------------------------------------------------------- */
+    const clock = new THREE.Clock();
+    const dummy = new THREE.Object3D();
+    const tmpCol = new THREE.Color();
+    let tracerU = 0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+      const r = state.res;
+
+      if (camLerpActive) {
+        camera.position.lerp(camGoalPos, Math.min(1, dt * 6.5));
+        controls.target.lerp(camGoalTgt, Math.min(1, dt * 6.5));
+        if (camera.position.distanceTo(camGoalPos) < 0.03) camLerpActive = false;
+      }
+
+      if (state.isPlaying) {
+        const flowScale = 0.55 + (state.Vdot / 15.0) * 1.45;
+
+        if (state.mode === 'ahu') {
+          // Spin Supply Blower
+          ahuFanHub.rotation.x += dt * 7.5 * flowScale;
+
+          // Advance 220 Moist-Air Particles through AHU Duct (State 1 -> Coil 2 -> Reheat 3)
+          for (let i = 0; i < AHU_AIR_COUNT; i++) {
+            const p = ahuAirParts[i];
+            p.x += dt * 2.1 * flowScale;
+            if (p.x > 3.85) p.x = -3.55;
+            const wave = Math.sin(p.x * 2.5 + p.ph + elapsed * 3.0) * 0.04;
+            dummy.position.set(p.x, DUCT_Y + p.yOff + wave, p.zOff);
+            dummy.scale.setScalar(1.0);
+            dummy.updateMatrix();
+            ahuAirMesh.setMatrixAt(i, dummy.matrix);
+
+            // Color maps thermal/humidity shift: Warm Humid Orange -> Cold Saturated Blue -> Comfort Mint-Cyan
+            if (p.x < -0.85) {
+              tmpCol.setHex(0xf97316);
+            } else if (p.x < 0.75) {
+              tmpCol.setHex(0x0ea5e9);
+            } else {
+              const rhF = Math.min(1, Math.max(0, (r.s3.T - r.s2.T) / 14.0));
+              tmpCol.setHex(0x0ea5e9).lerp(new THREE.Color(0x10b981), rhF);
+            }
+            ahuAirMesh.setColorAt(i, tmpCol);
+          }
+          ahuAirMesh.instanceMatrix.needsUpdate = true;
+          if (ahuAirMesh.instanceColor) ahuAirMesh.instanceColor.needsUpdate = true;
+
+          // Falling Condensate Droplets when Dehumidifying
+          const activeDrops = r.dehumidifying ? Math.max(10, Math.min(DROP_COUNT, Math.round(r.mCond * 420))) : 0;
+          for (let i = 0; i < DROP_COUNT; i++) {
+            const dp = dropParts[i];
+            if (i < activeDrops) {
+              dp.y = (dp.y + dt * dp.spd) % 1.0;
+              dummy.position.set(dp.x, (DUCT_Y + 0.45) - dp.y * 1.15, dp.z);
+              dummy.scale.setScalar(1.0);
+            } else {
+              dummy.scale.setScalar(0);
+            }
+            dummy.updateMatrix();
+            dropMesh.setMatrixAt(i, dummy.matrix);
+          }
+          dropMesh.instanceMatrix.needsUpdate = true;
+        } else {
+          // Spin Top Induced-Draft Axial Fan
+          ctFanHub.rotation.y += dt * 5.8 * flowScale;
+
+          // Falling Water Spray Droplets (Orange-Warm at nozzles -> Cool Blue at basin)
+          const cHot = new THREE.Color(0xf97316);
+          const cCold = new THREE.Color(0x0ea5e9);
+          for (let i = 0; i < SPRAY_COUNT; i++) {
+            const sp = sprayParts[i];
+            sp.y = (sp.y + dt * sp.spd) % 1.0;
+            const wy = 3.08 - sp.y * 2.68;
+            dummy.position.set(sp.x, wy, sp.z);
+            dummy.scale.setScalar(1.0);
+            dummy.updateMatrix();
+            sprayMesh.setMatrixAt(i, dummy.matrix);
+
+            tmpCol.copy(cHot).lerp(cCold, sp.y);
+            sprayMesh.setColorAt(i, tmpCol);
+          }
+          sprayMesh.instanceMatrix.needsUpdate = true;
+          if (sprayMesh.instanceColor) sprayMesh.instanceColor.needsUpdate = true;
+
+          // Rising Ambient Air -> Warm Saturated Exhaust Plume above Fan Shroud
+          for (let i = 0; i < PLUME_COUNT; i++) {
+            const pp = plumeParts[i];
+            pp.u = (pp.u + dt * 0.24 * flowScale) % 1.0;
+            if (pp.u < 0.25) {
+              // Entering side air-intake louvers
+              const f = pp.u / 0.25;
+              dummy.position.set(pp.side * (2.25 - f * 1.45), 1.05 + f * 0.45, Math.sin(pp.a) * 1.05);
+              dummy.scale.setScalar(0.55);
+              tmpCol.setHex(0x38bdf8);
+            } else if (pp.u < 0.68) {
+              // Rising through fill packing & drift eliminators
+              const f = (pp.u - 0.25) / 0.43;
+              const rad = pp.r * (1.0 - f * 0.25);
+              dummy.position.set(Math.cos(pp.a + elapsed) * rad, 1.50 + f * 2.95, Math.sin(pp.a + elapsed) * rad);
+              dummy.scale.setScalar(0.65 + f * 0.55);
+              tmpCol.setHex(0x7dd3fc).lerp(new THREE.Color(0xf1f5f9), f);
+            } else {
+              // Expanding visible saturated white mist plume discharging into sky
+              const f = (pp.u - 0.68) / 0.32;
+              const rad = (0.35 + f * 0.85) * pp.r;
+              dummy.position.set(Math.cos(pp.a + elapsed * 1.5) * rad, 4.45 + f * 1.85, Math.sin(pp.a + elapsed * 1.5) * rad);
+              dummy.scale.setScalar(1.25 + f * 1.45);
+              tmpCol.setHex(0xf8fafc);
+            }
+            dummy.updateMatrix();
+            plumeMesh.setMatrixAt(i, dummy.matrix);
+            plumeMesh.setColorAt(i, tmpCol);
+          }
+          plumeMesh.instanceMatrix.needsUpdate = true;
+          if (plumeMesh.instanceColor) plumeMesh.instanceColor.needsUpdate = true;
+        }
+
+        tracerU = (tracerU + dt * 0.20) % 1.0;
+      }
+
+      drawDiagram(tracerU);
+      controls.update();
+      renderer.render(scene, camera);
+      updateCallouts();
+    }
+
+    const ro = new ResizeObserver(() => {
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    ro.observe(container);
+
+    function startApp() {
+      updateAll();
+      animate();
+    }
+
+    if (document.readyState === 'complete') {
+      startApp();
+    } else {
+      window.onload = startApp;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ME 200 Ch. 2 — U-Tube Manometer &amp; Bourdon Pressure Gauge 3D</title>
+
+  <!-- ES Module Import Map for Three.js r160+ and OrbitControls -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & THEME VARIABLES (Light Matte-Clay & Dark Blueprint-Slate)
+       ========================================================================= */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+      /* Light Matte-Clay Studio Theme (Default) */
+      --bg-canvas: #efede8;
+      --hud-bg: rgba(250, 249, 246, 0.84);
+      --hud-border: rgba(44, 48, 56, 0.14);
+      --hud-shadow: 0 8px 28px rgba(28, 32, 38, 0.08);
+      --text-primary: #1e232a;
+      --text-secondary: #565f6d;
+      --text-muted: #7c8594;
+      --accent: #c25934;
+      --accent-soft: rgba(194, 89, 52, 0.12);
+      --pos-color: #c84b31;
+      --pos-bg: rgba(200, 75, 49, 0.12);
+      --vac-color: #0e7490;
+      --vac-bg: rgba(14, 116, 144, 0.12);
+      --atm-color: #4b5563;
+      --atm-bg: rgba(75, 85, 99, 0.12);
+      --btn-bg: rgba(255, 255, 255, 0.78);
+      --btn-hover: rgba(255, 255, 255, 0.98);
+      --btn-active-bg: #1e232a;
+      --btn-active-text: #ffffff;
+      --slider-track: rgba(44, 48, 56, 0.16);
+      --divider: rgba(44, 48, 56, 0.1);
+      --label-bg: rgba(250, 249, 246, 0.88);
+      --label-text: #1e232a;
+      --label-dot: #c25934;
+      --warn-bg: rgba(254, 243, 199, 0.94);
+      --warn-border: rgba(217, 119, 6, 0.45);
+      --warn-text: #92400e;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0f141c;
+      --hud-bg: rgba(18, 25, 36, 0.82);
+      --hud-border: rgba(148, 163, 184, 0.2);
+      --hud-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --pos-color: #fb7185;
+      --pos-bg: rgba(251, 113, 133, 0.16);
+      --vac-color: #22d3ee;
+      --vac-bg: rgba(34, 211, 238, 0.16);
+      --atm-color: #cbd5e1;
+      --atm-bg: rgba(203, 213, 225, 0.14);
+      --btn-bg: rgba(30, 41, 59, 0.75);
+      --btn-hover: rgba(51, 65, 85, 0.92);
+      --btn-active-bg: #38bdf8;
+      --btn-active-text: #0f172a;
+      --slider-track: rgba(148, 163, 184, 0.25);
+      --divider: rgba(148, 163, 184, 0.14);
+      --label-bg: rgba(15, 23, 42, 0.86);
+      --label-text: #e2e8f0;
+      --label-dot: #38bdf8;
+      --warn-bg: rgba(120, 53, 15, 0.9);
+      --warn-border: rgba(251, 191, 36, 0.5);
+      --warn-text: #fef3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       FROSTED-GLASS HUD PANELS (Compact for both Fullscreen & 580px Iframe)
+       ========================================================================= */
+    .hud-panel {
+      position: fixed;
+      z-index: 20;
+      background: var(--hud-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--hud-border);
+      border-radius: 12px;
+      box-shadow: var(--hud-shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Top-Left Title Badge */
+    #hud-title {
+      top: 12px;
+      left: 12px;
+      padding: 9px 13px;
+      max-width: 280px;
+    }
+
+    .course-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    #hud-title h1 {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .regime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .regime-pill.positive {
+      background: var(--pos-bg);
+      color: var(--pos-color);
+    }
+
+    .regime-pill.vacuum {
+      background: var(--vac-bg);
+      color: var(--vac-color);
+    }
+
+    .regime-pill.atm {
+      background: var(--atm-bg);
+      color: var(--atm-color);
+    }
+
+    .regime-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Top-Center Over-Range Warning Badge */
+    #overrange-badge {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 25;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      box-shadow: var(--hud-shadow);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    #overrange-badge.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Top-Right Live Telemetry Card */
+    #hud-telemetry {
+      top: 12px;
+      right: 12px;
+      padding: 9px 12px;
+      width: 248px;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .metric-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .metric-val.pos { color: var(--pos-color); }
+    .metric-val.vac { color: var(--vac-color); }
+
+    .formula-strip {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid var(--divider);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .formula-strip span.hl {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Bottom-Left Interactive Controls Panel */
+    #hud-controls {
+      bottom: 12px;
+      left: 12px;
+      width: 274px;
+      padding: 9px 12px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .panel-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .collapse-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .collapse-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    #controls-body {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #hud-controls.collapsed #controls-body {
+      display: none;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--slider-track);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .chip-btn {
+      flex: 1;
+      padding: 3px 6px;
+      font-size: 10px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--accent);
+    }
+
+    .chip-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    .mini-link {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+      margin-left: 6px;
+    }
+
+    /* Bottom-Right Action Toolbar */
+    #hud-toolbar {
+      bottom: 12px;
+      right: 12px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--accent);
+    }
+
+    .tool-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    .tool-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* =========================================================================
+       3D-PROJECTED ENGINEERING CALLOUT LABELS
+       ========================================================================= */
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .callout-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--label-bg);
+      border: 1px solid var(--hud-border);
+      color: var(--label-text);
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.2s ease;
+    }
+
+    .callout-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--label-dot);
+      flex-shrink: 0;
+    }
+
+    /* Compact adjustments for 580px-tall embedded iframes & mobile */
+    @media (max-height: 620px), (max-width: 760px) {
+      #hud-title { padding: 7px 10px; max-width: 230px; }
+      #hud-title h1 { font-size: 12px; }
+      #hud-telemetry { padding: 7px 10px; width: 224px; }
+      .metric-val { font-size: 12.5px; }
+      #hud-controls { width: 248px; padding: 7px 10px; }
+      .tool-btn { padding: 5px 8px; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D Viewport Container -->
+  <div id="canvas-container"></div>
+
+  <!-- 3D-Projected Engineering Callout Labels -->
+  <div id="labels-layer"></div>
+
+  <!-- Non-Intrusive Over-Range Warning Badge -->
+  <div id="overrange-badge" role="status" aria-live="polite">
+    <span>⚠</span>
+    <span id="overrange-text">Tube Over-Range: |Δh| exceeds 1.20 m — switch to denser fluid like Hg</span>
+  </div>
+
+  <!-- Top-Left Title & Regime Badge -->
+  <div id="hud-title" class="hud-panel">
+    <div class="course-tag">ME 200 · Week 1 (Ch. 2)</div>
+    <h1>U-Tube Manometer &amp; Bourdon Gauge</h1>
+    <div class="status-row">
+      <span id="regime-pill" class="regime-pill positive">
+        <span class="regime-dot"></span>
+        <span id="regime-text">Positive Gauge</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Top-Right Live Telemetry Readouts -->
+  <div id="hud-telemetry" class="hud-panel">
+    <div class="telemetry-grid">
+      <div class="metric">
+        <span class="metric-label">P<sub>abs</sub></span>
+        <span id="val-pabs" class="metric-val">155.0 kPa</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label" id="lbl-pgauge">P<sub>gauge</sub></span>
+        <span id="val-pgauge" class="metric-val pos">+53.7 kPa</span>
+        <span id="val-pvac-sub" class="metric-sub" style="display:none;"></span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">P<sub>atm</sub></span>
+        <span id="val-patm" class="metric-val">101.3 kPa</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Δh (Column)</span>
+        <span id="val-dh" class="metric-val">0.402 m</span>
+        <span id="val-dh-mm" class="metric-sub">402.4 mm</span>
+      </div>
+    </div>
+    <div class="formula-strip">
+      <div>P<sub>g</sub> = <span class="hl" id="f-pg">155.0 − 101.3 = +53.7 kPa</span></div>
+      <div>Δh = P<sub>g</sub>/(ρg) = <span class="hl" id="f-dh">0.402 m</span></div>
+    </div>
+  </div>
+
+  <!-- Bottom-Left Interactive Controls -->
+  <div id="hud-controls" class="hud-panel">
+    <div class="panel-header" id="controls-toggle">
+      <span class="panel-title">System Controls</span>
+      <button class="collapse-btn" id="collapse-label" type="button">Hide</button>
+    </div>
+    <div id="controls-body">
+      <!-- Absolute Pressure Slider -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>Absolute Pressure P<sub>abs</sub></span>
+          <span class="control-val" id="ctrl-pabs-val">155.0 kPa</span>
+        </div>
+        <input id="slider-pabs" type="range" min="50" max="220" step="0.5" value="155" />
+      </div>
+
+      <!-- Fluid Density Slider & Presets -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>Fluid Density ρ</span>
+          <span class="control-val" id="ctrl-rho-val">13,600 kg/m³</span>
+        </div>
+        <input id="slider-rho" type="range" min="800" max="13600" step="50" value="13600" />
+        <div class="preset-row">
+          <button class="chip-btn active" data-rho="13600" type="button">Mercury (Hg)</button>
+          <button class="chip-btn" data-rho="1000" type="button">Water (H₂O)</button>
+          <button class="chip-btn" data-rho="850" type="button">Oil</button>
+        </div>
+      </div>
+
+      <!-- Atmospheric Pressure Slider -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>
+            Atmospheric P<sub>atm</sub>
+            <button class="mini-link" id="btn-sealevel" type="button">Sea Level</button>
+          </span>
+          <span class="control-val" id="ctrl-patm-val">101.33 kPa</span>
+        </div>
+        <input id="slider-patm" type="range" min="85" max="105" step="0.1" value="101.325" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Action Toolbar -->
+  <div id="hud-toolbar" class="hud-panel">
+    <button id="btn-play" class="tool-btn" type="button" title="Toggle continuous pressure sweep demo">
+      <svg id="icon-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+      <svg id="icon-pause" viewBox="0 0 24 24" style="display:none;"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+      <span id="txt-play">Play</span>
+    </button>
+
+    <button id="btn-cutaway" class="tool-btn active" type="button" title="Toggle Bourdon Gauge Cutaway">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v9l6 3"></path></svg>
+      <span>Cutaway</span>
+    </button>
+
+    <button id="btn-labels" class="tool-btn active" type="button" title="Toggle Engineering Callout Labels">
+      <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+      <span>Labels</span>
+    </button>
+
+    <button id="btn-reset" class="tool-btn" type="button" title="Reset Camera View">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+      <span>Reset</span>
+    </button>
+
+    <button id="btn-theme" class="tool-btn" type="button" title="Toggle Light / Dark Theme">
+      <svg id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <svg id="icon-sun" viewBox="0 0 24 24" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      <span id="txt-theme">Dark</span>
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       THREE.JS 3D ENGINEERING SIMULATION SCRIPT
+       ========================================================================= -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    /* -------------------------------------------------------------------------
+       1. PHYSICAL CONSTANTS & SIMULATION STATE
+       ------------------------------------------------------------------------- */
+    const G_ACCEL = 9.81;              // m/s^2
+    const MAX_TUBE_DH = 1.20;          // Physical U-tube range: |Δh| <= 1.20 m
+    const SCALE_M_TO_3D = 2.0;         // 1.0 m of fluid height = 2.0 3D scene units
+
+    const state = {
+      pAbs: 155.0,                     // kPa (50 .. 220)
+      pAtm: 101.325,                   // kPa (85 .. 105)
+      rho: 13600,                      // kg/m^3 (800 .. 13600)
+      isPlaying: false,
+      playTime: 0,
+      bourdonCutaway: true,
+      showLabels: true,
+      theme: 'light',
+
+      // Second-order spring-damper dynamic states for tangible mechanical/fluid feel
+      pGaugeDisp: 53.675,              // Displayed Bourdon gauge pressure (kPa)
+      pGaugeVel: 0,
+      dhDisp: 0.4023,                  // Displayed clamped manometer Δh (m)
+      dhVel: 0
+    };
+
+    /* -------------------------------------------------------------------------
+       2. SCENE, CAMERA, RENDERER & ORBIT CONTROLS
+       ------------------------------------------------------------------------- */
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xefede8);
+
+    const camera = new THREE.PerspectiveCamera(
+      36,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      100
+    );
+    const DEFAULT_CAM_POS = new THREE.Vector3(0.15, 2.75, 8.85);
+    const DEFAULT_TARGET = new THREE.Vector3(0.05, 1.85, 0.0);
+    camera.position.copy(DEFAULT_CAM_POS);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(DEFAULT_TARGET);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 3.2;
+    controls.maxDistance = 16.0;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.update();
+
+    /* -------------------------------------------------------------------------
+       3. STUDIO LIGHTING (Matte-Clay Architectural CAD Look)
+       ------------------------------------------------------------------------- */
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd8d3c8, 0.95);
+    hemiLight.position.set(0, 12, 0);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.25);
+    keyLight.position.set(6, 11, 8);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 2;
+    keyLight.shadow.camera.far = 26;
+    keyLight.shadow.camera.left = -6;
+    keyLight.shadow.camera.right = 6;
+    keyLight.shadow.camera.top = 6;
+    keyLight.shadow.camera.bottom = -4;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdce8f8, 0.55);
+    fillLight.position.set(-7, 5, 4);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffffff, 0.35);
+    rimLight.position.set(0, 6, -8);
+    scene.add(rimLight);
+
+    /* -------------------------------------------------------------------------
+       4. SHARED MATERIALS & CONTOUR EDGE HELPER
+       ------------------------------------------------------------------------- */
+    const edgeMaterials = [];
+
+    function createEdgeMaterial(opacity = 0.28) {
+      const mat = new THREE.LineBasicMaterial({
+        color: 0x2c3038,
+        transparent: true,
+        opacity
+      });
+      edgeMaterials.push(mat);
+      return mat;
+    }
+
+    const stdEdgeMat = createEdgeMaterial(0.28);
+    const fineEdgeMat = createEdgeMaterial(0.18);
+
+    function addEdges(mesh, thresholdAngle = 22, mat = stdEdgeMat) {
+      const edges = new THREE.EdgesGeometry(mesh.geometry, thresholdAngle);
+      const line = new THREE.LineSegments(edges, mat);
+      mesh.add(line);
+      return line;
+    }
+
+    const mats = {
+      plinth: new THREE.MeshStandardMaterial({ color: 0xe2dfd8, roughness: 0.88, metalness: 0.04 }),
+      plinthFoot: new THREE.MeshStandardMaterial({ color: 0x3b4048, roughness: 0.75, metalness: 0.15 }),
+      vesselClay: new THREE.MeshStandardMaterial({ color: 0xd4d0c8, roughness: 0.72, metalness: 0.12 }),
+      vesselSection: new THREE.MeshStandardMaterial({ color: 0xc25934, roughness: 0.65, metalness: 0.08, side: THREE.DoubleSide }),
+      vesselInterior: new THREE.MeshStandardMaterial({ color: 0x9aa5b1, roughness: 0.85, metalness: 0.05, side: THREE.BackSide }),
+      steelDark: new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.55, metalness: 0.45 }),
+      brass: new THREE.MeshStandardMaterial({ color: 0xc9a252, roughness: 0.36, metalness: 0.72 }),
+      copper: new THREE.MeshStandardMaterial({ color: 0xb86b43, roughness: 0.38, metalness: 0.68 }),
+      valveRed: new THREE.MeshStandardMaterial({ color: 0xc84b31, roughness: 0.52, metalness: 0.12 }),
+      backboard: new THREE.MeshStandardMaterial({ color: 0xf4f2ed, roughness: 0.85, metalness: 0.02 }),
+      glass: new THREE.MeshPhysicalMaterial({
+        color: 0xe6f4f8,
+        transparent: true,
+        opacity: 0.26,
+        roughness: 0.08,
+        metalness: 0.05,
+        transmission: 0.15,
+        depthWrite: false
+      }),
+      fluid: new THREE.MeshStandardMaterial({
+        color: 0xd4dbe3,
+        roughness: 0.1,
+        metalness: 0.9,
+        transparent: true,
+        opacity: 0.98
+      }),
+      gaugeCase: new THREE.MeshStandardMaterial({ color: 0xd8d4cc, roughness: 0.68, metalness: 0.15 }),
+      gearSteel: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.35, metalness: 0.75 }),
+      needle: new THREE.MeshStandardMaterial({ color: 0xc84b31, roughness: 0.4, metalness: 0.2 })
+    };
+
+    const rigGroup = new THREE.Group();
+    scene.add(rigGroup);
+
+    /* -------------------------------------------------------------------------
+       5. BENCHTOP LABORATORY BASE PLINTH
+       ------------------------------------------------------------------------- */
+    const plinthGeo = new THREE.BoxGeometry(7.9, 0.32, 3.1);
+    const plinthMesh = new THREE.Mesh(plinthGeo, mats.plinth);
+    plinthMesh.position.set(0, -0.16, 0);
+    plinthMesh.receiveShadow = true;
+    plinthMesh.castShadow = true;
+    addEdges(plinthMesh, 15);
+    rigGroup.add(plinthMesh);
+
+    // Subtle recessed top deck plate
+    const deckGeo = new THREE.BoxGeometry(7.6, 0.03, 2.8);
+    const deckMesh = new THREE.Mesh(deckGeo, mats.plinth);
+    deckMesh.position.set(0, 0.015, 0);
+    deckMesh.receiveShadow = true;
+    addEdges(deckMesh, 15, fineEdgeMat);
+    rigGroup.add(deckMesh);
+
+    // 4 rubberized feet
+    const footGeo = new THREE.CylinderGeometry(0.18, 0.2, 0.08, 16);
+    [[-3.5, -1.2], [3.5, -1.2], [-3.5, 1.2], [3.5, 1.2]].forEach(([fx, fz]) => {
+      const foot = new THREE.Mesh(footGeo, mats.plinthFoot);
+      foot.position.set(fx, -0.36, fz);
+      foot.castShadow = true;
+      rigGroup.add(foot);
+    });
+
+    // Subtle ground shadow plane
+    const shadowPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(30, 30),
+      new THREE.ShadowMaterial({ opacity: 0.12 })
+    );
+    shadowPlane.rotation.x = -Math.PI / 2;
+    shadowPlane.position.y = -0.4;
+    shadowPlane.receiveShadow = true;
+    scene.add(shadowPlane);
+
+    /* -------------------------------------------------------------------------
+       6. CUTAWAY PRESSURIZED VESSEL (Left, x = -2.25)
+       ------------------------------------------------------------------------- */
+    const vesselGroup = new THREE.Group();
+    vesselGroup.position.set(-2.25, 0.03, 0);
+    rigGroup.add(vesselGroup);
+
+    const V_OUTER_R = 0.86;
+    const V_INNER_R = 0.74;
+    const V_CYL_H = 1.75;
+    const V_BASE_Y = 0.55;
+    const CUT_ANGLE = (100 * Math.PI) / 180; // Clean 100-degree front cutaway
+    const PHI_START = Math.PI * 0.5 + CUT_ANGLE * 0.5;
+    const PHI_LEN = Math.PI * 2 - CUT_ANGLE;
+
+    // Build closed-profile LatheGeometry for outer & inner domed shell
+    function buildVesselProfile(radius, cylH, domeH) {
+      const pts = [];
+      const steps = 14;
+      // Bottom ellipsoidal dome
+      for (let i = 0; i <= steps; i++) {
+        const a = -Math.PI / 2 + (i / steps) * (Math.PI / 2);
+        pts.push(new THREE.Vector2(Math.cos(a) * radius, V_BASE_Y + domeH + Math.sin(a) * domeH));
+      }
+      // Top ellipsoidal dome
+      for (let i = 0; i <= steps; i++) {
+        const a = (i / steps) * (Math.PI / 2);
+        pts.push(new THREE.Vector2(Math.cos(a) * radius, V_BASE_Y + domeH + cylH + Math.sin(a) * domeH));
+      }
+      return pts;
+    }
+
+    const outerProfile = buildVesselProfile(V_OUTER_R, V_CYL_H, 0.38);
+    const innerProfile = buildVesselProfile(V_INNER_R, V_CYL_H, 0.30);
+
+    // Outer shell
+    const outerShellGeo = new THREE.LatheGeometry(outerProfile, 48, PHI_START, PHI_LEN);
+    const outerShell = new THREE.Mesh(outerShellGeo, mats.vesselClay);
+    outerShell.castShadow = true;
+    outerShell.receiveShadow = true;
+    addEdges(outerShell, 26);
+    vesselGroup.add(outerShell);
+
+    // Inner cavity shell
+    const innerShellGeo = new THREE.LatheGeometry(innerProfile, 48, PHI_START, PHI_LEN);
+    const innerShell = new THREE.Mesh(innerShellGeo, mats.vesselInterior);
+    vesselGroup.add(innerShell);
+
+    // Solid cutaway cross-section wall caps on both cut planes
+    function createCutawayWallCap(angle) {
+      const shape = new THREE.Shape();
+      // Trace outer profile up
+      shape.moveTo(outerProfile[0].x, outerProfile[0].y);
+      for (let i = 1; i < outerProfile.length; i++) {
+        shape.lineTo(outerProfile[i].x, outerProfile[i].y);
+      }
+      // Trace inner profile down
+      for (let i = innerProfile.length - 1; i >= 0; i--) {
+        shape.lineTo(innerProfile[i].x, innerProfile[i].y);
+      }
+      shape.closePath();
+
+      const capGeo = new THREE.ShapeGeometry(shape);
+      const capMesh = new THREE.Mesh(capGeo, mats.vesselSection);
+      // LatheGeometry maps angle phi to x = r*sin(phi), z = r*cos(phi)
+      capMesh.rotation.y = angle - Math.PI / 2;
+      addEdges(capMesh, 15);
+      return capMesh;
+    }
+
+    vesselGroup.add(createCutawayWallCap(PHI_START));
+    vesselGroup.add(createCutawayWallCap(PHI_START + PHI_LEN));
+
+    // Bolted flange base & 4 support legs
+    const flangeGeo = new THREE.CylinderGeometry(0.96, 0.98, 0.1, 32);
+    const flangeMesh = new THREE.Mesh(flangeGeo, mats.steelDark);
+    flangeMesh.position.y = 0.05;
+    flangeMesh.castShadow = true;
+    flangeMesh.receiveShadow = true;
+    addEdges(flangeMesh, 25);
+    vesselGroup.add(flangeMesh);
+
+    // Flange bolts
+    const boltGeo = new THREE.CylinderGeometry(0.035, 0.035, 0.06, 6);
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const bolt = new THREE.Mesh(boltGeo, mats.brass);
+      bolt.position.set(Math.cos(a) * 0.84, 0.12, Math.sin(a) * 0.84);
+      vesselGroup.add(bolt);
+    }
+
+    // 4 angled support legs connecting flange to vessel bottom
+    const legGeo = new THREE.CylinderGeometry(0.06, 0.08, 0.65, 12);
+    for (let i = 0; i < 4; i++) {
+      const a = Math.PI * 0.25 + (i * Math.PI) / 2;
+      const leg = new THREE.Mesh(legGeo, mats.steelDark);
+      leg.position.set(Math.cos(a) * 0.64, 0.4, Math.sin(a) * 0.64);
+      leg.castShadow = true;
+      addEdges(leg, 25, fineEdgeMat);
+      vesselGroup.add(leg);
+    }
+
+    // Left-side Handwheel Supply Valve
+    const valveGroup = new THREE.Group();
+    valveGroup.position.set(-V_OUTER_R - 0.16, V_BASE_Y + 1.15, 0);
+    vesselGroup.add(valveGroup);
+
+    const vNozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.36, 16), mats.brass);
+    vNozzle.rotation.z = Math.PI / 2;
+    addEdges(vNozzle, 25);
+    valveGroup.add(vNozzle);
+
+    const vBody = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), mats.brass);
+    vBody.position.x = -0.14;
+    valveGroup.add(vBody);
+
+    const vStem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.32, 12), mats.steelDark);
+    vStem.position.set(-0.14, 0.22, 0);
+    valveGroup.add(vStem);
+
+    const handwheelGroup = new THREE.Group();
+    handwheelGroup.position.set(-0.14, 0.38, 0);
+    valveGroup.add(handwheelGroup);
+
+    const wheelRim = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.028, 12, 24), mats.valveRed);
+    wheelRim.rotation.x = Math.PI / 2;
+    handwheelGroup.add(wheelRim);
+
+    for (let i = 0; i < 4; i++) {
+      const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.42, 8), mats.valveRed);
+      spoke.rotation.z = Math.PI / 2;
+      spoke.rotation.y = (i * Math.PI) / 4;
+      handwheelGroup.add(spoke);
+    }
+
+    // Animated 3D Gas Particles inside Vessel Cavity
+    const PARTICLE_COUNT = 150;
+    const particleGeo = new THREE.SphereGeometry(0.038, 10, 8);
+    const particleMat = new THREE.MeshStandardMaterial({
+      color: 0xd97706,
+      roughness: 0.35,
+      metalness: 0.1,
+      emissive: 0xd97706,
+      emissiveIntensity: 0.25
+    });
+    const particleMesh = new THREE.InstancedMesh(particleGeo, particleMat, PARTICLE_COUNT);
+    vesselGroup.add(particleMesh);
+
+    const cavityMinY = V_BASE_Y + 0.35;
+    const cavityMaxY = V_BASE_Y + 0.35 + V_CYL_H;
+    const cavityMaxR = V_INNER_R - 0.08;
+    const particles = [];
+    const dummyObj = new THREE.Object3D();
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const r = Math.sqrt(Math.random()) * cavityMaxR;
+      const theta = Math.random() * Math.PI * 2;
+      particles.push({
+        pos: new THREE.Vector3(
+          Math.cos(theta) * r,
+          cavityMinY + Math.random() * (cavityMaxY - cavityMinY),
+          Math.sin(theta) * r
+        ),
+        vel: new THREE.Vector3(
+          (Math.random() - 0.5) * 1.4,
+          (Math.random() - 0.5) * 1.4,
+          (Math.random() - 0.5) * 1.4
+        ).normalize().multiplyScalar(0.5 + Math.random() * 0.7)
+      });
+    }
+
+    // Subtle interior cavity glow light
+    const cavityLight = new THREE.PointLight(0xf59e0b, 0.8, 2.5);
+    cavityLight.position.set(0, V_BASE_Y + 1.2, 0.2);
+    vesselGroup.add(cavityLight);
+
+    /* -------------------------------------------------------------------------
+       7. BRASS RISER MANIFOLD & CUTAWAY C-TUBE BOURDON GAUGE (Center-Top)
+       ------------------------------------------------------------------------- */
+    const GAUGE_POS = new THREE.Vector3(-0.35, 2.68, 0.15);
+
+    // Riser pipe from top of vessel (-2.25, 3.06, 0) to Bourdon gauge bottom socket (-0.35, 1.88, 0.15)
+    const riserCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-2.25, 3.04, 0),
+      new THREE.Vector3(-2.25, 3.32, 0),
+      new THREE.Vector3(-1.35, 3.32, 0.08),
+      new THREE.Vector3(-0.35, 3.32, 0.15),
+      new THREE.Vector3(-0.35, 1.65, 0.15),
+      new THREE.Vector3(-0.35, 1.92, 0.15)
+    ]);
+    // Cleaner orthogonal CAD manifold path using cylinders & elbows
+    const manifoldGroup = new THREE.Group();
+    rigGroup.add(manifoldGroup);
+
+    // Top vessel boss
+    const topBoss = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.16, 16), mats.brass);
+    topBoss.position.set(-2.25, 3.08, 0);
+    addEdges(topBoss, 25);
+    manifoldGroup.add(topBoss);
+
+    // Vertical riser from vessel top
+    const riserV1 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.42, 14), mats.brass);
+    riserV1.position.set(-2.25, 3.34, 0);
+    manifoldGroup.add(riserV1);
+
+    // Brass elbow at (-2.25, 3.55, 0)
+    const elbow1 = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 12), mats.brass);
+    elbow1.position.set(-2.25, 3.55, 0);
+    manifoldGroup.add(elbow1);
+
+    // Horizontal run to x = -0.35
+    const riserH1 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.9, 14), mats.brass);
+    riserH1.rotation.z = Math.PI / 2;
+    riserH1.position.set(-1.30, 3.55, 0);
+    manifoldGroup.add(riserH1);
+
+    // Tee/elbow dropping down to Bourdon socket
+    const elbow2 = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 12), mats.brass);
+    elbow2.position.set(-0.35, 3.55, 0);
+    manifoldGroup.add(elbow2);
+
+    // Support column from plinth up to Bourdon gauge socket
+    const gaugeStand = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 1.72, 16), mats.steelDark);
+    gaugeStand.position.set(-0.35, 0.89, 0.15);
+    gaugeStand.castShadow = true;
+    addEdges(gaugeStand, 25);
+    manifoldGroup.add(gaugeStand);
+
+    const standBase = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.30, 0.06, 20), mats.steelDark);
+    standBase.position.set(-0.35, 0.06, 0.15);
+    addEdges(standBase, 20);
+    manifoldGroup.add(standBase);
+
+    // Curved brass supply tube from top tee (-0.35, 3.55, 0) behind gauge into bottom socket (-0.35, 1.82, 0.15)
+    const supplyCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.35, 3.55, 0),
+      new THREE.Vector3(-0.35, 3.45, -0.22),
+      new THREE.Vector3(-0.35, 1.78, -0.22),
+      new THREE.Vector3(-0.35, 1.78, 0.15),
+      new THREE.Vector3(-0.35, 1.92, 0.15)
+    ]);
+    const supplyPipe = new THREE.Mesh(new THREE.TubeGeometry(supplyCurve, 32, 0.048, 12, false), mats.brass);
+    supplyPipe.castShadow = true;
+    manifoldGroup.add(supplyPipe);
+
+    // Bourdon Gauge Assembly
+    const bourdonGroup = new THREE.Group();
+    bourdonGroup.position.copy(GAUGE_POS);
+    rigGroup.add(bourdonGroup);
+
+    const GAUGE_R = 0.78;
+    const GAUGE_D = 0.28;
+
+    // Back plate & outer cylindrical housing
+    const caseBack = new THREE.Mesh(new THREE.CylinderGeometry(GAUGE_R, GAUGE_R, 0.05, 48), mats.gaugeCase);
+    caseBack.rotation.x = Math.PI / 2;
+    caseBack.position.z = -GAUGE_D / 2;
+    caseBack.castShadow = true;
+    addEdges(caseBack, 25);
+    bourdonGroup.add(caseBack);
+
+    const caseRingGeo = new THREE.CylinderGeometry(GAUGE_R, GAUGE_R, GAUGE_D, 48, 1, true);
+    const caseRing = new THREE.Mesh(caseRingGeo, mats.gaugeCase);
+    caseRing.rotation.x = Math.PI / 2;
+    caseRing.castShadow = true;
+    addEdges(caseRing, 25);
+    bourdonGroup.add(caseRing);
+
+    // Front brass bezel ring
+    const bezel = new THREE.Mesh(new THREE.TorusGeometry(GAUGE_R - 0.02, 0.045, 16, 48), mats.brass);
+    bezel.position.z = GAUGE_D / 2;
+    bourdonGroup.add(bezel);
+
+    // Bottom hex socket nut
+    const hexNut = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.16, 6), mats.brass);
+    hexNut.position.set(0, -GAUGE_R - 0.06, 0);
+    addEdges(hexNut, 20);
+    bourdonGroup.add(hexNut);
+
+    // Procedural High-Res Calibrated Dial Face Texture (-60 kPa to +140 kPa)
+    // Angle mapping: -60 kPa -> +225° (bottom-left), +140 kPa -> -45° (bottom-right), 270° total sweep
+    const P_DIAL_MIN = -60;
+    const P_DIAL_MAX = 140;
+    const ANGLE_START = (225 * Math.PI) / 180; // radians (CCW from +X)
+    const ANGLE_SWEEP = (270 * Math.PI) / 180;
+
+    function pressureToDialAngle(pGauge) {
+      const clamped = Math.max(P_DIAL_MIN, Math.min(P_DIAL_MAX, pGauge));
+      const frac = (clamped - P_DIAL_MIN) / (P_DIAL_MAX - P_DIAL_MIN);
+      return ANGLE_START - frac * ANGLE_SWEEP;
+    }
+
+    function createDialTexture(isCutawayRing) {
+      const size = 1024;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const cx = size / 2;
+      const cy = size / 2;
+      const rOuter = size * 0.48;
+      const rInnerCut = size * 0.32;
+
+      ctx.clearRect(0, 0, size, size);
+
+      // Dial background (full disc or outer calibrated ring)
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, rOuter, 0, Math.PI * 2);
+      if (isCutawayRing) {
+        ctx.arc(cx, cy, rInnerCut, 0, Math.PI * 2, true);
+      }
+      ctx.fillStyle = isCutawayRing ? 'rgba(250, 249, 245, 0.94)' : '#faf9f5';
+      ctx.fill();
+      ctx.restore();
+
+      // Inner cutout rim stroke
+      if (isCutawayRing) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, rInnerCut, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(44, 48, 56, 0.35)';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      }
+
+      // Colored zone arcs: Vacuum (-60..0) in teal, Positive (0..140) in coral-red
+      const zeroAngle = -pressureToDialAngle(0); // Canvas Y is down, so negate math angle
+      const startCanvasAngle = -pressureToDialAngle(P_DIAL_MIN);
+      const endCanvasAngle = -pressureToDialAngle(P_DIAL_MAX);
+
+      // Vacuum arc
+      ctx.beginPath();
+      ctx.arc(cx, cy, rOuter * 0.90, startCanvasAngle, zeroAngle, false);
+      ctx.strokeStyle = '#0e7490';
+      ctx.lineWidth = 18;
+      ctx.stroke();
+
+      // Positive gauge arc
+      ctx.beginPath();
+      ctx.arc(cx, cy, rOuter * 0.90, zeroAngle, endCanvasAngle, false);
+      ctx.strokeStyle = '#c84b31';
+      ctx.lineWidth = 18;
+      ctx.stroke();
+
+      // Ticks & Numerals every 10 kPa (major every 20 kPa)
+      for (let p = P_DIAL_MIN; p <= P_DIAL_MAX; p += 5) {
+        const a = -pressureToDialAngle(p);
+        const isMajor = p % 20 === 0;
+        const isMed = p % 10 === 0;
+        const r1 = rOuter * 0.85;
+        const r2 = isMajor ? rOuter * 0.74 : isMed ? rOuter * 0.78 : rOuter * 0.81;
+
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+        ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
+        ctx.strokeStyle = p === 0 ? '#111827' : '#334155';
+        ctx.lineWidth = isMajor ? 6 : isMed ? 3.5 : 2;
+        ctx.stroke();
+
+        if (isMajor) {
+          const rText = isCutawayRing ? rOuter * 0.62 : rOuter * 0.63;
+          ctx.save();
+          ctx.font = 'bold 34px Inter, sans-serif';
+          ctx.fillStyle = p < 0 ? '#0e7490' : p > 0 ? '#b91c1c' : '#111827';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(p), cx + Math.cos(a) * rText, cy + Math.sin(a) * rText);
+          ctx.restore();
+        }
+      }
+
+      // Labels
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 28px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('kPa (gauge)', cx, cy + rOuter * 0.76);
+
+      if (!isCutawayRing) {
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 22px Inter, sans-serif';
+        ctx.fillText('BOURDON C-TUBE', cx, cy - rOuter * 0.24);
+        ctx.fillStyle = '#0e7490';
+        ctx.font = 'bold 20px Inter, sans-serif';
+        ctx.fillText('VACUUM', cx - rOuter * 0.30, cy + rOuter * 0.34);
+        ctx.fillStyle = '#c84b31';
+        ctx.fillText('PRESSURE', cx + rOuter * 0.28, cy + rOuter * 0.34);
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 8;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const dialRingMesh = new THREE.Mesh(
+      new THREE.CircleGeometry(GAUGE_R - 0.04, 64),
+      new THREE.MeshBasicMaterial({ map: createDialTexture(true), transparent: true })
+    );
+    dialRingMesh.position.z = GAUGE_D / 2 - 0.025;
+    bourdonGroup.add(dialRingMesh);
+
+    const dialFullMesh = new THREE.Mesh(
+      new THREE.CircleGeometry(GAUGE_R - 0.04, 64),
+      new THREE.MeshBasicMaterial({ map: createDialTexture(false), transparent: true })
+    );
+    dialFullMesh.position.z = GAUGE_D / 2 - 0.025;
+    dialFullMesh.visible = false;
+    bourdonGroup.add(dialFullMesh);
+
+    // Front glass cover (visible when cutaway is OFF)
+    const gaugeGlass = new THREE.Mesh(
+      new THREE.CircleGeometry(GAUGE_R - 0.03, 48),
+      mats.glass
+    );
+    gaugeGlass.position.z = GAUGE_D / 2 + 0.005;
+    gaugeGlass.visible = false;
+    bourdonGroup.add(gaugeGlass);
+
+    /* --- WORKING INTERNAL BOURDON C-TUBE & GEAR LINKAGE --- */
+    const mechGroup = new THREE.Group();
+    mechGroup.position.z = -0.02;
+    bourdonGroup.add(mechGroup);
+
+    // Anchor socket block at bottom of gauge interior
+    const socketBlock = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, 0.14), mats.brass);
+    socketBlock.position.set(0, -0.52, 0);
+    addEdges(socketBlock, 20);
+    mechGroup.add(socketBlock);
+
+    // Dynamic C-shaped Bourdon Tube (rebuilt smoothly or updated per frame)
+    let cTubeMesh = null;
+    const cTubeTipCap = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.06, 12), mats.brass);
+    cTubeTipCap.rotation.x = Math.PI / 2;
+    mechGroup.add(cTubeTipCap);
+
+    // Pivoted Connecting Link Arm
+    const linkArmMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 0.028, 0.022), mats.gearSteel);
+    mechGroup.add(linkArmMesh);
+
+    // Toothed Sector Gear Assembly
+    const SECTOR_PIVOT = new THREE.Vector2(0.14, -0.22);
+    const sectorGroup = new THREE.Group();
+    sectorGroup.position.set(SECTOR_PIVOT.x, SECTOR_PIVOT.y, 0.03);
+    mechGroup.add(sectorGroup);
+
+    // Sector gear body (wedge shape)
+    const sectorShape = new THREE.Shape();
+    sectorShape.moveTo(0, 0);
+    sectorShape.absarc(0, 0, 0.24, 1.35, 2.55, false);
+    sectorShape.closePath();
+    const sectorGeo = new THREE.ExtrudeGeometry(sectorShape, { depth: 0.028, bevelEnabled: false });
+    const sectorMesh = new THREE.Mesh(sectorGeo, mats.gearSteel);
+    addEdges(sectorMesh, 25, fineEdgeMat);
+    sectorGroup.add(sectorMesh);
+
+    // Sector gear teeth along outer arc
+    for (let i = 0; i < 9; i++) {
+      const a = 1.42 + (i / 8) * 1.06;
+      const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.022, 0.028), mats.gearSteel);
+      tooth.position.set(Math.cos(a) * 0.25, Math.sin(a) * 0.25, 0.014);
+      tooth.rotation.z = a;
+      sectorGroup.add(tooth);
+    }
+
+    // Sector linkage tail arm (extends downward-right from pivot to connect to linkArm)
+    const tailArm = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.028, 0.025), mats.brass);
+    tailArm.position.set(0.09, -0.05, 0.014);
+    tailArm.rotation.z = -0.45;
+    sectorGroup.add(tailArm);
+
+    // Sector pivot pin
+    const sectorPin = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.09, 12), mats.brass);
+    sectorPin.rotation.x = Math.PI / 2;
+    sectorPin.position.set(SECTOR_PIVOT.x, SECTOR_PIVOT.y, 0.04);
+    mechGroup.add(sectorPin);
+
+    // Central Pinion Gear & Spiral Hairspring
+    const pinionGroup = new THREE.Group();
+    pinionGroup.position.set(0, 0, 0.04);
+    mechGroup.add(pinionGroup);
+
+    const pinionHub = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.04, 16), mats.brass);
+    pinionHub.rotation.x = Math.PI / 2;
+    pinionGroup.add(pinionHub);
+
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2;
+      const pTooth = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.016, 0.036), mats.brass);
+      pTooth.position.set(Math.cos(a) * 0.07, Math.sin(a) * 0.07, 0);
+      pTooth.rotation.z = a;
+      pinionGroup.add(pTooth);
+    }
+
+    // Spiral Hairspring
+    const spiralPts = [];
+    for (let i = 0; i <= 60; i++) {
+      const t = i / 60;
+      const a = t * Math.PI * 5.5;
+      const r = 0.035 + t * 0.095;
+      spiralPts.push(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, 0.028));
+    }
+    const hairspringGeo = new THREE.BufferGeometry().setFromPoints(spiralPts);
+    const hairspringLine = new THREE.Line(
+      hairspringGeo,
+      new THREE.LineBasicMaterial({ color: 0x0e7490 })
+    );
+    pinionGroup.add(hairspringLine);
+
+    // Pointer Needle (mounted on central spindle, in front of dial face)
+    const needleGroup = new THREE.Group();
+    needleGroup.position.set(0, 0, GAUGE_D / 2 - 0.006);
+    bourdonGroup.add(needleGroup);
+
+    const needleBlade = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.024, 0.012), mats.needle);
+    needleBlade.position.x = 0.21;
+    needleGroup.add(needleBlade);
+
+    const needleCounter = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.014, 16), mats.steelDark);
+    needleCounter.rotation.x = Math.PI / 2;
+    needleCounter.position.x = -0.10;
+    needleGroup.add(needleCounter);
+
+    const centerCap = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.03, 18), mats.steelDark);
+    centerCap.rotation.x = Math.PI / 2;
+    needleGroup.add(centerCap);
+
+    // Update Bourdon C-Tube, Link Arm, Sector Gear, Pinion & Needle from pGaugeDisp
+    let lastTubePressure = -999;
+    function updateBourdonMechanism(pGauge) {
+      // Exact dial angle for the pointer needle
+      const dialAngle = pressureToDialAngle(pGauge);
+      needleGroup.rotation.z = dialAngle;
+
+      // Normalized deflection (-1 at -60 kPa, 0 at 0 kPa, +1 at +140 kPa)
+      const normDeflect = pGauge / 100.0; // -0.6 .. +1.4
+
+      // Pinion rotates with needle; sector gear rotates opposite (~1/4 gear ratio)
+      pinionGroup.rotation.z = dialAngle;
+      const sectorAngle = -normDeflect * 0.34;
+      sectorGroup.rotation.z = sectorAngle;
+
+      // Rebuild C-Tube only when pressure changes noticeably (smooth & fast)
+      if (Math.abs(pGauge - lastTubePressure) > 0.05) {
+        lastTubePressure = pGauge;
+        const baseR = 0.48;
+        const expandR = normDeflect * 0.055; // Uncoils outward as pressure rises
+        const endAngle = -Math.PI / 2 - (248 * Math.PI) / 180 + normDeflect * 0.12;
+        const startAngle = -Math.PI / 2;
+
+        const pts = [];
+        const segs = 28;
+        for (let i = 0; i <= segs; i++) {
+          const t = i / segs;
+          const a = startAngle + t * (endAngle - startAngle);
+          // Progressive radial expansion from anchored socket (t=0) to free tip (t=1)
+          const r = baseR + expandR * (t * t);
+          pts.push(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, 0));
+        }
+
+        const curve = new THREE.CatmullRomCurve3(pts);
+        const tubeGeo = new THREE.TubeGeometry(curve, 32, 0.044, 10, false);
+        // Slightly flatten along Z to evoke elliptical Bourdon cross-section
+        tubeGeo.scale(1, 1, 0.72);
+
+        if (cTubeMesh) {
+          mechGroup.remove(cTubeMesh);
+          cTubeMesh.geometry.dispose();
+        }
+        cTubeMesh = new THREE.Mesh(tubeGeo, mats.brass);
+        mechGroup.add(cTubeMesh);
+
+        // Position tip cap at free end of C-tube
+        const tipPt = pts[pts.length - 1];
+        cTubeTipCap.position.set(tipPt.x, tipPt.y, 0);
+
+        // Compute sector tail attachment point in mechGroup coordinates
+        const tailLocal = new THREE.Vector2(0.16, -0.09);
+        const cosS = Math.cos(sectorAngle);
+        const sinS = Math.sin(sectorAngle);
+        const attachX = SECTOR_PIVOT.x + tailLocal.x * cosS - tailLocal.y * sinS;
+        const attachY = SECTOR_PIVOT.y + tailLocal.x * sinS + tailLocal.y * cosS;
+
+        // Connect link arm accurately between C-tube tip and sector tail
+        const dx = attachX - tipPt.x;
+        const dy = attachY - tipPt.y;
+        const dist = Math.hypot(dx, dy);
+        linkArmMesh.scale.set(dist, 1, 1);
+        linkArmMesh.position.set((tipPt.x + attachX) / 2, (tipPt.y + attachY) / 2, 0.025);
+        linkArmMesh.rotation.z = Math.atan2(dy, dx);
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       8. GLASS U-TUBE MANOMETER & SCALE BACKBOARD (Right, x = 2.05)
+       ------------------------------------------------------------------------- */
+    const MANO_X = 2.05;
+    const manoGroup = new THREE.Group();
+    manoGroup.position.set(MANO_X, 0.03, 0);
+    rigGroup.add(manoGroup);
+
+    const LEG_OFFSET = 0.34;    // Left leg at -0.34, Right leg at +0.34
+    const TUBE_OUTER_R = 0.082;
+    const TUBE_INNER_R = 0.064;
+    const U_BEND_Y = 0.52;      // Center of bottom semicircular U-bend
+    const H0_Y = 1.92;          // Equilibrium zero-gauge liquid level (mid-scale)
+    const TUBE_TOP_Y = 3.36;    // Top of vertical glass legs
+
+    // Architectural Scale Backboard
+    const boardW = 1.62;
+    const boardH = 3.38;
+    const boardGeo = new THREE.BoxGeometry(boardW, boardH, 0.10);
+    const boardMesh = new THREE.Mesh(boardGeo, mats.backboard);
+    boardMesh.position.set(0, boardH / 2 + 0.08, -0.16);
+    boardMesh.castShadow = true;
+    boardMesh.receiveShadow = true;
+    addEdges(boardMesh, 15);
+    manoGroup.add(boardMesh);
+
+    // Backboard mounting base bracket
+    const boardFoot = new THREE.Mesh(new THREE.BoxGeometry(1.76, 0.10, 0.48), mats.steelDark);
+    boardFoot.position.set(0, 0.05, -0.10);
+    boardFoot.castShadow = true;
+    addEdges(boardFoot, 15);
+    manoGroup.add(boardFoot);
+
+    // Procedural High-Res Graduated Metric Scale Texture (+60 cm to -60 cm)
+    function createScaleTexture() {
+      const w = 512;
+      const h = 1024;
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#f4f2ed';
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle center divider line
+      ctx.strokeStyle = 'rgba(44, 48, 56, 0.16)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(w / 2, 40);
+      ctx.lineTo(w / 2, h - 40);
+      ctx.stroke();
+
+      // Map world Y (0.08 .. 3.46) to canvas Y (h .. 0)
+      const yToCanvas = (wy) => h * (1 - (wy - 0.08) / boardH);
+
+      // Draw ticks from -60 cm to +60 cm around H0_Y
+      for (let cm = -60; cm <= 60; cm += 2) {
+        const wy = H0_Y + (cm / 100) * SCALE_M_TO_3D;
+        const cy = yToCanvas(wy);
+        const isMajor = cm % 10 === 0;
+        const isZero = cm === 0;
+        const tickHalf = isMajor ? 58 : 28;
+
+        ctx.beginPath();
+        ctx.moveTo(w / 2 - tickHalf, cy);
+        ctx.lineTo(w / 2 + tickHalf, cy);
+        ctx.strokeStyle = isZero ? '#c25934' : isMajor ? '#1e232a' : 'rgba(30, 35, 42, 0.4)';
+        ctx.lineWidth = isZero ? 4 : isMajor ? 2.5 : 1.5;
+        ctx.stroke();
+
+        if (isMajor) {
+          ctx.font = isZero ? 'bold 24px JetBrains Mono, monospace' : '600 20px JetBrains Mono, monospace';
+          ctx.fillStyle = isZero ? '#c25934' : '#334155';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const label = cm === 0 ? '0' : (cm > 0 ? `+${cm}` : `${cm}`);
+          ctx.fillText(label, w / 2, cy - 15);
+        }
+      }
+
+      // Header text
+      ctx.fillStyle = '#565f6d';
+      ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('METRIC SCALE (cm)', w / 2, 28);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.anisotropy = 8;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const scaleFace = new THREE.Mesh(
+      new THREE.PlaneGeometry(boardW - 0.06, boardH - 0.06),
+      new THREE.MeshBasicMaterial({ map: createScaleTexture() })
+    );
+    scaleFace.position.set(0, boardH / 2 + 0.08, -0.108);
+    manoGroup.add(scaleFace);
+
+    // Borosilicate Glass U-Tube (Left leg, Bottom U-bend, Right leg)
+    const legH = TUBE_TOP_Y - U_BEND_Y;
+    const glassLeft = new THREE.Mesh(
+      new THREE.CylinderGeometry(TUBE_OUTER_R, TUBE_OUTER_R, legH, 24, 1, true),
+      mats.glass
+    );
+    glassLeft.position.set(-LEG_OFFSET, U_BEND_Y + legH / 2, 0);
+    manoGroup.add(glassLeft);
+
+    const glassRight = new THREE.Mesh(
+      new THREE.CylinderGeometry(TUBE_OUTER_R, TUBE_OUTER_R, legH, 24, 1, true),
+      mats.glass
+    );
+    glassRight.position.set(LEG_OFFSET, U_BEND_Y + legH / 2, 0);
+    manoGroup.add(glassRight);
+
+    const glassBend = new THREE.Mesh(
+      new THREE.TorusGeometry(LEG_OFFSET, TUBE_OUTER_R, 18, 32, Math.PI),
+      mats.glass
+    );
+    glassBend.position.set(0, U_BEND_Y, 0);
+    glassBend.rotation.z = Math.PI;
+    manoGroup.add(glassBend);
+
+    // Flared open top rim on right leg (open to P_atm)
+    const openRim = new THREE.Mesh(
+      new THREE.TorusGeometry(TUBE_OUTER_R + 0.008, 0.015, 10, 24),
+      mats.glass
+    );
+    openRim.rotation.x = Math.PI / 2;
+    openRim.position.set(LEG_OFFSET, TUBE_TOP_Y, 0);
+    manoGroup.add(openRim);
+
+    // 4 Brass Clamps securing glass tube to backboard
+    [1.05, 2.75].forEach((cy) => {
+      [-LEG_OFFSET, LEG_OFFSET].forEach((cx) => {
+        const clamp = new THREE.Mesh(new THREE.TorusGeometry(TUBE_OUTER_R + 0.016, 0.018, 10, 20), mats.brass);
+        clamp.rotation.x = Math.PI / 2;
+        clamp.position.set(cx, cy, 0);
+        manoGroup.add(clamp);
+
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.14, 8), mats.brass);
+        post.rotation.x = Math.PI / 2;
+        post.position.set(cx, cy, -0.08);
+        manoGroup.add(post);
+      });
+    });
+
+    // Copper Tubing Line from Vessel Right Side (-1.39, 1.85, 0) to U-Tube Left Top (MANO_X - LEG_OFFSET, TUBE_TOP_Y, 0)
+    const copperCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-1.39, 1.85, 0),
+      new THREE.Vector3(-1.05, 1.85, 0),
+      new THREE.Vector3(-0.95, 1.45, -0.25),
+      new THREE.Vector3(0.55, 1.45, -0.25),
+      new THREE.Vector3(0.85, 3.68, -0.12),
+      new THREE.Vector3(MANO_X - LEG_OFFSET, 3.68, 0),
+      new THREE.Vector3(MANO_X - LEG_OFFSET, TUBE_TOP_Y + 0.04, 0)
+    ]);
+    const copperTube = new THREE.Mesh(new THREE.TubeGeometry(copperCurve, 48, 0.042, 12, false), mats.copper);
+    copperTube.castShadow = true;
+    rigGroup.add(copperTube);
+
+    // Brass compression nuts at vessel side & U-tube left inlet
+    const nutVessel = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.12, 6), mats.brass);
+    nutVessel.rotation.z = Math.PI / 2;
+    nutVessel.position.set(-1.36, 1.85, 0);
+    rigGroup.add(nutVessel);
+
+    const nutMano = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.14, 6), mats.brass);
+    nutMano.position.set(MANO_X - LEG_OFFSET, TUBE_TOP_Y + 0.04, 0);
+    rigGroup.add(nutMano);
+
+    /* --- CONTINUOUS LIQUID COLUMN INSIDE U-TUBE --- */
+    const fluidBend = new THREE.Mesh(
+      new THREE.TorusGeometry(LEG_OFFSET, TUBE_INNER_R, 18, 32, Math.PI),
+      mats.fluid
+    );
+    fluidBend.position.set(0, U_BEND_Y, 0);
+    fluidBend.rotation.z = Math.PI;
+    manoGroup.add(fluidBend);
+
+    const fluidLeft = new THREE.Mesh(
+      new THREE.CylinderGeometry(TUBE_INNER_R, TUBE_INNER_R, 1, 24),
+      mats.fluid
+    );
+    manoGroup.add(fluidLeft);
+
+    const fluidRight = new THREE.Mesh(
+      new THREE.CylinderGeometry(TUBE_INNER_R, TUBE_INNER_R, 1, 24),
+      mats.fluid
+    );
+    manoGroup.add(fluidRight);
+
+    // Meniscus caps at top of each column
+    const meniscusGeo = new THREE.SphereGeometry(TUBE_INNER_R, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2);
+    const meniscusL = new THREE.Mesh(meniscusGeo, mats.fluid);
+    const meniscusR = new THREE.Mesh(meniscusGeo, mats.fluid);
+    manoGroup.add(meniscusL, meniscusR);
+
+    /* --- LIVE 3D DATUM LINE (P_A = P_B) & Δh DIMENSION BRACKET --- */
+    const datumGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-0.68, 0, 0.11),
+      new THREE.Vector3(0.68, 0, 0.11)
+    ]);
+    const datumMat = new THREE.LineDashedMaterial({
+      color: 0xc25934,
+      dashSize: 0.07,
+      gapSize: 0.045,
+      linewidth: 2
+    });
+    const datumLine = new THREE.Line(datumGeo, datumMat);
+    datumLine.computeLineDistances();
+    manoGroup.add(datumLine);
+
+    // Δh Vertical Dimension Arrow/Bracket on right side of U-tube
+    const dhDimGroup = new THREE.Group();
+    dhDimGroup.position.set(0.64, 0, 0.11);
+    manoGroup.add(dhDimGroup);
+
+    const dimMat = new THREE.MeshBasicMaterial({ color: 0xc25934 });
+    const dimShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 1, 8), dimMat);
+    const dimArrowTop = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.09, 10), dimMat);
+    const dimArrowBot = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.09, 10), dimMat);
+    dimArrowBot.rotation.z = Math.PI;
+    dhDimGroup.add(dimShaft, dimArrowTop, dimArrowBot);
+
+    // Animated Downward Atmospheric Pressure Arrows above Right Leg
+    const atmArrowsGroup = new THREE.Group();
+    atmArrowsGroup.position.set(LEG_OFFSET, TUBE_TOP_Y + 0.36, 0);
+    manoGroup.add(atmArrowsGroup);
+
+    const atmArrowMat = new THREE.MeshBasicMaterial({ color: 0x0e7490, transparent: true, opacity: 0.85 });
+    const atmArrows = [];
+    [-0.08, 0, 0.08].forEach((ox, idx) => {
+      const aGrp = new THREE.Group();
+      aGrp.position.set(ox, 0, 0);
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.16, 8), atmArrowMat);
+      shaft.position.y = 0.08;
+      const head = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.06, 8), atmArrowMat);
+      head.rotation.z = Math.PI;
+      aGrp.add(shaft, head);
+      atmArrowsGroup.add(aGrp);
+      atmArrows.push({ group: aGrp, phase: idx * 1.1 });
+    });
+
+    // Update U-Tube liquid columns, datum line, Δh bracket, and fluid material
+    function updateManometerVisuals(dhMeters, rho) {
+      // Conserve total fluid volume: hL = H0 - Δh/2, hR = H0 + Δh/2
+      const halfSpan3D = (dhMeters * 0.5) * SCALE_M_TO_3D;
+      const yL = H0_Y - halfSpan3D;
+      const yR = H0_Y + halfSpan3D;
+
+      const hL = Math.max(0.04, yL - U_BEND_Y);
+      const hR = Math.max(0.04, yR - U_BEND_Y);
+
+      fluidLeft.scale.set(1, hL, 1);
+      fluidLeft.position.set(-LEG_OFFSET, U_BEND_Y + hL / 2, 0);
+
+      fluidRight.scale.set(1, hR, 1);
+      fluidRight.position.set(LEG_OFFSET, U_BEND_Y + hR / 2, 0);
+
+      // Meniscus curvature: convex for Mercury (high ρ), concave-flat for Water/Oil
+      const isHg = rho > 6000;
+      const menScaleY = isHg ? 0.45 : -0.25;
+      meniscusL.scale.set(1, menScaleY, 1);
+      meniscusL.position.set(-LEG_OFFSET, yL, 0);
+      meniscusR.scale.set(1, menScaleY, 1);
+      meniscusR.position.set(LEG_OFFSET, yR, 0);
+
+      // Datum Line aligned with lower meniscus (P_A = P_B)
+      const lowerY = Math.min(yL, yR);
+      const upperY = Math.max(yL, yR);
+      datumLine.position.y = lowerY;
+
+      // Δh vertical bracket between lowerY and upperY
+      const span = upperY - lowerY;
+      if (span < 0.08) {
+        dhDimGroup.visible = false;
+      } else {
+        dhDimGroup.visible = true;
+        const midY = (lowerY + upperY) / 2;
+        dimShaft.scale.set(1, Math.max(0.01, span - 0.14), 1);
+        dimShaft.position.y = midY;
+        dimArrowTop.position.y = upperY - 0.045;
+        dimArrowBot.position.y = lowerY + 0.045;
+      }
+
+      // Dynamic Fluid Material smoothly blended by density ρ
+      // Oil (850) -> Water (1000) -> Mercury (13600)
+      const colOil = new THREE.Color(0xd97706);
+      const colWater = new THREE.Color(0x0ea5e9);
+      const colHg = new THREE.Color(0xd4dbe3);
+
+      if (rho <= 1000) {
+        const t = Math.max(0, Math.min(1, (rho - 850) / 150));
+        mats.fluid.color.copy(colOil).lerp(colWater, t);
+        mats.fluid.metalness = 0.06;
+        mats.fluid.roughness = 0.16 - t * 0.05;
+        mats.fluid.opacity = 0.78;
+      } else {
+        const t = Math.max(0, Math.min(1, (rho - 1000) / 12600));
+        mats.fluid.color.copy(colWater).lerp(colHg, Math.pow(t, 0.55));
+        mats.fluid.metalness = 0.06 + t * 0.86;
+        mats.fluid.roughness = 0.11 - t * 0.03;
+        mats.fluid.opacity = 0.78 + t * 0.21;
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       9. 3D-PROJECTED ENGINEERING CALLOUT LABELS
+       ------------------------------------------------------------------------- */
+    const labelsLayer = document.getElementById('labels-layer');
+    const calloutDefs = [
+      { id: 'lbl-vessel', text: 'Pressurized Vessel', pos: new THREE.Vector3(-2.25, 3.15, 0.2) },
+      { id: 'lbl-bourdon', text: 'C-Tube Bourdon Gauge', pos: new THREE.Vector3(-0.35, 3.60, 0.15) },
+      { id: 'lbl-mano', text: 'U-Tube Manometer', pos: new THREE.Vector3(2.05, 3.65, 0.0) },
+      { id: 'lbl-datum', text: 'Datum Line (P_A = P_B)', pos: new THREE.Vector3(2.05, 1.5, 0.15) },
+      { id: 'lbl-patm', text: 'Open to P_atm', pos: new THREE.Vector3(2.39, 3.92, 0.0) }
+    ];
+
+    const calloutEls = calloutDefs.map((def) => {
+      const el = document.createElement('div');
+      el.className = 'callout-label';
+      el.innerHTML = `<span class="callout-dot"></span><span>${def.text}</span>`;
+      labelsLayer.appendChild(el);
+      return { def, el };
+    });
+
+    const hudRectIds = ['hud-title', 'hud-telemetry', 'hud-controls', 'hud-toolbar'];
+    const projVec = new THREE.Vector3();
+
+    function updateCalloutLabels() {
+      if (!state.showLabels) {
+        labelsLayer.style.display = 'none';
+        return;
+      }
+      labelsLayer.style.display = 'block';
+
+      // Sync Datum Line label Y to actual lower meniscus
+      const lowerY = datumLine.position.y + 0.03;
+      calloutDefs[3].pos.set(MANO_X - 0.75, lowerY, 0.14);
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const hudRects = hudRectIds.map((id) => document.getElementById(id).getBoundingClientRect());
+
+      calloutEls.forEach(({ def, el }) => {
+        projVec.copy(def.pos).project(camera);
+        if (projVec.z > 1) {
+          el.style.opacity = '0';
+          return;
+        }
+        const sx = (projVec.x * 0.5 + 0.5) * w;
+        const sy = (-projVec.y * 0.5 + 0.5) * h;
+
+        el.style.left = `${sx}px`;
+        el.style.top = `${sy}px`;
+
+        // Hide cleanly if overlapping any HUD panel
+        const r = el.getBoundingClientRect();
+        let overlaps = false;
+        for (const hr of hudRects) {
+          if (!(r.right < hr.left - 4 || r.left > hr.right + 4 || r.bottom < hr.top - 4 || r.top > hr.bottom + 4)) {
+            overlaps = true;
+            break;
+          }
+        }
+        el.style.opacity = overlaps ? '0' : '1';
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       10. HUD TELEMETRY & INTERACTIVE CONTROLS WIRING
+       ------------------------------------------------------------------------- */
+    const elValPabs = document.getElementById('val-pabs');
+    const elValPgauge = document.getElementById('val-pgauge');
+    const elLblPgauge = document.getElementById('lbl-pgauge');
+    const elValPvacSub = document.getElementById('val-pvac-sub');
+    const elValPatm = document.getElementById('val-patm');
+    const elValDh = document.getElementById('val-dh');
+    const elValDhMm = document.getElementById('val-dh-mm');
+    const elFPg = document.getElementById('f-pg');
+    const elFDh = document.getElementById('f-dh');
+    const elRegimePill = document.getElementById('regime-pill');
+    const elRegimeText = document.getElementById('regime-text');
+    const elOverrange = document.getElementById('overrange-badge');
+
+    const sliderPabs = document.getElementById('slider-pabs');
+    const sliderRho = document.getElementById('slider-rho');
+    const sliderPatm = document.getElementById('slider-patm');
+    const ctrlPabsVal = document.getElementById('ctrl-pabs-val');
+    const ctrlRhoVal = document.getElementById('ctrl-rho-val');
+    const ctrlPatmVal = document.getElementById('ctrl-patm-val');
+    const presetBtns = document.querySelectorAll('.chip-btn[data-rho]');
+
+    function updateTelemetryUI() {
+      const pGauge = state.pAbs - state.pAtm;                     // kPa
+      const dhExact = (pGauge * 1000) / (state.rho * G_ACCEL);    // meters
+      const dhMm = dhExact * 1000;
+
+      // Update slider value displays
+      ctrlPabsVal.textContent = `${state.pAbs.toFixed(1)} kPa`;
+      ctrlRhoVal.textContent = `${Math.round(state.rho).toLocaleString()} kg/m³`;
+      ctrlPatmVal.textContent = `${state.pAtm.toFixed(2)} kPa`;
+
+      // Update telemetry readouts
+      elValPabs.textContent = `${state.pAbs.toFixed(1)} kPa`;
+      elValPatm.textContent = `${state.pAtm.toFixed(2)} kPa`;
+
+      const sign = pGauge > 0.05 ? '+' : '';
+      elValPgauge.textContent = `${sign}${pGauge.toFixed(1)} kPa`;
+
+      if (pGauge < -0.25) {
+        elValPgauge.className = 'metric-val vac';
+        elValPvacSub.style.display = 'block';
+        elValPvacSub.textContent = `P_vac = ${Math.abs(pGauge).toFixed(1)} kPa`;
+        elRegimePill.className = 'regime-pill vacuum';
+        elRegimeText.textContent = 'Vacuum Mode';
+      } else if (pGauge > 0.25) {
+        elValPgauge.className = 'metric-val pos';
+        elValPvacSub.style.display = 'none';
+        elRegimePill.className = 'regime-pill positive';
+        elRegimeText.textContent = 'Positive Gauge';
+      } else {
+        elValPgauge.className = 'metric-val';
+        elValPvacSub.style.display = 'none';
+        elRegimePill.className = 'regime-pill atm';
+        elRegimeText.textContent = 'Atmospheric Eq.';
+      }
+
+      const dhSign = dhExact > 0.0005 ? '+' : '';
+      elValDh.textContent = `${dhSign}${dhExact.toFixed(3)} m`;
+      elValDhMm.textContent = `${dhSign}${dhMm.toFixed(1)} mm`;
+
+      // Substituted formula strip
+      elFPg.textContent = `${state.pAbs.toFixed(1)} − ${state.pAtm.toFixed(1)} = ${sign}${pGauge.toFixed(1)} kPa`;
+      elFDh.textContent = `${dhSign}${dhExact.toFixed(3)} m`;
+
+      // Over-range check (|Δh| > 1.20 m)
+      if (Math.abs(dhExact) > MAX_TUBE_DH) {
+        elOverrange.classList.add('visible');
+      } else {
+        elOverrange.classList.remove('visible');
+      }
+    }
+
+    // Slider listeners
+    sliderPabs.addEventListener('input', (e) => {
+      state.isPlaying = false;
+      syncPlayBtn();
+      state.pAbs = parseFloat(e.target.value);
+      updateTelemetryUI();
+    });
+
+    sliderRho.addEventListener('input', (e) => {
+      state.rho = parseFloat(e.target.value);
+      presetBtns.forEach((b) => b.classList.toggle('active', parseFloat(b.dataset.rho) === state.rho));
+      updateTelemetryUI();
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.rho = parseFloat(btn.dataset.rho);
+        sliderRho.value = state.rho;
+        presetBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        updateTelemetryUI();
+      });
+    });
+
+    sliderPatm.addEventListener('input', (e) => {
+      state.pAtm = parseFloat(e.target.value);
+      updateTelemetryUI();
+    });
+
+    document.getElementById('btn-sealevel').addEventListener('click', () => {
+      state.pAtm = 101.325;
+      sliderPatm.value = 101.325;
+      updateTelemetryUI();
+    });
+
+    // Collapsible controls panel
+    const hudControls = document.getElementById('hud-controls');
+    const collapseLabel = document.getElementById('collapse-label');
+    document.getElementById('controls-toggle').addEventListener('click', () => {
+      hudControls.classList.toggle('collapsed');
+      collapseLabel.textContent = hudControls.classList.contains('collapsed') ? 'Show' : 'Hide';
+    });
+
+    // Toolbar buttons
+    const btnPlay = document.getElementById('btn-play');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const txtPlay = document.getElementById('txt-play');
+
+    function syncPlayBtn() {
+      btnPlay.classList.toggle('active', state.isPlaying);
+      iconPlay.style.display = state.isPlaying ? 'none' : 'block';
+      iconPause.style.display = state.isPlaying ? 'block' : 'none';
+      txtPlay.textContent = state.isPlaying ? 'Pause' : 'Play';
+    }
+
+    btnPlay.addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      syncPlayBtn();
+    });
+
+    const btnCutaway = document.getElementById('btn-cutaway');
+    btnCutaway.addEventListener('click', () => {
+      state.bourdonCutaway = !state.bourdonCutaway;
+      btnCutaway.classList.toggle('active', state.bourdonCutaway);
+      dialRingMesh.visible = state.bourdonCutaway;
+      dialFullMesh.visible = !state.bourdonCutaway;
+      gaugeGlass.visible = !state.bourdonCutaway;
+      mechGroup.visible = state.bourdonCutaway;
+    });
+
+    const btnLabels = document.getElementById('btn-labels');
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      btnLabels.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      camera.position.copy(DEFAULT_CAM_POS);
+      controls.target.copy(DEFAULT_TARGET);
+      controls.update();
+    });
+
+    // Light / Dark Theme Toggle
+    const btnTheme = document.getElementById('btn-theme');
+    const iconMoon = document.getElementById('icon-moon');
+    const iconSun = document.getElementById('icon-sun');
+    const txtTheme = document.getElementById('txt-theme');
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const isDark = theme === 'dark';
+
+      iconMoon.style.display = isDark ? 'none' : 'block';
+      iconSun.style.display = isDark ? 'block' : 'none';
+      txtTheme.textContent = isDark ? 'Light' : 'Dark';
+
+      scene.background.setHex(isDark ? 0x0f141c : 0xefede8);
+      hemiLight.color.setHex(isDark ? 0xcbd5e1 : 0xffffff);
+      hemiLight.groundColor.setHex(isDark ? 0x1e293b : 0xd8d3c8);
+      hemiLight.intensity = isDark ? 0.75 : 0.95;
+
+      mats.plinth.color.setHex(isDark ? 0x1e293b : 0xe2dfd8);
+      mats.vesselClay.color.setHex(isDark ? 0x334155 : 0xd4d0c8);
+      mats.gaugeCase.color.setHex(isDark ? 0x334155 : 0xd8d4cc);
+      mats.backboard.color.setHex(isDark ? 0x263244 : 0xf4f2ed);
+
+      edgeMaterials.forEach((m) => {
+        m.color.setHex(isDark ? 0x7dd3fc : 0x2c3038);
+        m.opacity = isDark ? 0.34 : 0.26;
+      });
+    }
+
+    btnTheme.addEventListener('click', () => {
+      applyTheme(state.theme === 'light' ? 'dark' : 'light');
+    });
+
+    /* -------------------------------------------------------------------------
+       11. ANIMATION LOOP (Spring-Damper Physics + Gas Particles + Render)
+       ------------------------------------------------------------------------- */
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      // Continuous sinusoidal pressure sweep when Playing (60 kPa <-> 210 kPa)
+      if (state.isPlaying) {
+        state.playTime += dt;
+        state.pAbs = 135.0 + 75.0 * Math.sin(state.playTime * 0.55);
+        sliderPabs.value = state.pAbs.toFixed(1);
+        updateTelemetryUI();
+      }
+
+      // Target thermodynamic / hydrostatic values
+      const targetPGauge = state.pAbs - state.pAtm;
+      const dhExact = (targetPGauge * 1000) / (state.rho * G_ACCEL);
+      const targetDhClamped = Math.max(-MAX_TUBE_DH, Math.min(MAX_TUBE_DH, dhExact));
+
+      // Second-order spring-damper for Bourdon needle & C-tube
+      const kBourdon = 85.0;
+      const cBourdon = 12.5;
+      const accP = kBourdon * (targetPGauge - state.pGaugeDisp) - cBourdon * state.pGaugeVel;
+      state.pGaugeVel += accP * dt;
+      state.pGaugeDisp += state.pGaugeVel * dt;
+
+      // Second-order spring-damper for Manometer fluid column (slightly underdamped fluid slosh)
+      const kFluid = 42.0;
+      const cFluid = 6.8;
+      const accH = kFluid * (targetDhClamped - state.dhDisp) - cFluid * state.dhVel;
+      state.dhVel += accH * dt;
+      state.dhDisp += state.dhVel * dt;
+
+      // Update 3D Bourdon mechanism & Manometer liquid column
+      updateBourdonMechanism(state.pGaugeDisp);
+      updateManometerVisuals(state.dhDisp, state.rho);
+
+      // Update animated gas particles inside pressurized vessel
+      const pNorm = (state.pAbs - 50) / 170; // 0 (50 kPa) .. 1 (220 kPa)
+      const activeCount = Math.floor(28 + pNorm * (PARTICLE_COUNT - 28));
+      const speedScale = 0.45 + pNorm * 2.1;
+
+      // Color tint: cool blue-slate in vacuum, warm amber-clay when pressurized
+      const colVac = new THREE.Color(0x38bdf8);
+      const colPos = new THREE.Color(0xd97706);
+      const tintFrac = Math.max(0, Math.min(1, (targetPGauge + 45) / 110));
+      particleMat.color.copy(colVac).lerp(colPos, tintFrac);
+      particleMat.emissive.copy(particleMat.color);
+      cavityLight.color.copy(particleMat.color);
+      cavityLight.intensity = 0.45 + pNorm * 0.9;
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const p = particles[i];
+        if (i < activeCount) {
+          p.pos.addScaledVector(p.vel, dt * speedScale);
+
+          // Bounce off cylindrical cavity walls
+          const r = Math.hypot(p.pos.x, p.pos.z);
+          if (r > cavityMaxR) {
+            const nx = p.pos.x / r;
+            const nz = p.pos.z / r;
+            p.pos.x = nx * cavityMaxR;
+            p.pos.z = nz * cavityMaxR;
+            const dot = p.vel.x * nx + p.vel.z * nz;
+            p.vel.x -= 2 * dot * nx;
+            p.vel.z -= 2 * dot * nz;
+          }
+          if (p.pos.y < cavityMinY) {
+            p.pos.y = cavityMinY;
+            p.vel.y = Math.abs(p.vel.y);
+          } else if (p.pos.y > cavityMaxY) {
+            p.pos.y = cavityMaxY;
+            p.vel.y = -Math.abs(p.vel.y);
+          }
+
+          dummyObj.position.copy(p.pos);
+          dummyObj.scale.setScalar(0.85 + pNorm * 0.35);
+        } else {
+          dummyObj.scale.setScalar(0);
+        }
+        dummyObj.updateMatrix();
+        particleMesh.setMatrixAt(i, dummyObj.matrix);
+      }
+      particleMesh.instanceMatrix.needsUpdate = true;
+
+      // Subtle bobbing animation on downward atmospheric pressure arrows
+      atmArrows.forEach((a) => {
+        a.group.position.y = Math.sin(elapsed * 3.0 + a.phase) * 0.045;
+      });
+
+      controls.update();
+      renderer.render(scene, camera);
+      updateCalloutLabels();
+    }
+
+    /* -------------------------------------------------------------------------
+       12. RESPONSIVE RESIZE & INITIALIZATION
+       ------------------------------------------------------------------------- */
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    window.onload = function () {
+      updateTelemetryUI();
+      updateBourdonMechanism(state.pGaugeDisp);
+      updateManometerVisuals(state.dhDisp, state.rho);
+      animate();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ME 200 Ch. 18–19 — Unsteady Tank Charging &amp; Discharging Rig 3D</title>
+
+  <!-- ES Module Import Map for Three.js r162 and OrbitControls -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.162.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.162.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & THEME VARIABLES (Light Matte-Clay & Dark CAD Blueprint)
+       ========================================================================= */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+      --bg-canvas: #f2efe9;
+      --hud-bg: rgba(252, 250, 247, 0.86);
+      --hud-border: rgba(44, 48, 56, 0.14);
+      --hud-shadow: 0 8px 26px rgba(28, 32, 38, 0.08);
+      --text-primary: #1e232a;
+      --text-secondary: #565f6d;
+      --text-muted: #7c8594;
+      --accent: #c25934;
+      --accent-soft: rgba(194, 89, 52, 0.12);
+      --btn-bg: rgba(255, 255, 255, 0.82);
+      --btn-hover: rgba(255, 255, 255, 0.98);
+      --btn-active-bg: #1e232a;
+      --btn-active-text: #ffffff;
+      --slider-track: rgba(44, 48, 56, 0.16);
+      --divider: rgba(44, 48, 56, 0.1);
+      --label-bg: rgba(252, 250, 247, 0.92);
+      --label-text: #1e232a;
+      --label-dot: #c25934;
+      --canvas-bg: rgba(255, 255, 255, 0.72);
+
+      /* Flow Regime Badge Colors */
+      --reg-choked-bg: rgba(220, 38, 38, 0.14);
+      --reg-choked-fg: #b91c1c;
+      --reg-sub-bg: rgba(14, 116, 144, 0.14);
+      --reg-sub-fg: #0e7490;
+      --reg-eq-bg: rgba(5, 150, 105, 0.14);
+      --reg-eq-fg: #047857;
+      --reg-closed-bg: rgba(100, 116, 139, 0.16);
+      --reg-closed-fg: #475569;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #10151e;
+      --hud-bg: rgba(18, 25, 36, 0.84);
+      --hud-border: rgba(148, 163, 184, 0.2);
+      --hud-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --btn-bg: rgba(30, 41, 59, 0.78);
+      --btn-hover: rgba(51, 65, 85, 0.95);
+      --btn-active-bg: #38bdf8;
+      --btn-active-text: #0f172a;
+      --slider-track: rgba(148, 163, 184, 0.25);
+      --divider: rgba(148, 163, 184, 0.14);
+      --label-bg: rgba(15, 23, 42, 0.9);
+      --label-text: #e2e8f0;
+      --label-dot: #38bdf8;
+      --canvas-bg: rgba(15, 23, 42, 0.7);
+
+      --reg-choked-bg: rgba(248, 113, 113, 0.2);
+      --reg-choked-fg: #fca5a5;
+      --reg-sub-bg: rgba(34, 211, 238, 0.18);
+      --reg-sub-fg: #22d3ee;
+      --reg-eq-bg: rgba(52, 211, 153, 0.18);
+      --reg-eq-fg: #34d399;
+      --reg-closed-bg: rgba(148, 163, 184, 0.2);
+      --reg-closed-fg: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       FROSTED-GLASS HUD PANELS (Compact for Fullscreen & 580px Iframe)
+       ========================================================================= */
+    .hud-panel {
+      position: fixed;
+      z-index: 20;
+      background: var(--hud-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--hud-border);
+      border-radius: 12px;
+      box-shadow: var(--hud-shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Top-Left Header & Flow Regime Badge */
+    #hud-title {
+      top: 10px;
+      left: 10px;
+      padding: 8px 12px;
+      max-width: 280px;
+    }
+
+    .course-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    #hud-title h1 {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--text-primary);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .regime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .regime-pill.choked { background: var(--reg-choked-bg); color: var(--reg-choked-fg); }
+    .regime-pill.subsonic { background: var(--reg-sub-bg); color: var(--reg-sub-fg); }
+    .regime-pill.eq { background: var(--reg-eq-bg); color: var(--reg-eq-fg); }
+    .regime-pill.closed { background: var(--reg-closed-bg); color: var(--reg-closed-fg); }
+
+    .regime-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Top-Right Utility Toolbar */
+    #hud-toolbar {
+      top: 10px;
+      right: 10px;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--accent);
+    }
+
+    .tool-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    .tool-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Bottom-Left Interactive Controls */
+    #hud-controls {
+      bottom: 10px;
+      left: 10px;
+      width: 278px;
+      padding: 8px 11px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .panel-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .collapse-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .collapse-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    #controls-body {
+      margin-top: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #hud-controls.collapsed #controls-body {
+      display: none;
+    }
+
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--slider-track);
+      padding: 3px;
+      border-radius: 8px;
+    }
+
+    .mode-btn {
+      padding: 4px 6px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .gas-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .chip-btn {
+      padding: 3px 5px;
+      font-size: 9.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .chip-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--accent);
+    }
+
+    .chip-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .mini-chips {
+      display: flex;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .mini-chip {
+      flex: 1;
+      padding: 2px 4px;
+      font-size: 9px;
+      font-weight: 600;
+      border-radius: 5px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .mini-chip:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--slider-track);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    /* Bottom-Right Live Telemetry + Transient Chart */
+    #hud-telemetry {
+      bottom: 10px;
+      right: 10px;
+      width: 282px;
+      padding: 8px 11px;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px 8px;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-label {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.22;
+      white-space: nowrap;
+    }
+
+    .metric-sub {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .chart-wrap {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .legend-row {
+      display: flex;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+    }
+
+    .leg-p { color: #3b82f6; }
+    .leg-t { color: #ea580c; }
+    .leg-m { color: #10b981; }
+
+    #transient-chart {
+      display: block;
+      width: 100%;
+      height: 88px;
+      border-radius: 7px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--hud-border);
+    }
+
+    /* =========================================================================
+       3D-PROJECTED ENGINEERING CALLOUT LABELS
+       ========================================================================= */
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .callout-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--label-bg);
+      border: 1px solid var(--hud-border);
+      color: var(--label-text);
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.18s ease;
+    }
+
+    .callout-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--label-dot);
+      flex-shrink: 0;
+    }
+
+    @media (max-height: 620px), (max-width: 780px) {
+      #hud-title { padding: 6px 9px; max-width: 240px; }
+      #hud-title h1 { font-size: 12px; }
+      #hud-controls { width: 248px; padding: 6px 9px; }
+      #hud-telemetry { width: 256px; padding: 6px 9px; }
+      #transient-chart { height: 72px; }
+      .tool-btn { padding: 4px 7px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D Viewport -->
+  <div id="canvas-container"></div>
+
+  <!-- Floating 3D Callout Labels -->
+  <div id="labels-layer"></div>
+
+  <!-- Top-Left Title & Flow Regime Badge -->
+  <div id="hud-title" class="hud-panel">
+    <div class="course-tag">ME 200 · Week 7 (Ch. 18–19)</div>
+    <h1>Unsteady Tank Charging &amp; Discharging</h1>
+    <div class="status-row">
+      <span id="regime-pill" class="regime-pill choked">
+        <span class="regime-dot"></span>
+        <span id="regime-text">Choked (Ma = 1)</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Top-Right Utility Toolbar -->
+  <div id="hud-toolbar" class="hud-panel">
+    <button id="btn-play" class="tool-btn active" type="button" title="Play / Pause Simulation">
+      <svg id="icon-play" viewBox="0 0 24 24" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+      <svg id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+      <span id="txt-play">Pause</span>
+    </button>
+
+    <button id="btn-replay" class="tool-btn" type="button" title="Reset Simulation to t = 0">
+      <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      <span>Replay</span>
+    </button>
+
+    <button id="btn-cv" class="tool-btn active" type="button" title="Toggle Control Volume (CV) Boundary">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"></rect></svg>
+      <span>CV Box</span>
+    </button>
+
+    <button id="btn-labels" class="tool-btn active" type="button" title="Toggle 3D Engineering Labels">
+      <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+      <span>Labels</span>
+    </button>
+
+    <button id="btn-reset" class="tool-btn" type="button" title="Reset Camera View">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+      <span>View</span>
+    </button>
+
+    <button id="btn-theme" class="tool-btn" type="button" title="Toggle Light / Dark Theme">
+      <svg id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <svg id="icon-sun" viewBox="0 0 24 24" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      <span id="txt-theme">Dark</span>
+    </button>
+  </div>
+
+  <!-- Bottom-Left Interactive Controls -->
+  <div id="hud-controls" class="hud-panel">
+    <div class="panel-header" id="controls-toggle">
+      <span class="panel-title">USUF Rig Controls</span>
+      <button class="collapse-btn" id="collapse-label" type="button">Hide</button>
+    </div>
+    <div id="controls-body">
+      <!-- Mode Selector -->
+      <div class="mode-switcher">
+        <button id="mode-charge" class="mode-btn active" type="button">Charging (Fill)</button>
+        <button id="mode-discharge" class="mode-btn" type="button">Discharging (Vent)</button>
+      </div>
+
+      <!-- Working Gas Selector -->
+      <div class="gas-row">
+        <button class="chip-btn active" data-gas="air" type="button">Air (γ=1.40)</button>
+        <button class="chip-btn" data-gas="he" type="button">He (γ=1.67)</button>
+        <button class="chip-btn" data-gas="co2" type="button">CO₂ (γ=1.29)</button>
+      </div>
+
+      <!-- Supply P_line (Charging) / Initial P_0 (Discharging) -->
+      <div class="control-group">
+        <div class="control-top">
+          <span id="lbl-pmain">Supply Pressure P<sub>line</sub></span>
+          <span class="control-val" id="val-pmain">600 kPa</span>
+        </div>
+        <input id="slider-pmain" type="range" min="200" max="1200" step="10" value="600" />
+      </div>
+
+      <!-- Initial Tank Pressure P_0 (Visible in Charging Mode) -->
+      <div class="control-group" id="grp-p0">
+        <div class="control-top">
+          <span>Initial Tank P<sub>0</sub></span>
+          <span class="control-val" id="val-p0">1 kPa</span>
+        </div>
+        <input id="slider-p0" type="range" min="1" max="300" step="1" value="1" />
+        <div class="mini-chips">
+          <button class="mini-chip" id="chip-evac" type="button">Evacuated (1 kPa)</button>
+          <button class="mini-chip" id="chip-atm" type="button">Atm (101 kPa)</button>
+        </div>
+      </div>
+
+      <!-- Valve Opening (0-100%) -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>Control Valve Opening</span>
+          <span class="control-val" id="val-valve">55%</span>
+        </div>
+        <input id="slider-valve" type="range" min="0" max="100" step="1" value="55" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Live Telemetry + Transient Chart -->
+  <div id="hud-telemetry" class="hud-panel">
+    <div class="telemetry-grid">
+      <div class="metric">
+        <span class="metric-label">Mass m(t)</span>
+        <span id="tel-m" class="metric-val">0.003 kg</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Pressure P(t)</span>
+        <span id="tel-p" class="metric-val">1.0 kPa</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Temp T(t)</span>
+        <span id="tel-t" class="metric-val">300.0 K</span>
+        <span id="tel-tc" class="metric-sub">26.9 °C</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Flow ṁ(t)</span>
+        <span id="tel-mdot" class="metric-val">+0.095 kg/s</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Target T<sub>final</sub></span>
+        <span id="tel-tfin" class="metric-val">420.0 K</span>
+        <span id="tel-thint" class="metric-sub">γ·T_line</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Sim Time t</span>
+        <span id="tel-time" class="metric-val">0.00 s</span>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-header">
+        <span>Transient History vs. t (s)</span>
+        <div class="legend-row">
+          <span class="leg-p">● P</span>
+          <span class="leg-t">● T</span>
+          <span class="leg-m">● m</span>
+        </div>
+      </div>
+      <canvas id="transient-chart" width="260" height="88"></canvas>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       THREE.JS 3D ENGINEERING SIMULATION SCRIPT
+       ========================================================================= -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    /* -------------------------------------------------------------------------
+       1. THERMODYNAMIC CONSTANTS & EXACT USUF COMPRESSIBLE SOLVER
+       ------------------------------------------------------------------------- */
+    const V_TANK = 0.25;          // m³ rigid adiabatic vessel
+    const P_ATM = 101.325;        // kPa
+    const T_LINE = 300.0;         // K (supply line temperature)
+    const T_INIT = 300.0;         // K (initial tank temperature)
+    const A_MAX = 1.2e-4;         // m² (max effective orifice area)
+
+    const GASES = {
+      air: { name: 'Air',    gamma: 1.400, R: 0.2870, cv: 0.7175, cp: 1.0045 },
+      he:  { name: 'Helium', gamma: 1.667, R: 2.0770, cv: 3.1150, cp: 5.1920 },
+      co2: { name: 'CO₂',    gamma: 1.290, R: 0.1889, cv: 0.6514, cp: 0.8403 }
+    };
+
+    const state = {
+      mode: 'charge',       // 'charge' | 'discharge'
+      gasKey: 'air',
+      pMain: 600.0,         // kPa: P_line (charge) or P_0 (discharge)
+      p0Charge: 1.0,        // kPa: initial tank pressure in charging mode
+      valveOpen: 55,        // 0 .. 100 %
+      isPlaying: true,
+      showCV: true,
+      showLabels: true,
+      theme: 'light',
+
+      // Live transient state variables
+      t: 0,
+      m0: 0,
+      m: 0,
+      T: T_INIT,
+      P: 1.0,
+      mdot: 0,              // signed: + charging, - discharging (kg/s)
+      isChoked: false,
+      regime: 'choked',     // 'choked' | 'subsonic' | 'eq' | 'closed'
+      tFinalTarget: 420.0,
+      pTarget: 600.0,
+      history: []           // Array of { t, P, T, m }
+    };
+
+    function getRCrit(g) {
+      return Math.pow(2 / (g + 1), g / (g - 1));
+    }
+
+    // Exact Compressible Isentropic Orifice Mass Flow Rate (kg/s)
+    function computeOrificeMdot(pUpKpa, tUpK, pDownKpa, gas, valvePct) {
+      if (valvePct <= 0.1 || pUpKpa <= pDownKpa + 0.05) {
+        return { mdot: 0, choked: false };
+      }
+      const A_eff = A_MAX * (valvePct / 100.0);
+      const g = gas.gamma;
+      const R_J = gas.R * 1000.0;
+      const pUpPa = pUpKpa * 1000.0;
+      const r = pDownKpa / pUpKpa;
+      const rCrit = getRCrit(g);
+      const prefactor = A_eff * (pUpPa / Math.sqrt(R_J * tUpK));
+
+      if (r <= rCrit) {
+        const chokeFactor = Math.sqrt(g * Math.pow(2 / (g + 1), (g + 1) / (g - 1)));
+        return { mdot: prefactor * chokeFactor, choked: true };
+      } else {
+        const subTerm = Math.max(0, Math.pow(r, 2 / g) - Math.pow(r, (g + 1) / g));
+        const subFactor = Math.sqrt((2 * g / (g - 1)) * subTerm);
+        return { mdot: prefactor * subFactor, choked: false };
+      }
+    }
+
+    // Evaluate T(m) and P(m) from exact USUF analytical energy invariants
+    function evalThermoFromMass(mVal) {
+      const gas = GASES[state.gasKey];
+      const mSafe = Math.max(1e-7, mVal);
+      let Tval;
+      if (state.mode === 'charge') {
+        // Exact USUF charging invariant: m*T = m0*T0 + (m - m0)*gamma*T_line
+        Tval = (state.m0 * T_INIT + (mSafe - state.m0) * gas.gamma * T_LINE) / mSafe;
+      } else {
+        // Exact USUF adiabatic discharging (isentropic): T = T0 * (m/m0)^(gamma - 1)
+        Tval = T_INIT * Math.pow(mSafe / Math.max(1e-7, state.m0), gas.gamma - 1);
+      }
+      const Pval = (mSafe * gas.R * Tval) / V_TANK; // kPa
+      return { T: Tval, P: Pval };
+    }
+
+    function computeTargets() {
+      const gas = GASES[state.gasKey];
+      const g = gas.gamma;
+      if (state.mode === 'charge') {
+        const p0 = Math.min(state.p0Charge, state.pMain - 1);
+        state.pTarget = state.pMain;
+        state.tFinalTarget = (g * T_LINE) / (1 + (p0 / state.pMain) * ((g * T_LINE) / T_INIT - 1));
+      } else {
+        state.pTarget = P_ATM;
+        state.tFinalTarget = T_INIT * Math.pow(P_ATM / state.pMain, (g - 1) / g);
+      }
+    }
+
+    function resetSimulation() {
+      const gas = GASES[state.gasKey];
+      state.t = 0;
+      const pInit = state.mode === 'charge' ? Math.min(state.p0Charge, state.pMain - 1) : state.pMain;
+      state.P = pInit;
+      state.T = T_INIT;
+      state.m0 = (pInit * V_TANK) / (gas.R * T_INIT);
+      state.m = state.m0;
+      computeTargets();
+
+      // Evaluate initial flow rate
+      const flow = state.mode === 'charge'
+        ? computeOrificeMdot(state.pMain, T_LINE, state.P, gas, state.valveOpen)
+        : computeOrificeMdot(state.P, state.T, P_ATM, gas, state.valveOpen);
+      state.mdot = state.mode === 'charge' ? flow.mdot : -flow.mdot;
+      state.isChoked = flow.choked;
+      updateRegime();
+
+      state.history = [{ t: 0, P: state.P, T: state.T, m: state.m }];
+      updateTelemetryUI();
+      drawTransientChart();
+    }
+
+    function updateRegime() {
+      if (state.valveOpen <= 0.1) {
+        state.regime = 'closed';
+      } else if (Math.abs(state.mdot) < 1e-5) {
+        state.regime = 'eq';
+      } else if (state.isChoked) {
+        state.regime = 'choked';
+      } else {
+        state.regime = 'subsonic';
+      }
+    }
+
+    // Sub-stepped RK4 integration of dm/dt
+    function stepPhysics(dt) {
+      const gas = GASES[state.gasKey];
+      const subSteps = 6;
+      const h = dt / subSteps;
+
+      const dmDt = (mTest) => {
+        const { T, P } = evalThermoFromMass(mTest);
+        if (state.mode === 'charge') {
+          return computeOrificeMdot(state.pMain, T_LINE, P, gas, state.valveOpen).mdot;
+        } else {
+          return -computeOrificeMdot(P, T, P_ATM, gas, state.valveOpen).mdot;
+        }
+      };
+
+      for (let s = 0; s < subSteps; s++) {
+        const k1 = dmDt(state.m);
+        const k2 = dmDt(state.m + 0.5 * h * k1);
+        const k3 = dmDt(state.m + 0.5 * h * k2);
+        const k4 = dmDt(state.m + h * k3);
+        state.m = Math.max(1e-6, state.m + (h / 6) * (k1 + 2 * k2 + 2 * k3 + k4));
+
+        const th = evalThermoFromMass(state.m);
+        // Clamp cleanly at equilibrium pressure
+        if (state.mode === 'charge' && th.P >= state.pMain) {
+          state.P = state.pMain;
+          state.T = state.tFinalTarget;
+          state.m = (state.P * V_TANK) / (gas.R * state.T);
+          state.mdot = 0;
+          state.isChoked = false;
+          state.t += h;
+          break;
+        } else if (state.mode === 'discharge' && th.P <= P_ATM) {
+          state.P = P_ATM;
+          state.T = state.tFinalTarget;
+          state.m = (state.P * V_TANK) / (gas.R * state.T);
+          state.mdot = 0;
+          state.isChoked = false;
+          state.t += h;
+          break;
+        } else {
+          state.P = th.P;
+          state.T = th.T;
+          state.t += h;
+        }
+      }
+
+      const flowNow = state.mode === 'charge'
+        ? computeOrificeMdot(state.pMain, T_LINE, state.P, gas, state.valveOpen)
+        : computeOrificeMdot(state.P, state.T, P_ATM, gas, state.valveOpen);
+      state.mdot = state.mode === 'charge' ? flowNow.mdot : -flowNow.mdot;
+      state.isChoked = flowNow.choked;
+      updateRegime();
+
+      // Record history sample every ~0.08 s
+      const lastH = state.history[state.history.length - 1];
+      if (!lastH || state.t - lastH.t >= 0.08) {
+        state.history.push({ t: state.t, P: state.P, T: state.T, m: state.m });
+        if (state.history.length > 400) state.history.shift();
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       2. THREE.JS SCENE, CAMERA, RENDERER & ORBIT CONTROLS
+       ------------------------------------------------------------------------- */
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf2efe9);
+
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
+    const DEFAULT_CAM_POS = new THREE.Vector3(0.45, 2.75, 7.85);
+    const DEFAULT_TARGET = new THREE.Vector3(0.0, 1.72, 0.0);
+    camera.position.copy(DEFAULT_CAM_POS);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(DEFAULT_TARGET);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 3.5;
+    controls.maxDistance = 15.0;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.update();
+
+    /* -------------------------------------------------------------------------
+       3. STUDIO LIGHTING & MATTE-CLAY CAD MATERIALS
+       ------------------------------------------------------------------------- */
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd8d3c8, 0.95);
+    hemiLight.position.set(0, 12, 0);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.22);
+    keyLight.position.set(6, 11, 8);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -6;
+    keyLight.shadow.camera.right = 6;
+    keyLight.shadow.camera.top = 7;
+    keyLight.shadow.camera.bottom = -3;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdce8f8, 0.55);
+    fillLight.position.set(-7, 5, 4);
+    scene.add(fillLight);
+
+    const edgeMaterials = [];
+    function makeEdgeMat(opacity = 0.28) {
+      const m = new THREE.LineBasicMaterial({ color: 0x2c3038, transparent: true, opacity });
+      edgeMaterials.push(m);
+      return m;
+    }
+    const stdEdgeMat = makeEdgeMat(0.28);
+    const fineEdgeMat = makeEdgeMat(0.16);
+
+    function addEdges(mesh, threshold = 22, mat = stdEdgeMat) {
+      const line = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, threshold), mat);
+      mesh.add(line);
+      return line;
+    }
+
+    const mats = {
+      plinth: new THREE.MeshStandardMaterial({ color: 0xe4e0d8, roughness: 0.86, metalness: 0.04 }),
+      cladding: new THREE.MeshStandardMaterial({ color: 0xd6d2c9, roughness: 0.78, metalness: 0.08 }),
+      insulation: new THREE.MeshStandardMaterial({ color: 0xd99b52, roughness: 0.88, metalness: 0.02, side: THREE.DoubleSide }),
+      innerSteel: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.42, metalness: 0.58, side: THREE.DoubleSide }),
+      steelDark: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.52, metalness: 0.48 }),
+      brass: new THREE.MeshStandardMaterial({ color: 0xc9a252, roughness: 0.34, metalness: 0.76 }),
+      handwheel: new THREE.MeshStandardMaterial({ color: 0xc84b31, roughness: 0.5, metalness: 0.14 }),
+      pipeActive: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.44, metalness: 0.52 }),
+      pipeDim: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.78, metalness: 0.15, transparent: true, opacity: 0.55 }),
+      frost: new THREE.MeshStandardMaterial({
+        color: 0xe0f2fe,
+        emissive: 0xbae6fd,
+        emissiveIntensity: 0.4,
+        transparent: true,
+        opacity: 0.0,
+        roughness: 0.45
+      })
+    };
+
+    const rigGroup = new THREE.Group();
+    scene.add(rigGroup);
+
+    // Baseplate Pedestal & Studio Shadow Plane
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.24, 3.0), mats.plinth);
+    plinth.position.set(0, -0.12, 0);
+    plinth.receiveShadow = true;
+    plinth.castShadow = true;
+    addEdges(plinth, 15);
+    rigGroup.add(plinth);
+
+    const shadowFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(30, 30),
+      new THREE.ShadowMaterial({ opacity: 0.12 })
+    );
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.position.y = -0.241;
+    shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
+
+    /* -------------------------------------------------------------------------
+       4. RIGID ADIABATIC PRESSURE VESSEL (3-LAYER 120° CUTAWAY)
+       ------------------------------------------------------------------------- */
+    const vesselGroup = new THREE.Group();
+    rigGroup.add(vesselGroup);
+
+    const V_BASE_Y = 0.52;
+    const V_CYL_H = 1.48;
+    const R_OUTER = 0.96;   // Outer matte-clay cladding
+    const R_INSUL = 0.88;   // Thick warm-ochre thermal insulation
+    const R_INNER = 0.74;   // Inner brushed-steel rigid tank shell
+
+    const CUT_ANG = (120 * Math.PI) / 180;
+    const PHI_START = Math.PI * 0.5 + CUT_ANG * 0.5;
+    const PHI_LEN = Math.PI * 2 - CUT_ANG;
+
+    function buildDomeProfile(r, cylH, domeH) {
+      const pts = [];
+      const steps = 14;
+      for (let i = 0; i <= steps; i++) {
+        const a = -Math.PI / 2 + (i / steps) * (Math.PI / 2);
+        pts.push(new THREE.Vector2(Math.cos(a) * r, V_BASE_Y + domeH + Math.sin(a) * domeH));
+      }
+      for (let i = 0; i <= steps; i++) {
+        const a = (i / steps) * (Math.PI / 2);
+        pts.push(new THREE.Vector2(Math.cos(a) * r, V_BASE_Y + domeH + cylH + Math.sin(a) * domeH));
+      }
+      return pts;
+    }
+
+    const profOuter = buildDomeProfile(R_OUTER, V_CYL_H, 0.44);
+    const profInsul = buildDomeProfile(R_INSUL, V_CYL_H, 0.40);
+    const profInner = buildDomeProfile(R_INNER, V_CYL_H, 0.34);
+
+    // Outer Cladding Shell
+    const outerShell = new THREE.Mesh(new THREE.LatheGeometry(profOuter, 44, PHI_START, PHI_LEN), mats.cladding);
+    outerShell.castShadow = true;
+    outerShell.receiveShadow = true;
+    addEdges(outerShell, 26);
+    vesselGroup.add(outerShell);
+
+    // Inner Brushed-Steel Cavity Shell
+    const innerShell = new THREE.Mesh(new THREE.LatheGeometry(profInner, 44, PHI_START, PHI_LEN), mats.innerSteel);
+    vesselGroup.add(innerShell);
+
+    // Subtle Frost Overlay Shell (fades in when T < 273.15 K)
+    const frostShell = new THREE.Mesh(
+      new THREE.LatheGeometry(buildDomeProfile(R_INNER - 0.008, V_CYL_H, 0.33), 36, PHI_START, PHI_LEN),
+      mats.frost
+    );
+    vesselGroup.add(frostShell);
+
+    // Cutaway Wall Caps showing both the thick warm-ochre insulation jacket & steel liner
+    function createLayerCap(profA, profB, angle, mat) {
+      const shape = new THREE.Shape();
+      shape.moveTo(profA[0].x, profA[0].y);
+      for (let i = 1; i < profA.length; i++) shape.lineTo(profA[i].x, profA[i].y);
+      for (let i = profB.length - 1; i >= 0; i--) shape.lineTo(profB[i].x, profB[i].y);
+      shape.closePath();
+      const mesh = new THREE.Mesh(new THREE.ShapeGeometry(shape), mat);
+      mesh.rotation.y = angle - Math.PI / 2;
+      addEdges(mesh, 18, fineEdgeMat);
+      return mesh;
+    }
+
+    [PHI_START, PHI_START + PHI_LEN].forEach((ang) => {
+      vesselGroup.add(createLayerCap(profOuter, profInsul, ang, mats.cladding));
+      vesselGroup.add(createLayerCap(profInsul, profInner, ang, mats.insulation));
+    });
+
+    // 3 Machined Tripod Support Legs Bolted to Baseplate
+    for (let i = 0; i < 3; i++) {
+      const a = Math.PI / 6 + (i * Math.PI * 2) / 3;
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, 0.85, 14), mats.steelDark);
+      leg.position.set(Math.cos(a) * 0.72, 0.42, Math.sin(a) * 0.72);
+      leg.castShadow = true;
+      addEdges(leg, 25);
+      vesselGroup.add(leg);
+
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.05, 16), mats.steelDark);
+      foot.position.set(Math.cos(a) * 0.72, 0.025, Math.sin(a) * 0.72);
+      addEdges(foot, 25);
+      vesselGroup.add(foot);
+    }
+
+    // Toggleable Control Volume (CV) Dashed Wireframe Boundary
+    const cvGroup = new THREE.Group();
+    const cvCyl = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.CylinderGeometry(R_INNER - 0.03, R_INNER - 0.03, V_CYL_H + 0.52, 20)),
+      new THREE.LineDashedMaterial({ color: 0x0ea5e9, dashSize: 0.09, gapSize: 0.06 })
+    );
+    cvCyl.computeLineDistances();
+    cvCyl.position.y = V_BASE_Y + 0.44 + V_CYL_H / 2;
+    cvGroup.add(cvCyl);
+    vesselGroup.add(cvGroup);
+
+    // Internal Gas Particle System (~320 Instanced Spheres)
+    const PARTICLE_COUNT = 320;
+    const gasPartMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      emissive: 0x0ea5e9,
+      emissiveIntensity: 0.3,
+      roughness: 0.3
+    });
+    const gasPartMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.036, 8, 6), gasPartMat, PARTICLE_COUNT);
+    vesselGroup.add(gasPartMesh);
+
+    const cavMinY = V_BASE_Y + 0.36;
+    const cavMaxY = V_BASE_Y + 0.36 + V_CYL_H;
+    const cavMaxR = R_INNER - 0.08;
+    const gasParts = Array.from({ length: PARTICLE_COUNT }, () => {
+      const r = Math.sqrt(Math.random()) * cavMaxR;
+      const th = Math.random() * Math.PI * 2;
+      return {
+        pos: new THREE.Vector3(Math.cos(th) * r, cavMinY + Math.random() * (cavMaxY - cavMinY), Math.sin(th) * r),
+        vel: new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize().multiplyScalar(0.6 + Math.random() * 0.8)
+      };
+    });
+
+    const cavityLight = new THREE.PointLight(0x38bdf8, 0.9, 3.0);
+    cavityLight.position.set(0, V_BASE_Y + 1.15, 0.25);
+    vesselGroup.add(cavityLight);
+
+    /* -------------------------------------------------------------------------
+       5. ANIMATED CUTAWAY CONTROL VALVE & DUAL PIPE MANIFOLD (Top/Sides)
+       ------------------------------------------------------------------------- */
+    const MANI_Y = 3.22; // Manifold centerline height
+
+    // Vessel Top Nozzle Neck
+    const topNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.38, 20), mats.steelDark);
+    topNeck.position.set(0, V_BASE_Y + V_CYL_H + 0.96, 0);
+    addEdges(topNeck, 25);
+    rigGroup.add(topNeck);
+
+    // Cutaway Globe Control Valve Body at (0, MANI_Y, 0)
+    const valveBody = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.32, 0.32, 0.56, 28, 1, false, PHI_START, PHI_LEN),
+      mats.cladding
+    );
+    valveBody.position.set(0, MANI_Y, 0);
+    valveBody.castShadow = true;
+    addEdges(valveBody, 24);
+    rigGroup.add(valveBody);
+
+    // Internal Brass Orifice Seat & Glowing Sonic Choke Ring (Ma = 1)
+    const seatRing = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.04, 12, 24), mats.brass);
+    seatRing.rotation.x = Math.PI / 2;
+    seatRing.position.set(0, MANI_Y - 0.05, 0);
+    rigGroup.add(seatRing);
+
+    const sonicRingMat = new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.0 });
+    const sonicRing = new THREE.Mesh(new THREE.TorusGeometry(0.125, 0.025, 12, 24), sonicRingMat);
+    sonicRing.rotation.x = Math.PI / 2;
+    sonicRing.position.set(0, MANI_Y - 0.02, 0);
+    rigGroup.add(sonicRing);
+
+    // Valve Bonnet & Reciprocating Brass Tapered Plug + Spoked Handwheel
+    const bonnet = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.22, 0.28, 20), mats.steelDark);
+    bonnet.position.set(0, MANI_Y + 0.38, 0);
+    addEdges(bonnet, 24);
+    rigGroup.add(bonnet);
+
+    const stemGroup = new THREE.Group();
+    stemGroup.position.set(0, MANI_Y + 0.04, 0);
+    rigGroup.add(stemGroup);
+
+    const plugCone = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.24, 20), mats.brass);
+    plugCone.rotation.x = Math.PI;
+    plugCone.position.y = 0.04;
+    stemGroup.add(plugCone);
+
+    const stemRod = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.86, 12), mats.brass);
+    stemRod.position.y = 0.52;
+    stemGroup.add(stemRod);
+
+    const handwheelGrp = new THREE.Group();
+    handwheelGrp.position.y = 0.94;
+    stemGroup.add(handwheelGrp);
+
+    const hwRim = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.034, 12, 28), mats.handwheel);
+    hwRim.rotation.x = Math.PI / 2;
+    hwRim.castShadow = true;
+    handwheelGrp.add(hwRim);
+
+    for (let i = 0; i < 4; i++) {
+      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.62, 8), mats.handwheel);
+      sp.rotation.z = Math.PI / 2;
+      sp.rotation.y = (i * Math.PI) / 4;
+      handwheelGrp.add(sp);
+    }
+
+    // LEFT BRANCH: High-Pressure Supply Line
+    const supplyGroup = new THREE.Group();
+    rigGroup.add(supplyGroup);
+
+    const supPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 2.0, 20), mats.pipeActive);
+    supPipe.rotation.z = Math.PI / 2;
+    supPipe.position.set(-1.32, MANI_Y, 0);
+    supPipe.castShadow = true;
+    addEdges(supPipe, 25);
+    supplyGroup.add(supPipe);
+
+    const supFlange = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.09, 20), mats.steelDark);
+    supFlange.rotation.z = Math.PI / 2;
+    supFlange.position.set(-2.28, MANI_Y, 0);
+    addEdges(supFlange, 25);
+    supplyGroup.add(supFlange);
+
+    const supCollar = new THREE.Mesh(new THREE.TorusGeometry(0.125, 0.03, 10, 20), mats.brass);
+    supCollar.rotation.y = Math.PI / 2;
+    supCollar.position.set(-1.75, MANI_Y, 0);
+    supplyGroup.add(supCollar);
+
+    // Supply Shutoff Handle
+    const supShutoff = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.045, 0.045), mats.handwheel);
+    supShutoff.position.set(-1.15, MANI_Y + 0.19, 0);
+    supplyGroup.add(supShutoff);
+
+    // RIGHT BRANCH: Atmospheric Exhaust / Vent Stack
+    const ventGroup = new THREE.Group();
+    rigGroup.add(ventGroup);
+
+    const ventPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 1.55, 20), mats.pipeDim);
+    ventPipe.rotation.z = Math.PI / 2;
+    ventPipe.position.set(1.08, MANI_Y, 0);
+    addEdges(ventPipe, 25);
+    ventGroup.add(ventPipe);
+
+    const ventElbow = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 12), mats.pipeDim);
+    ventElbow.position.set(1.85, MANI_Y, 0);
+    ventGroup.add(ventElbow);
+
+    // Diverging Vent Muffler Nozzle discharging upward
+    const ventNozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.11, 0.62, 22), mats.pipeDim);
+    ventNozzle.position.set(1.85, MANI_Y + 0.34, 0);
+    addEdges(ventNozzle, 25);
+    ventGroup.add(ventNozzle);
+
+    // Vent Shutoff Handle
+    const ventShutoff = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.045, 0.045), mats.handwheel);
+    ventShutoff.position.set(1.05, MANI_Y + 0.19, 0);
+    ventShutoff.rotation.y = Math.PI / 2; // Closed perpendicular initially
+    ventGroup.add(ventShutoff);
+
+    // Animated Flow Stream Particles (Charging jet into tank OR Discharging cooling plume out vent)
+    const STREAM_COUNT = 90;
+    const streamMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      emissive: 0x0ea5e9,
+      emissiveIntensity: 0.45,
+      transparent: true,
+      opacity: 0.85
+    });
+    const streamMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.038, 8, 6), streamMat, STREAM_COUNT);
+    rigGroup.add(streamMesh);
+    const streamParts = Array.from({ length: STREAM_COUNT }, () => ({
+      t: Math.random(),
+      rOff: (Math.random() - 0.5) * 0.08,
+      a: Math.random() * Math.PI * 2
+    }));
+
+    /* -------------------------------------------------------------------------
+       6. LIVE 3D ANALOG DIAL GAUGES (Pressure P & Temperature T)
+       ------------------------------------------------------------------------- */
+    function createDialGauge(pos, title, unit, minVal, maxVal, isTemp) {
+      const g = new THREE.Group();
+      g.position.copy(pos);
+
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.14, 32), mats.steelDark);
+      body.rotation.x = Math.PI / 2;
+      body.castShadow = true;
+      addEdges(body, 25);
+      g.add(body);
+
+      const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.026, 10, 32), mats.brass);
+      bezel.position.z = 0.07;
+      g.add(bezel);
+
+      // Procedural high-res dial canvas
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#faf9f5';
+      ctx.beginPath(); ctx.arc(128, 128, 120, 0, Math.PI * 2); ctx.fill();
+
+      // Colored zone arc for Temperature gauge
+      if (isTemp) {
+        const aStart = (-225 * Math.PI) / 180;
+        const aMid1 = (-145 * Math.PI) / 180;
+        const aMid2 = (-95 * Math.PI) / 180;
+        const aEnd = (45 * Math.PI) / 180;
+        ctx.lineWidth = 14;
+        ctx.beginPath(); ctx.arc(128, 128, 104, aStart, aMid1); ctx.strokeStyle = '#0ea5e9'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(128, 128, 104, aMid1, aMid2); ctx.strokeStyle = '#cbd5e1'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(128, 128, 104, aMid2, aEnd); ctx.strokeStyle = '#ea580c'; ctx.stroke();
+      }
+
+      for (let i = 0; i <= 16; i++) {
+        const ang = (225 - i * (270 / 16)) * Math.PI / 180;
+        const isMaj = i % 4 === 0;
+        ctx.beginPath();
+        ctx.moveTo(128 + Math.cos(-ang) * 102, 128 + Math.sin(-ang) * 102);
+        ctx.lineTo(128 + Math.cos(-ang) * (isMaj ? 78 : 90), 128 + Math.sin(-ang) * (isMaj ? 78 : 90));
+        ctx.strokeStyle = '#1e232a';
+        ctx.lineWidth = isMaj ? 5 : 2.5;
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#1e232a';
+      ctx.font = 'bold 30px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(title, 128, 178);
+      ctx.fillStyle = '#565f6d';
+      ctx.font = '600 20px Inter, sans-serif';
+      ctx.fillText(unit, 128, 206);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const face = new THREE.Mesh(new THREE.CircleGeometry(0.31, 32), new THREE.MeshBasicMaterial({ map: tex }));
+      face.position.z = 0.072;
+      g.add(face);
+
+      const needlePivot = new THREE.Group();
+      needlePivot.position.z = 0.086;
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.018, 0.01), mats.handwheel);
+      blade.position.x = 0.09;
+      needlePivot.add(blade);
+      g.add(needlePivot);
+
+      const setVal = (v) => {
+        const f = Math.max(0, Math.min(1, (v - minVal) / (maxVal - minVal)));
+        needlePivot.rotation.z = ((225 - f * 270) * Math.PI) / 180;
+      };
+
+      return { group: g, setVal };
+    }
+
+    const gaugeP = createDialGauge(new THREE.Vector3(-1.32, 2.38, 0.32), 'P', 'kPa', 0, 1200, false);
+    const gaugeT = createDialGauge(new THREE.Vector3(1.32, 2.38, 0.32), 'T', 'K', 150, 550, true);
+    rigGroup.add(gaugeP.group, gaugeT.group);
+
+    // Connecting brass stems from tank shoulder to gauges
+    [-1, 1].forEach((dir) => {
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.65, 10), mats.brass);
+      stem.rotation.z = dir * 0.72;
+      stem.position.set(dir * 1.02, 2.15, 0.25);
+      rigGroup.add(stem);
+    });
+
+    /* -------------------------------------------------------------------------
+       7. LIVE 2D TRANSIENT CHART (P, T, m vs. t)
+       ------------------------------------------------------------------------- */
+    const chartCanvas = document.getElementById('transient-chart');
+    const cCtx = chartCanvas.getContext('2d');
+
+    function drawTransientChart() {
+      const w = chartCanvas.width;
+      const h = chartCanvas.height;
+      const isDark = state.theme === 'dark';
+      cCtx.clearRect(0, 0, w, h);
+
+      const padL = 10, padR = 8, padT = 8, padB = 14;
+      const pw = w - padL - padR;
+      const ph = h - padT - padB;
+
+      // Axes
+      cCtx.strokeStyle = isDark ? 'rgba(148,163,184,0.3)' : 'rgba(44,48,56,0.22)';
+      cCtx.lineWidth = 1;
+      cCtx.beginPath();
+      cCtx.moveTo(padL, padT);
+      cCtx.lineTo(padL, h - padB);
+      cCtx.lineTo(w - padR, h - padB);
+      cCtx.stroke();
+
+      const hist = state.history;
+      if (hist.length < 2) return;
+
+      const tMax = Math.max(8.0, hist[hist.length - 1].t * 1.05);
+      const pMax = Math.max(state.pMain, 600) * 1.08;
+      const tMinPlot = 150, tMaxPlot = 540;
+      const gas = GASES[state.gasKey];
+      const mMax = Math.max(0.05, (pMax * V_TANK) / (gas.R * 250));
+
+      const mx = (tv) => padL + (tv / tMax) * pw;
+      const myP = (pv) => padT + (1 - Math.max(0, Math.min(1, pv / pMax))) * ph;
+      const myT = (tv) => padT + (1 - Math.max(0, Math.min(1, (tv - tMinPlot) / (tMaxPlot - tMinPlot)))) * ph;
+      const myM = (mv) => padT + (1 - Math.max(0, Math.min(1, mv / mMax))) * ph;
+
+      // Dashed target lines for P_target and T_final
+      cCtx.save();
+      cCtx.setLineDash([3, 3]);
+      cCtx.lineWidth = 1;
+
+      cCtx.strokeStyle = 'rgba(59, 130, 246, 0.5)';
+      cCtx.beginPath(); cCtx.moveTo(padL, myP(state.pTarget)); cCtx.lineTo(w - padR, myP(state.pTarget)); cCtx.stroke();
+
+      cCtx.strokeStyle = 'rgba(234, 88, 12, 0.55)';
+      cCtx.beginPath(); cCtx.moveTo(padL, myT(state.tFinalTarget)); cCtx.lineTo(w - padR, myT(state.tFinalTarget)); cCtx.stroke();
+      cCtx.restore();
+
+      // Plot curves
+      const plotCurve = (fnY, color) => {
+        cCtx.beginPath();
+        hist.forEach((pt, idx) => {
+          const x = mx(pt.t), y = fnY(pt);
+          if (idx === 0) cCtx.moveTo(x, y); else cCtx.lineTo(x, y);
+        });
+        cCtx.strokeStyle = color;
+        cCtx.lineWidth = 1.8;
+        cCtx.stroke();
+      };
+
+      plotCurve((pt) => myM(pt.m), '#10b981');
+      plotCurve((pt) => myP(pt.P), '#3b82f6');
+      plotCurve((pt) => myT(pt.T), '#ea580c');
+
+      // Time axis label
+      cCtx.fillStyle = isDark ? '#94a3b8' : '#565f6d';
+      cCtx.font = '600 8px JetBrains Mono, monospace';
+      cCtx.fillText(`0s`, padL, h - 3);
+      cCtx.fillText(`${tMax.toFixed(1)}s`, w - padR - 24, h - 3);
+    }
+
+    /* -------------------------------------------------------------------------
+       8. 3D-PROJECTED ENGINEERING CALLOUT LABELS
+       ------------------------------------------------------------------------- */
+    const labelsLayer = document.getElementById('labels-layer');
+    const callouts = [
+      { text: 'Adiabatic Insulation (Q̇ = 0)', pos: new THREE.Vector3(-0.92, 1.35, 0.52) },
+      { text: 'Cutaway Control Valve', pos: new THREE.Vector3(0.0, MANI_Y + 1.25, 0.0) },
+      { text: 'Supply Line (P_line, T_line)', pos: new THREE.Vector3(-1.85, MANI_Y + 0.35, 0.0) },
+      { text: 'Atmospheric Vent Stack', pos: new THREE.Vector3(1.85, MANI_Y + 0.85, 0.0) }
+    ];
+
+    const calloutEls = callouts.map((def) => {
+      const el = document.createElement('div');
+      el.className = 'callout-label';
+      el.innerHTML = `<span class="callout-dot"></span><span>${def.text}</span>`;
+      labelsLayer.appendChild(el);
+      return { def, el };
+    });
+
+    const hudIds = ['hud-title', 'hud-toolbar', 'hud-controls', 'hud-telemetry'];
+    const projV = new THREE.Vector3();
+
+    function updateCallouts() {
+      if (!state.showLabels) {
+        labelsLayer.style.display = 'none';
+        return;
+      }
+      labelsLayer.style.display = 'block';
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const hudRects = hudIds.map((id) => document.getElementById(id).getBoundingClientRect());
+
+      calloutEls.forEach(({ def, el }) => {
+        projV.copy(def.pos).project(camera);
+        if (projV.z > 1) {
+          el.style.opacity = '0';
+          return;
+        }
+        const sx = (projV.x * 0.5 + 0.5) * w;
+        const sy = (-projV.y * 0.5 + 0.5) * h;
+        el.style.left = `${sx}px`;
+        el.style.top = `${sy}px`;
+
+        const r = el.getBoundingClientRect();
+        let overlaps = false;
+        for (const hr of hudRects) {
+          if (!(r.right < hr.left - 4 || r.left > hr.right + 4 || r.bottom < hr.top - 4 || r.top > hr.bottom + 4)) {
+            overlaps = true;
+            break;
+          }
+        }
+        el.style.opacity = overlaps ? '0' : '1';
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       9. HUD TELEMETRY & CONTROLS WIRING
+       ------------------------------------------------------------------------- */
+    const elRegimePill = document.getElementById('regime-pill');
+    const elRegimeText = document.getElementById('regime-text');
+
+    function updateTelemetryUI() {
+      document.getElementById('tel-m').textContent = `${state.m.toFixed(3)} kg`;
+      document.getElementById('tel-p').textContent = `${state.P.toFixed(1)} kPa`;
+      document.getElementById('tel-t').textContent = `${state.T.toFixed(1)} K`;
+      document.getElementById('tel-tc').textContent = `${(state.T - 273.15).toFixed(1)} °C`;
+      const sign = state.mdot > 1e-4 ? '+' : '';
+      document.getElementById('tel-mdot').textContent = `${sign}${state.mdot.toFixed(3)} kg/s`;
+      document.getElementById('tel-tfin').textContent = `${state.tFinalTarget.toFixed(1)} K`;
+      document.getElementById('tel-thint').textContent = state.mode === 'charge'
+        ? (state.p0Charge <= 2 ? 'γ·T_line' : 'USUF limit')
+        : 'Isentropic';
+      document.getElementById('tel-time').textContent = `${state.t.toFixed(2)} s`;
+
+      // Regime badge
+      elRegimePill.className = `regime-pill ${state.regime}`;
+      const labels = {
+        choked: 'Choked (Ma = 1)',
+        subsonic: 'Subsonic Flow',
+        eq: 'Equilibrium',
+        closed: 'Valve Closed'
+      };
+      elRegimeText.textContent = labels[state.regime];
+
+      // Sync 3D analog dial gauges
+      gaugeP.setVal(state.P);
+      gaugeT.setVal(state.T);
+    }
+
+    function syncManifoldVisuals() {
+      const isCharge = state.mode === 'charge';
+      supPipe.material = isCharge ? mats.pipeActive : mats.pipeDim;
+      ventPipe.material = isCharge ? mats.pipeDim : mats.pipeActive;
+      ventElbow.material = isCharge ? mats.pipeDim : mats.pipeActive;
+      ventNozzle.material = isCharge ? mats.pipeDim : mats.pipeActive;
+      supShutoff.rotation.y = isCharge ? 0 : Math.PI / 2;
+      ventShutoff.rotation.y = isCharge ? Math.PI / 2 : 0;
+
+      // Valve stem height & handwheel rotation from valveOpen (0..100%)
+      const openFrac = state.valveOpen / 100.0;
+      stemGroup.position.y = MANI_Y - 0.04 + openFrac * 0.22;
+      handwheelGrp.rotation.y = openFrac * Math.PI * 3.0;
+    }
+
+    function setMode(m) {
+      state.mode = m;
+      document.getElementById('mode-charge').classList.toggle('active', m === 'charge');
+      document.getElementById('mode-discharge').classList.toggle('active', m === 'discharge');
+      document.getElementById('grp-p0').style.display = m === 'charge' ? 'flex' : 'none';
+      document.getElementById('lbl-pmain').innerHTML = m === 'charge'
+        ? 'Supply Pressure P<sub>line</sub>'
+        : 'Initial Pressure P<sub>0</sub>';
+      syncManifoldVisuals();
+      resetSimulation();
+    }
+
+    document.getElementById('mode-charge').addEventListener('click', () => setMode('charge'));
+    document.getElementById('mode-discharge').addEventListener('click', () => setMode('discharge'));
+
+    document.querySelectorAll('.chip-btn[data-gas]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.gasKey = btn.dataset.gas;
+        document.querySelectorAll('.chip-btn[data-gas]').forEach((b) => b.classList.toggle('active', b === btn));
+        resetSimulation();
+      });
+    });
+
+    const sliderPmain = document.getElementById('slider-pmain');
+    const sliderP0 = document.getElementById('slider-p0');
+    const sliderValve = document.getElementById('slider-valve');
+
+    sliderPmain.addEventListener('input', (e) => {
+      state.pMain = parseFloat(e.target.value);
+      document.getElementById('val-pmain').textContent = `${Math.round(state.pMain)} kPa`;
+      if (state.mode === 'discharge') {
+        resetSimulation();
+      } else {
+        computeTargets();
+        updateTelemetryUI();
+      }
+    });
+
+    sliderP0.addEventListener('input', (e) => {
+      state.p0Charge = parseFloat(e.target.value);
+      document.getElementById('val-p0').textContent = `${Math.round(state.p0Charge)} kPa`;
+      resetSimulation();
+    });
+
+    document.getElementById('chip-evac').addEventListener('click', () => {
+      state.p0Charge = 1;
+      sliderP0.value = 1;
+      document.getElementById('val-p0').textContent = '1 kPa';
+      resetSimulation();
+    });
+
+    document.getElementById('chip-atm').addEventListener('click', () => {
+      state.p0Charge = 101;
+      sliderP0.value = 101;
+      document.getElementById('val-p0').textContent = '101 kPa';
+      resetSimulation();
+    });
+
+    sliderValve.addEventListener('input', (e) => {
+      state.valveOpen = parseFloat(e.target.value);
+      document.getElementById('val-valve').textContent = `${Math.round(state.valveOpen)}%`;
+      syncManifoldVisuals();
+      updateRegime();
+      updateTelemetryUI();
+    });
+
+    // Collapsible controls
+    const hudControls = document.getElementById('hud-controls');
+    const collapseLabel = document.getElementById('collapse-label');
+    document.getElementById('controls-toggle').addEventListener('click', () => {
+      hudControls.classList.toggle('collapsed');
+      collapseLabel.textContent = hudControls.classList.contains('collapsed') ? 'Show' : 'Hide';
+    });
+
+    // Toolbar buttons
+    const btnPlay = document.getElementById('btn-play');
+    btnPlay.addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      btnPlay.classList.toggle('active', state.isPlaying);
+      document.getElementById('icon-play').style.display = state.isPlaying ? 'none' : 'block';
+      document.getElementById('icon-pause').style.display = state.isPlaying ? 'block' : 'none';
+      document.getElementById('txt-play').textContent = state.isPlaying ? 'Pause' : 'Play';
+    });
+
+    document.getElementById('btn-replay').addEventListener('click', () => {
+      resetSimulation();
+      if (!state.isPlaying) btnPlay.click();
+    });
+
+    const btnCV = document.getElementById('btn-cv');
+    btnCV.addEventListener('click', () => {
+      state.showCV = !state.showCV;
+      btnCV.classList.toggle('active', state.showCV);
+      cvGroup.visible = state.showCV;
+    });
+
+    const btnLabels = document.getElementById('btn-labels');
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      btnLabels.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      camera.position.copy(DEFAULT_CAM_POS);
+      controls.target.copy(DEFAULT_TARGET);
+      controls.update();
+    });
+
+    // Theme toggle
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const next = state.theme === 'light' ? 'dark' : 'light';
+      state.theme = next;
+      document.documentElement.setAttribute('data-theme', next);
+      const isDark = next === 'dark';
+
+      document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
+      document.getElementById('icon-sun').style.display = isDark ? 'block' : 'none';
+      document.getElementById('txt-theme').textContent = isDark ? 'Light' : 'Dark';
+
+      scene.background.setHex(isDark ? 0x10151e : 0xf2efe9);
+      hemiLight.color.setHex(isDark ? 0xcbd5e1 : 0xffffff);
+      hemiLight.groundColor.setHex(isDark ? 0x1e293b : 0xd8d3c8);
+      mats.plinth.color.setHex(isDark ? 0x1e293b : 0xe4e0d8);
+      mats.cladding.color.setHex(isDark ? 0x334155 : 0xd6d2c9);
+
+      edgeMaterials.forEach((m) => {
+        m.color.setHex(isDark ? 0x7dd3fc : 0x2c3038);
+        m.opacity = isDark ? 0.34 : 0.26;
+      });
+      drawTransientChart();
+    });
+
+    /* -------------------------------------------------------------------------
+       10. ANIMATION LOOP (RK4 Physics + Thermal Particles + Flow Stream)
+       ------------------------------------------------------------------------- */
+    const clock = new THREE.Clock();
+    const dummy = new THREE.Object3D();
+    const tmpCol = new THREE.Color();
+
+    function tempToGasColor(T, outCol) {
+      const cCold = new THREE.Color(0x0ea5e9); // 170-240 K icy cyan-blue
+      const cMid  = new THREE.Color(0x94a3b8); // 300 K neutral white-slate
+      const cHot  = new THREE.Color(0xea580c); // 420-520 K warm orange-red
+      if (T <= 300) {
+        const f = Math.max(0, Math.min(1, (T - 175) / 125));
+        outCol.copy(cCold).lerp(cMid, f);
+      } else {
+        const f = Math.max(0, Math.min(1, (T - 300) / 190));
+        outCol.copy(cMid).lerp(cHot, f);
+      }
+      return outCol;
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      if (state.isPlaying && state.regime !== 'eq' && state.regime !== 'closed') {
+        stepPhysics(dt);
+        updateTelemetryUI();
+        drawTransientChart();
+      }
+
+      // 1. Update Internal Gas Particles (count ~ P/T ~ m(t), speed ~ sqrt(T), color ~ T)
+      const gas = GASES[state.gasKey];
+      const maxRefMass = (1200 * V_TANK) / (gas.R * 300);
+      const massFrac = Math.max(0.015, Math.min(1.0, state.m / maxRefMass));
+      const activeCount = Math.floor(8 + massFrac * (PARTICLE_COUNT - 8));
+      const speedScale = 1.15 * Math.sqrt(Math.max(150, state.T) / 300.0);
+
+      tempToGasColor(state.T, tmpCol);
+      gasPartMat.color.copy(tmpCol);
+      gasPartMat.emissive.copy(tmpCol);
+      cavityLight.color.copy(tmpCol);
+      cavityLight.intensity = 0.35 + massFrac * 0.9;
+
+      // Frost sheen fades in smoothly when T < 273.15 K
+      mats.frost.opacity = state.T < 273.15 ? Math.min(0.62, (273.15 - state.T) / 85.0) : 0.0;
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const p = gasParts[i];
+        if (i < activeCount) {
+          if (state.isPlaying) {
+            p.pos.addScaledVector(p.vel, dt * speedScale);
+            const r = Math.hypot(p.pos.x, p.pos.z);
+            if (r > cavMaxR) {
+              const nx = p.pos.x / r, nz = p.pos.z / r;
+              p.pos.x = nx * cavMaxR; p.pos.z = nz * cavMaxR;
+              const dot = p.vel.x * nx + p.vel.z * nz;
+              p.vel.x -= 2 * dot * nx; p.vel.z -= 2 * dot * nz;
+            }
+            if (p.pos.y < cavMinY) { p.pos.y = cavMinY; p.vel.y = Math.abs(p.vel.y); }
+            else if (p.pos.y > cavMaxY) { p.pos.y = cavMaxY; p.vel.y = -Math.abs(p.vel.y); }
+          }
+          dummy.position.copy(p.pos);
+          dummy.scale.setScalar(0.85 + massFrac * 0.25);
+        } else {
+          dummy.scale.setScalar(0);
+        }
+        dummy.updateMatrix();
+        gasPartMesh.setMatrixAt(i, dummy.matrix);
+      }
+      gasPartMesh.instanceMatrix.needsUpdate = true;
+
+      // 2. Sonic Choke Ring (Ma = 1) inside valve orifice
+      if (state.isChoked && state.regime === 'choked') {
+        sonicRingMat.opacity = 0.65 + Math.sin(elapsed * 16.0) * 0.28;
+        sonicRing.scale.setScalar(1.0 + Math.sin(elapsed * 16.0) * 0.08);
+      } else {
+        sonicRingMat.opacity = 0.0;
+      }
+
+      // 3. Animated Flow Stream Particles (Charging jet OR Discharging plume)
+      const flowMag = Math.abs(state.mdot);
+      const flowActive = flowMag > 1e-4;
+      const streamSpeed = 0.55 + Math.min(2.2, flowMag * 8.0);
+      const activeStream = flowActive ? Math.floor(20 + Math.min(1, flowMag * 6.0) * (STREAM_COUNT - 20)) : 0;
+
+      streamMat.color.setHex(state.mode === 'charge' ? 0xf59e0b : 0x38bdf8);
+      streamMat.emissive.setHex(state.mode === 'charge' ? 0xd97706 : 0x0284c7);
+
+      for (let i = 0; i < STREAM_COUNT; i++) {
+        const sp = streamParts[i];
+        if (i < activeStream) {
+          if (state.isPlaying) sp.t = (sp.t + dt * streamSpeed) % 1.0;
+          if (state.mode === 'charge') {
+            // Supply line (-2.2 -> 0) then jet downward into tank (MANI_Y -> 1.6)
+            if (sp.t < 0.55) {
+              const f = sp.t / 0.55;
+              dummy.position.set(-2.25 + f * 2.25, MANI_Y + Math.cos(sp.a) * sp.rOff, Math.sin(sp.a) * sp.rOff);
+            } else {
+              const f = (sp.t - 0.55) / 0.45;
+              const spread = 0.04 + f * 0.24;
+              dummy.position.set(Math.cos(sp.a) * spread, MANI_Y - f * 1.55, Math.sin(sp.a) * spread);
+            }
+            dummy.scale.setScalar(0.85);
+          } else {
+            // Tank upward to valve (2.1 -> MANI_Y) -> right pipe (0 -> 1.85) -> expanding plume upward
+            if (sp.t < 0.3) {
+              const f = sp.t / 0.3;
+              dummy.position.set(Math.cos(sp.a) * 0.06, 2.25 + f * (MANI_Y - 2.25), Math.sin(sp.a) * 0.06);
+              dummy.scale.setScalar(0.85);
+            } else if (sp.t < 0.65) {
+              const f = (sp.t - 0.3) / 0.35;
+              dummy.position.set(f * 1.85, MANI_Y + Math.cos(sp.a) * sp.rOff, Math.sin(sp.a) * sp.rOff);
+              dummy.scale.setScalar(0.85);
+            } else {
+              const f = (sp.t - 0.65) / 0.35;
+              const plumeR = 0.08 + f * 0.34;
+              dummy.position.set(1.85 + Math.cos(sp.a + elapsed * 3) * plumeR, MANI_Y + 0.15 + f * 1.35, Math.sin(sp.a + elapsed * 3) * plumeR);
+              dummy.scale.setScalar(0.85 + f * 0.9);
+            }
+          }
+        } else {
+          dummy.scale.setScalar(0);
+        }
+        dummy.updateMatrix();
+        streamMesh.setMatrixAt(i, dummy.matrix);
+      }
+      streamMesh.instanceMatrix.needsUpdate = true;
+
+      controls.update();
+      renderer.render(scene, camera);
+      updateCallouts();
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    window.onload = function () {
+      syncManifoldVisuals();
+      resetSimulation();
+      animate();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ME 200 Ch. 40 — Vapor-Compression Refrigeration 3D (Rigid Piping &amp; Airflow)</title>
+
+  <!-- ES Module Import Map for Three.js 0.160.0 and OrbitControls -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & STUDIO THEMES (Light Matte-Clay & Dark Architectural CAD)
+       ========================================================================= */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+      --bg-canvas: #efede8;
+      --hud-bg: rgba(251, 250, 247, 0.88);
+      --hud-border: rgba(44, 48, 56, 0.14);
+      --hud-shadow: 0 8px 26px rgba(28, 32, 38, 0.08);
+      --text-primary: #1e232a;
+      --text-secondary: #555e6c;
+      --text-muted: #7c8594;
+      --accent: #0e7490;
+      --accent-soft: rgba(14, 116, 144, 0.12);
+      --btn-bg: rgba(255, 255, 255, 0.84);
+      --btn-hover: rgba(255, 255, 255, 0.99);
+      --btn-active-bg: #1e232a;
+      --btn-active-text: #ffffff;
+      --slider-track: rgba(44, 48, 56, 0.16);
+      --divider: rgba(44, 48, 56, 0.1);
+      --label-bg: rgba(251, 250, 247, 0.92);
+      --label-text: #1e232a;
+      --label-dot: #0e7490;
+      --canvas-bg: rgba(255, 255, 255, 0.78);
+      --kpi-bg: rgba(14, 116, 144, 0.08);
+      --kpi-border: rgba(14, 116, 144, 0.24);
+
+      --frost-bg: rgba(14, 165, 233, 0.15);
+      --frost-fg: #0369a1;
+      --hot-bg: rgba(220, 38, 38, 0.14);
+      --hot-fg: #b91c1c;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0f141c;
+      --hud-bg: rgba(18, 25, 36, 0.86);
+      --hud-border: rgba(148, 163, 184, 0.2);
+      --hud-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --btn-bg: rgba(30, 41, 59, 0.8);
+      --btn-hover: rgba(51, 65, 85, 0.96);
+      --btn-active-bg: #38bdf8;
+      --btn-active-text: #0f172a;
+      --slider-track: rgba(148, 163, 184, 0.25);
+      --divider: rgba(148, 163, 184, 0.14);
+      --label-bg: rgba(15, 23, 42, 0.9);
+      --label-text: #e2e8f0;
+      --label-dot: #38bdf8;
+      --canvas-bg: rgba(15, 23, 42, 0.74);
+      --kpi-bg: rgba(56, 189, 248, 0.12);
+      --kpi-border: rgba(56, 189, 248, 0.3);
+
+      --frost-bg: rgba(56, 189, 248, 0.2);
+      --frost-fg: #7dd3fc;
+      --hot-bg: rgba(248, 113, 113, 0.2);
+      --hot-fg: #fca5a5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       FROSTED-GLASS HUD PANELS (Fullscreen & 580px-tall Iframe Ready)
+       ========================================================================= */
+    .hud-panel {
+      position: fixed;
+      z-index: 20;
+      background: var(--hud-bg);
+      backdrop-filter: blur(11px);
+      -webkit-backdrop-filter: blur(11px);
+      border: 1px solid var(--hud-border);
+      border-radius: 12px;
+      box-shadow: var(--hud-shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Top Header Bar (Title + 4-Mode Switcher + Utility Actions) */
+    #hud-topbar {
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      min-width: 170px;
+    }
+
+    .course-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .brand-block h1 {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .mode-switcher {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--slider-track);
+      padding: 3px;
+      border-radius: 9px;
+    }
+
+    .mode-btn {
+      padding: 5px 9px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn:hover { color: var(--text-primary); }
+
+    .mode-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .tool-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tool-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--accent);
+    }
+
+    .tool-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    .tool-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Bottom-Left Compact Control Panel */
+    #hud-controls {
+      bottom: 10px;
+      left: 10px;
+      width: 268px;
+      padding: 8px 11px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .panel-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .collapse-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 9.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .collapse-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    #controls-body {
+      margin-top: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #hud-controls.collapsed #controls-body { display: none; }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--slider-track);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .app-note {
+      margin-top: 3px;
+      padding-top: 5px;
+      border-top: 1px solid var(--divider);
+      font-size: 9.5px;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 8px;
+      margin-top: 4px;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .leg-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    /* Bottom-Right Telemetry & 2-Tab Diagram Panel */
+    #hud-telemetry {
+      bottom: 10px;
+      right: 10px;
+      width: 288px;
+      padding: 8px 11px;
+    }
+
+    .warn-row {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
+    .warn-pill {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .warn-pill.frost { background: var(--frost-bg); color: var(--frost-fg); }
+    .warn-pill.hot { background: var(--hot-bg); color: var(--hot-fg); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+
+    .kpi-card {
+      background: var(--kpi-bg);
+      border: 1px solid var(--kpi-border);
+      border-radius: 8px;
+      padding: 5px 8px;
+    }
+
+    .kpi-lbl {
+      font-size: 8.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      color: var(--text-secondary);
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px 6px;
+      padding: 5px 0 6px;
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+      margin-bottom: 6px;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-label {
+      font-size: 8px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .tab-btn {
+      padding: 3.5px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    #diag-canvas {
+      display: block;
+      width: 100%;
+      height: 112px;
+      border-radius: 8px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--hud-border);
+    }
+
+    /* =========================================================================
+       3D-PROJECTED ENGINEERING CALLOUT LABELS
+       ========================================================================= */
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .callout-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--label-bg);
+      border: 1px solid var(--hud-border);
+      color: var(--label-text);
+      font-size: 9.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.16s ease;
+    }
+
+    .callout-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--label-dot);
+      flex-shrink: 0;
+    }
+
+    @media (max-height: 620px), (max-width: 980px) {
+      #hud-topbar { padding: 5px 8px; gap: 5px; }
+      .brand-block h1 { font-size: 11.5px; }
+      .mode-btn { padding: 4px 7px; font-size: 9.5px; }
+      .tool-btn { padding: 4px 6px; font-size: 9.5px; }
+      #hud-controls { width: 242px; padding: 6px 9px; }
+      #hud-telemetry { width: 258px; padding: 6px 9px; }
+      .kpi-num { font-size: 12.5px; }
+      #diag-canvas { height: 88px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D WebGL Viewport -->
+  <div id="canvas-container"></div>
+
+  <!-- 3D Engineering Callout Labels -->
+  <div id="labels-layer"></div>
+
+  <!-- Top Header Bar -->
+  <div id="hud-topbar" class="hud-panel">
+    <div class="brand-block">
+      <span class="course-tag">ME 200 · Week 15 (Ch. 40) · R-134a</span>
+      <h1>Vapor-Compression Refrigeration</h1>
+    </div>
+
+    <div class="mode-switcher" role="tablist">
+      <button class="mode-btn active" data-app="fridge" type="button">1. Refrigerator</button>
+      <button class="mode-btn" data-app="car" type="button">2. Car A/C</button>
+      <button class="mode-btn" data-app="residential" type="button">3. Residential</button>
+      <button class="mode-btn" data-app="lab" type="button">4. Lab Loop</button>
+    </div>
+
+    <div class="tool-row">
+      <button id="btn-play" class="tool-btn active" type="button" title="Play / Pause">
+        <svg id="icon-play" viewBox="0 0 24 24" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        <svg id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        <span id="txt-play">Pause</span>
+      </button>
+
+      <button id="btn-airflow" class="tool-btn active" type="button" title="Toggle Cold-Air Blowing & Return Circulation">
+        <svg viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path></svg>
+        <span>Airflow</span>
+      </button>
+
+      <button id="btn-xray" class="tool-btn active" type="button" title="Toggle X-Ray / Cutaway Shell">
+        <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>X-Ray</span>
+      </button>
+
+      <button id="btn-labels" class="tool-btn active" type="button" title="Toggle 3D Labels">
+        <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+        <span>Labels</span>
+      </button>
+
+      <button id="btn-reset" class="tool-btn" type="button" title="Reset Camera View">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+        <span>Reset</span>
+      </button>
+
+      <button id="btn-theme" class="tool-btn" type="button" title="Toggle Light / Dark Theme">
+        <svg id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg id="icon-sun" viewBox="0 0 24 24" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <span id="txt-theme">Dark</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom-Left Interactive Controls -->
+  <div id="hud-controls" class="hud-panel">
+    <div class="panel-header" id="controls-toggle">
+      <span class="panel-title">Cycle &amp; Blower Controls</span>
+      <button class="collapse-btn" id="collapse-label" type="button">Hide</button>
+    </div>
+    <div id="controls-body">
+      <div class="control-group">
+        <div class="control-top">
+          <span>Evaporator Temp T<sub>evap</sub></span>
+          <span class="control-val" id="val-tevap">-18 °C</span>
+        </div>
+        <input id="slider-tevap" type="range" min="-30" max="15" step="1" value="-18" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-top">
+          <span>Condenser Temp T<sub>cond</sub></span>
+          <span class="control-val" id="val-tcond">40 °C</span>
+        </div>
+        <input id="slider-tcond" type="range" min="25" max="65" step="1" value="40" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-top">
+          <span>Compressor Eff. η<sub>s</sub></span>
+          <span class="control-val" id="val-etac">80%</span>
+        </div>
+        <input id="slider-etac" type="range" min="60" max="100" step="1" value="80" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-top">
+          <span>Fan / Blower Speed</span>
+          <span class="control-val" id="val-fan">100%</span>
+        </div>
+        <input id="slider-fan" type="range" min="30" max="150" step="5" value="100" />
+      </div>
+
+      <div class="app-note" id="app-note">
+        <strong>Refrigerator:</strong> Rigid brazed copper pipework + rear evaporator fan blowing cold air through freezer louvers &amp; multi-flow shelf ducts.
+      </div>
+
+      <div class="legend-strip">
+        <span class="leg-item"><span class="leg-dot" style="background:#ea580c;"></span>Hot Gas</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#f59e0b;"></span>Liquid</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#38bdf8;"></span>Flash Mist</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#3b82f6;"></span>Suction</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#06b6d4;"></span>Cold Air</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Live Telemetry & 2-Tab Diagram -->
+  <div id="hud-telemetry" class="hud-panel">
+    <div class="warn-row">
+      <span id="badge-frost" class="warn-pill frost">❄ Frost Zone (T_evap &lt; 0°C)</span>
+      <span id="badge-hot" class="warn-pill hot">⚠ High Discharge Temp (&gt;95°C)</span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-lbl">Cooling COP<sub>R</sub></div>
+        <div class="kpi-num" id="t-cop">2.78</div>
+        <div class="kpi-sub" id="t-cop-sub">Carnot: 4.40 · η_II: 63%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Cooling Cap. Q̇<sub>L</sub></div>
+        <div class="kpi-num" id="t-ql">250 W</div>
+        <div class="kpi-sub" id="t-tr">0.07 TR</div>
+      </div>
+    </div>
+
+    <div class="telemetry-grid">
+      <div class="metric">
+        <span class="metric-label">Comp. Work Ẇ<sub>in</sub></span>
+        <span class="metric-val" id="t-win">90 W</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Heat Rej. Q̇<sub>H</sub></span>
+        <span class="metric-val" id="t-qh">340 W</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Flash Qual. x<sub>4</sub></span>
+        <span class="metric-val" id="t-x4">0.382</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Disch. T<sub>2</sub></span>
+        <span class="metric-val" id="t-t2">64.2 °C</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Press. Ratio r<sub>p</sub></span>
+        <span class="metric-val" id="t-rp">7.04</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">P<sub>1</sub> / P<sub>2</sub> (kPa)</span>
+        <span class="metric-val" id="t-p12">145 / 1017</span>
+      </div>
+    </div>
+
+    <div class="tab-row">
+      <button id="tab-ph" class="tab-btn active" type="button">P–h Diagram (log P)</button>
+      <button id="tab-ts" class="tab-btn" type="button">T–s Diagram</button>
+    </div>
+    <canvas id="diag-canvas" width="266" height="112"></canvas>
+  </div>
+
+  <!-- =========================================================================
+       THREE.JS 3D VAPOR-COMPRESSION REFRIGERATION ENGINE (RIGID PIPING + AIRFLOW)
+       ========================================================================= -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    /* -------------------------------------------------------------------------
+       1. NIST/ASHRAE-CALIBRATED 22-POINT R-134a THERMODYNAMIC ENGINE
+       ------------------------------------------------------------------------- */
+    const R134A_SAT = [
+      [-40,  51.25,  0.00, 225.86, 0.0000, 0.9687],
+      [-35,  66.19,  6.27, 228.94, 0.0265, 0.9616],
+      [-30,  84.43, 12.59, 232.02, 0.0527, 0.9551],
+      [-25, 106.40, 18.96, 235.10, 0.0785, 0.9492],
+      [-20, 132.73, 25.39, 238.17, 0.1041, 0.9439],
+      [-15, 163.94, 31.89, 241.22, 0.1294, 0.9391],
+      [-10, 200.60, 38.47, 244.24, 0.1545, 0.9347],
+      [ -5, 243.34, 45.13, 247.23, 0.1794, 0.9308],
+      [  0, 292.82, 51.86, 250.19, 0.2041, 0.9272],
+      [  5, 349.66, 58.68, 253.10, 0.2286, 0.9239],
+      [ 10, 414.61, 65.59, 255.97, 0.2529, 0.9209],
+      [ 15, 488.37, 72.60, 258.78, 0.2772, 0.9182],
+      [ 20, 571.71, 79.71, 261.53, 0.3013, 0.9156],
+      [ 25, 665.38, 86.93, 264.21, 0.3254, 0.9132],
+      [ 30, 770.20, 94.26, 266.81, 0.3494, 0.9109],
+      [ 35, 886.98, 101.72, 269.31, 0.3734, 0.9086],
+      [ 40, 1016.6, 109.32, 271.71, 0.3974, 0.9063],
+      [ 45, 1159.9, 117.07, 273.98, 0.4215, 0.9039],
+      [ 50, 1317.9, 124.99, 276.10, 0.4457, 0.9014],
+      [ 60, 1681.8, 141.40, 279.77, 0.4946, 0.8955],
+      [ 75, 2364.1, 167.82, 283.14, 0.5698, 0.8832],
+      [ 90, 3244.2, 198.45, 281.05, 0.6531, 0.8588]
+    ];
+
+    function interpR134a(T_C) {
+      if (T_C <= R134A_SAT[0][0]) {
+        const r = R134A_SAT[0];
+        return { T: r[0], P: r[1], hf: r[2], hg: r[3], sf: r[4], sg: r[5] };
+      }
+      const last = R134A_SAT[R134A_SAT.length - 1];
+      if (T_C >= last[0]) {
+        return { T: last[0], P: last[1], hf: last[2], hg: last[3], sf: last[4], sg: last[5] };
+      }
+      let i = 0;
+      while (i < R134A_SAT.length - 2 && R134A_SAT[i + 1][0] < T_C) i++;
+      const a = R134A_SAT[i], b = R134A_SAT[i + 1];
+      const f = (T_C - a[0]) / (b[0] - a[0]);
+      return {
+        T: T_C,
+        P: Math.exp(Math.log(a[1]) + f * (Math.log(b[1]) - Math.log(a[1]))),
+        hf: a[2] + f * (b[2] - a[2]),
+        hg: a[3] + f * (b[3] - a[3]),
+        sf: a[4] + f * (b[4] - a[4]),
+        sg: a[5] + f * (b[5] - a[5])
+      };
+    }
+
+    function solveRefrigeration(Tevap, Tcond, etaCPct, mdot) {
+      const etaC = etaCPct / 100.0;
+      const satE = interpR134a(Tevap);
+      const satC = interpR134a(Tcond);
+
+      const P1 = satE.P;
+      const h1 = satE.hg;
+      const s1 = satE.sg;
+      const P2 = satC.P;
+      const TcondK = Tcond + 273.15;
+      const TevapK = Tevap + 273.15;
+
+      const cpVap = Math.max(0.85, Math.min(1.45, 0.85 + 0.00024 * (P2 - 200.0)));
+      const dsSup = Math.max(0, s1 - satC.sg);
+      const T2s = TcondK * Math.exp(dsSup / cpVap) - 273.15;
+      const h2s = satC.hg + cpVap * (T2s - Tcond);
+
+      const h2 = h1 + (h2s - h1) / etaC;
+      const T2 = Tcond + Math.max(0, (h2 - satC.hg) / cpVap);
+      const s2 = satC.sg + cpVap * Math.log((T2 + 273.15) / TcondK);
+
+      const P3 = P2, h3 = satC.hf, s3 = satC.sf;
+      const P4 = P1, h4 = h3;
+      const x4 = Math.max(0, Math.min(1, (h4 - satE.hf) / Math.max(1e-6, satE.hg - satE.hf)));
+      const s4 = satE.sf + x4 * (satE.sg - satE.sf);
+
+      const qL = Math.max(1e-3, h1 - h4);
+      const wIn = Math.max(1e-3, h2 - h1);
+      const qH = h2 - h3;
+      const copR = qL / wIn;
+      const copCarnot = TevapK / Math.max(1.0, TcondK - TevapK);
+      const etaII = (copR / copCarnot) * 100.0;
+
+      const QL_kW = mdot * qL;
+      const Win_kW = mdot * wIn;
+      const QH_kW = mdot * qH;
+      const TR = QL_kW / 3.517;
+      const rp = P2 / P1;
+
+      return {
+        Tevap, Tcond, etaC, mdot,
+        s1: { P: P1, T: Tevap, h: h1, s: s1 },
+        s2s: { P: P2, T: T2s, h: h2s, s: s1 },
+        s2: { P: P2, T: T2, h: h2, s: s2 },
+        s3: { P: P3, T: Tcond, h: h3, s: s3 },
+        s4: { P: P4, T: Tevap, h: h4, s: s4, x: x4 },
+        satC, satE, qL, wIn, qH, copR, copCarnot, etaII,
+        QL_kW, Win_kW, QH_kW, TR, rp
+      };
+    }
+
+    /* -------------------------------------------------------------------------
+       2. APPLICATION PRESETS & STATE
+       ------------------------------------------------------------------------- */
+    const APP_CONFIG = {
+      fridge: {
+        Tevap: -18, Tcond: 40, etaC: 80, mdot: 0.0019, // ~250 W
+        camPos: new THREE.Vector3(3.15, 2.55, 5.25),
+        camTarget: new THREE.Vector3(0.0, 1.48, 0.0),
+        note: '<strong>Refrigerator:</strong> Rigid brazed copper pipework + rear evaporator fan blowing cold air through freezer louvers &amp; multi-flow shelf ducts.'
+      },
+      car: {
+        Tevap: 2, Tcond: 52, etaC: 78, mdot: 0.036, // ~4.5 kW
+        camPos: new THREE.Vector3(3.65, 2.65, 6.25),
+        camTarget: new THREE.Vector3(0.15, 1.05, 0.0),
+        note: '<strong>Car A/C:</strong> Rigid aluminum hard-lines with machined 90° bends + under-dash blower pushing cold air through 4 dashboard vents into cabin.'
+      },
+      residential: {
+        Tevap: 5, Tcond: 45, etaC: 82, mdot: 0.077, // ~10.5 kW / 3 Tons
+        camPos: new THREE.Vector3(0.55, 3.35, 8.75),
+        camTarget: new THREE.Vector3(0.1, 1.45, 0.0),
+        note: '<strong>Residential Split A/C:</strong> Rigid copper line-set (insulated suction reveal) + ceiling supply diffusers blowing cold air into living room &amp; low return grille.'
+      },
+      lab: {
+        Tevap: -10, Tcond: 42, etaC: 82, mdot: 0.026, // ~3.5 kW
+        camPos: new THREE.Vector3(0.35, 2.75, 7.65),
+        camTarget: new THREE.Vector3(0.0, 1.42, 0.0),
+        note: '<strong>Lab Cutaway Loop:</strong> 100% rigid copper piping with brazed 90° elbows, brass unions, sight glass, and analog pressure gauges at States 1–4.'
+      }
+    };
+
+    const state = {
+      app: 'fridge',
+      Tevap: -18,
+      Tcond: 40,
+      etaC: 80,
+      fanSpeed: 100,
+      mdot: APP_CONFIG.fridge.mdot,
+      isPlaying: true,
+      showAirflow: true,
+      xray: true,
+      showLabels: true,
+      theme: 'light',
+      diagTab: 'ph',
+      cycle: null
+    };
+    state.cycle = solveRefrigeration(state.Tevap, state.Tcond, state.etaC, state.mdot);
+
+    /* -------------------------------------------------------------------------
+       3. THREE.JS SCENE, CAMERA, RENDERER & ORBIT CONTROLS
+       ------------------------------------------------------------------------- */
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xefede8);
+
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.copy(APP_CONFIG.fridge.camPos);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(APP_CONFIG.fridge.camTarget);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 3.0;
+    controls.maxDistance = 17.5;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.update();
+
+    let camLerpActive = false;
+    const camGoalPos = new THREE.Vector3();
+    const camGoalTarget = new THREE.Vector3();
+    function transitionCamera(appKey) {
+      camGoalPos.copy(APP_CONFIG[appKey].camPos);
+      camGoalTarget.copy(APP_CONFIG[appKey].camTarget);
+      camLerpActive = true;
+    }
+
+    /* -------------------------------------------------------------------------
+       4. STUDIO LIGHTING & ARCHITECTURAL CAD MATERIALS
+       ------------------------------------------------------------------------- */
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd8d3c8, 0.96);
+    hemiLight.position.set(0, 12, 0);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.24);
+    keyLight.position.set(6, 12, 8);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -7;
+    keyLight.shadow.camera.right = 7;
+    keyLight.shadow.camera.top = 7;
+    keyLight.shadow.camera.bottom = -4;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdce8f8, 0.55);
+    fillLight.position.set(-7, 5, 4);
+    scene.add(fillLight);
+
+    const edgeMaterials = [];
+    function makeEdgeMat(opacity = 0.28) {
+      const m = new THREE.LineBasicMaterial({ color: 0x2c3038, transparent: true, opacity });
+      edgeMaterials.push(m);
+      return m;
+    }
+    const stdEdgeMat = makeEdgeMat(0.28);
+    const fineEdgeMat = makeEdgeMat(0.16);
+
+    function addEdges(mesh, threshold = 22, mat = stdEdgeMat) {
+      const line = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, threshold), mat);
+      mesh.add(line);
+      return line;
+    }
+
+    const mats = {
+      plinth: new THREE.MeshStandardMaterial({ color: 0xe3dfd7, roughness: 0.88, metalness: 0.04 }),
+      clay: new THREE.MeshStandardMaterial({ color: 0xd8d4cc, roughness: 0.78, metalness: 0.06 }),
+      clayLight: new THREE.MeshStandardMaterial({ color: 0xebe8e1, roughness: 0.82, metalness: 0.04 }),
+      foam: new THREE.MeshStandardMaterial({ color: 0xe2c78e, roughness: 0.9, metalness: 0.02 }),
+      steelDark: new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.52, metalness: 0.45 }),
+      compBlack: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.48, metalness: 0.35 }),
+      foamInsul: new THREE.MeshStandardMaterial({ color: 0x1e242b, roughness: 0.92, metalness: 0.04 }),
+      aluminum: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.32, metalness: 0.72 }),
+      galvDuct: new THREE.MeshStandardMaterial({ color: 0xb8c2cc, roughness: 0.44, metalness: 0.55 }),
+      brass: new THREE.MeshStandardMaterial({ color: 0xc9a252, roughness: 0.32, metalness: 0.78 }),
+      copper: new THREE.MeshStandardMaterial({ color: 0xc26a3d, roughness: 0.30, metalness: 0.78 }),
+      brazedJoint: new THREE.MeshStandardMaterial({ color: 0x9a4d28, roughness: 0.38, metalness: 0.68 }),
+      shellXray: new THREE.MeshPhysicalMaterial({
+        color: 0xe2e8f0,
+        transparent: true,
+        opacity: 0.20,
+        roughness: 0.15,
+        metalness: 0.05,
+        depthWrite: false
+      }),
+      glass: new THREE.MeshPhysicalMaterial({
+        color: 0xe0f2fe,
+        transparent: true,
+        opacity: 0.26,
+        roughness: 0.08,
+        depthWrite: false
+      }),
+      condHot: new THREE.MeshStandardMaterial({
+        color: 0xea580c,
+        emissive: 0xdc2626,
+        emissiveIntensity: 0.45,
+        roughness: 0.35,
+        metalness: 0.5
+      }),
+      evapFrost: new THREE.MeshStandardMaterial({
+        color: 0xe0f2fe,
+        emissive: 0x38bdf8,
+        emissiveIntensity: 0.35,
+        transparent: true,
+        opacity: 0.72,
+        roughness: 0.35
+      })
+    };
+
+    const shadowFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(36, 36),
+      new THREE.ShadowMaterial({ opacity: 0.12 })
+    );
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.position.y = -0.22;
+    shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
+
+    // Trackers for animations & toggles
+    const xrayMeshes = [];
+    const spinningFans = [];
+    const vibratingComps = [];
+    const frostOverlays = [];
+    const pipeFlowRuns = [];  // Refrigerant flow along exact rigid pipe centerline
+    const airflowGroups = []; // Toggleable airflow visual groups
+    const airflowRuns = [];   // Animated cold-air & return-air particles
+
+    /* -------------------------------------------------------------------------
+       5. REUSABLE RIGID PIPEWORK BUILDER (ZERO FLEXIBLE HOSES)
+       ------------------------------------------------------------------------- */
+    const UP_AXIS = new THREE.Vector3(0, 1, 0);
+
+    function orientCylinderBetween(mesh, pA, pB) {
+      const dir = new THREE.Vector3().subVectors(pB, pA);
+      const len = dir.length();
+      if (len < 1e-5) return;
+      mesh.position.copy(pA).addScaledVector(dir, 0.5);
+      mesh.quaternion.setFromUnitVectors(UP_AXIS, dir.normalize());
+    }
+
+    /**
+     * Builds a 100% rigid metallic pipe run with:
+     * - Straight rigid cylindrical pipe segments
+     * - Thicker metallic 90°/angled brazed elbow fittings + raised collar rings at every corner
+     * - Hexagonal brass flare nuts / unions at start and end ports
+     * - Optional rigid wall-mount pipe clamps & black foam insulation sleeve with cutaway reveal
+     * - Exact piecewise-linear centerline path for animated refrigerant beads
+     */
+    function buildRigidPipeRun(appKey, parent, waypoints, radius, pipeMat, options = {}) {
+      const {
+        beadColor = 0xf97316,
+        beadCount = 12,
+        type = 'hot',
+        fittingMat = mats.brazedJoint,
+        nutMat = mats.brass,
+        insulated = false,
+        clamps = false
+      } = options;
+
+      const pts = waypoints.map((p) => new THREE.Vector3(...p));
+      const grp = new THREE.Group();
+      parent.add(grp);
+
+      const elbowR = radius * 1.24;
+      const collarR = radius * 1.38;
+      const nutR = radius * 1.85;
+      const trim = Math.min(0.06, radius * 2.2);
+
+      // Compute cumulative segment lengths for exact centerline bead interpolation
+      const segLengths = [];
+      let totalLen = 0;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const l = pts[i].distanceTo(pts[i + 1]);
+        segLengths.push(l);
+        totalLen += l;
+
+        // Straight rigid pipe segment
+        const pA = pts[i];
+        const pB = pts[i + 1];
+        const segMesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, l, 14), pipeMat);
+        orientCylinderBetween(segMesh, pA, pB);
+        grp.add(segMesh);
+
+        // Optional rigid black foam insulation sleeve with cutaway copper reveal in middle
+        if (insulated && l > 0.45) {
+          const dir = new THREE.Vector3().subVectors(pB, pA).normalize();
+          const s1A = pA.clone().addScaledVector(dir, 0.08);
+          const s1B = pA.clone().addScaledVector(dir, l * 0.40);
+          const s2A = pA.clone().addScaledVector(dir, l * 0.62);
+          const s2B = pB.clone().addScaledVector(dir, -0.08);
+
+          const ins1 = new THREE.Mesh(new THREE.CylinderGeometry(radius * 1.75, radius * 1.75, s1A.distanceTo(s1B), 14), mats.foamInsul);
+          orientCylinderBetween(ins1, s1A, s1B);
+          grp.add(ins1);
+
+          const ins2 = new THREE.Mesh(new THREE.CylinderGeometry(radius * 1.75, radius * 1.75, s2A.distanceTo(s2B), 14), mats.foamInsul);
+          orientCylinderBetween(ins2, s2A, s2B);
+          grp.add(ins2);
+        }
+
+        // Optional rigid pipe clamp bracket at midpoint of long segments
+        if (clamps && l > 0.75) {
+          const mid = new THREE.Vector3().addVectors(pA, pB).multiplyScalar(0.5);
+          const clampRing = new THREE.Mesh(new THREE.TorusGeometry(insulated ? radius * 1.82 : radius * 1.35, radius * 0.28, 8, 16), mats.steelDark);
+          clampRing.position.copy(mid);
+          const dir = new THREE.Vector3().subVectors(pB, pA).normalize();
+          clampRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+          grp.add(clampRing);
+        }
+
+        // Brazed elbow fitting & raised collar rings at interior corners
+        if (i > 0) {
+          const corner = pts[i];
+          const elbowJoint = new THREE.Mesh(new THREE.SphereGeometry(elbowR, 14, 12), fittingMat);
+          elbowJoint.position.copy(corner);
+          grp.add(elbowJoint);
+
+          // Collar ring on incoming side
+          const dIn = new THREE.Vector3().subVectors(pts[i - 1], corner).normalize();
+          const colIn = new THREE.Mesh(new THREE.CylinderGeometry(collarR, collarR, radius * 0.75, 14), fittingMat);
+          colIn.position.copy(corner).addScaledVector(dIn, trim);
+          colIn.quaternion.setFromUnitVectors(UP_AXIS, dIn);
+          grp.add(colIn);
+
+          // Collar ring on outgoing side
+          const dOut = new THREE.Vector3().subVectors(pts[i + 1], corner).normalize();
+          const colOut = new THREE.Mesh(new THREE.CylinderGeometry(collarR, collarR, radius * 0.75, 14), fittingMat);
+          colOut.position.copy(corner).addScaledVector(dOut, trim);
+          colOut.quaternion.setFromUnitVectors(UP_AXIS, dOut);
+          grp.add(colOut);
+        }
+      }
+
+      // Hexagonal Brass Flare Nuts / Unions at Start & End Component Ports
+      const addHexNut = (pt, neighbor) => {
+        const d = new THREE.Vector3().subVectors(neighbor, pt).normalize();
+        const nut = new THREE.Mesh(new THREE.CylinderGeometry(nutR, nutR, radius * 2.2, 6), nutMat);
+        nut.position.copy(pt).addScaledVector(d, radius * 1.1);
+        nut.quaternion.setFromUnitVectors(UP_AXIS, d);
+        grp.add(nut);
+      };
+      addHexNut(pts[0], pts[1]);
+      addHexNut(pts[pts.length - 1], pts[pts.length - 2]);
+
+      // Animated Refrigerant Flow Beads traveling strictly along the rigid centerline
+      const bMat = new THREE.MeshStandardMaterial({
+        color: beadColor,
+        emissive: beadColor,
+        emissiveIntensity: 0.65,
+        roughness: 0.2
+      });
+      const bMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(radius * 1.38, 8, 6), bMat, beadCount);
+      grp.add(bMesh);
+
+      pipeFlowRuns.push({
+        appKey, pts, segLengths, totalLen,
+        mesh: bMesh, count: beadCount, type,
+        offsets: Array.from({ length: beadCount }, (_, i) => i / beadCount)
+      });
+    }
+
+    function samplePolyline(pts, segLengths, totalLen, u) {
+      let target = (u % 1.0) * totalLen;
+      for (let i = 0; i < segLengths.length; i++) {
+        if (target <= segLengths[i] || i === segLengths.length - 1) {
+          const f = segLengths[i] > 1e-6 ? target / segLengths[i] : 0;
+          return new THREE.Vector3().lerpVectors(pts[i], pts[i + 1], f);
+        }
+        target -= segLengths[i];
+      }
+      return pts[0].clone();
+    }
+
+    /* -------------------------------------------------------------------------
+       6. REUSABLE COLD-AIR & RETURN-AIR STREAMLINE BUILDER
+       ------------------------------------------------------------------------- */
+    function addAirflowStream(appKey, airParent, points, colorHex, count, isReturn = false) {
+      const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)));
+      // Translucent aerodynamic airflow ribbon guide
+      const ribbonGeo = new THREE.TubeGeometry(curve, 28, isReturn ? 0.016 : 0.022, 8, false);
+      const ribbonMat = new THREE.MeshBasicMaterial({
+        color: colorHex,
+        transparent: true,
+        opacity: isReturn ? 0.20 : 0.32,
+        depthWrite: false
+      });
+      airParent.add(new THREE.Mesh(ribbonGeo, ribbonMat));
+
+      // Animated directional airflow particles (elongated chevron/droplet cones)
+      const pGeo = new THREE.ConeGeometry(isReturn ? 0.030 : 0.038, isReturn ? 0.095 : 0.125, 8);
+      const pMat = new THREE.MeshBasicMaterial({
+        color: colorHex,
+        transparent: true,
+        opacity: isReturn ? 0.65 : 0.90
+      });
+      const pMesh = new THREE.InstancedMesh(pGeo, pMat, count);
+      airParent.add(pMesh);
+
+      airflowRuns.push({
+        appKey, curve, mesh: pMesh, count, isReturn,
+        offsets: Array.from({ length: count }, (_, i) => i / count)
+      });
+    }
+
+    function createFan(radius, bladeCount, axis = 'z') {
+      const grp = new THREE.Group();
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.22, radius * 0.22, 0.06, 14), mats.steelDark);
+      if (axis === 'z') hub.rotation.x = Math.PI / 2;
+      else if (axis === 'x') hub.rotation.z = Math.PI / 2;
+      grp.add(hub);
+
+      for (let i = 0; i < bladeCount; i++) {
+        const a = (i / bladeCount) * Math.PI * 2;
+        const b = new THREE.Mesh(new THREE.BoxGeometry(radius * 0.72, radius * 0.24, 0.018), mats.aluminum);
+        if (axis === 'z') {
+          b.position.set(Math.cos(a) * radius * 0.52, Math.sin(a) * radius * 0.52, 0);
+          b.rotation.z = a;
+          b.rotation.x = 0.35;
+        } else if (axis === 'y') {
+          b.position.set(Math.cos(a) * radius * 0.52, 0, Math.sin(a) * radius * 0.52);
+          b.rotation.y = -a;
+          b.rotation.x = Math.PI / 2 + 0.35;
+        } else {
+          b.position.set(0, Math.cos(a) * radius * 0.52, Math.sin(a) * radius * 0.52);
+          b.rotation.x = a;
+          b.rotation.y = Math.PI / 2 + 0.35;
+        }
+        grp.add(b);
+      }
+      spinningFans.push({ grp, axis });
+      return grp;
+    }
+
+    /* =========================================================================
+       MODE 1: REFRIGERATOR (Rigid Copper Pipework + Multi-Flow Shelf Cold Air)
+       ========================================================================= */
+    const fridgeScene = new THREE.Group();
+    scene.add(fridgeScene);
+
+    const fPlinth = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.2, 3.2), mats.plinth);
+    fPlinth.position.y = -0.1; fPlinth.receiveShadow = true;
+    addEdges(fPlinth, 15); fridgeScene.add(fPlinth);
+
+    // Insulated Cabinet Body (Left, Back, Top, Bottom, Foam Cutaway, Freezer Divider)
+    const fBack = new THREE.Mesh(new THREE.BoxGeometry(1.56, 2.86, 0.14), mats.clay);
+    fBack.position.set(0, 1.45, -0.68); fBack.castShadow = true; addEdges(fBack, 18); fridgeScene.add(fBack);
+
+    const fLeft = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.86, 1.44), mats.clay);
+    fLeft.position.set(-0.74, 1.45, 0); fLeft.castShadow = true; addEdges(fLeft, 18); fridgeScene.add(fLeft);
+
+    const fRightFoam = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.86, 0.26), mats.foam);
+    fRightFoam.position.set(0.74, 1.45, -0.58); addEdges(fRightFoam, 18, fineEdgeMat); fridgeScene.add(fRightFoam);
+
+    const fTop = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.14, 1.46), mats.clay);
+    fTop.position.set(0, 2.88, 0); addEdges(fTop, 18); fridgeScene.add(fTop);
+
+    const fFloor = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.12, 1.46), mats.clay);
+    fFloor.position.set(0, 0.08, 0); addEdges(fFloor, 18); fridgeScene.add(fFloor);
+
+    const fDivider = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.12, 1.24), mats.foam);
+    fDivider.position.set(0, 1.92, 0.02); addEdges(fDivider, 18, fineEdgeMat); fridgeScene.add(fDivider);
+
+    // Rear Multi-Flow Cold Air Supply Duct Panel inside Fresh-Food Compartment
+    const fAirDuct = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.65, 0.12), mats.clayLight);
+    fAirDuct.position.set(0, 1.05, -0.54); addEdges(fAirDuct, 18, fineEdgeMat); fridgeScene.add(fAirDuct);
+
+    // Clear Glass Shelves & Bottom Crisper Drawer
+    [0.92, 1.42].forEach((sy) => {
+      const shelf = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.028, 1.02), mats.glass);
+      shelf.position.set(0, sy, 0.04); fridgeScene.add(shelf);
+    });
+    const crisper = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.34, 0.96), mats.glass);
+    crisper.position.set(0, 0.36, 0.06); addEdges(crisper, 18, fineEdgeMat); fridgeScene.add(crisper);
+
+    // Translucent X-Ray Front Door
+    const fDoor = new THREE.Mesh(new THREE.BoxGeometry(1.62, 2.88, 0.08), mats.shellXray);
+    fDoor.position.set(0, 1.46, 0.74); addEdges(fDoor, 18, fineEdgeMat); fridgeScene.add(fDoor);
+    xrayMeshes.push(fDoor);
+
+    // (1->2) Hermetic Compressor in Rear Machine Bay
+    const fComp = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.26, 0.38, 22), mats.compBlack);
+    fComp.position.set(-0.22, 0.36, -0.44); fComp.castShadow = true; addEdges(fComp, 25); fridgeScene.add(fComp);
+    vibratingComps.push({ mesh: fComp, basePos: fComp.position.clone() });
+
+    // Copper Filter-Drier Cylinder on Rear Wall
+    const fDrier = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.28, 14), mats.copper);
+    fDrier.position.set(0.56, 0.85, -0.84); fridgeScene.add(fDrier);
+
+    // Coiled Brass Capillary Tube
+    const capPts = [];
+    for (let i = 0; i <= 36; i++) {
+      const f = i / 36, a = f * Math.PI * 10;
+      capPts.push(new THREE.Vector3(0.56 + Math.cos(a) * 0.055, 1.02 + f * 1.25, -0.80 + Math.sin(a) * 0.055));
+    }
+    fridgeScene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(capPts), 36, 0.012, 8, false), mats.brass));
+
+    // (4->1) Frosted Freezer Evaporator Coil + Spinning Rear Evaporator Fan
+    const fEvapCore = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.52, 0.14), mats.aluminum);
+    fEvapCore.position.set(0, 2.38, -0.48); addEdges(fEvapCore, 20, fineEdgeMat); fridgeScene.add(fEvapCore);
+
+    const fFrost = new THREE.Mesh(new THREE.BoxGeometry(1.20, 0.56, 0.18), mats.evapFrost);
+    fFrost.position.copy(fEvapCore.position); fridgeScene.add(fFrost); frostOverlays.push(fFrost);
+
+    const fFan = createFan(0.20, 5, 'z');
+    fFan.position.set(0, 2.38, -0.34); fridgeScene.add(fFan);
+
+    // 100% RIGID COPPER PIPEWORK for Refrigerator
+    buildRigidPipeRun('fridge', fridgeScene, [
+      [-0.22, 0.52, -0.44], [-0.22, 0.52, -0.84], [-0.56, 0.52, -0.84],
+      [-0.56, 0.92, -0.84], [0.56, 0.92, -0.84], [0.56, 1.32, -0.84],
+      [-0.56, 1.32, -0.84], [-0.56, 1.72, -0.84], [0.56, 1.72, -0.84],
+      [0.56, 2.12, -0.84], [-0.56, 2.12, -0.84]
+    ], 0.020, mats.condHot, { beadColor: 0xf97316, beadCount: 18, type: 'hot', clamps: true });
+
+    buildRigidPipeRun('fridge', fridgeScene, [
+      [-0.56, 2.12, -0.84], [-0.56, 2.42, -0.84], [0.56, 2.42, -0.84], [0.56, 0.98, -0.84]
+    ], 0.018, mats.copper, { beadColor: 0xf59e0b, beadCount: 12, type: 'liq' });
+
+    buildRigidPipeRun('fridge', fridgeScene, [
+      [0.56, 2.28, -0.80], [0.56, 2.38, -0.48], [-0.52, 2.38, -0.48]
+    ], 0.020, mats.copper, { beadColor: 0x7dd3fc, beadCount: 10, type: 'mist' });
+
+    buildRigidPipeRun('fridge', fridgeScene, [
+      [-0.52, 2.38, -0.48], [-0.52, 0.36, -0.48], [-0.42, 0.36, -0.44]
+    ], 0.024, mats.copper, { beadColor: 0x3b82f6, beadCount: 12, type: 'suc', clamps: true });
+
+    // EXPLICIT COLD-AIR BLOWING & RETURN CIRCULATION (Refrigerator)
+    const fridgeAir = new THREE.Group();
+    fridgeScene.add(fridgeAir);
+    airflowGroups.push(fridgeAir);
+
+    // 1. Cold air blown forward into upper freezer compartment
+    addAirflowStream('fridge', fridgeAir, [[0, 2.42, -0.28], [0, 2.48, 0.25], [0, 2.25, 0.55], [-0.35, 2.08, 0.10]], 0x06b6d4, 7);
+    addAirflowStream('fridge', fridgeAir, [[0, 2.36, -0.28], [0.35, 2.44, 0.32], [0.32, 2.12, 0.45]], 0x06b6d4, 6);
+    // 2. Cold air blown down rear multi-flow duct & out across fresh-food shelves
+    addAirflowStream('fridge', fridgeAir, [[0, 2.22, -0.48], [0, 1.65, -0.48], [0, 1.65, 0.38], [0.28, 1.52, 0.48]], 0x06b6d4, 8);
+    addAirflowStream('fridge', fridgeAir, [[0, 1.65, -0.48], [0, 1.15, -0.48], [0, 1.15, 0.42], [-0.28, 1.02, 0.46]], 0x06b6d4, 8);
+    addAirflowStream('fridge', fridgeAir, [[0, 1.15, -0.48], [0, 0.65, -0.48], [0, 0.65, 0.42]], 0x06b6d4, 6);
+    // 3. Warmer return air pulled from bottom back up to evaporator inlet
+    addAirflowStream('fridge', fridgeAir, [[0.35, 0.58, 0.25], [0.46, 0.85, -0.35], [0.46, 2.15, -0.42]], 0x94a3b8, 7, true);
+
+    /* =========================================================================
+       MODE 2: CAR A/C (Rigid Aluminum Hard-Lines + 4 Dashboard Vents into Cabin)
+       ========================================================================= */
+    const carScene = new THREE.Group();
+    carScene.visible = false;
+    scene.add(carScene);
+
+    const cPlinth = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.2, 3.2), mats.plinth);
+    cPlinth.position.y = -0.1; cPlinth.receiveShadow = true; addEdges(cPlinth, 15); carScene.add(cPlinth);
+
+    // Chassis Floor, Firewall, Windshield Frame, Dashboard, Steering Wheel, Console & Seats
+    const cFloor = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.14, 2.1), mats.clay);
+    cFloor.position.set(0, 0.35, 0); addEdges(cFloor, 18); carScene.add(cFloor);
+
+    const cFirewall = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.25, 2.05), mats.clay);
+    cFirewall.position.set(-0.35, 1.02, 0); addEdges(cFirewall, 18); carScene.add(cFirewall);
+
+    // 4 Wheels
+    [[-1.85, -1.02], [-1.85, 1.02], [1.85, -1.02], [1.85, 1.02]].forEach(([wx, wz]) => {
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.22, 22), mats.steelDark);
+      wheel.rotation.x = Math.PI / 2; wheel.position.set(wx, 0.36, wz); addEdges(wheel, 25); carScene.add(wheel);
+    });
+
+    // Translucent X-Ray Sedan Body Shell
+    const carBodyXray = new THREE.Mesh(new THREE.BoxGeometry(5.5, 1.48, 2.15), mats.shellXray);
+    carBodyXray.position.set(0, 1.16, 0); addEdges(carBodyXray, 18, fineEdgeMat); carScene.add(carBodyXray);
+    xrayMeshes.push(carBodyXray);
+
+    // Inline-4 Engine Block & Pulleys
+    const engBlock = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.72, 0.65), mats.steelDark);
+    engBlock.position.set(-1.35, 0.85, -0.15); addEdges(engBlock, 20); carScene.add(engBlock);
+    const engPulley = createFan(0.22, 4, 'x'); engPulley.position.set(-1.96, 0.75, -0.15); carScene.add(engPulley);
+
+    // (1->2) Belt-Driven Automotive Compressor
+    const carComp = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.42, 20), mats.aluminum);
+    carComp.rotation.z = Math.PI / 2; carComp.position.set(-1.42, 0.78, 0.46); addEdges(carComp, 24); carScene.add(carComp);
+    vibratingComps.push({ mesh: carComp, basePos: carComp.position.clone() });
+    const compPulley = createFan(0.17, 4, 'x'); compPulley.position.set(-1.68, 0.78, 0.46); carScene.add(compPulley);
+
+    // (2->3) Front-Grille Microchannel Condenser + Electric Radiator Fan
+    const carCond = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.86, 1.52), mats.condHot);
+    carCond.position.set(-2.55, 0.92, 0); addEdges(carCond, 20); carScene.add(carCond);
+    const carRadFan = createFan(0.36, 6, 'x'); carRadFan.position.set(-2.40, 0.92, 0); carScene.add(carRadFan);
+
+    // (3->4) Receiver-Drier & Firewall Block-TXV
+    const carDrier = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.44, 16), mats.steelDark);
+    carDrier.position.set(-2.22, 0.85, 0.72); carScene.add(carDrier);
+    const carTXV = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.22, 0.18), mats.brass);
+    carTXV.position.set(-0.35, 1.12, 0.52); addEdges(carTXV, 20); carScene.add(carTXV);
+
+    // (4->1) Under-Dash Evaporator Core + Blower Housing + 4 Dashboard Vents
+    const carEvap = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.46, 0.68), mats.aluminum);
+    carEvap.position.set(0.12, 1.06, 0.22); addEdges(carEvap, 20); carScene.add(carEvap);
+    const carFrost = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.50, 0.72), mats.evapFrost);
+    carFrost.position.copy(carEvap.position); carScene.add(carFrost); frostOverlays.push(carFrost);
+
+    const cabinBlower = createFan(0.20, 6, 'x');
+    cabinBlower.position.set(0.34, 1.08, 0.22); carScene.add(cabinBlower);
+
+    // Dashboard Beam, Steering Wheel & 4 Louvered A/C Vents
+    const dashBar = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.26, 1.92), mats.clay);
+    dashBar.position.set(0.52, 1.32, 0); addEdges(dashBar, 18); carScene.add(dashBar);
+
+    const steerWheel = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.025, 10, 22), mats.steelDark);
+    steerWheel.rotation.y = Math.PI / 2; steerWheel.rotation.x = 0.25;
+    steerWheel.position.set(0.82, 1.36, -0.48); carScene.add(steerWheel);
+
+    // 4 Dashboard A/C Vent Louver Frames (Left, Center-L, Center-R, Right)
+    [-0.76, -0.14, 0.14, 0.76].forEach((vz) => {
+      const vent = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.11, 0.16), mats.steelDark);
+      vent.position.set(0.71, 1.32, vz); carScene.add(vent);
+    });
+
+    // Front Driver & Passenger Seats
+    [-0.48, 0.48].forEach((sz) => {
+      const sb = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.18, 0.62), mats.clay);
+      sb.position.set(1.38, 0.62, sz); addEdges(sb, 18); carScene.add(sb);
+      const bk = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.90, 0.62), mats.clay);
+      bk.position.set(1.72, 1.06, sz); bk.rotation.z = -0.18; addEdges(bk, 18); carScene.add(bk);
+    });
+
+    // 100% RIGID ALUMINUM A/C HARD-LINES for Car A/C
+    buildRigidPipeRun('car', carScene, [
+      [-1.42, 0.96, 0.46], [-1.42, 1.24, 0.46], [-2.55, 1.24, 0.46]
+    ], 0.026, mats.aluminum, { beadColor: 0xf97316, beadCount: 12, type: 'hot', fittingMat: mats.steelDark, clamps: true });
+
+    buildRigidPipeRun('car', carScene, [
+      [-2.55, 0.64, 0.64], [-2.22, 0.64, 0.64], [-2.22, 1.12, 0.72], [-0.35, 1.12, 0.72], [-0.35, 1.12, 0.52]
+    ], 0.024, mats.aluminum, { beadColor: 0xf59e0b, beadCount: 14, type: 'liq', fittingMat: mats.steelDark, clamps: true });
+
+    buildRigidPipeRun('car', carScene, [
+      [-0.35, 1.12, 0.52], [0.12, 1.12, 0.52], [0.12, 1.06, 0.22]
+    ], 0.025, mats.aluminum, { beadColor: 0x7dd3fc, beadCount: 8, type: 'mist', fittingMat: mats.steelDark });
+
+    buildRigidPipeRun('car', carScene, [
+      [0.12, 1.24, 0.12], [-0.35, 1.24, 0.12], [-0.35, 1.24, 0.46], [-1.20, 1.24, 0.46], [-1.20, 0.80, 0.46], [-1.42, 0.80, 0.46]
+    ], 0.028, mats.aluminum, { beadColor: 0x3b82f6, beadCount: 14, type: 'suc', fittingMat: mats.steelDark, clamps: true });
+
+    // EXPLICIT COLD-AIR BLOWING INTO CAR CABIN (All 4 Dashboard Vents + Footwell Return)
+    const carAir = new THREE.Group();
+    carScene.add(carAir);
+    airflowGroups.push(carAir);
+
+    [-0.76, -0.14, 0.14, 0.76].forEach((vz) => {
+      addAirflowStream('car', carAir, [
+        [0.74, 1.32, vz],
+        [1.15, 1.36, vz * 0.85],
+        [1.52, 1.18, vz * 0.75]
+      ], 0x06b6d4, 6);
+    });
+    // Warm cabin air recirculation toward passenger footwell intake
+    addAirflowStream('car', carAir, [
+      [1.35, 0.78, 0.45], [0.78, 0.58, 0.48], [0.35, 0.86, 0.35]
+    ], 0x94a3b8, 7, true);
+
+    /* =========================================================================
+       MODE 3: RESIDENTIAL SPLIT A/C (Rigid Copper Line-Set + Ceiling Diffusers)
+       ========================================================================= */
+    const resScene = new THREE.Group();
+    resScene.visible = false;
+    scene.add(resScene);
+
+    const rPlinth = new THREE.Mesh(new THREE.BoxGeometry(7.8, 0.2, 3.6), mats.plinth);
+    rPlinth.position.y = -0.1; rPlinth.receiveShadow = true; addEdges(rPlinth, 15); resScene.add(rPlinth);
+
+    const concPad = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.14, 1.85), mats.clay);
+    concPad.position.set(-2.45, 0.07, 0); addEdges(concPad, 18); resScene.add(concPad);
+
+    const homeWall = new THREE.Mesh(new THREE.BoxGeometry(0.24, 3.1, 3.2), mats.clay);
+    homeWall.position.set(-0.72, 1.55, 0); homeWall.castShadow = true; addEdges(homeWall, 18); resScene.add(homeWall);
+
+    const roomFloor = new THREE.Mesh(new THREE.BoxGeometry(4.35, 0.12, 3.2), mats.clayLight);
+    roomFloor.position.set(1.56, 0.06, 0); addEdges(roomFloor, 18); resScene.add(roomFloor);
+
+    const roomWallXray = new THREE.Mesh(new THREE.BoxGeometry(4.35, 3.0, 3.2), mats.shellXray);
+    roomWallXray.position.set(1.56, 1.58, 0); addEdges(roomWallXray, 18, fineEdgeMat); resScene.add(roomWallXray);
+    xrayMeshes.push(roomWallXray);
+
+    // Furnished Living Room Silhouette (Sofa + Coffee Table)
+    const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.40, 0.78), mats.clay);
+    sofaBase.position.set(2.45, 0.32, -0.45); addEdges(sofaBase, 18); resScene.add(sofaBase);
+    const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.56, 0.20), mats.clay);
+    sofaBack.position.set(2.45, 0.72, -0.78); addEdges(sofaBack, 18); resScene.add(sofaBack);
+    const coffeeTbl = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.28, 0.48), mats.clay);
+    coffeeTbl.position.set(2.45, 0.26, 0.42); addEdges(coffeeTbl, 18); resScene.add(coffeeTbl);
+
+    // OUTDOOR CONDENSING UNIT
+    const outFrame = new THREE.Mesh(new THREE.BoxGeometry(1.42, 1.48, 1.42), mats.shellXray);
+    outFrame.position.set(-2.45, 0.88, 0); addEdges(outFrame, 18); resScene.add(outFrame); xrayMeshes.push(outFrame);
+
+    const resComp = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.72, 22), mats.compBlack);
+    resComp.position.set(-2.45, 0.52, 0); addEdges(resComp, 24); resScene.add(resComp);
+    vibratingComps.push({ mesh: resComp, basePos: resComp.position.clone() });
+
+    const uCondBack = new THREE.Mesh(new THREE.BoxGeometry(1.26, 1.15, 0.12), mats.condHot);
+    uCondBack.position.set(-2.45, 0.82, -0.58); resScene.add(uCondBack);
+    [-3.04, -1.86].forEach((ux) => {
+      const uSide = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.15, 1.18), mats.condHot);
+      uSide.position.set(ux, 0.82, 0); resScene.add(uSide);
+    });
+    const outTopFan = createFan(0.55, 4, 'y'); outTopFan.position.set(-2.45, 1.58, 0); resScene.add(outTopFan);
+
+    // INDOOR AIR HANDLER (Utility Closet) + RIGID GALVANIZED SUPPLY DUCT & 2 CEILING DIFFUSERS
+    const ahCab = new THREE.Mesh(new THREE.BoxGeometry(1.08, 2.35, 1.02), mats.shellXray);
+    ahCab.position.set(0.32, 1.30, -0.35); addEdges(ahCab, 18); resScene.add(ahCab); xrayMeshes.push(ahCab);
+
+    const resTXV = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.18, 0.16), mats.brass);
+    resTXV.position.set(-0.24, 0.92, -0.35); addEdges(resTXV, 20); resScene.add(resTXV);
+
+    [-1, 1].forEach((dir) => {
+      const aSlab = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.80, 0.76), mats.aluminum);
+      aSlab.position.set(0.32 + dir * 0.18, 1.28, -0.35); aSlab.rotation.z = dir * 0.42; resScene.add(aSlab);
+      const aFrost = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.84, 0.80), mats.evapFrost);
+      aFrost.position.copy(aSlab.position); aFrost.rotation.copy(aSlab.rotation); resScene.add(aFrost); frostOverlays.push(aFrost);
+    });
+
+    const resBlower = createFan(0.28, 6, 'z'); resBlower.position.set(0.32, 2.08, -0.35); resScene.add(resBlower);
+
+    // Rigid Galvanized Sheet-Metal Supply Plenum & Overhead Duct with 2 Ceiling Diffusers
+    const supPlenum = new THREE.Mesh(new THREE.BoxGeometry(2.95, 0.34, 0.52), mats.galvDuct);
+    supPlenum.position.set(1.85, 2.72, -0.35); addEdges(supPlenum, 18); resScene.add(supPlenum);
+
+    [1.65, 2.85].forEach((dx) => {
+      const diff = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 0.42), mats.steelDark);
+      diff.position.set(dx, 2.52, -0.35); addEdges(diff, 18); resScene.add(diff);
+    });
+
+    // Low-Wall Return Air Grille on Air Handler Closet Wall
+    const retGrille = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.42, 0.62), mats.steelDark);
+    retGrille.position.set(0.88, 0.48, -0.35); resScene.add(retGrille);
+
+    // 100% RIGID COPPER LINE-SET (with Insulated Suction Reveal & Wall Clamps)
+    buildRigidPipeRun('residential', resScene, [
+      [-2.45, 0.88, 0], [-2.45, 1.25, 0], [-2.45, 1.25, -0.52], [-1.92, 1.25, -0.52], [-1.92, 0.45, -0.52]
+    ], 0.028, mats.copper, { beadColor: 0xf97316, beadCount: 12, type: 'hot' });
+
+    buildRigidPipeRun('residential', resScene, [
+      [-1.92, 0.45, 0.25], [-1.92, 0.45, -0.35], [-0.24, 0.45, -0.35], [-0.24, 0.92, -0.35]
+    ], 0.024, mats.copper, { beadColor: 0xf59e0b, beadCount: 14, type: 'liq', clamps: true });
+
+    buildRigidPipeRun('residential', resScene, [
+      [-0.24, 0.92, -0.35], [0.14, 0.92, -0.35], [0.14, 1.28, -0.35]
+    ], 0.026, mats.copper, { beadColor: 0x7dd3fc, beadCount: 8, type: 'mist' });
+
+    buildRigidPipeRun('residential', resScene, [
+      [0.50, 0.72, -0.35], [-1.92, 0.72, -0.35], [-1.92, 0.72, 0.0], [-2.45, 0.72, 0.0]
+    ], 0.032, mats.copper, { beadColor: 0x3b82f6, beadCount: 16, type: 'suc', insulated: true, clamps: true });
+
+    // EXPLICIT COLD-AIR BLOWING FROM CEILING DIFFUSERS INTO LIVING ROOM + LOW RETURN
+    const resAir = new THREE.Group();
+    resScene.add(resAir);
+    airflowGroups.push(resAir);
+
+    // Supply duct internal flow + 2 fanning ceiling diffuser jets
+    addAirflowStream('residential', resAir, [[0.32, 2.28, -0.35], [0.32, 2.72, -0.35], [1.65, 2.72, -0.35], [1.65, 1.95, -0.15], [1.95, 1.15, 0.15]], 0x06b6d4, 10);
+    addAirflowStream('residential', resAir, [[1.65, 2.72, -0.35], [2.85, 2.72, -0.35], [2.85, 1.85, -0.25], [2.55, 1.15, 0.15]], 0x06b6d4, 9);
+    // Warm room air returning into low-wall return grille
+    addAirflowStream('residential', resAir, [[2.35, 0.65, 0.25], [1.55, 0.52, -0.15], [0.85, 0.48, -0.35], [0.32, 0.55, -0.35]], 0x94a3b8, 9, true);
+
+    /* =========================================================================
+       MODE 4: LAB CUTAWAY LOOP (100% Rigid Copper + Brazed Elbows + Sight Glass)
+       ========================================================================= */
+    const labScene = new THREE.Group();
+    labScene.visible = false;
+    scene.add(labScene);
+
+    const lPlinth = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.22, 2.8), mats.plinth);
+    lPlinth.position.y = -0.11; lPlinth.receiveShadow = true; addEdges(lPlinth, 15); labScene.add(lPlinth);
+
+    const labCompCasing = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.48, 0.48, 0.96, 32, 1, false, Math.PI * 0.35, Math.PI * 1.4),
+      mats.compBlack
+    );
+    labCompCasing.position.set(0, 0.58, 0); addEdges(labCompCasing, 24); labScene.add(labCompCasing);
+    const labPiston = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.22, 20), mats.aluminum);
+    labPiston.position.set(0, 0.75, 0); labScene.add(labPiston);
+
+    for (let i = 0; i < 4; i++) {
+      const cBar = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.45, 14), mats.condHot);
+      cBar.rotation.z = Math.PI / 2; cBar.position.set(1.95, 1.55 + i * 0.32, 0); labScene.add(cBar);
+    }
+    const labCondFan = createFan(0.52, 5, 'z'); labCondFan.position.set(1.95, 2.02, -0.45); labScene.add(labCondFan);
+
+    const labValve = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.42, 24), mats.brass);
+    labValve.position.set(0, 2.52, 0); addEdges(labValve, 22); labScene.add(labValve);
+    const labWheel = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.03, 10, 20), mats.condHot);
+    labWheel.rotation.x = Math.PI / 2; labWheel.position.set(0, 2.92, 0); labScene.add(labWheel);
+
+    // Liquid-Line Sight Glass (between Condenser & TXV)
+    const sightGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.26, 16), mats.glass);
+    sightGlass.rotation.z = Math.PI / 2; sightGlass.position.set(0.95, 2.52, 0); labScene.add(sightGlass);
+
+    for (let i = 0; i < 4; i++) {
+      const eBar = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.45, 14), mats.aluminum);
+      eBar.rotation.z = Math.PI / 2; eBar.position.set(-1.95, 1.15 + i * 0.32, 0); labScene.add(eBar);
+    }
+    const labFrost = new THREE.Mesh(new THREE.BoxGeometry(1.52, 1.25, 0.26), mats.evapFrost);
+    labFrost.position.set(-1.95, 1.62, 0); labScene.add(labFrost); frostOverlays.push(labFrost);
+    const labEvapFan = createFan(0.52, 5, 'z'); labEvapFan.position.set(-1.95, 1.62, -0.45); labScene.add(labEvapFan);
+
+    // 100% RIGID COPPER PIPING for Lab Loop
+    buildRigidPipeRun('lab', labScene, [
+      [0.38, 0.85, 0], [1.95, 0.85, 0], [1.95, 1.52, 0]
+    ], 0.044, mats.copper, { beadColor: 0xf97316, beadCount: 14, type: 'hot', clamps: true });
+
+    buildRigidPipeRun('lab', labScene, [
+      [1.95, 2.52, 0], [0.24, 2.52, 0]
+    ], 0.038, mats.copper, { beadColor: 0xf59e0b, beadCount: 12, type: 'liq', clamps: true });
+
+    buildRigidPipeRun('lab', labScene, [
+      [-0.24, 2.52, 0], [-1.95, 2.52, 0], [-1.95, 2.15, 0]
+    ], 0.042, mats.copper, { beadColor: 0x7dd3fc, beadCount: 14, type: 'mist', clamps: true });
+
+    buildRigidPipeRun('lab', labScene, [
+      [-1.95, 1.12, 0], [-1.95, 0.58, 0], [-0.46, 0.58, 0]
+    ], 0.046, mats.copper, { beadColor: 0x3b82f6, beadCount: 14, type: 'suc', insulated: true, clamps: true });
+
+    // Lab Coil Airflow Streams
+    const labAir = new THREE.Group();
+    labScene.add(labAir);
+    airflowGroups.push(labAir);
+    addAirflowStream('lab', labAir, [[-1.95, 1.62, -0.65], [-1.95, 1.62, 0.0], [-1.95, 1.55, 0.95]], 0x06b6d4, 7);
+    addAirflowStream('lab', labAir, [[1.95, 2.02, -0.65], [1.95, 2.02, 0.0], [1.95, 2.10, 0.95]], 0xf97316, 7);
+
+    const APP_SCENES = { fridge: fridgeScene, car: carScene, residential: resScene, lab: labScene };
+
+    /* -------------------------------------------------------------------------
+       7. LIVE 2-TAB 2D CANVAS DIAGRAM (P–h & T–s)
+       ------------------------------------------------------------------------- */
+    const diagCanvas = document.getElementById('diag-canvas');
+    const dCtx = diagCanvas.getContext('2d');
+
+    function drawDiagram(markerF) {
+      const w = diagCanvas.width, h = diagCanvas.height;
+      const isDark = state.theme === 'dark';
+      dCtx.clearRect(0, 0, w, h);
+
+      const padL = 24, padR = 10, padT = 10, padB = 15;
+      const pw = w - padL - padR, ph = h - padT - padB;
+
+      dCtx.strokeStyle = isDark ? 'rgba(148,163,184,0.35)' : 'rgba(44,48,56,0.28)';
+      dCtx.lineWidth = 1;
+      dCtx.beginPath();
+      dCtx.moveTo(padL, padT); dCtx.lineTo(padL, h - padB); dCtx.lineTo(w - padR, h - padB);
+      dCtx.stroke();
+
+      dCtx.fillStyle = isDark ? '#94a3b8' : '#555e6c';
+      dCtx.font = '600 8px Inter, sans-serif';
+      const c = state.cycle;
+
+      if (state.diagTab === 'ph') {
+        const mx = (hv) => padL + (hv / 340) * pw;
+        const my = (Pv) => padT + (1 - (Math.log10(Pv) - Math.log10(45)) / (Math.log10(3800) - Math.log10(45))) * ph;
+        dCtx.fillText('log P', 2, padT + 7);
+        dCtx.fillText('h (kJ/kg)', w - 42, h - 3);
+
+        dCtx.beginPath();
+        R134A_SAT.forEach((r, idx) => idx === 0 ? dCtx.moveTo(mx(r[2]), my(r[1])) : dCtx.lineTo(mx(r[2]), my(r[1])));
+        for (let i = R134A_SAT.length - 1; i >= 0; i--) dCtx.lineTo(mx(R134A_SAT[i][3]), my(R134A_SAT[i][1]));
+        dCtx.fillStyle = isDark ? 'rgba(56,189,248,0.12)' : 'rgba(14,116,144,0.1)';
+        dCtx.fill();
+        dCtx.strokeStyle = isDark ? '#38bdf8' : '#0e7490';
+        dCtx.lineWidth = 1.3;
+        dCtx.stroke();
+
+        const pts = [
+          { x: mx(c.s1.h), y: my(c.s1.P) }, { x: mx(c.s2.h), y: my(c.s2.P) },
+          { x: mx(c.s3.h), y: my(c.s3.P) }, { x: mx(c.s4.h), y: my(c.s4.P) }
+        ];
+        dCtx.beginPath();
+        pts.forEach((p, i) => i === 0 ? dCtx.moveTo(p.x, p.y) : dCtx.lineTo(p.x, p.y));
+        dCtx.closePath();
+        dCtx.strokeStyle = isDark ? '#fb923c' : '#c25934';
+        dCtx.lineWidth = 1.8;
+        dCtx.stroke();
+
+        const seg = Math.floor(markerF * 4) % 4, u = (markerF * 4) % 1;
+        const pA = pts[seg], pB = pts[(seg + 1) % 4];
+        dCtx.beginPath();
+        dCtx.arc(pA.x + (pB.x - pA.x) * u, pA.y + (pB.y - pA.y) * u, 3.6, 0, Math.PI * 2);
+        dCtx.fillStyle = '#f59e0b'; dCtx.fill();
+      } else {
+        const mx = (sv) => padL + (sv / 1.15) * pw;
+        const my = (Tv) => padT + (1 - (Tv + 42) / 157) * ph;
+        dCtx.fillText('T°C', 4, padT + 7);
+        dCtx.fillText('s (kJ/kg·K)', w - 48, h - 3);
+
+        dCtx.beginPath();
+        R134A_SAT.forEach((r, idx) => idx === 0 ? dCtx.moveTo(mx(r[4]), my(r[0])) : dCtx.lineTo(mx(r[4]), my(r[0])));
+        for (let i = R134A_SAT.length - 1; i >= 0; i--) dCtx.lineTo(mx(R134A_SAT[i][5]), my(R134A_SAT[i][0]));
+        dCtx.fillStyle = isDark ? 'rgba(56,189,248,0.12)' : 'rgba(14,116,144,0.1)';
+        dCtx.fill();
+        dCtx.strokeStyle = isDark ? '#38bdf8' : '#0e7490';
+        dCtx.lineWidth = 1.3;
+        dCtx.stroke();
+
+        const pts = [
+          { x: mx(c.s1.s), y: my(c.s1.T) }, { x: mx(c.s2.s), y: my(c.s2.T) },
+          { x: mx(c.satC.sg), y: my(c.Tcond) }, { x: mx(c.s3.s), y: my(c.s3.T) }, { x: mx(c.s4.s), y: my(c.s4.T) }
+        ];
+        dCtx.beginPath();
+        dCtx.moveTo(pts[0].x, pts[0].y); dCtx.lineTo(pts[1].x, pts[1].y);
+        dCtx.lineTo(pts[2].x, pts[2].y); dCtx.lineTo(pts[3].x, pts[3].y);
+        dCtx.strokeStyle = isDark ? '#fb923c' : '#c25934';
+        dCtx.lineWidth = 1.8;
+        dCtx.stroke();
+
+        dCtx.save(); dCtx.setLineDash([3, 3]);
+        dCtx.beginPath(); dCtx.moveTo(pts[3].x, pts[3].y); dCtx.lineTo(pts[4].x, pts[4].y); dCtx.stroke();
+        dCtx.restore();
+        dCtx.beginPath(); dCtx.moveTo(pts[4].x, pts[4].y); dCtx.lineTo(pts[0].x, pts[0].y); dCtx.stroke();
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       8. 3D-PROJECTED ENGINEERING CALLOUT LABELS
+       ------------------------------------------------------------------------- */
+    const labelsLayer = document.getElementById('labels-layer');
+    const APP_CALLOUTS = {
+      fridge: [
+        { text: 'Rigid Copper Condenser', pos: new THREE.Vector3(0.0, 1.75, -0.95) },
+        { text: 'Freezer Evap Fan & Louvers', pos: new THREE.Vector3(0.0, 2.72, -0.25) },
+        { text: 'Multi-Flow Shelf Cold Air', pos: new THREE.Vector3(0.0, 1.35, 0.35) },
+        { text: 'Hermetic Compressor', pos: new THREE.Vector3(-0.22, 0.65, -0.44) }
+      ],
+      car: [
+        { text: 'Rigid Aluminum Hard-Lines', pos: new THREE.Vector3(-1.35, 1.38, 0.55) },
+        { text: 'Front Grille Condenser', pos: new THREE.Vector3(-2.55, 1.52, 0.0) },
+        { text: '4 Dashboard A/C Vents', pos: new THREE.Vector3(0.75, 1.62, 0.0) },
+        { text: 'Cabin Cold-Air Stream', pos: new THREE.Vector3(1.38, 1.52, 0.45) }
+      ],
+      residential: [
+        { text: 'Insulated Copper Line-Set', pos: new THREE.Vector3(-1.35, 0.92, -0.35) },
+        { text: 'Outdoor Condensing Unit', pos: new THREE.Vector3(-2.45, 1.85, 0.0) },
+        { text: 'Ceiling Supply Diffusers', pos: new THREE.Vector3(2.25, 2.95, -0.35) },
+        { text: 'Low-Wall Return Grille', pos: new THREE.Vector3(1.05, 0.72, -0.35) }
+      ],
+      lab: [
+        { text: 'Brazed 90° Copper Elbows', pos: new THREE.Vector3(1.95, 2.75, 0.0) },
+        { text: 'Brass TXV & Sight Glass', pos: new THREE.Vector3(0.45, 2.95, 0.0) },
+        { text: 'Frosted Evaporator + Fan', pos: new THREE.Vector3(-1.95, 2.45, 0.0) },
+        { text: 'Insulated Suction Reveal', pos: new THREE.Vector3(-1.20, 0.85, 0.0) }
+      ]
+    };
+
+    const calloutEls = Array.from({ length: 4 }, () => {
+      const el = document.createElement('div');
+      el.className = 'callout-label';
+      el.innerHTML = `<span class="callout-dot"></span><span class="c-txt"></span>`;
+      labelsLayer.appendChild(el);
+      return el;
+    });
+
+    const hudIds = ['hud-topbar', 'hud-controls', 'hud-telemetry'];
+    const projV = new THREE.Vector3();
+
+    function updateCallouts() {
+      if (!state.showLabels) { labelsLayer.style.display = 'none'; return; }
+      labelsLayer.style.display = 'block';
+      const defs = APP_CALLOUTS[state.app];
+      const w = window.innerWidth, h = window.innerHeight;
+      const hudRects = hudIds.map((id) => document.getElementById(id).getBoundingClientRect());
+
+      defs.forEach((def, idx) => {
+        const el = calloutEls[idx];
+        el.querySelector('.c-txt').textContent = def.text;
+        projV.copy(def.pos).project(camera);
+        if (projV.z > 1) { el.style.opacity = '0'; return; }
+        const px = (projV.x * 0.5 + 0.5) * w;
+        const py = (-projV.y * 0.5 + 0.5) * h;
+        el.style.left = `${px}px`; el.style.top = `${py}px`;
+        const r = el.getBoundingClientRect();
+        let ov = false;
+        for (const hr of hudRects) {
+          if (!(r.right < hr.left - 4 || r.left > hr.right + 4 || r.bottom < hr.top - 4 || r.top > hr.bottom + 4)) {
+            ov = true; break;
+          }
+        }
+        el.style.opacity = ov ? '0' : '1';
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       9. HUD TELEMETRY & INTERACTIVE CONTROLS WIRING
+       ------------------------------------------------------------------------- */
+    const sliderTevap = document.getElementById('slider-tevap');
+    const sliderTcond = document.getElementById('slider-tcond');
+    const sliderEtac  = document.getElementById('slider-etac');
+    const sliderFan   = document.getElementById('slider-fan');
+
+    function formatPower(kW) {
+      return kW < 1.0 ? `${Math.round(kW * 1000)} W` : `${kW.toFixed(2)} kW`;
+    }
+
+    function updateAll() {
+      state.cycle = solveRefrigeration(state.Tevap, state.Tcond, state.etaC, state.mdot);
+      const c = state.cycle;
+
+      document.getElementById('val-tevap').textContent = `${state.Tevap} °C`;
+      document.getElementById('val-tcond').textContent = `${state.Tcond} °C`;
+      document.getElementById('val-etac').textContent  = `${state.etaC}%`;
+      document.getElementById('val-fan').textContent   = `${state.fanSpeed}%`;
+
+      document.getElementById('t-cop').textContent = c.copR.toFixed(2);
+      document.getElementById('t-cop-sub').textContent = `Carnot: ${c.copCarnot.toFixed(2)} · η_II: ${Math.round(c.etaII)}%`;
+      document.getElementById('t-ql').textContent  = formatPower(c.QL_kW);
+      document.getElementById('t-tr').textContent  = `${c.TR.toFixed(2)} TR`;
+      document.getElementById('t-win').textContent = formatPower(c.Win_kW);
+      document.getElementById('t-qh').textContent  = formatPower(c.QH_kW);
+      document.getElementById('t-x4').textContent  = c.s4.x.toFixed(3);
+      document.getElementById('t-t2').textContent  = `${c.s2.T.toFixed(1)} °C`;
+      document.getElementById('t-rp').textContent  = c.rp.toFixed(2);
+      document.getElementById('t-p12').textContent = `${Math.round(c.s1.P)} / ${Math.round(c.s2.P)}`;
+
+      document.getElementById('badge-frost').style.display = state.Tevap < 0 ? 'inline-flex' : 'none';
+      document.getElementById('badge-hot').style.display   = c.s2.T > 95 ? 'inline-flex' : 'none';
+
+      const frostAlpha = state.Tevap <= 2 ? Math.min(0.85, 0.25 + (2 - state.Tevap) * 0.025) : 0.0;
+      mats.evapFrost.opacity = frostAlpha;
+      frostOverlays.forEach((m) => (m.visible = frostAlpha > 0.02));
+      mats.condHot.emissiveIntensity = 0.2 + ((state.Tcond - 25) / 40) * 0.85;
+    }
+
+    function setAppMode(appKey) {
+      state.app = appKey;
+      const cfg = APP_CONFIG[appKey];
+      Object.entries(APP_SCENES).forEach(([k, grp]) => (grp.visible = k === appKey));
+
+      state.Tevap = cfg.Tevap; state.Tcond = cfg.Tcond; state.etaC = cfg.etaC; state.mdot = cfg.mdot;
+      sliderTevap.value = cfg.Tevap; sliderTcond.value = cfg.Tcond; sliderEtac.value = cfg.etaC;
+      document.getElementById('app-note').innerHTML = cfg.note;
+      document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.app === appKey));
+
+      transitionCamera(appKey);
+      updateAll();
+    }
+
+    document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => setAppMode(b.dataset.app)));
+    sliderTevap.addEventListener('input', (e) => { state.Tevap = parseFloat(e.target.value); updateAll(); });
+    sliderTcond.addEventListener('input', (e) => { state.Tcond = parseFloat(e.target.value); updateAll(); });
+    sliderEtac.addEventListener('input',  (e) => { state.etaC = parseFloat(e.target.value); updateAll(); });
+    sliderFan.addEventListener('input',   (e) => { state.fanSpeed = parseFloat(e.target.value); updateAll(); });
+
+    ['ph', 'ts'].forEach((t) => {
+      document.getElementById(`tab-${t}`).addEventListener('click', () => {
+        state.diagTab = t;
+        document.getElementById('tab-ph').classList.toggle('active', t === 'ph');
+        document.getElementById('tab-ts').classList.toggle('active', t === 'ts');
+      });
+    });
+
+    const hudControls = document.getElementById('hud-controls');
+    document.getElementById('controls-toggle').addEventListener('click', () => {
+      hudControls.classList.toggle('collapsed');
+      document.getElementById('collapse-label').textContent = hudControls.classList.contains('collapsed') ? 'Show' : 'Hide';
+    });
+
+    const btnPlay = document.getElementById('btn-play');
+    btnPlay.addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      btnPlay.classList.toggle('active', state.isPlaying);
+      document.getElementById('icon-play').style.display = state.isPlaying ? 'none' : 'block';
+      document.getElementById('icon-pause').style.display = state.isPlaying ? 'block' : 'none';
+      document.getElementById('txt-play').textContent = state.isPlaying ? 'Pause' : 'Play';
+    });
+
+    const btnAirflow = document.getElementById('btn-airflow');
+    btnAirflow.addEventListener('click', () => {
+      state.showAirflow = !state.showAirflow;
+      btnAirflow.classList.toggle('active', state.showAirflow);
+      airflowGroups.forEach((g) => (g.visible = state.showAirflow));
+    });
+
+    const btnXray = document.getElementById('btn-xray');
+    btnXray.addEventListener('click', () => {
+      state.xray = !state.xray;
+      btnXray.classList.toggle('active', state.xray);
+      xrayMeshes.forEach((m) => (m.visible = state.xray));
+    });
+
+    const btnLabels = document.getElementById('btn-labels');
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      btnLabels.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => transitionCamera(state.app));
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const next = state.theme === 'light' ? 'dark' : 'light';
+      state.theme = next;
+      document.documentElement.setAttribute('data-theme', next);
+      const isDark = next === 'dark';
+      document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
+      document.getElementById('icon-sun').style.display = isDark ? 'block' : 'none';
+      document.getElementById('txt-theme').textContent = isDark ? 'Light' : 'Dark';
+
+      scene.background.setHex(isDark ? 0x0f141c : 0xefede8);
+      hemiLight.color.setHex(isDark ? 0xcbd5e1 : 0xffffff);
+      hemiLight.groundColor.setHex(isDark ? 0x1e293b : 0xd8d3c8);
+      mats.plinth.color.setHex(isDark ? 0x1e293b : 0xe3dfd7);
+      mats.clay.color.setHex(isDark ? 0x334155 : 0xd8d4cc);
+      mats.clayLight.color.setHex(isDark ? 0x1e293b : 0xebe8e1);
+      edgeMaterials.forEach((m) => {
+        m.color.setHex(isDark ? 0x7dd3fc : 0x2c3038);
+        m.opacity = isDark ? 0.34 : 0.26;
+      });
+    });
+
+    /* -------------------------------------------------------------------------
+       10. ANIMATION LOOP (Rigid Pipe Flow, Cold-Air Blowing, Fans & Diagrams)
+       ------------------------------------------------------------------------- */
+    const clock = new THREE.Clock();
+    const dummy = new THREE.Object3D();
+    const tangentVec = new THREE.Vector3();
+    let diagMarker = 0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      if (camLerpActive) {
+        camera.position.lerp(camGoalPos, Math.min(1, dt * 6.0));
+        controls.target.lerp(camGoalTarget, Math.min(1, dt * 6.0));
+        if (camera.position.distanceTo(camGoalPos) < 0.02) camLerpActive = false;
+      }
+
+      if (state.isPlaying) {
+        const c = state.cycle;
+        const fanFactor = state.fanSpeed / 100.0;
+        const flowFactor = 0.28 + Math.min(1.3, c.rp * 0.07);
+
+        // Spin all fans & pulleys scaled by Fan Speed
+        spinningFans.forEach((f) => (f.grp.rotation[f.axis] += dt * 6.2 * fanFactor));
+
+        // Subtle compressor vibration & Lab piston reciprocation
+        vibratingComps.forEach((vc) => (vc.mesh.position.x = vc.basePos.x + Math.sin(elapsed * 42.0) * 0.004));
+        labPiston.position.y = 0.68 + Math.sin(elapsed * 8.0) * 0.14;
+
+        // Advance refrigerant flow beads strictly along rigid pipe centerlines
+        pipeFlowRuns.forEach((run) => {
+          if (run.appKey !== state.app) return;
+          const vStep = dt * (run.type === 'mist' ? 0.40 : 0.26) * flowFactor;
+          for (let i = 0; i < run.count; i++) {
+            run.offsets[i] = (run.offsets[i] + vStep) % 1.0;
+            const pt = samplePolyline(run.pts, run.segLengths, run.totalLen, run.offsets[i]);
+            dummy.position.copy(pt);
+            dummy.rotation.set(0, 0, 0);
+            dummy.scale.setScalar(run.type === 'mist' ? (0.75 + c.s4.x * 0.85) : 1.0);
+            dummy.updateMatrix();
+            run.mesh.setMatrixAt(i, dummy.matrix);
+          }
+          run.mesh.instanceMatrix.needsUpdate = true;
+        });
+
+        // Advance animated cold-air & return-air directional cones
+        if (state.showAirflow) {
+          airflowRuns.forEach((ar) => {
+            if (ar.appKey !== state.app) return;
+            const aStep = dt * (ar.isReturn ? 0.28 : 0.48) * fanFactor;
+            for (let i = 0; i < ar.count; i++) {
+              ar.offsets[i] = (ar.offsets[i] + aStep) % 1.0;
+              const u = ar.offsets[i];
+              const pt = ar.curve.getPointAt(u);
+              tangentVec.copy(ar.curve.getTangentAt(u)).normalize();
+              dummy.position.copy(pt);
+              dummy.quaternion.setFromUnitVectors(UP_AXIS, tangentVec);
+              dummy.scale.setScalar(1.0);
+              dummy.updateMatrix();
+              ar.mesh.setMatrixAt(i, dummy.matrix);
+            }
+            ar.mesh.instanceMatrix.needsUpdate = true;
+          });
+        }
+
+        diagMarker = (diagMarker + dt * 0.16) % 1.0;
+      }
+
+      drawDiagram(diagMarker);
+      controls.update();
+      renderer.render(scene, camera);
+      updateCallouts();
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    window.onload = function () {
+      updateAll();
+      animate();
+    };
+  </script>
+</body>
+</html>

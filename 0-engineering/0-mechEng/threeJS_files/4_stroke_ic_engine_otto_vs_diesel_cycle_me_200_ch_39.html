@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ME 200 Ch. 39 — 4-Stroke IC Engine (Otto vs. Diesel Cycle) 3D</title>
+
+  <!-- ES Module Import Map for Three.js 0.160.0 and OrbitControls -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & STUDIO THEMES (Light Matte-Clay & Dark Architectural CAD)
+       ========================================================================= */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+      --bg-canvas: #efede8;
+      --hud-bg: rgba(251, 250, 247, 0.88);
+      --hud-border: rgba(44, 48, 56, 0.14);
+      --hud-shadow: 0 8px 26px rgba(28, 32, 38, 0.08);
+      --text-primary: #1e232a;
+      --text-secondary: #555e6c;
+      --text-muted: #7c8594;
+      --accent: #c25934;
+      --accent-soft: rgba(194, 89, 52, 0.12);
+      --btn-bg: rgba(255, 255, 255, 0.84);
+      --btn-hover: rgba(255, 255, 255, 0.99);
+      --btn-active-bg: #1e232a;
+      --btn-active-text: #ffffff;
+      --slider-track: rgba(44, 48, 56, 0.16);
+      --divider: rgba(44, 48, 56, 0.1);
+      --label-bg: rgba(251, 250, 247, 0.92);
+      --label-text: #1e232a;
+      --label-dot: #c25934;
+      --canvas-bg: rgba(255, 255, 255, 0.78);
+      --kpi-bg: rgba(194, 89, 52, 0.08);
+      --kpi-border: rgba(194, 89, 52, 0.24);
+
+      --intake-fg: #0e7490;
+      --comp-fg: #b45309;
+      --power-fg: #c84b31;
+      --exhaust-fg: #64748b;
+      --warn-bg: rgba(220, 38, 38, 0.14);
+      --warn-fg: #b91c1c;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0f141c;
+      --hud-bg: rgba(18, 25, 36, 0.86);
+      --hud-border: rgba(148, 163, 184, 0.2);
+      --hud-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --btn-bg: rgba(30, 41, 59, 0.8);
+      --btn-hover: rgba(51, 65, 85, 0.96);
+      --btn-active-bg: #38bdf8;
+      --btn-active-text: #0f172a;
+      --slider-track: rgba(148, 163, 184, 0.25);
+      --divider: rgba(148, 163, 184, 0.14);
+      --label-bg: rgba(15, 23, 42, 0.9);
+      --label-text: #e2e8f0;
+      --label-dot: #38bdf8;
+      --canvas-bg: rgba(15, 23, 42, 0.74);
+      --kpi-bg: rgba(56, 189, 248, 0.12);
+      --kpi-border: rgba(56, 189, 248, 0.3);
+
+      --intake-fg: #22d3ee;
+      --comp-fg: #fbbf24;
+      --power-fg: #fb7185;
+      --exhaust-fg: #94a3b8;
+      --warn-bg: rgba(248, 113, 113, 0.2);
+      --warn-fg: #fca5a5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       FROSTED-GLASS HUD PANELS (Compact for Fullscreen & 580px Iframe)
+       ========================================================================= */
+    .hud-panel {
+      position: fixed;
+      z-index: 20;
+      background: var(--hud-bg);
+      backdrop-filter: blur(11px);
+      -webkit-backdrop-filter: blur(11px);
+      border: 1px solid var(--hud-border);
+      border-radius: 12px;
+      box-shadow: var(--hud-shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Top-Left Title, Mode Badge & Utility Icons */
+    #hud-title {
+      top: 10px;
+      left: 10px;
+      padding: 8px 11px;
+      width: 274px;
+    }
+
+    .title-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .course-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .mini-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--accent);
+    }
+
+    .icon-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    .icon-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #hud-title h1 {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .pill.mode { background: var(--accent-soft); color: var(--accent); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn-fg); display: none; }
+
+    /* Bottom-Left Interactive Controls */
+    #hud-controls {
+      bottom: 10px;
+      left: 10px;
+      width: 274px;
+      padding: 8px 11px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .panel-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .collapse-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 9.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .collapse-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    #controls-body {
+      margin-top: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    #hud-controls.collapsed #controls-body {
+      display: none;
+    }
+
+    .seg-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--slider-track);
+      padding: 3px;
+      border-radius: 8px;
+    }
+
+    .seg-btn {
+      padding: 4px 5px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--slider-track);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .slowmo-hint {
+      font-size: 8.5px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* Right Telemetry & 3-Tab 2D Diagram Panel */
+    #hud-telemetry {
+      top: 10px;
+      right: 10px;
+      width: 294px;
+      padding: 8px 11px;
+      max-height: calc(100vh - 20px);
+      overflow-y: auto;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .kpi-card {
+      background: var(--kpi-bg);
+      border: 1px solid var(--kpi-border);
+      border-radius: 8px;
+      padding: 5px 8px;
+    }
+
+    .kpi-lbl {
+      font-size: 8.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      color: var(--text-secondary);
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px 6px;
+      padding: 5px 0 6px;
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+      margin-bottom: 6px;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-label {
+      font-size: 8px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 5px;
+    }
+
+    .tab-btn {
+      padding: 4px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    #diag-canvas {
+      display: block;
+      width: 100%;
+      height: 122px;
+      border-radius: 8px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--hud-border);
+    }
+
+    /* Bottom-Center 4-Stroke Progress & Selector Bar */
+    #hud-strokes {
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 7px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stroke-pill {
+      position: relative;
+      overflow: hidden;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .stroke-pill:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .stroke-pill.active {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .stroke-prog {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.05s linear;
+    }
+
+    /* =========================================================================
+       3D-PROJECTED ENGINEERING CALLOUT LABELS
+       ========================================================================= */
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .callout-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--label-bg);
+      border: 1px solid var(--hud-border);
+      color: var(--label-text);
+      font-size: 9.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.16s ease;
+    }
+
+    .callout-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--label-dot);
+      flex-shrink: 0;
+    }
+
+    /* Compact responsive adjustments for 580px-tall embedded iframes */
+    @media (max-height: 620px), (max-width: 900px) {
+      #hud-title { width: 238px; padding: 6px 9px; }
+      #hud-title h1 { font-size: 11.5px; margin-bottom: 3px; }
+      #hud-controls { width: 238px; padding: 6px 9px; }
+      #hud-telemetry { width: 256px; padding: 6px 9px; }
+      .kpi-num { font-size: 12.5px; }
+      #diag-canvas { height: 96px; }
+      .stroke-pill { padding: 4px 6px; font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D WebGL Viewport -->
+  <div id="canvas-container"></div>
+
+  <!-- 3D Engineering Callout Labels -->
+  <div id="labels-layer"></div>
+
+  <!-- Top-Left Title, Mode Badge & Utility Buttons -->
+  <div id="hud-title" class="hud-panel">
+    <div class="title-top-row">
+      <span class="course-tag">ME 200 · WK 14 · CH. 39</span>
+      <div class="mini-tools">
+        <button id="btn-play" class="icon-btn active" type="button" title="Play / Pause">
+          <svg id="icon-play" viewBox="0 0 24 24" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          <svg id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        </button>
+        <button id="btn-reset" class="icon-btn" type="button" title="Reset Camera View">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+        </button>
+        <button id="btn-labels" class="icon-btn active" type="button" title="Toggle 3D Labels">
+          <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+        </button>
+        <button id="btn-theme" class="icon-btn" type="button" title="Toggle Light / Dark Theme">
+          <svg id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg id="icon-sun" viewBox="0 0 24 24" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </div>
+    </div>
+    <h1>4-Stroke IC Engine (Otto vs. Diesel)</h1>
+    <div class="badge-row">
+      <span id="badge-mode" class="pill mode">Otto · Spark Ignition</span>
+      <span id="badge-warn" class="pill warn">Auto-Ignition / Knock Risk</span>
+    </div>
+  </div>
+
+  <!-- Bottom-Left Interactive Controls -->
+  <div id="hud-controls" class="hud-panel">
+    <div class="panel-header" id="controls-toggle">
+      <span class="panel-title">Engine Controls (V<sub>d</sub> = 0.50 L)</span>
+      <button class="collapse-btn" id="collapse-label" type="button">Hide</button>
+    </div>
+    <div id="controls-body">
+      <!-- Otto vs Diesel Mode Toggle -->
+      <div class="seg-row">
+        <button id="btn-otto" class="seg-btn active" type="button">Otto (SI)</button>
+        <button id="btn-diesel" class="seg-btn" type="button">Diesel (CI)</button>
+      </div>
+
+      <!-- Compression Ratio r -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>Compression Ratio r</span>
+          <span class="control-val" id="val-r">9.5 : 1</span>
+        </div>
+        <input id="slider-r" type="range" min="6.0" max="24.0" step="0.5" value="9.5" />
+      </div>
+
+      <!-- Otto Heat Input q_in OR Diesel Cutoff Ratio r_c -->
+      <div class="control-group" id="grp-qin">
+        <div class="control-top">
+          <span>Heat Input q<sub>in</sub></span>
+          <span class="control-val" id="val-qin">1,500 kJ/kg</span>
+        </div>
+        <input id="slider-qin" type="range" min="800" max="2200" step="25" value="1500" />
+      </div>
+
+      <div class="control-group" id="grp-rc" style="display:none;">
+        <div class="control-top">
+          <span>Cutoff Ratio r<sub>c</sub></span>
+          <span class="control-val" id="val-rc">2.00</span>
+        </div>
+        <input id="slider-rc" type="range" min="1.20" max="3.50" step="0.05" value="2.00" />
+      </div>
+
+      <!-- Engine Speed RPM -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>Engine Speed</span>
+          <span class="control-val" id="val-rpm">2,400 RPM</span>
+        </div>
+        <input id="slider-rpm" type="range" min="600" max="6000" step="100" value="2400" />
+        <div class="slowmo-hint">Visual slow-motion · 1/120× real speed</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Live Telemetry & 3-Tab 2D Diagram Card -->
+  <div id="hud-telemetry" class="hud-panel">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-lbl">Thermal Eff. η<sub>th</sub></div>
+        <div class="kpi-num" id="t-eta">59.4%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Mean Eff. Press.</div>
+        <div class="kpi-num" id="t-mep">1,148 kPa</div>
+        <div class="kpi-sub" id="t-mep-bar">11.48 bar</div>
+      </div>
+    </div>
+
+    <div class="telemetry-grid">
+      <div class="metric">
+        <span class="metric-label">Peak T<sub>max</sub></span>
+        <span class="metric-val" id="t-tmax">2,827 K</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Peak P<sub>max</sub></span>
+        <span class="metric-val" id="t-pmax">8.95 MPa</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Power Ẇ<sub>ind</sub></span>
+        <span class="metric-val" id="t-power">11.5 kW</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Net Work w<sub>net</sub></span>
+        <span class="metric-val" id="t-wnet">890 kJ/kg</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Crank θ</span>
+        <span class="metric-val" id="t-theta">0°</span>
+      </div>
+      <div class="metric">
+        <span class="metric-label">Live P / T</span>
+        <span class="metric-val" id="t-livept">100k / 300K</span>
+      </div>
+    </div>
+
+    <!-- 3-Tab Live 2D Diagram -->
+    <div class="tab-row">
+      <button id="tab-pv" class="tab-btn active" type="button">P–v</button>
+      <button id="tab-ts" class="tab-btn" type="button">T–s</button>
+      <button id="tab-eta" class="tab-btn" type="button">η vs r</button>
+    </div>
+    <canvas id="diag-canvas" width="272" height="122"></canvas>
+  </div>
+
+  <!-- Bottom-Center 4-Stroke Progress & Selector Bar -->
+  <div id="hud-strokes" class="hud-panel">
+    <button class="stroke-pill active" data-stroke="0" type="button">
+      1. Intake
+      <div class="stroke-prog" id="prog-0"></div>
+    </button>
+    <button class="stroke-pill" data-stroke="1" type="button">
+      2. Compression
+      <div class="stroke-prog" id="prog-1"></div>
+    </button>
+    <button class="stroke-pill" data-stroke="2" type="button">
+      3. Power
+      <div class="stroke-prog" id="prog-2"></div>
+    </button>
+    <button class="stroke-pill" data-stroke="3" type="button">
+      4. Exhaust
+      <div class="stroke-prog" id="prog-3"></div>
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       THREE.JS 3D IC ENGINE SIMULATION SCRIPT
+       ========================================================================= -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    /* -------------------------------------------------------------------------
+       1. EXACT AIR-STANDARD COLD-AIR THERMODYNAMICS & CRANK-SLIDER KINEMATICS
+       ------------------------------------------------------------------------- */
+    const K_AIR = 1.4;
+    const R_AIR = 0.287;      // kJ/(kg·K)
+    const CV_AIR = 0.718;     // kJ/(kg·K)
+    const CP_AIR = 1.005;     // kJ/(kg·K)
+    const P1_KPA = 100.0;     // kPa
+    const T1_K = 300.0;       // K
+    const VD_M3 = 0.0005;     // 0.50 L = 0.0005 m³
+    const L_OVER_A = 3.6;     // Connecting rod ratio L/a
+
+    const state = {
+      mode: 'otto',           // 'otto' | 'diesel'
+      r: 9.5,                 // Compression ratio (6 .. 24)
+      qin: 1500.0,            // Otto heat input (kJ/kg)
+      rc: 2.0,                // Diesel cutoff ratio (1.2 .. 3.5)
+      rpm: 2400,              // Engine speed (600 .. 6000)
+      thetaDeg: 25.0,         // Crank angle in [0, 720)
+      isPlaying: true,
+      showLabels: true,
+      theme: 'light',
+      diagTab: 'pv',          // 'pv' | 'ts' | 'eta'
+      cycle: null,
+      inst: null
+    };
+
+    // Normalized slider-crank displacement from TDC: x(theta)/(2a) in [0, 1]
+    function normPistonDisp(thetaRad) {
+      const sinT = Math.sin(thetaRad);
+      const cosT = Math.cos(thetaRad);
+      const invRatio = 1.0 / L_OVER_A;
+      const xOverA = (1.0 - cosT) + L_OVER_A * (1.0 - Math.sqrt(Math.max(0.0, 1.0 - invRatio * invRatio * sinT * sinT)));
+      return xOverA * 0.5;
+    }
+
+    function solveCycle() {
+      const r = state.r;
+      const V2 = VD_M3 / (r - 1.0); // Clearance volume Vc
+      const V1 = r * V2;            // BDC volume
+      const m = (P1_KPA * V1) / (R_AIR * T1_K); // kg of air trapped
+
+      const T2 = T1_K * Math.pow(r, K_AIR - 1);
+      const P2 = P1_KPA * Math.pow(r, K_AIR);
+      const s1 = 0.0;
+      const s2 = 0.0;
+
+      let V3, P3, T3, s3, P4, T4, s4, qIn, etaTh, thetaCutoffDeg = 360.0;
+
+      if (state.mode === 'otto') {
+        qIn = state.qin;
+        V3 = V2;
+        T3 = T2 + qIn / CV_AIR;
+        P3 = P2 * (T3 / T2);
+        s3 = CV_AIR * Math.log(T3 / T2);
+        T4 = T3 / Math.pow(r, K_AIR - 1);
+        P4 = P3 / Math.pow(r, K_AIR);
+        s4 = s3;
+        etaTh = (1.0 - 1.0 / Math.pow(r, K_AIR - 1)) * 100.0;
+      } else {
+        const rc = state.rc;
+        V3 = rc * V2;
+        P3 = P2;
+        T3 = rc * T2;
+        qIn = CP_AIR * (T3 - T2);
+        s3 = CP_AIR * Math.log(T3 / T2);
+        T4 = T3 * Math.pow(rc / r, K_AIR - 1);
+        P4 = P3 * Math.pow(rc / r, K_AIR);
+        s4 = s3;
+        etaTh = (1.0 - (1.0 / Math.pow(r, K_AIR - 1)) * ((Math.pow(rc, K_AIR) - 1.0) / (K_AIR * (rc - 1.0)))) * 100.0;
+
+        // Solve exact crank angle theta_cutoff in [360°, 540°] where V(theta) = V3
+        const targetNorm = Math.min(1.0, (V3 - V2) / VD_M3);
+        let lo = 0.0, hi = Math.PI;
+        for (let iter = 0; iter < 24; iter++) {
+          const mid = 0.5 * (lo + hi);
+          if (normPistonDisp(mid) < targetNorm) lo = mid; else hi = mid;
+        }
+        thetaCutoffDeg = 360.0 + ((0.5 * (lo + hi)) * 180.0) / Math.PI;
+      }
+
+      const wNet = qIn - CV_AIR * (T4 - T1_K);
+      const MEP_kPa = (m * wNet) / VD_M3;
+      const Wdot_kW = m * wNet * (state.rpm / 120.0);
+
+      state.cycle = {
+        r, V1, V2, V3, m,
+        P1: P1_KPA, T1: T1_K, s1,
+        P2, T2, s2,
+        P3, T3, s3,
+        P4, T4, s4,
+        qIn, wNet, etaTh, MEP_kPa, Wdot_kW, thetaCutoffDeg
+      };
+    }
+
+    function evaluateInstantaneous(thetaDeg) {
+      const c = state.cycle;
+      const thDeg = ((thetaDeg % 720) + 720) % 720;
+      const thRad = (thDeg * Math.PI) / 180.0;
+      const strokeIdx = Math.min(3, Math.floor(thDeg / 180.0)); // 0:Intake, 1:Comp, 2:Power, 3:Exhaust
+      const strokeProg = (thDeg - strokeIdx * 180.0) / 180.0;
+      const dispNorm = normPistonDisp(thRad); // 0 at TDC, 1 at BDC
+      const V = c.V2 + dispNorm * VD_M3;
+
+      let P, T, s;
+      if (strokeIdx === 0) {
+        // 1. Intake (0° - 180°)
+        P = c.P1;
+        T = c.T1;
+        s = c.s1;
+      } else if (strokeIdx === 1) {
+        // 2. Compression (180° - 360°): Isentropic
+        const ratio = c.V1 / V;
+        P = c.P1 * Math.pow(ratio, K_AIR);
+        T = c.T1 * Math.pow(ratio, K_AIR - 1);
+        s = c.s1;
+      } else if (strokeIdx === 2) {
+        // 3. Power (360° - 540°)
+        if (state.mode === 'otto') {
+          const ratio = c.V2 / V;
+          P = c.P3 * Math.pow(ratio, K_AIR);
+          T = c.T3 * Math.pow(ratio, K_AIR - 1);
+          s = c.s3;
+        } else {
+          if (thDeg <= c.thetaCutoffDeg) {
+            // Constant-pressure combustion (360° -> theta_cutoff)
+            P = c.P2;
+            T = c.T2 * (V / c.V2);
+            s = CP_AIR * Math.log(T / c.T2);
+          } else {
+            // Isentropic expansion (theta_cutoff -> 540°)
+            const ratio = c.V3 / V;
+            P = c.P3 * Math.pow(ratio, K_AIR);
+            T = c.T3 * Math.pow(ratio, K_AIR - 1);
+            s = c.s3;
+          }
+        }
+      } else {
+        // 4. Exhaust (540° - 720°)
+        P = c.P1;
+        T = c.T4 - strokeProg * (c.T4 - c.T1) * 0.55;
+        s = c.s1;
+      }
+
+      return { thDeg, thRad, strokeIdx, strokeProg, dispNorm, V, P, T, s };
+    }
+
+    solveCycle();
+    state.inst = evaluateInstantaneous(state.thetaDeg);
+
+    /* -------------------------------------------------------------------------
+       2. THREE.JS SCENE, CAMERA, RENDERER & ORBIT CONTROLS
+       ------------------------------------------------------------------------- */
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xefede8);
+
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
+    const DEFAULT_CAM_POS = new THREE.Vector3(1.45, 3.05, 8.25);
+    const DEFAULT_TARGET = new THREE.Vector3(0.0, 2.05, 0.0);
+    camera.position.copy(DEFAULT_CAM_POS);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(DEFAULT_TARGET);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 3.8;
+    controls.maxDistance = 16.0;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.update();
+
+    /* -------------------------------------------------------------------------
+       3. STUDIO LIGHTING & MATTE-CLAY ARCHITECTURAL CAD MATERIALS
+       ------------------------------------------------------------------------- */
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd8d3c8, 0.96);
+    hemiLight.position.set(0, 12, 0);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.24);
+    keyLight.position.set(6, 12, 8);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -6;
+    keyLight.shadow.camera.right = 6;
+    keyLight.shadow.camera.top = 7;
+    keyLight.shadow.camera.bottom = -3;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdce8f8, 0.55);
+    fillLight.position.set(-7, 5, 4);
+    scene.add(fillLight);
+
+    const edgeMaterials = [];
+    function makeEdgeMat(opacity = 0.28) {
+      const m = new THREE.LineBasicMaterial({ color: 0x2c3038, transparent: true, opacity });
+      edgeMaterials.push(m);
+      return m;
+    }
+    const stdEdgeMat = makeEdgeMat(0.28);
+    const fineEdgeMat = makeEdgeMat(0.16);
+
+    function addEdges(mesh, threshold = 22, mat = stdEdgeMat) {
+      const line = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, threshold), mat);
+      mesh.add(line);
+      return line;
+    }
+
+    const mats = {
+      plinth: new THREE.MeshStandardMaterial({ color: 0xe3dfd7, roughness: 0.88, metalness: 0.04 }),
+      clay: new THREE.MeshStandardMaterial({ color: 0xd5d1c8, roughness: 0.78, metalness: 0.08 }),
+      steelDark: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.48, metalness: 0.52 }),
+      aluminum: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.34, metalness: 0.68 }),
+      graphite: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.75, metalness: 0.2 }),
+      brass: new THREE.MeshStandardMaterial({ color: 0xc9a252, roughness: 0.34, metalness: 0.75 }),
+      ceramic: new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3, metalness: 0.05 }),
+      cutFace: new THREE.MeshStandardMaterial({ color: 0xc25934, roughness: 0.65, metalness: 0.08, side: THREE.DoubleSide }),
+      glass: new THREE.MeshPhysicalMaterial({
+        color: 0xe6f4f8,
+        transparent: true,
+        opacity: 0.20,
+        roughness: 0.08,
+        metalness: 0.05,
+        depthWrite: false
+      }),
+      gasVol: new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8,
+        emissive: 0x0ea5e9,
+        emissiveIntensity: 0.15,
+        transparent: true,
+        opacity: 0.26,
+        roughness: 0.2,
+        depthWrite: false
+      }),
+      spark: new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.0 }),
+      flame: new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.0 }),
+      spray: new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.0 }),
+      torque: new THREE.MeshStandardMaterial({
+        color: 0x10b981,
+        emissive: 0x059669,
+        emissiveIntensity: 0.5,
+        roughness: 0.3
+      })
+    };
+
+    const engineGroup = new THREE.Group();
+    scene.add(engineGroup);
+
+    // Studio Plinth & Shadow Floor
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.24, 3.4), mats.plinth);
+    plinth.position.set(0, -0.12, 0);
+    plinth.receiveShadow = true;
+    plinth.castShadow = true;
+    addEdges(plinth, 15);
+    engineGroup.add(plinth);
+
+    const shadowFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(32, 32),
+      new THREE.ShadowMaterial({ opacity: 0.12 })
+    );
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.position.y = -0.241;
+    shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
+
+    /* -------------------------------------------------------------------------
+       4. CRANKCASE, CRANKSHAFT, FLYWHEEL, CONNECTING ROD & PISTON
+       ------------------------------------------------------------------------- */
+    const Y_CRANK = 0.92;
+    const A_CRANK = 0.42;             // 3D crank radius -> stroke = 0.84
+    const L_ROD = A_CRANK * L_OVER_A; // 1.512
+    const PISTON_H = 0.42;
+    const Y_TDC_CROWN = Y_CRANK + A_CRANK + L_ROD + PISTON_H * 0.5; // 3.062
+    const CYL_R_IN = 0.56;
+    const CYL_R_OUT = 0.72;
+
+    // Cutaway Crankcase Base Housing
+    const ccBack = new THREE.Mesh(new THREE.BoxGeometry(1.75, 1.38, 0.75), mats.clay);
+    ccBack.position.set(0, 0.70, -0.46);
+    ccBack.castShadow = true; ccBack.receiveShadow = true;
+    addEdges(ccBack, 18);
+    engineGroup.add(ccBack);
+
+    [-0.82, 0.82].forEach((cx) => {
+      const ccSide = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.38, 1.25), mats.clay);
+      ccSide.position.set(cx, 0.70, -0.12);
+      ccSide.castShadow = true;
+      addEdges(ccSide, 18);
+      engineGroup.add(ccSide);
+    });
+
+    // 135° Front Cutaway Cylinder Block with Cooling Fins
+    const CUT_ANG = (135 * Math.PI) / 180;
+    const PHI_START = Math.PI * 0.5 + CUT_ANG * 0.5;
+    const PHI_LEN = Math.PI * 2 - CUT_ANG;
+    const BLOCK_H = 1.92;
+    const BLOCK_BASE_Y = 1.38;
+
+    const cylBlock = new THREE.Mesh(
+      new THREE.CylinderGeometry(CYL_R_OUT, CYL_R_OUT, BLOCK_H, 40, 1, true, PHI_START, PHI_LEN),
+      mats.clay
+    );
+    cylBlock.position.y = BLOCK_BASE_Y + BLOCK_H / 2;
+    cylBlock.castShadow = true;
+    addEdges(cylBlock, 26);
+    engineGroup.add(cylBlock);
+
+    // Honed Cylinder Liner
+    const cylLiner = new THREE.Mesh(
+      new THREE.CylinderGeometry(CYL_R_IN + 0.015, CYL_R_IN + 0.015, BLOCK_H, 36, 1, true, PHI_START, PHI_LEN),
+      mats.glass
+    );
+    cylLiner.position.y = BLOCK_BASE_Y + BLOCK_H / 2;
+    engineGroup.add(cylLiner);
+
+    // Exterior Cooling Fins along Cutaway Cylinder Block
+    for (let i = 0; i < 8; i++) {
+      const fin = new THREE.Mesh(
+        new THREE.CylinderGeometry(CYL_R_OUT + 0.16, CYL_R_OUT + 0.16, 0.045, 36, 1, false, PHI_START, PHI_LEN),
+        mats.clay
+      );
+      fin.position.y = BLOCK_BASE_Y + 0.18 + i * 0.22;
+      addEdges(fin, 28, fineEdgeMat);
+      engineGroup.add(fin);
+    }
+
+    // Counterweighted Crankshaft + Rear Spoked Flywheel (rotating around Z axis)
+    const crankGroup = new THREE.Group();
+    crankGroup.position.set(0, Y_CRANK, 0);
+    engineGroup.add(crankGroup);
+
+    // Main crankshaft journal along Z
+    const mainJournal = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 2.25, 20), mats.steelDark);
+    mainJournal.rotation.x = Math.PI / 2;
+    mainJournal.position.z = -0.35;
+    crankGroup.add(mainJournal);
+
+    // Twin Counterweight Webs
+    [-0.18, 0.18].forEach((wz) => {
+      const web = new THREE.Mesh(new THREE.BoxGeometry(0.28, A_CRANK * 2.05, 0.09), mats.steelDark);
+      web.position.set(0, -0.06, wz);
+      addEdges(web, 20, fineEdgeMat);
+      crankGroup.add(web);
+
+      const cw = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.09, 20, 1, false, Math.PI * 0.1, Math.PI * 0.8), mats.steelDark);
+      cw.rotation.x = Math.PI / 2;
+      cw.position.set(0, -0.18, wz);
+      crankGroup.add(cw);
+    });
+
+    // Crankpin at (0, +A_CRANK, 0) in crankGroup local space (TDC when rotation.z = 0)
+    const crankPin = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.36, 16), mats.brass);
+    crankPin.rotation.x = Math.PI / 2;
+    crankPin.position.set(0, A_CRANK, 0);
+    crankGroup.add(crankPin);
+
+    // Rear Spoked Flywheel with Degree Markings (z = -1.25)
+    const flywheelGroup = new THREE.Group();
+    flywheelGroup.position.set(0, 0, -1.25);
+    crankGroup.add(flywheelGroup);
+
+    const fwRim = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.095, 16, 42), mats.steelDark);
+    fwRim.castShadow = true;
+    flywheelGroup.add(fwRim);
+
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 1.62, 10), mats.clay);
+      sp.rotation.z = a;
+      flywheelGroup.add(sp);
+    }
+
+    // Animated Rotating Shaft Torque Arrow around Flywheel
+    const torqueGroup = new THREE.Group();
+    torqueGroup.position.set(0, Y_CRANK, -1.42);
+    engineGroup.add(torqueGroup);
+
+    const tArcPts = [];
+    for (let i = 0; i <= 20; i++) {
+      const a = 0.3 + (i / 20) * 1.4;
+      tArcPts.push(new THREE.Vector3(Math.cos(a) * 1.08, Math.sin(a) * 1.08, 0));
+    }
+    const tArc = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tArcPts), 20, 0.03, 8, false), mats.torque);
+    torqueGroup.add(tArc);
+
+    const tHead = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.18, 12), mats.torque);
+    tHead.position.set(Math.cos(0.24) * 1.08, Math.sin(0.24) * 1.08, 0);
+    tHead.rotation.z = -Math.PI + 0.24;
+    torqueGroup.add(tHead);
+
+    // Forged I-Beam Connecting Rod
+    const rodGroup = new THREE.Group();
+    engineGroup.add(rodGroup);
+
+    const rodBeam = new THREE.Mesh(new THREE.BoxGeometry(L_ROD, 0.10, 0.085), mats.aluminum);
+    rodBeam.position.x = L_ROD / 2;
+    rodBeam.castShadow = true;
+    addEdges(rodBeam, 22, fineEdgeMat);
+    rodGroup.add(rodBeam);
+
+    const bigEnd = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.14, 18), mats.brass);
+    bigEnd.rotation.x = Math.PI / 2;
+    rodGroup.add(bigEnd);
+
+    // Machined Aluminum Piston with 3 Rings & Wrist Pin
+    const pistonGroup = new THREE.Group();
+    engineGroup.add(pistonGroup);
+
+    const pistonBody = new THREE.Mesh(new THREE.CylinderGeometry(CYL_R_IN - 0.01, CYL_R_IN - 0.01, PISTON_H, 32), mats.aluminum);
+    pistonBody.castShadow = true;
+    addEdges(pistonBody, 25);
+    pistonGroup.add(pistonBody);
+
+    // 3 Compression & Oil Control Rings
+    [0.13, 0.06, -0.02].forEach((ry) => {
+      const rMesh = new THREE.Mesh(new THREE.TorusGeometry(CYL_R_IN - 0.006, 0.014, 8, 32), mats.graphite);
+      rMesh.rotation.x = Math.PI / 2;
+      rMesh.position.y = ry;
+      pistonGroup.add(rMesh);
+    });
+
+    const wristPin = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.54, 14), mats.steelDark);
+    wristPin.rotation.x = Math.PI / 2;
+    pistonGroup.add(wristPin);
+
+    /* -------------------------------------------------------------------------
+       5. DYNAMIC CYLINDER HEAD, OVERHEAD VALVE TRAIN, SPARK PLUG & INJECTOR
+       ------------------------------------------------------------------------- */
+    const headGroup = new THREE.Group();
+    engineGroup.add(headGroup);
+
+    // Cutaway Cylinder Head Block
+    const headBlock = new THREE.Mesh(
+      new THREE.CylinderGeometry(CYL_R_OUT + 0.06, CYL_R_OUT + 0.06, 0.54, 36, 1, false, PHI_START, PHI_LEN),
+      mats.clay
+    );
+    headBlock.position.y = 0.27;
+    headBlock.castShadow = true;
+    addEdges(headBlock, 24);
+    headGroup.add(headBlock);
+
+    // Intake Port (Left) & Exhaust Port (Right) Cutaway Ducts
+    const intakePort = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.85, 20, 1, true), mats.glass);
+    intakePort.rotation.z = Math.PI / 2 + 0.22;
+    intakePort.position.set(-0.78, 0.28, 0);
+    headGroup.add(intakePort);
+
+    const exhaustPort = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.85, 20, 1, true), mats.glass);
+    exhaustPort.rotation.z = Math.PI / 2 - 0.22;
+    exhaustPort.position.set(0.78, 0.28, 0);
+    headGroup.add(exhaustPort);
+
+    // Build Poppet Valve + Animated Coil Spring + Overhead Cam Lobe
+    function createValveAssembly(sideSign) {
+      const xPos = sideSign * 0.26;
+      const vAnchor = new THREE.Group();
+      vAnchor.position.set(xPos, 0.02, 0);
+      vAnchor.rotation.z = -sideSign * 0.16;
+      headGroup.add(vAnchor);
+
+      const valveMov = new THREE.Group();
+      vAnchor.add(valveMov);
+
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.045, 20), mats.steelDark);
+      valveMov.add(disc);
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.68, 12), mats.aluminum);
+      stem.position.y = 0.34;
+      valveMov.add(stem);
+
+      // Coil Valve Spring (helical tube)
+      const springPts = [];
+      for (let i = 0; i <= 48; i++) {
+        const f = i / 48;
+        const a = f * Math.PI * 10;
+        springPts.push(new THREE.Vector3(Math.cos(a) * 0.075, f * 0.42, Math.sin(a) * 0.075));
+      }
+      const springMesh = new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(springPts), 48, 0.012, 6, false),
+        mats.brass
+      );
+      springMesh.position.y = 0.22;
+      vAnchor.add(springMesh);
+
+      // Overhead Cam Lobe (rotates at theta / 2)
+      const camGrp = new THREE.Group();
+      camGrp.position.set(xPos + sideSign * 0.14, 0.86, 0);
+      headGroup.add(camGrp);
+
+      const camBase = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.14, 20), mats.steelDark);
+      camBase.rotation.x = Math.PI / 2;
+      camGrp.add(camBase);
+
+      const camNose = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.20, 14), mats.brass);
+      camNose.position.y = -0.10;
+      camNose.rotation.z = Math.PI;
+      camGrp.add(camNose);
+
+      return { valveMov, springMesh, camGrp };
+    }
+
+    const intakeValve = createValveAssembly(-1);
+    const exhaustValve = createValveAssembly(1);
+
+    // OTTO: Center-Mounted Spark Plug + Electric-Blue Spark Arc
+    const sparkPlugGroup = new THREE.Group();
+    sparkPlugGroup.position.set(0, 0.0, 0);
+    headGroup.add(sparkPlugGroup);
+
+    const spCeramic = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.48, 16), mats.ceramic);
+    spCeramic.position.y = 0.42;
+    sparkPlugGroup.add(spCeramic);
+
+    const spHex = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.16, 6), mats.steelDark);
+    spHex.position.y = 0.22;
+    sparkPlugGroup.add(spHex);
+
+    const spTip = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.16, 10), mats.aluminum);
+    spTip.position.y = 0.02;
+    sparkPlugGroup.add(spTip);
+
+    const sparkGlow = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 12), mats.spark);
+    sparkGlow.position.y = -0.06;
+    sparkPlugGroup.add(sparkGlow);
+
+    // DIESEL: Precision High-Pressure Fuel Injector + Spray Cone
+    const injectorGroup = new THREE.Group();
+    injectorGroup.visible = false;
+    headGroup.add(injectorGroup);
+
+    const injBody = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.62, 16), mats.brass);
+    injBody.position.y = 0.36;
+    injectorGroup.add(injBody);
+
+    const injNozzle = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.14, 14), mats.steelDark);
+    injNozzle.rotation.x = Math.PI;
+    injNozzle.position.y = -0.02;
+    injectorGroup.add(injNozzle);
+
+    const sprayCone = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.42, 20, 1, true), mats.spray);
+    sprayCone.position.y = -0.26;
+    injectorGroup.add(sprayCone);
+
+    // Dynamic In-Cylinder Gas Volume + Combustion Flame Front Sphere + Point Light
+    const gasVolMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(CYL_R_IN - 0.015, CYL_R_IN - 0.015, 1.0, 32),
+      mats.gasVol
+    );
+    engineGroup.add(gasVolMesh);
+
+    const flameFront = new THREE.Mesh(new THREE.SphereGeometry(0.36, 18, 14), mats.flame);
+    engineGroup.add(flameFront);
+
+    const combLight = new THREE.PointLight(0xf97316, 0.0, 3.6);
+    engineGroup.add(combLight);
+
+    // Port Flow Particles (Intake Air-Fuel & Exhaust Gas)
+    const PORT_PART_COUNT = 36;
+    const inPartMesh = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.036, 8, 6),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.8 }),
+      PORT_PART_COUNT
+    );
+    headGroup.add(inPartMesh);
+
+    const exPartMesh = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.038, 8, 6),
+      new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.85 }),
+      PORT_PART_COUNT
+    );
+    headGroup.add(exPartMesh);
+
+    const portParts = Array.from({ length: PORT_PART_COUNT }, (_, i) => ({
+      t: i / PORT_PART_COUNT,
+      r: (Math.random() - 0.5) * 0.14,
+      z: (Math.random() - 0.5) * 0.14
+    }));
+
+    /* -------------------------------------------------------------------------
+       6. LIVE 3-TAB 2D CANVAS DIAGRAMS (P–v, T–s, η vs r)
+       ------------------------------------------------------------------------- */
+    const diagCanvas = document.getElementById('diag-canvas');
+    const dCtx = diagCanvas.getContext('2d');
+
+    function drawDiagram() {
+      const w = diagCanvas.width;
+      const h = diagCanvas.height;
+      const isDark = state.theme === 'dark';
+      dCtx.clearRect(0, 0, w, h);
+
+      const padL = 26, padR = 10, padT = 10, padB = 16;
+      const pw = w - padL - padR;
+      const ph = h - padT - padB;
+
+      // Axes
+      dCtx.strokeStyle = isDark ? 'rgba(148,163,184,0.35)' : 'rgba(44,48,56,0.28)';
+      dCtx.lineWidth = 1;
+      dCtx.beginPath();
+      dCtx.moveTo(padL, padT);
+      dCtx.lineTo(padL, h - padB);
+      dCtx.lineTo(w - padR, h - padB);
+      dCtx.stroke();
+
+      dCtx.fillStyle = isDark ? '#94a3b8' : '#555e6c';
+      dCtx.font = '600 8px Inter, sans-serif';
+
+      const c = state.cycle;
+      const inst = state.inst;
+
+      if (state.diagTab === 'pv') {
+        // TAB 1: P-v DIAGRAM
+        const vMin = c.V2 * 0.82;
+        const vMax = c.V1 * 1.06;
+        const pMax = c.P3 * 1.10;
+
+        const mx = (v) => padL + ((v - vMin) / (vMax - vMin)) * pw;
+        const my = (P) => padT + (1 - Math.max(0, Math.min(1, P / pMax))) * ph;
+
+        dCtx.fillText('P', 8, padT + 7);
+        dCtx.fillText('V (L)', w - 26, h - 3);
+
+        // Horizontal Intake/Exhaust Pumping Line at P1
+        dCtx.strokeStyle = isDark ? 'rgba(148,163,184,0.5)' : 'rgba(100,116,139,0.5)';
+        dCtx.lineWidth = 1.2;
+        dCtx.beginPath();
+        dCtx.moveTo(mx(c.V2), my(c.P1));
+        dCtx.lineTo(mx(c.V1), my(c.P1));
+        dCtx.stroke();
+
+        // Dashed MEP Reference Line
+        dCtx.save();
+        dCtx.setLineDash([3, 3]);
+        dCtx.strokeStyle = '#10b981';
+        dCtx.lineWidth = 1.1;
+        dCtx.beginPath();
+        dCtx.moveTo(mx(c.V2), my(c.MEP_kPa));
+        dCtx.lineTo(mx(c.V1), my(c.MEP_kPa));
+        dCtx.stroke();
+        dCtx.restore();
+
+        // Closed 1-2-3-4 Power Cycle Loop
+        dCtx.beginPath();
+        // 1 -> 2 (Compression)
+        for (let i = 0; i <= 24; i++) {
+          const v = c.V1 - (i / 24) * (c.V1 - c.V2);
+          const P = c.P1 * Math.pow(c.V1 / v, K_AIR);
+          if (i === 0) dCtx.moveTo(mx(v), my(P)); else dCtx.lineTo(mx(v), my(P));
+        }
+        // 2 -> 3 (Combustion)
+        dCtx.lineTo(mx(c.V3), my(c.P3));
+        // 3 -> 4 (Expansion)
+        for (let i = 1; i <= 24; i++) {
+          const v = c.V3 + (i / 24) * (c.V1 - c.V3);
+          const P = c.P3 * Math.pow(c.V3 / v, K_AIR);
+          dCtx.lineTo(mx(v), my(P));
+        }
+        dCtx.closePath();
+        dCtx.fillStyle = isDark ? 'rgba(56,189,248,0.16)' : 'rgba(194,89,52,0.14)';
+        dCtx.fill();
+        dCtx.strokeStyle = isDark ? '#38bdf8' : '#c25934';
+        dCtx.lineWidth = 1.8;
+        dCtx.stroke();
+
+        // Live Synchronized State Marker
+        dCtx.beginPath();
+        dCtx.arc(mx(inst.V), my(inst.P), 3.8, 0, Math.PI * 2);
+        dCtx.fillStyle = '#f59e0b';
+        dCtx.fill();
+        dCtx.strokeStyle = isDark ? '#0f172a' : '#ffffff';
+        dCtx.lineWidth = 1.3;
+        dCtx.stroke();
+      } else if (state.diagTab === 'ts') {
+        // TAB 2: T-s DIAGRAM
+        const sMax = Math.max(0.8, c.s3 * 1.15);
+        const sMin = -0.06;
+        const tMax = Math.max(2500, c.T3 * 1.12);
+        const tMin = 200;
+
+        const mx = (s) => padL + ((s - sMin) / (sMax - sMin)) * pw;
+        const my = (T) => padT + (1 - Math.max(0, Math.min(1, (T - tMin) / (tMax - tMin)))) * ph;
+
+        dCtx.fillText('T (K)', 2, padT + 7);
+        dCtx.fillText('s', w - 12, h - 3);
+
+        dCtx.beginPath();
+        dCtx.moveTo(mx(c.s1), my(c.T1));
+        dCtx.lineTo(mx(c.s2), my(c.T2));
+        const cpOrCv = state.mode === 'otto' ? CV_AIR : CP_AIR;
+        for (let i = 1; i <= 20; i++) {
+          const T = c.T2 + (i / 20) * (c.T3 - c.T2);
+          const s = cpOrCv * Math.log(T / c.T2);
+          dCtx.lineTo(mx(s), my(T));
+        }
+        dCtx.lineTo(mx(c.s4), my(c.T4));
+        for (let i = 1; i <= 20; i++) {
+          const T = c.T4 - (i / 20) * (c.T4 - c.T1);
+          const s = CV_AIR * Math.log(T / c.T1);
+          dCtx.lineTo(mx(s), my(T));
+        }
+        dCtx.closePath();
+        dCtx.fillStyle = isDark ? 'rgba(56,189,248,0.16)' : 'rgba(194,89,52,0.14)';
+        dCtx.fill();
+        dCtx.strokeStyle = isDark ? '#38bdf8' : '#c25934';
+        dCtx.lineWidth = 1.8;
+        dCtx.stroke();
+
+        // Live Marker
+        dCtx.beginPath();
+        dCtx.arc(mx(inst.s), my(inst.T), 3.8, 0, Math.PI * 2);
+        dCtx.fillStyle = '#f59e0b';
+        dCtx.fill();
+        dCtx.strokeStyle = isDark ? '#0f172a' : '#ffffff';
+        dCtx.lineWidth = 1.3;
+        dCtx.stroke();
+      } else {
+        // TAB 3: η_th vs r COMPARISON PLOT (Otto vs Diesel at current r_c)
+        const mx = (r) => padL + ((r - 6.0) / 18.0) * pw;
+        const my = (eta) => padT + (1 - Math.max(0, Math.min(1, (eta - 35) / 45))) * ph;
+
+        dCtx.fillText('η %', 4, padT + 7);
+        dCtx.fillText('r (6..24)', w - 38, h - 3);
+
+        // Otto Curve (Upper)
+        dCtx.beginPath();
+        for (let i = 0; i <= 36; i++) {
+          const r = 6.0 + i * 0.5;
+          const eta = (1 - 1 / Math.pow(r, K_AIR - 1)) * 100;
+          if (i === 0) dCtx.moveTo(mx(r), my(eta)); else dCtx.lineTo(mx(r), my(eta));
+        }
+        dCtx.strokeStyle = isDark ? '#38bdf8' : '#0e7490';
+        dCtx.lineWidth = 1.8;
+        dCtx.stroke();
+
+        // Diesel Curve at current r_c (Lower at equal r)
+        const rc = state.rc;
+        const dFactor = (Math.pow(rc, K_AIR) - 1) / (K_AIR * (rc - 1));
+        dCtx.beginPath();
+        for (let i = 0; i <= 36; i++) {
+          const r = 6.0 + i * 0.5;
+          const eta = (1 - dFactor / Math.pow(r, K_AIR - 1)) * 100;
+          if (i === 0) dCtx.moveTo(mx(r), my(eta)); else dCtx.lineTo(mx(r), my(eta));
+        }
+        dCtx.strokeStyle = isDark ? '#fb923c' : '#c25934';
+        dCtx.lineWidth = 1.8;
+        dCtx.stroke();
+
+        // Legend labels
+        dCtx.font = 'bold 8px Inter, sans-serif';
+        dCtx.fillStyle = isDark ? '#38bdf8' : '#0e7490';
+        dCtx.fillText('Otto', padL + 6, padT + 10);
+        dCtx.fillStyle = isDark ? '#fb923c' : '#c25934';
+        dCtx.fillText(`Diesel (rc=${rc.toFixed(1)})`, padL + 34, padT + 10);
+
+        // Current Operating Point
+        dCtx.beginPath();
+        dCtx.arc(mx(state.r), my(c.etaTh), 4.2, 0, Math.PI * 2);
+        dCtx.fillStyle = '#10b981';
+        dCtx.fill();
+        dCtx.strokeStyle = isDark ? '#0f172a' : '#ffffff';
+        dCtx.lineWidth = 1.3;
+        dCtx.stroke();
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       7. 3D-PROJECTED ENGINEERING CALLOUT LABELS
+       ------------------------------------------------------------------------- */
+    const labelsLayer = document.getElementById('labels-layer');
+    const callouts = [
+      { text: 'Spark Plug (SI)', pos: new THREE.Vector3(0, 4.15, 0) },
+      { text: 'Intake Valve (0°–180°)', pos: new THREE.Vector3(-1.05, 3.65, 0) },
+      { text: 'Exhaust Valve (540°–720°)', pos: new THREE.Vector3(1.05, 3.65, 0) },
+      { text: 'Clearance Volume V_c', pos: new THREE.Vector3(0.75, 3.12, 0.35) },
+      { text: 'Crankshaft & Flywheel', pos: new THREE.Vector3(0.85, 0.72, -0.85) }
+    ];
+
+    const calloutEls = callouts.map((def) => {
+      const el = document.createElement('div');
+      el.className = 'callout-label';
+      el.innerHTML = `<span class="callout-dot"></span><span class="c-txt">${def.text}</span>`;
+      labelsLayer.appendChild(el);
+      return { def, el };
+    });
+
+    const hudIds = ['hud-title', 'hud-controls', 'hud-telemetry', 'hud-strokes'];
+    const projV = new THREE.Vector3();
+
+    function updateCallouts() {
+      if (!state.showLabels) {
+        labelsLayer.style.display = 'none';
+        return;
+      }
+      labelsLayer.style.display = 'block';
+      callouts[0].text = state.mode === 'otto' ? 'Spark Plug (SI)' : 'Fuel Injector (CI)';
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const hudRects = hudIds.map((id) => document.getElementById(id).getBoundingClientRect());
+
+      calloutEls.forEach(({ def, el }) => {
+        el.querySelector('.c-txt').textContent = def.text;
+        projV.copy(def.pos).project(camera);
+        if (projV.z > 1) {
+          el.style.opacity = '0';
+          return;
+        }
+        const px = (projV.x * 0.5 + 0.5) * w;
+        const py = (-projV.y * 0.5 + 0.5) * h;
+        el.style.left = `${px}px`;
+        el.style.top = `${py}px`;
+
+        const r = el.getBoundingClientRect();
+        let overlaps = false;
+        for (const hr of hudRects) {
+          if (!(r.right < hr.left - 4 || r.left > hr.right + 4 || r.bottom < hr.top - 4 || r.top > hr.bottom + 4)) {
+            overlaps = true;
+            break;
+          }
+        }
+        el.style.opacity = overlaps ? '0' : '1';
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       8. HUD TELEMETRY & INTERACTIVE CONTROLS WIRING
+       ------------------------------------------------------------------------- */
+    const strokePills = document.querySelectorAll('.stroke-pill');
+    const progBars = [0, 1, 2, 3].map((i) => document.getElementById(`prog-${i}`));
+
+    function updateAll() {
+      solveCycle();
+      state.inst = evaluateInstantaneous(state.thetaDeg);
+      const c = state.cycle;
+
+      // Control labels
+      document.getElementById('val-r').textContent = `${state.r.toFixed(1)} : 1`;
+      document.getElementById('val-qin').textContent = `${Math.round(state.qin).toLocaleString()} kJ/kg`;
+      document.getElementById('val-rc').textContent = state.rc.toFixed(2);
+      document.getElementById('val-rpm').textContent = `${state.rpm.toLocaleString()} RPM`;
+
+      // Mode & Warning Badges
+      document.getElementById('badge-mode').textContent = state.mode === 'otto'
+        ? 'Otto · Spark Ignition'
+        : 'Diesel · Compression Ignition';
+
+      const bWarn = document.getElementById('badge-warn');
+      if (state.mode === 'otto' && state.r > 12.0) {
+        bWarn.style.display = 'inline-flex';
+        bWarn.textContent = 'Auto-Ignition / Knock Risk';
+      } else if (state.mode === 'diesel' && state.r < 12.0) {
+        bWarn.style.display = 'inline-flex';
+        bWarn.textContent = 'Low Compression Ignition Temp';
+      } else {
+        bWarn.style.display = 'none';
+      }
+
+      // Telemetry KPIs
+      document.getElementById('t-eta').textContent = `${c.etaTh.toFixed(1)}%`;
+      document.getElementById('t-mep').textContent = `${Math.round(c.MEP_kPa).toLocaleString()} kPa`;
+      document.getElementById('t-mep-bar').textContent = `${(c.MEP_kPa / 100).toFixed(2)} bar`;
+      document.getElementById('t-tmax').textContent = `${Math.round(c.T3).toLocaleString()} K`;
+      document.getElementById('t-pmax').textContent = c.P3 >= 1000
+        ? `${(c.P3 / 1000).toFixed(2)} MPa`
+        : `${Math.round(c.P3)} kPa`;
+      document.getElementById('t-power').textContent = `${c.Wdot_kW.toFixed(1)} kW`;
+      document.getElementById('t-wnet').textContent = `${Math.round(c.wNet)} kJ/kg`;
+
+      // Swap Spark Plug vs Fuel Injector in 3D
+      sparkPlugGroup.visible = state.mode === 'otto';
+      injectorGroup.visible = state.mode === 'diesel';
+
+      // Dynamic Clearance Volume Geometry: physically adjust cylinder head deck height above TDC
+      const clearanceH = Math.max(0.06, Math.min(0.32, (2 * A_CRANK) / (state.r - 1.0) * 1.45));
+      headGroup.position.y = Y_TDC_CROWN + clearanceH;
+      callouts[0].pos.y = headGroup.position.y + 0.72;
+      callouts[3].pos.y = Y_TDC_CROWN + clearanceH * 0.5;
+    }
+
+    function updateLiveReadouts() {
+      const inst = state.inst;
+      document.getElementById('t-theta').textContent = `${Math.round(inst.thDeg)}°`;
+      const pStr = inst.P >= 1000 ? `${(inst.P / 1000).toFixed(1)}M` : `${Math.round(inst.P)}k`;
+      document.getElementById('t-livept').textContent = `${pStr} / ${Math.round(inst.T)}K`;
+
+      strokePills.forEach((pill, idx) => {
+        pill.classList.toggle('active', idx === inst.strokeIdx);
+        progBars[idx].style.width = idx === inst.strokeIdx
+          ? `${(inst.strokeProg * 100).toFixed(1)}%`
+          : (idx < inst.strokeIdx ? '100%' : '0%');
+      });
+    }
+
+    // Mode Toggle Listeners
+    document.getElementById('btn-otto').addEventListener('click', () => {
+      state.mode = 'otto';
+      state.r = 9.5;
+      document.getElementById('slider-r').value = 9.5;
+      document.getElementById('btn-otto').classList.add('active');
+      document.getElementById('btn-diesel').classList.remove('active');
+      document.getElementById('grp-qin').style.display = 'flex';
+      document.getElementById('grp-rc').style.display = 'none';
+      updateAll();
+    });
+
+    document.getElementById('btn-diesel').addEventListener('click', () => {
+      state.mode = 'diesel';
+      state.r = 18.0;
+      state.rc = 2.0;
+      document.getElementById('slider-r').value = 18.0;
+      document.getElementById('slider-rc').value = 2.0;
+      document.getElementById('btn-diesel').classList.add('active');
+      document.getElementById('btn-otto').classList.remove('active');
+      document.getElementById('grp-qin').style.display = 'none';
+      document.getElementById('grp-rc').style.display = 'flex';
+      updateAll();
+    });
+
+    // Slider Listeners
+    document.getElementById('slider-r').addEventListener('input', (e) => { state.r = parseFloat(e.target.value); updateAll(); });
+    document.getElementById('slider-qin').addEventListener('input', (e) => { state.qin = parseFloat(e.target.value); updateAll(); });
+    document.getElementById('slider-rc').addEventListener('input', (e) => { state.rc = parseFloat(e.target.value); updateAll(); });
+    document.getElementById('slider-rpm').addEventListener('input', (e) => { state.rpm = parseInt(e.target.value, 10); updateAll(); });
+
+    // 4-Stroke Jump Pills
+    strokePills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const idx = parseInt(pill.dataset.stroke, 10);
+        state.thetaDeg = idx * 180.0 + 18.0;
+        state.inst = evaluateInstantaneous(state.thetaDeg);
+        updateLiveReadouts();
+        drawDiagram();
+      });
+    });
+
+    // Diagram Tabs
+    ['pv', 'ts', 'eta'].forEach((t) => {
+      document.getElementById(`tab-${t}`).addEventListener('click', () => {
+        state.diagTab = t;
+        ['pv', 'ts', 'eta'].forEach((k) => document.getElementById(`tab-${k}`).classList.toggle('active', k === t));
+        drawDiagram();
+      });
+    });
+
+    // Collapsible controls
+    const hudControls = document.getElementById('hud-controls');
+    const collapseLabel = document.getElementById('collapse-label');
+    document.getElementById('controls-toggle').addEventListener('click', () => {
+      hudControls.classList.toggle('collapsed');
+      collapseLabel.textContent = hudControls.classList.contains('collapsed') ? 'Show' : 'Hide';
+    });
+
+    // Utility Icons
+    const btnPlay = document.getElementById('btn-play');
+    btnPlay.addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      btnPlay.classList.toggle('active', state.isPlaying);
+      document.getElementById('icon-play').style.display = state.isPlaying ? 'none' : 'block';
+      document.getElementById('icon-pause').style.display = state.isPlaying ? 'block' : 'none';
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      camera.position.copy(DEFAULT_CAM_POS);
+      controls.target.copy(DEFAULT_TARGET);
+      controls.update();
+    });
+
+    const btnLabels = document.getElementById('btn-labels');
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      btnLabels.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const next = state.theme === 'light' ? 'dark' : 'light';
+      state.theme = next;
+      document.documentElement.setAttribute('data-theme', next);
+      const isDark = next === 'dark';
+
+      document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
+      document.getElementById('icon-sun').style.display = isDark ? 'block' : 'none';
+
+      scene.background.setHex(isDark ? 0x0f141c : 0xefede8);
+      hemiLight.color.setHex(isDark ? 0xcbd5e1 : 0xffffff);
+      hemiLight.groundColor.setHex(isDark ? 0x1e293b : 0xd8d3c8);
+      mats.plinth.color.setHex(isDark ? 0x1e293b : 0xe3dfd7);
+      mats.clay.color.setHex(isDark ? 0x334155 : 0xd5d1c8);
+
+      edgeMaterials.forEach((m) => {
+        m.color.setHex(isDark ? 0x7dd3fc : 0x2c3038);
+        m.opacity = isDark ? 0.34 : 0.26;
+      });
+    });
+
+    /* -------------------------------------------------------------------------
+       9. ANIMATION LOOP (Crank-Slider, Valve Train, Combustion, Gas & Diagrams)
+       ------------------------------------------------------------------------- */
+    const clock = new THREE.Clock();
+    const dummy = new THREE.Object3D();
+    const tmpCol = new THREE.Color();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      if (state.isPlaying) {
+        // Visual slow-motion proportional to RPM (1/120x real speed)
+        const degPerSec = (state.rpm * 6.0) / 120.0;
+        state.thetaDeg = (state.thetaDeg + degPerSec * dt) % 720.0;
+        state.inst = evaluateInstantaneous(state.thetaDeg);
+      }
+
+      const inst = state.inst;
+      const c = state.cycle;
+
+      // 1. Exact Crank-Slider Kinematics
+      const thRad = inst.thRad;
+      const xc = A_CRANK * Math.sin(thRad);
+      const yc = Y_CRANK + A_CRANK * Math.cos(thRad);
+      const yw = yc + Math.sqrt(Math.max(0.01, L_ROD * L_ROD - xc * xc));
+
+      crankGroup.rotation.z = -thRad;
+      pistonGroup.position.y = yw;
+
+      rodGroup.position.set(xc, yc, 0);
+      rodGroup.rotation.z = Math.atan2(yw - yc, -xc);
+
+      // Flywheel Shaft Torque Arrow (pulsing emerald on Power, subtle amber on Compression)
+      torqueGroup.rotation.z = -thRad;
+      if (inst.strokeIdx === 2) {
+        mats.torque.color.setHex(0x10b981);
+        mats.torque.emissive.setHex(0x059669);
+        mats.torque.emissiveIntensity = 0.85;
+        torqueGroup.scale.setScalar(1.08);
+      } else if (inst.strokeIdx === 1) {
+        mats.torque.color.setHex(0xf59e0b);
+        mats.torque.emissive.setHex(0xd97706);
+        mats.torque.emissiveIntensity = 0.35;
+        torqueGroup.scale.setScalar(0.92);
+      } else {
+        mats.torque.color.setHex(0x64748b);
+        mats.torque.emissive.setHex(0x475569);
+        mats.torque.emissiveIntensity = 0.15;
+        torqueGroup.scale.setScalar(0.86);
+      }
+
+      // 2. Synchronized Overhead Valve Train (Cam rotates at theta / 2)
+      const camAngle = -thRad * 0.5;
+      intakeValve.camGrp.rotation.z = camAngle + Math.PI * 0.25;
+      exhaustValve.camGrp.rotation.z = camAngle + Math.PI * 1.75;
+
+      const inLift = inst.strokeIdx === 0 ? Math.sin(inst.strokeProg * Math.PI) * 0.16 : 0.0;
+      const exLift = inst.strokeIdx === 3 ? Math.sin(inst.strokeProg * Math.PI) * 0.16 : 0.0;
+
+      intakeValve.valveMov.position.y = -inLift;
+      intakeValve.springMesh.scale.y = 1.0 - inLift * 1.8;
+
+      exhaustValve.valveMov.position.y = -exLift;
+      exhaustValve.springMesh.scale.y = 1.0 - exLift * 1.8;
+
+      // 3. Dynamic In-Cylinder Gas Volume & Combustion Visuals
+      const yCrown = yw + PISTON_H * 0.5;
+      const yHead = headGroup.position.y;
+      const gasH = Math.max(0.04, yHead - yCrown);
+
+      gasVolMesh.scale.set(1, gasH, 1);
+      gasVolMesh.position.y = yCrown + gasH * 0.5;
+
+      // Smooth temperature-driven gas color
+      const tNorm = Math.max(0, Math.min(1, (inst.T - 300) / 2400));
+      if (inst.strokeIdx === 0) {
+        tmpCol.setHex(0x38bdf8);
+        mats.gasVol.opacity = 0.24;
+      } else if (inst.strokeIdx === 1) {
+        tmpCol.setHex(0x38bdf8).lerp(new THREE.Color(0xf59e0b), Math.min(1, inst.strokeProg * 1.1));
+        mats.gasVol.opacity = 0.24 + inst.strokeProg * 0.26;
+      } else if (inst.strokeIdx === 2) {
+        tmpCol.setHex(0xf97316).lerp(new THREE.Color(0xfff7ed), tNorm * 0.7);
+        mats.gasVol.opacity = 0.35 + (1 - inst.strokeProg) * 0.35;
+      } else {
+        tmpCol.setHex(0x9a3412).lerp(new THREE.Color(0x64748b), inst.strokeProg * 0.65);
+        mats.gasVol.opacity = 0.32 - inst.strokeProg * 0.12;
+      }
+      mats.gasVol.color.copy(tmpCol);
+      mats.gasVol.emissive.copy(tmpCol);
+      mats.gasVol.emissiveIntensity = 0.15 + tNorm * 1.2;
+
+      // Mode-Specific Ignition / Injection Effects
+      if (state.mode === 'otto') {
+        mats.spray.opacity = 0.0;
+        // Electric-blue spark arc near 360° TDC
+        const dTdc = Math.abs(inst.thDeg - 360.0);
+        mats.spark.opacity = dTdc < 16.0 ? (1.0 - dTdc / 16.0) : 0.0;
+
+        // Expanding flame-front during early Power stroke (360° - 430°)
+        if (inst.thDeg >= 360.0 && inst.thDeg <= 435.0) {
+          const f = (inst.thDeg - 360.0) / 75.0;
+          flameFront.visible = true;
+          flameFront.position.set(0, yHead - 0.06 - f * 0.25, 0);
+          flameFront.scale.setScalar(0.35 + f * 1.15);
+          mats.flame.color.setHex(0x60a5fa).lerp(new THREE.Color(0xf97316), Math.min(1, f * 2.2));
+          mats.flame.opacity = (1.0 - f) * 0.85;
+          combLight.position.set(0, yHead - 0.15, 0.25);
+          combLight.intensity = (1.0 - f) * 2.6;
+        } else {
+          flameFront.visible = false;
+          combLight.intensity = 0.0;
+        }
+      } else {
+        mats.spark.opacity = 0.0;
+        // Diesel Fuel Spray Cone from 360° to theta_cutoff
+        if (inst.thDeg >= 360.0 && inst.thDeg <= c.thetaCutoffDeg + 8.0) {
+          const f = Math.min(1, (inst.thDeg - 360.0) / Math.max(5.0, c.thetaCutoffDeg - 360.0));
+          mats.spray.opacity = 0.78 * (1.0 - f * 0.25);
+          sprayCone.scale.set(0.8 + f * 0.35, 0.6 + f * 0.6, 0.8 + f * 0.35);
+
+          flameFront.visible = true;
+          flameFront.position.set(0, yHead - 0.14 - f * 0.18, 0);
+          flameFront.scale.setScalar(0.55 + f * 0.75);
+          mats.flame.color.setHex(0xfef08a).lerp(new THREE.Color(0xf97316), f);
+          mats.flame.opacity = 0.82;
+          combLight.position.set(0, yHead - 0.18, 0.25);
+          combLight.intensity = 2.4;
+        } else {
+          mats.spray.opacity = 0.0;
+          flameFront.visible = false;
+          combLight.intensity = 0.0;
+        }
+      }
+
+      // 4. Intake & Exhaust Port Flow Particles
+      for (let i = 0; i < PORT_PART_COUNT; i++) {
+        const pp = portParts[i];
+        if (state.isPlaying) pp.t = (pp.t + dt * 1.4) % 1.0;
+
+        if (inst.strokeIdx === 0) {
+          dummy.position.set(-1.15 + pp.t * 0.92, 0.34 - pp.t * 0.36 + pp.r, pp.z);
+          dummy.scale.setScalar(1.0);
+        } else {
+          dummy.scale.setScalar(0);
+        }
+        dummy.updateMatrix();
+        inPartMesh.setMatrixAt(i, dummy.matrix);
+
+        if (inst.strokeIdx === 3) {
+          dummy.position.set(0.24 + pp.t * 0.92, 0.02 + pp.t * 0.34 + pp.r, pp.z);
+          dummy.scale.setScalar(1.0);
+        } else {
+          dummy.scale.setScalar(0);
+        }
+        dummy.updateMatrix();
+        exPartMesh.setMatrixAt(i, dummy.matrix);
+      }
+      inPartMesh.instanceMatrix.needsUpdate = true;
+      exPartMesh.instanceMatrix.needsUpdate = true;
+
+      updateLiveReadouts();
+      drawDiagram();
+      controls.update();
+      renderer.render(scene, camera);
+      updateCallouts();
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    window.onload = function () {
+      updateAll();
+      updateLiveReadouts();
+      animate();
+    };
+  </script>
+</body>
+</html>

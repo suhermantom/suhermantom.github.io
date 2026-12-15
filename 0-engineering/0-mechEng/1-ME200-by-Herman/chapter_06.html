@@ -115,6 +115,7 @@
     <a href="notebooks/lecture_06_first_law_closed.ipynb" class="ipynb-dl-btn" download>
       📥 Download Page as .ipynb (Python Notebook)
     </a>
+    <a href="https://colab.research.google.com/github/suhermantom/suhermantom.github.io/blob/main/0-engineering/0-mechEng/1-ME200-by-Herman/notebooks/lecture_06_first_law_closed.ipynb" target="_blank" rel="noopener" class="ipynb-dl-btn" title="Run with full kilojoule + CoolProp in Google Colab">🚀 Open in Colab (Full CoolProp)</a>
     <a href="slides/Lecture_06_first_law_closed_Slides_Blank.pdf" class="ipynb-dl-btn" download title="Download Blank Student Slides (PDF)">
       📑 Download Blank Slides (PDF)
     </a>
@@ -164,6 +165,16 @@ class="citation" data-cites="moran2014">(Moran et al. 2014)</span>,
 <p>Heat is energy in transit across the boundary of a thermodynamic
 system solely by virtue of a temperature difference between the system
 and its surroundings.</p>
+</div>
+<div class="callout" style="margin:1.5rem 0; padding:1rem; border-radius:12px; border:2px solid var(--primary); background:var(--bg-subtle);">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+    <div>
+      <strong>Interactive 3D CAD Studio: Closed-System First Law (Q − W = ΔU) &amp; Boundary Work</strong>
+      <div style="font-size:0.88rem; color:var(--text-muted);">Explore how burner heat Q splits between internal energy ΔU and piston boundary work W in free and spring-loaded rigs.</div>
+    </div>
+    <a href="visualizations/ch05_06_piston_cylinder_3d.html" target="_blank" rel="noopener" class="dl-btn" style="padding:0.45rem 0.85rem; font-size:0.84rem;">↗ Open Fullscreen 3D Studio</a>
+  </div>
+  <iframe src="visualizations/ch05_06_piston_cylinder_3d.html" title="Interactive 3D Closed-System First Law and Piston Boundary Work Studio" loading="lazy" style="width:100%; height:580px; border:1px solid var(--border-color); border-radius:10px; background:#f6f5f0;"></iframe>
 </div>
 <p>A process during which there is no heat transfer across the boundary
 (<span class="math inline">\(Q = 0\)</span>) is called an
@@ -691,5 +702,6 @@ href="https://open.umn.edu/opentextbooks/textbooks/introduction-to-engineering-t
 
   <script src="app.js"></script>
   <script src="../../../assets/js/main.js?v=20261211a"></script>
+  <script src="../../../assets/js/pyodide-runner.js" defer></script>
 </body>
 </html>

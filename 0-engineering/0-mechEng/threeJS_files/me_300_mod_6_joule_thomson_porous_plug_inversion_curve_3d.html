@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ME 300 Mod. 6 — Joule-Thomson Porous Plug &amp; Real-Gas Inversion Curve 3D</title>
+
+  <!-- ES Module Import Map for Three.js 0.160.0 and OrbitControls -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & STUDIO THEMES (Light Matte-Clay & Dark Architectural CAD)
+       ========================================================================= */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+      --bg-canvas: #efede8;
+      --hud-bg: rgba(251, 250, 247, 0.88);
+      --hud-border: rgba(44, 48, 56, 0.14);
+      --hud-shadow: 0 8px 26px rgba(28, 32, 38, 0.08);
+      --text-primary: #1e232a;
+      --text-secondary: #555e6c;
+      --text-muted: #7c8594;
+      --accent: #0e7490;
+      --accent-soft: rgba(14, 116, 144, 0.12);
+      --btn-bg: rgba(255, 255, 255, 0.85);
+      --btn-hover: rgba(255, 255, 255, 0.99);
+      --btn-active-bg: #1e232a;
+      --btn-active-text: #ffffff;
+      --slider-track: rgba(44, 48, 56, 0.16);
+      --divider: rgba(44, 48, 56, 0.10);
+      --label-bg: rgba(251, 250, 247, 0.92);
+      --label-text: #1e232a;
+      --label-dot: #0e7490;
+      --canvas-bg: rgba(255, 255, 255, 0.84);
+      --kpi-bg: rgba(14, 116, 144, 0.07);
+      --kpi-border: rgba(14, 116, 144, 0.22);
+
+      --cool-fg: #0369a1;
+      --cool-bg: rgba(14, 165, 233, 0.16);
+      --warm-fg: #c2410c;
+      --warm-bg: rgba(249, 115, 22, 0.16);
+      --inv-fg:  #047857;
+      --inv-bg:  rgba(16, 185, 129, 0.16);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0f141c;
+      --hud-bg: rgba(18, 25, 36, 0.86);
+      --hud-border: rgba(148, 163, 184, 0.20);
+      --hud-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --btn-bg: rgba(30, 41, 59, 0.82);
+      --btn-hover: rgba(51, 65, 85, 0.96);
+      --btn-active-bg: #38bdf8;
+      --btn-active-text: #0f172a;
+      --slider-track: rgba(148, 163, 184, 0.25);
+      --divider: rgba(148, 163, 184, 0.14);
+      --label-bg: rgba(15, 23, 42, 0.90);
+      --label-text: #e2e8f0;
+      --label-dot: #38bdf8;
+      --canvas-bg: rgba(15, 23, 42, 0.80);
+      --kpi-bg: rgba(56, 189, 248, 0.10);
+      --kpi-border: rgba(56, 189, 248, 0.26);
+
+      --cool-fg: #38bdf8;
+      --cool-bg: rgba(56, 189, 248, 0.20);
+      --warm-fg: #fb923c;
+      --warm-bg: rgba(251, 146, 60, 0.20);
+      --inv-fg:  #34d399;
+      --inv-bg:  rgba(52, 211, 153, 0.20);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       FROSTED-GLASS HUD PANELS (Compact for Fullscreen & 580px-tall Iframe)
+       ========================================================================= */
+    .hud-panel {
+      position: fixed;
+      z-index: 20;
+      background: var(--hud-bg);
+      backdrop-filter: blur(11px);
+      -webkit-backdrop-filter: blur(11px);
+      border: 1px solid var(--hud-border);
+      border-radius: 12px;
+      box-shadow: var(--hud-shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Top-Left Title & Regime Pill */
+    #hud-title {
+      top: 10px;
+      left: 10px;
+      padding: 7px 11px;
+      width: 282px;
+    }
+
+    .course-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1px;
+    }
+
+    #hud-title h1 {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .regime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .regime-pill.cool { background: var(--cool-bg); color: var(--cool-fg); }
+    .regime-pill.warm { background: var(--warm-bg); color: var(--warm-fg); }
+    .regime-pill.inv  { background: var(--inv-bg);  color: var(--inv-fg); }
+
+    .regime-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Top-Right Compact Toolbar */
+    #hud-toolbar {
+      top: 10px;
+      right: 10px;
+      padding: 5px 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--accent);
+    }
+
+    .tool-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    .tool-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Bottom-Left Interactive Controls Card */
+    #hud-controls {
+      bottom: 10px;
+      left: 10px;
+      width: 282px;
+      padding: 8px 11px;
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .panel-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .collapse-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 9.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .collapse-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    #controls-body {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #hud-controls.collapsed #controls-body { display: none; }
+
+    .seg-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      background: var(--slider-track);
+      padding: 2.5px;
+      border-radius: 8px;
+    }
+
+    .seg-btn {
+      padding: 4px 4px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover { color: var(--text-primary); }
+
+    .seg-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+    }
+
+    .chip-btn {
+      padding: 3.5px 2px;
+      font-size: 8.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .chip-btn:hover { border-color: var(--accent); background: var(--btn-hover); }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--slider-track);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .eos-note {
+      font-size: 8.8px;
+      color: var(--text-secondary);
+      line-height: 1.32;
+      padding-top: 4px;
+      border-top: 1px solid var(--divider);
+    }
+
+    /* Bottom-Right Live Telemetry & 2-Tab Diagrams Card */
+    #hud-telemetry {
+      bottom: 10px;
+      right: 10px;
+      width: 314px;
+      padding: 8px 11px;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 5px;
+    }
+
+    .kpi-card {
+      background: var(--kpi-bg);
+      border: 1px solid var(--kpi-border);
+      border-radius: 7px;
+      padding: 4px 6px;
+    }
+
+    .kpi-lbl {
+      font-size: 7.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.22;
+      white-space: nowrap;
+    }
+
+    .kpi-num.cool { color: var(--cool-fg); }
+    .kpi-num.warm { color: var(--warm-fg); }
+    .kpi-num.inv  { color: var(--inv-fg); }
+
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .formula-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3.5px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .tab-btn {
+      padding: 3.5px 5px;
+      border-radius: 6px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    #diag-canvas {
+      display: block;
+      width: 100%;
+      height: 124px;
+      border-radius: 8px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--hud-border);
+    }
+
+    /* =========================================================================
+       3D-PROJECTED ENGINEERING CALLOUT LABELS
+       ========================================================================= */
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .callout-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2.5px 7px;
+      border-radius: 999px;
+      background: var(--label-bg);
+      border: 1px solid var(--hud-border);
+      color: var(--label-text);
+      font-size: 9.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.16s ease;
+    }
+
+    .callout-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--label-dot);
+      flex-shrink: 0;
+    }
+
+    /* Compact responsive adjustments for 580px-tall embedded iframes */
+    @media (max-height: 620px), (max-width: 900px) {
+      #hud-title { width: 248px; padding: 6px 9px; }
+      #hud-title h1 { font-size: 11.5px; margin-bottom: 3px; }
+      #hud-controls { width: 248px; padding: 6px 9px; }
+      #hud-telemetry { width: 274px; padding: 6px 9px; }
+      .kpi-num { font-size: 10.5px; }
+      #diag-canvas { height: 98px; }
+      .tool-btn { padding: 4px 6px; font-size: 9.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D WebGL Viewport -->
+  <div id="canvas-container"></div>
+
+  <!-- Floating 3D Engineering Callout Labels -->
+  <div id="labels-layer"></div>
+
+  <!-- Top-Left Title & Regime Status Pill -->
+  <div id="hud-title" class="hud-panel">
+    <div class="course-tag">ME 300 · Mod 6 · Real-Gas RK EOS</div>
+    <h1>Joule-Thomson Porous Plug Rig</h1>
+    <span id="regime-pill" class="regime-pill cool">
+      <span class="regime-dot"></span>
+      <span id="regime-txt">Cooling Regime (μ_JT &gt; 0)</span>
+    </span>
+  </div>
+
+  <!-- Top-Right Compact Toolbar -->
+  <div id="hud-toolbar" class="hud-panel">
+    <button id="btn-play" class="tool-btn active" type="button" title="Play / Pause Flow Animation">
+      <svg id="icon-play" viewBox="0 0 24 24" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+      <svg id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+      <span id="txt-play">Pause</span>
+    </button>
+
+    <button id="btn-cutaway" class="tool-btn active" type="button" title="Toggle Pipe Insulation Cutaway">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v9l6 3"></path></svg>
+      <span>Cutaway</span>
+    </button>
+
+    <button id="btn-labels" class="tool-btn active" type="button" title="Toggle 3D Callout Labels">
+      <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+      <span>Labels</span>
+    </button>
+
+    <button id="btn-theme" class="tool-btn" type="button" title="Toggle Light / Dark Theme">
+      <svg id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <svg id="icon-sun" viewBox="0 0 24 24" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      <span id="txt-theme">Dark</span>
+    </button>
+
+    <button id="btn-reset" class="tool-btn" type="button" title="Reset Camera View">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+      <span>Reset</span>
+    </button>
+  </div>
+
+  <!-- Bottom-Left Interactive Controls Card -->
+  <div id="hud-controls" class="hud-panel">
+    <div class="panel-header" id="controls-toggle">
+      <span class="panel-title">Throttling &amp; Gas Controls</span>
+      <button class="collapse-btn" id="collapse-label" type="button">Hide</button>
+    </div>
+    <div id="controls-body">
+      <!-- Real Gas Selector -->
+      <div class="seg-3">
+        <button class="seg-btn active" data-gas="n2" type="button">N₂ (Nitrogen)</button>
+        <button class="seg-btn" data-gas="co2" type="button">CO₂ (Gas)</button>
+        <button class="seg-btn" data-gas="he" type="button">He (Helium)</button>
+      </div>
+
+      <!-- Quick Regime Presets -->
+      <div class="preset-row">
+        <button class="chip-btn" data-preset="n2cool" type="button">N₂ Cool</button>
+        <button class="chip-btn" data-preset="n2warm" type="button">N₂ Warm</button>
+        <button class="chip-btn" data-preset="hewarm" type="button">He 300K</button>
+        <button class="chip-btn" data-preset="hecryo" type="button">He 20K</button>
+      </div>
+
+      <!-- Inlet Temperature T1 -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>Inlet Temp T<sub>1</sub></span>
+          <span class="control-val" id="val-t1">300 K (27 °C)</span>
+        </div>
+        <input id="slider-t1" type="range" min="150" max="900" step="5" value="300" />
+      </div>
+
+      <!-- Inlet Pressure P1 -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>Inlet Pressure P<sub>1</sub></span>
+          <span class="control-val" id="val-p1">12.0 MPa</span>
+        </div>
+        <input id="slider-p1" type="range" min="0.5" max="35.0" step="0.5" value="12.0" />
+      </div>
+
+      <!-- Downstream Pressure P2 -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>Exit Pressure P<sub>2</sub></span>
+          <span class="control-val" id="val-p2">0.10 MPa</span>
+        </div>
+        <input id="slider-p2" type="range" min="0.1" max="11.5" step="0.1" value="0.1" />
+      </div>
+
+      <div class="eos-note" id="eos-note">
+        <strong>N₂ (T<sub>c</sub> = 126.2 K, P<sub>c</sub> = 3.40 MPa):</strong> Attractive forces dominate at 300 K → gas cools upon isenthalpic expansion.
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Live Telemetry & 2-Tab Diagrams Card -->
+  <div id="hud-telemetry" class="hud-panel">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-lbl">Compressib. Z<sub>1</sub></div>
+        <div class="kpi-num" id="t-z1">0.996</div>
+        <div class="kpi-sub" id="t-z2">Z₂ = 1.000</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">J-T Coeff μ<sub>JT</sub></div>
+        <div class="kpi-num cool" id="t-mu">+1.52 K/MPa</div>
+        <div class="kpi-sub" id="t-mu2">Exit +2.16</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Shift ΔT (T₂−T₁)</div>
+        <div class="kpi-num cool" id="t-dt">-22.8 K</div>
+        <div class="kpi-sub" id="t-t2">T₂ = 277.2 K</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Inversion T<sub>inv</sub></div>
+        <div class="kpi-num" id="t-tinv">618 K</div>
+        <div class="kpi-sub" id="t-tinvmax">Max 673 K</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Drop ΔP</div>
+        <div class="kpi-num" id="t-dp">11.9 MPa</div>
+        <div class="kpi-sub">h₁ = h₂ (Q̇=0)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Reduced State</div>
+        <div class="kpi-num" id="t-tr">T_r 2.38</div>
+        <div class="kpi-sub" id="t-pr">P_r 3.53</div>
+      </div>
+    </div>
+
+    <div class="formula-strip">
+      <span>μ_JT = (∂T/∂P)_h = [T(∂v/∂T)_P − v] / c_p</span>
+      <span id="f-force">Attractive</span>
+    </div>
+
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="inv" type="button">T–P Inversion Curve</button>
+      <button class="tab-btn" data-tab="zmu" type="button">Z &amp; μ_JT vs T</button>
+    </div>
+    <canvas id="diag-canvas" width="292" height="124"></canvas>
+  </div>
+
+  <!-- =========================================================================
+       THREE.JS 3D JOULE-THOMSON POROUS PLUG & REAL-GAS INVERSION ENGINE
+       ========================================================================= -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    /* -------------------------------------------------------------------------
+       1. EXACT REDLICH-KWONG (RK) REAL-GAS EOS & JOULE-THOMSON SOLVER
+       ------------------------------------------------------------------------- */
+    const R_U = 8.314462618; // J/(mol·K)
+
+    const GAS_DB = {
+      n2: {
+        key: 'n2', name: 'N₂ (Nitrogen)',
+        Tc: 126.20, Pc: 3.398e6, // K, Pa
+        cp0: 29.10, cp1: 0.0024, // J/(mol·K) ideal-gas cp(T) = cp0 + cp1*(T - 300)
+        tMin: 145, tMax: 900, pMaxMPa: 35.0,
+        defT1: 300, defP1: 12.0, defP2: 0.1
+      },
+      co2: {
+        key: 'co2', name: 'CO₂ (Carbon Dioxide)',
+        Tc: 304.13, Pc: 7.377e6,
+        cp0: 37.12, cp1: 0.0220,
+        tMin: 315, tMax: 1850, pMaxMPa: 35.0,
+        defT1: 340, defP1: 9.0, defP2: 0.1
+      },
+      he: {
+        key: 'he', name: 'He (Helium)',
+        Tc: 5.195, Pc: 0.2275e6,
+        cp0: 20.786, cp1: 0.0,
+        tMin: 10, tMax: 400, pMaxMPa: 10.0,
+        defT1: 300, defP1: 5.0, defP2: 0.1
+      }
+    };
+
+    function rkParams(gas) {
+      const a = 0.42748023 * (R_U * R_U * Math.pow(gas.Tc, 2.5)) / gas.Pc;
+      const b = 0.08664035 * (R_U * gas.Tc) / gas.Pc;
+      return { a, b };
+    }
+
+    function cpIdeal(gas, T) {
+      return Math.max(20.5, gas.cp0 + gas.cp1 * Math.max(-250, T - 300.0));
+    }
+
+    function hIdeal(gas, T) {
+      // Integral of cpIdeal(tau) from 0 to T
+      return gas.cp0 * T + 0.5 * gas.cp1 * (T - 300.0) * (T - 300.0);
+    }
+
+    // Solve RK Cubic Z^3 - Z^2 + q1*Z - q0 = 0 for stable vapor/supercritical root Z > B
+    function solveRKCubic(A, B) {
+      const c2 = -1.0;
+      const c1 = A - B - B * B;
+      const c0 = -A * B;
+
+      const p = c1 - (c2 * c2) / 3.0;
+      const q = (2.0 * c2 * c2 * c2) / 27.0 - (c2 * c1) / 3.0 + c0;
+      const disc = 0.25 * q * q + (p * p * p) / 27.0;
+
+      if (disc >= 0) {
+        const sd = Math.sqrt(disc);
+        const u = Math.cbrt(-0.5 * q + sd);
+        const v = Math.cbrt(-0.5 * q - sd);
+        return Math.max(B * 1.0001, u + v - c2 / 3.0);
+      } else {
+        const r = Math.sqrt(-(p * p * p) / 27.0);
+        const phi = Math.acos(Math.max(-1, Math.min(1, -0.5 * q / r)));
+        const m = 2.0 * Math.cbrt(r);
+        const r1 = m * Math.cos(phi / 3.0) - c2 / 3.0;
+        const r2 = m * Math.cos((phi + 2.0 * Math.PI) / 3.0) - c2 / 3.0;
+        const r3 = m * Math.cos((phi + 4.0 * Math.PI) / 3.0) - c2 / 3.0;
+        const roots = [r1, r2, r3].filter((z) => z > B * 1.0001).sort((x, y) => x - y);
+        if (roots.length === 0) return Math.max(B * 1.0001, Math.max(r1, r2, r3));
+        // If 3 valid roots exist below Tc, compare Gibbs departure to pick stable phase (gas/dense fluid)
+        if (roots.length === 1) return roots[0];
+        const gDep = (z) => z - 1.0 - Math.log(Math.max(1e-9, z - B)) - (A / B) * Math.log(1.0 + B / z);
+        return gDep(roots[roots.length - 1]) <= gDep(roots[0]) ? roots[roots.length - 1] : roots[0];
+      }
+    }
+
+    // Exact RK Real-Gas State Evaluator at (T [K], P_MPa [MPa])
+    function evalRKState(gas, T, P_MPa) {
+      const Tsafe = Math.max(4.0, T);
+      const P = Math.max(1e3, P_MPa * 1e6); // Pa
+      const { a, b } = rkParams(gas);
+      const A = (a * P) / (R_U * R_U * Math.pow(Tsafe, 2.5));
+      const B = (b * P) / (R_U * Tsafe);
+      const Z = solveRKCubic(A, B);
+      const v = (Z * R_U * Tsafe) / P; // m³/mol
+
+      const sqrtT = Math.sqrt(Tsafe);
+      const vmb = Math.max(1e-12, v - b);
+      const vpb = v + b;
+
+      // Exact partial derivatives
+      const dPdT_v = R_U / vmb + a / (2.0 * Tsafe * sqrtT * v * vpb);
+      const dPdv_T = -(R_U * Tsafe) / (vmb * vmb) + (a * (2.0 * v + b)) / (sqrtT * v * v * vpb * vpb);
+      const dvdT_P = -dPdT_v / Math.min(-1e-6, dPdv_T);
+
+      // Exact enthalpy & heat capacity
+      const lnTerm = Math.log(1.0 + b / v);
+      const hDep = R_U * Tsafe * (Z - 1.0) - (1.5 * a / (b * sqrtT)) * lnTerm;
+      const h = hIdeal(gas, Tsafe) + hDep;
+
+      const cpIg = cpIdeal(gas, Tsafe);
+      const cv = (cpIg - R_U) + (0.75 * a / (b * Tsafe * sqrtT)) * lnTerm;
+      const cp = Math.max(10.0, cv - Tsafe * (dPdT_v * dPdT_v) / Math.min(-1e-6, dPdv_T));
+
+      // Exact Joule-Thomson Coefficient (K/MPa)
+      const muJT_K_Pa = (Tsafe * dvdT_P - v) / cp;
+      const muJT_K_MPa = muJT_K_Pa * 1e6;
+
+      return { T: Tsafe, P_MPa, Z, v, h, hDep, cp, muJT: muJT_K_MPa };
+    }
+
+    // Solve exact isenthalpic throttling h(T2, P2) = hTarget via bisection
+    function solveIsenthalpicT(gas, hTarget, P2_MPa, Tguess) {
+      let lo = Math.max(4.5, gas.Tc * 0.72);
+      let hi = Math.max(Tguess + 250.0, gas.tMax + 350.0);
+      for (let i = 0; i < 36; i++) {
+        const mid = 0.5 * (lo + hi);
+        if (evalRKState(gas, mid, P2_MPa).h < hTarget) lo = mid; else hi = mid;
+      }
+      return 0.5 * (lo + hi);
+    }
+
+    // Exact Closed-Form Parametric RK Inversion Curve: u = b/v in (0, 0.72)
+    function computeInversionCurve(gas) {
+      const { a, b } = rkParams(gas);
+      const pts = [];
+      let pMaxInv = 0, tMaxInv = 0;
+
+      for (let i = 0; i <= 140; i++) {
+        const u = 0.0005 + (i / 140) * 0.695;
+        const ratio = ((5.0 + 3.0 * u) * (1.0 - u) * (1.0 - u)) / ((1.0 + u) * (1.0 + u));
+        const T = Math.pow((a / (2.0 * R_U * b)) * ratio, 2.0 / 3.0);
+        const v = b / u;
+        const P_Pa = (R_U * T) / (v - b) - a / (Math.sqrt(T) * v * (v + b));
+        const P_MPa = P_Pa / 1e6;
+        if (P_MPa >= 0) {
+          pts.push({ P: P_MPa, T });
+          if (P_MPa > pMaxInv) pMaxInv = P_MPa;
+          if (T > tMaxInv) tMaxInv = T;
+        }
+      }
+      return { pts, pMaxInv, tMaxInv };
+    }
+
+    // Lookup Upper Inversion Temperature T_inv(P1) at given P1_MPa
+    function getUpperInversionT(invData, P1_MPa) {
+      if (P1_MPa > invData.pMaxInv) return null;
+      const pts = invData.pts;
+      // Upper branch goes from u near 0 (P=0, T=tMaxInv) to peak P
+      for (let i = 0; i < pts.length - 1; i++) {
+        if (pts[i].P <= P1_MPa && pts[i + 1].P >= P1_MPa) {
+          const f = (P1_MPa - pts[i].P) / Math.max(1e-9, pts[i + 1].P - pts[i].P);
+          return pts[i].T + f * (pts[i + 1].T - pts[i].T);
+        }
+      }
+      return null;
+    }
+
+    function solveJouleThomson(gasKey, T1, P1_MPa, P2_MPa) {
+      const gas = GAS_DB[gasKey];
+      const P2 = Math.min(P2_MPa, P1_MPa);
+      const st1 = evalRKState(gas, T1, P1_MPa);
+      const T2 = Math.abs(P1_MPa - P2) < 1e-4 ? T1 : solveIsenthalpicT(gas, st1.h, P2, T1);
+      const st2 = evalRKState(gas, T2, P2);
+      const dT = T2 - T1;
+      const dP = P1_MPa - P2;
+
+      // Exact isenthalpic path from P1 -> P2 (16 intermediate points)
+      const isenthalp = [];
+      for (let i = 0; i <= 16; i++) {
+        const f = i / 16;
+        const P = P1_MPa + f * (P2 - P1_MPa);
+        const T = i === 0 ? T1 : (i === 16 ? T2 : solveIsenthalpicT(gas, st1.h, P, T1 + f * dT));
+        isenthalp.push({ P, T });
+      }
+
+      const invData = computeInversionCurve(gas);
+      const TinvAtP1 = getUpperInversionT(invData, P1_MPa);
+
+      let regime = 'inv';
+      if (dT < -0.25 || (dP < 0.05 && st1.muJT > 0.04)) regime = 'cool';
+      else if (dT > 0.25 || (dP < 0.05 && st1.muJT < -0.04)) regime = 'warm';
+
+      return {
+        gas, st1, st2, dT, dP, isenthalp, invData, TinvAtP1, regime,
+        Tr1: T1 / gas.Tc,
+        Pr1: (P1_MPa * 1e6) / gas.Pc
+      };
+    }
+
+    const state = {
+      gasKey: 'n2',
+      T1: 300,
+      P1: 12.0,
+      P2: 0.1,
+      isPlaying: true,
+      cutaway: true,
+      showLabels: true,
+      theme: 'light',
+      diagTab: 'inv', // 'inv' | 'zmu'
+      res: null
+    };
+    state.res = solveJouleThomson(state.gasKey, state.T1, state.P1, state.P2);
+
+    /* -------------------------------------------------------------------------
+       2. THREE.JS SCENE, CAMERA, RENDERER & ORBIT CONTROLS
+       ------------------------------------------------------------------------- */
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xefede8);
+
+    const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
+    const DEFAULT_CAM_POS = new THREE.Vector3(0.45, 2.95, 9.25);
+    const DEFAULT_TARGET = new THREE.Vector3(0.0, 1.68, 0.0);
+    camera.position.copy(DEFAULT_CAM_POS);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(DEFAULT_TARGET);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 4.0;
+    controls.maxDistance = 17.5;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.update();
+
+    let camResetting = false;
+
+    /* -------------------------------------------------------------------------
+       3. STUDIO LIGHTING, PLINTH & MATTE-CLAY ARCHITECTURAL MATERIALS
+       ------------------------------------------------------------------------- */
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd8d3c8, 0.96);
+    hemiLight.position.set(0, 14, 0);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.24);
+    keyLight.position.set(7, 13, 9);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -7;
+    keyLight.shadow.camera.right = 7;
+    keyLight.shadow.camera.top = 7;
+    keyLight.shadow.camera.bottom = -3;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdce8f8, 0.56);
+    fillLight.position.set(-8, 6, 5);
+    scene.add(fillLight);
+
+    let gridHelper = new THREE.GridHelper(24, 24, 0xc8c3b8, 0xdcd8ce);
+    gridHelper.position.y = -0.24;
+    scene.add(gridHelper);
+
+    const shadowFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(34, 34),
+      new THREE.ShadowMaterial({ opacity: 0.11 })
+    );
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.position.y = -0.242;
+    shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
+
+    const edgeMaterials = [];
+    function makeEdgeMat(opacity = 0.28) {
+      const m = new THREE.LineBasicMaterial({ color: 0x2c3038, transparent: true, opacity });
+      edgeMaterials.push(m);
+      return m;
+    }
+    const stdEdgeMat = makeEdgeMat(0.28);
+    const fineEdgeMat = makeEdgeMat(0.16);
+
+    function addEdges(mesh, threshold = 22, mat = stdEdgeMat) {
+      const line = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, threshold), mat);
+      mesh.add(line);
+      return line;
+    }
+
+    const mats = {
+      plinth: new THREE.MeshStandardMaterial({ color: 0xe3dfd7, roughness: 0.88, metalness: 0.04 }),
+      clay: new THREE.MeshStandardMaterial({ color: 0xdad5cc, roughness: 0.78, metalness: 0.06 }),
+      insulation: new THREE.MeshStandardMaterial({ color: 0xd99b52, roughness: 0.88, metalness: 0.02, side: THREE.DoubleSide }),
+      steelDark: new THREE.MeshStandardMaterial({ color: 0x3b4452, roughness: 0.48, metalness: 0.54 }),
+      innerSteel: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.36, metalness: 0.65, side: THREE.DoubleSide }),
+      brass: new THREE.MeshStandardMaterial({ color: 0xc9a252, roughness: 0.32, metalness: 0.78 }),
+      bronzePlug: new THREE.MeshStandardMaterial({ color: 0xb07d4b, roughness: 0.72, metalness: 0.55 }),
+      valveRed: new THREE.MeshStandardMaterial({ color: 0xc84b31, roughness: 0.48, metalness: 0.16 }),
+      plumeIn: new THREE.MeshPhysicalMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.20, roughness: 0.2, depthWrite: false }),
+      plumeOut: new THREE.MeshPhysicalMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.35, transparent: true, opacity: 0.32, roughness: 0.2, depthWrite: false }),
+      frost: new THREE.MeshStandardMaterial({ color: 0xe0f2fe, emissive: 0x7dd3fc, emissiveIntensity: 0.4, transparent: true, opacity: 0.0, roughness: 0.4 })
+    };
+
+    const rigGroup = new THREE.Group();
+    scene.add(rigGroup);
+
+    const PIPE_Y = 1.56;
+    const PIPE_L = 6.6;
+
+    // Architectural Base Plinth
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.24, 3.0), mats.plinth);
+    plinth.position.set(0, -0.12, 0); plinth.receiveShadow = true; plinth.castShadow = true;
+    addEdges(plinth, 15); rigGroup.add(plinth);
+
+    // Twin Heavy Saddle Support Pedestals
+    [-2.15, 2.15].forEach((sx) => {
+      const sad = new THREE.Mesh(new THREE.BoxGeometry(0.46, PIPE_Y - 0.52, 1.18), mats.clay);
+      sad.position.set(sx, (PIPE_Y - 0.52) / 2, 0); sad.castShadow = true; sad.receiveShadow = true;
+      addEdges(sad, 18); rigGroup.add(sad);
+
+      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.08, 1.42), mats.steelDark);
+      foot.position.set(sx, 0.04, 0); addEdges(foot, 18); rigGroup.add(foot);
+    });
+
+    /* -------------------------------------------------------------------------
+       4. 3-LAYER 135° CUTAWAY ADIABATIC INSULATED PIPE (Q̇ = 0)
+       ------------------------------------------------------------------------- */
+    const CUT_START = (52 * Math.PI) / 180;
+    const CUT_LEN = Math.PI * 2 - (135 * Math.PI) / 180;
+    const R_CLAD = 0.78;
+    const R_INSUL = 0.71;
+    const R_BORE = 0.46;
+
+    const cutawayMeshes = [];
+    const fullMeshes = [];
+
+    function addPipeLayer(rOut, len, mat, isCutOnly = false) {
+      const gCut = new THREE.CylinderGeometry(rOut, rOut, len, 40, 1, true, CUT_START, CUT_LEN);
+      gCut.rotateZ(-Math.PI / 2);
+      const mCut = new THREE.Mesh(gCut, mat);
+      mCut.position.set(0, PIPE_Y, 0);
+      mCut.castShadow = true;
+      addEdges(mCut, 25);
+      rigGroup.add(mCut);
+      cutawayMeshes.push(mCut);
+
+      if (!isCutOnly) {
+        const gFull = new THREE.CylinderGeometry(rOut, rOut, len, 40, 1, true);
+        gFull.rotateZ(-Math.PI / 2);
+        const mFull = new THREE.Mesh(gFull, mat);
+        mFull.position.set(0, PIPE_Y, 0);
+        mFull.visible = false;
+        addEdges(mFull, 25);
+        rigGroup.add(mFull);
+        fullMeshes.push(mFull);
+      }
+      return mCut;
+    }
+
+    // Outer Matte-Clay Cladding, Warm-Ochre Thermal Insulation Jacket, Inner Stainless Bore
+    addPipeLayer(R_CLAD, PIPE_L, mats.clay, false);
+    addPipeLayer(R_INSUL, PIPE_L - 0.04, mats.insulation, true);
+    addPipeLayer(R_BORE, PIPE_L, mats.innerSteel, true);
+
+    // Cutaway Longitudinal Insulation Wall Caps (front-top & front-bottom cut planes)
+    [CUT_START, CUT_START + CUT_LEN].forEach((ang) => {
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(PIPE_L - 0.04, R_INSUL - R_BORE, 0.025), mats.insulation);
+      const rMid = 0.5 * (R_INSUL + R_BORE);
+      // Cylinder rotated -PI/2 around Z maps local (r sin a, r cos a) -> world (y = r cos a, z = r sin a)
+      wall.position.set(0, PIPE_Y + Math.cos(ang) * rMid, Math.sin(ang) * rMid);
+      wall.rotation.x = ang;
+      addEdges(wall, 20, fineEdgeMat);
+      rigGroup.add(wall);
+      cutawayMeshes.push(wall);
+    });
+
+    // Subtle Frost Liner inside Downstream Pipe when T2 < 260 K
+    const frostGeo = new THREE.CylinderGeometry(R_BORE - 0.008, R_BORE - 0.008, PIPE_L * 0.44, 32, 1, true, CUT_START, CUT_LEN);
+    frostGeo.rotateZ(-Math.PI / 2);
+    const frostMesh = new THREE.Mesh(frostGeo, mats.frost);
+    frostMesh.position.set(1.88, PIPE_Y, 0);
+    rigGroup.add(frostMesh);
+
+    // Heavy Bolted Flange Rings (Inlet, Twin Plug Clamps, Outlet)
+    function addBoltedFlange(x, rFlange) {
+      const grp = new THREE.Group();
+      grp.position.set(x, PIPE_Y, 0);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(rFlange, 0.085, 14, 32), mats.steelDark);
+      ring.rotation.y = Math.PI / 2; ring.castShadow = true; grp.add(ring);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.24, 6), mats.brass);
+        bolt.rotation.z = Math.PI / 2;
+        bolt.position.set(0, Math.cos(a) * (rFlange + 0.01), Math.sin(a) * (rFlange + 0.01));
+        grp.add(bolt);
+      }
+      rigGroup.add(grp);
+    }
+    addBoltedFlange(-3.30, R_CLAD + 0.06);
+    addBoltedFlange(-0.46, R_CLAD + 0.09);
+    addBoltedFlange(0.46,  R_CLAD + 0.09);
+    addBoltedFlange(3.30,  R_CLAD + 0.06);
+
+    /* -------------------------------------------------------------------------
+       5. CENTRAL POROUS SINTERED-METAL PLUG (x = -0.42 .. +0.42)
+       ------------------------------------------------------------------------- */
+    const plugGroup = new THREE.Group();
+    plugGroup.position.set(0, PIPE_Y, 0);
+    rigGroup.add(plugGroup);
+
+    // Cutaway Porous Sintered Bronze Core
+    const plugCoreGeo = new THREE.CylinderGeometry(R_BORE - 0.01, R_BORE - 0.01, 0.84, 32, 1, false, Math.PI * 0.28, Math.PI * 1.44);
+    plugCoreGeo.rotateZ(-Math.PI / 2);
+    const plugCore = new THREE.Mesh(plugCoreGeo, mats.bronzePlug);
+    addEdges(plugCore, 25, fineEdgeMat);
+    plugGroup.add(plugCore);
+
+    // Instanced Sintered Metallic Micro-Beads forming unmistakable porous texture
+    const BEAD_COUNT = 220;
+    const beadMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.044, 7, 6), mats.brass, BEAD_COUNT);
+    const bDum = new THREE.Object3D();
+    for (let i = 0; i < BEAD_COUNT; i++) {
+      const bx = (Math.random() - 0.5) * 0.78;
+      const br = Math.sqrt(Math.random()) * (R_BORE - 0.05);
+      const ba = Math.random() * Math.PI * 2;
+      bDum.position.set(bx, Math.cos(ba) * br, Math.sin(ba) * br);
+      bDum.scale.setScalar(0.75 + Math.random() * 0.55);
+      bDum.updateMatrix();
+      beadMesh.setMatrixAt(i, bDum.matrix);
+    }
+    beadMesh.instanceMatrix.needsUpdate = true;
+    plugGroup.add(beadMesh);
+
+    // Upstream & Downstream Volumetric Gas Plume Cylinders inside Bore
+    const plumeIn = new THREE.Mesh(new THREE.CylinderGeometry(R_BORE - 0.03, R_BORE - 0.03, 2.84, 24), mats.plumeIn);
+    plumeIn.rotation.z = Math.PI / 2; plumeIn.position.set(-1.86, PIPE_Y, 0);
+    rigGroup.add(plumeIn);
+
+    const plumeOut = new THREE.Mesh(new THREE.CylinderGeometry(R_BORE - 0.03, R_BORE - 0.03, 2.84, 24), mats.plumeOut);
+    plumeOut.rotation.z = Math.PI / 2; plumeOut.position.set(1.86, PIPE_Y, 0);
+    rigGroup.add(plumeOut);
+
+    const plumeLight = new THREE.PointLight(0x0ea5e9, 1.4, 4.0);
+    plumeLight.position.set(1.85, PIPE_Y, 0.55);
+    rigGroup.add(plumeLight);
+
+    /* -------------------------------------------------------------------------
+       6. TWIN INSTRUMENTATION STATIONS (P₁/T₁ UPSTREAM & P₂/T₂ DOWNSTREAM) + VALVE
+       ------------------------------------------------------------------------- */
+    function createDialGauge(x, label) {
+      const g = new THREE.Group();
+      g.position.set(x, PIPE_Y + 1.38, 0);
+
+      // Brass pressure tap stem
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.65, 12), mats.brass);
+      stem.position.y = -0.50; g.add(stem);
+
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.16, 30), mats.steelDark);
+      body.rotation.x = Math.PI / 2; body.castShadow = true; addEdges(body, 25); g.add(body);
+
+      const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.03, 10, 30), mats.brass);
+      bezel.position.z = 0.08; g.add(bezel);
+
+      // Procedural calibrated dial face
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#faf9f5';
+      ctx.beginPath(); ctx.arc(128, 128, 120, 0, Math.PI * 2); ctx.fill();
+      for (let i = 0; i <= 16; i++) {
+        const a = (225 - i * (270 / 16)) * Math.PI / 180;
+        const maj = i % 4 === 0;
+        ctx.beginPath();
+        ctx.moveTo(128 + Math.cos(-a) * 105, 128 + Math.sin(-a) * 105);
+        ctx.lineTo(128 + Math.cos(-a) * (maj ? 80 : 92), 128 + Math.sin(-a) * (maj ? 80 : 92));
+        ctx.strokeStyle = '#1e232a'; ctx.lineWidth = maj ? 5 : 2.5; ctx.stroke();
+      }
+      ctx.fillStyle = '#1e232a'; ctx.font = 'bold 34px Inter, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(label, 128, 182);
+      ctx.fillStyle = '#555e6c'; ctx.font = '600 20px Inter, sans-serif';
+      ctx.fillText('MPa', 128, 210);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const face = new THREE.Mesh(new THREE.CircleGeometry(0.34, 30), new THREE.MeshBasicMaterial({ map: tex }));
+      face.position.z = 0.082; g.add(face);
+
+      const needlePivot = new THREE.Group();
+      needlePivot.position.z = 0.095;
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.022, 0.01), mats.valveRed);
+      blade.position.x = 0.10; needlePivot.add(blade);
+      g.add(needlePivot);
+
+      rigGroup.add(g);
+      return {
+        setP: (pMPa, pMax) => {
+          const f = Math.max(0, Math.min(1, pMPa / Math.max(1, pMax)));
+          needlePivot.rotation.z = ((225 - f * 270) * Math.PI) / 180;
+        }
+      };
+    }
+
+    function createTempColumn(x) {
+      const grp = new THREE.Group();
+      grp.position.set(x, PIPE_Y + 0.92, 0.35);
+
+      // Thermowell probe dipping into flow bore
+      const probe = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.022, 0.95, 12), mats.brass);
+      probe.position.set(0, -0.58, -0.35); grp.add(probe);
+
+      // Thermometer housing column
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.15, 0.10), mats.steelDark);
+      frame.position.y = 0.45; addEdges(frame, 18); grp.add(frame);
+
+      const barMat = new THREE.MeshBasicMaterial({ color: 0x0ea5e9 });
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.0, 0.06), barMat);
+      bar.position.set(0, 0.25, 0.035); grp.add(bar);
+
+      rigGroup.add(grp);
+      return {
+        setT: (norm01, hexCol) => {
+          const h = Math.max(0.08, Math.min(1.0, norm01)) * 1.02;
+          bar.scale.y = h;
+          bar.position.y = -0.06 + h / 2;
+          barMat.color.setHex(hexCol);
+        }
+      };
+    }
+
+    const gaugeP1 = createDialGauge(-2.15, 'P₁');
+    const gaugeP2 = createDialGauge(2.15,  'P₂');
+    const tempCol1 = createTempColumn(-1.35);
+    const tempCol2 = createTempColumn(1.35);
+
+    // Downstream Back-Pressure Regulator Valve (x = +3.65)
+    const bpValveGrp = new THREE.Group();
+    bpValveGrp.position.set(3.65, PIPE_Y, 0);
+    rigGroup.add(bpValveGrp);
+    const bpBody = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.56, 20), mats.steelDark);
+    bpBody.rotation.z = Math.PI / 2; addEdges(bpBody, 24); bpValveGrp.add(bpBody);
+    const bpStem = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.62, 12), mats.brass);
+    bpStem.position.y = 0.46; bpValveGrp.add(bpStem);
+    const bpWheel = new THREE.Group();
+    bpWheel.position.y = 0.78;
+    const bpRim = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.032, 10, 24), mats.valveRed);
+    bpRim.rotation.x = Math.PI / 2; bpWheel.add(bpRim);
+    for (let i = 0; i < 4; i++) {
+      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.54, 8), mats.valveRed);
+      sp.rotation.z = Math.PI / 2; sp.rotation.y = (i * Math.PI) / 4; bpWheel.add(sp);
+    }
+    bpValveGrp.add(bpWheel);
+
+    /* -------------------------------------------------------------------------
+       7. 260 INSTANCED REAL-GAS MOLECULES (Density, Speed & Thermal Shift)
+       ------------------------------------------------------------------------- */
+    const MOL_COUNT = 260;
+    const molMesh = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.044, 8, 6),
+      new THREE.MeshBasicMaterial({ color: 0xffffff }),
+      MOL_COUNT
+    );
+    rigGroup.add(molMesh);
+
+    const molecules = Array.from({ length: MOL_COUNT }, (_, i) => ({
+      x: -3.25 + (i / MOL_COUNT) * 6.50,
+      r: Math.sqrt(Math.random()) * (R_BORE - 0.08),
+      a: Math.random() * Math.PI * 2,
+      swirl: (Math.random() - 0.5) * 4.5,
+      size: 0.75 + Math.random() * 0.50
+    }));
+
+    /* -------------------------------------------------------------------------
+       8. LIVE 2-TAB 2D CANVAS DIAGRAMS (T–P Inversion Curve & Z / μ_JT vs T)
+       ------------------------------------------------------------------------- */
+    const diagCanvas = document.getElementById('diag-canvas');
+    const dCtx = diagCanvas.getContext('2d');
+
+    function drawDiagram(tracerU) {
+      const w = diagCanvas.width, h = diagCanvas.height;
+      const isDark = state.theme === 'dark';
+      dCtx.clearRect(0, 0, w, h);
+
+      const padL = 28, padR = 10, padT = 10, padB = 16;
+      const pw = w - padL - padR, ph = h - padT - padB;
+
+      dCtx.strokeStyle = isDark ? 'rgba(148,163,184,0.35)' : 'rgba(44,48,56,0.28)';
+      dCtx.lineWidth = 1;
+      dCtx.beginPath();
+      dCtx.moveTo(padL, padT); dCtx.lineTo(padL, h - padB); dCtx.lineTo(w - padR, h - padB);
+      dCtx.stroke();
+
+      dCtx.fillStyle = isDark ? '#94a3b8' : '#555e6c';
+      dCtx.font = '600 8px Inter, sans-serif';
+      const r = state.res;
+      const gas = r.gas;
+
+      if (state.diagTab === 'inv') {
+        // TAB 1: T–P INVERSION CURVE & LIVE ISENTHALPIC THROTTLING PATH (1 -> 2)
+        const inv = r.invData;
+        const pMaxPlot = Math.max(inv.pMaxInv * 1.18, state.P1 * 1.10);
+        const tMaxPlot = Math.max(inv.tMaxInv * 1.15, state.T1 * 1.08);
+        const tMinPlot = 0;
+
+        const mx = (P) => padL + Math.max(0, Math.min(1, P / pMaxPlot)) * pw;
+        const my = (T) => padT + (1 - Math.max(0, Math.min(1, (T - tMinPlot) / (tMaxPlot - tMinPlot)))) * ph;
+
+        dCtx.fillText('T (K)', 2, padT + 7);
+        dCtx.fillText(`P (0..${pMaxPlot.toFixed(0)} MPa)`, w - 66, h - 3);
+
+        // Shaded Warming Region outside dome (subtle warm orange tint)
+        dCtx.fillStyle = isDark ? 'rgba(251,146,60,0.08)' : 'rgba(249,115,22,0.07)';
+        dCtx.fillRect(padL, padT, pw, ph);
+
+        // Shaded Cooling Region inside exact RK Inversion Dome (cyan-blue)
+        dCtx.beginPath();
+        inv.pts.forEach((pt, idx) => {
+          const x = mx(pt.P), y = my(pt.T);
+          if (idx === 0) dCtx.moveTo(x, y); else dCtx.lineTo(x, y);
+        });
+        dCtx.closePath();
+        dCtx.fillStyle = isDark ? 'rgba(56,189,248,0.18)' : 'rgba(14,165,233,0.16)';
+        dCtx.fill();
+        dCtx.strokeStyle = isDark ? '#38bdf8' : '#0284c7';
+        dCtx.lineWidth = 1.6;
+        dCtx.stroke();
+
+        // Region Labels
+        dCtx.font = 'bold 7.5px Inter, sans-serif';
+        dCtx.fillStyle = isDark ? '#38bdf8' : '#0369a1';
+        dCtx.fillText('COOL (μ>0)', padL + 6, my(inv.tMaxInv * 0.48));
+        dCtx.fillStyle = isDark ? '#fb923c' : '#c2410c';
+        dCtx.fillText('WARM (μ<0)', w - 58, padT + 12);
+
+        // Exact Isenthalpic Throttling Curve (State 1 -> State 2)
+        const iso = r.isenthalp;
+        dCtx.beginPath();
+        iso.forEach((pt, i) => i === 0 ? dCtx.moveTo(mx(pt.P), my(pt.T)) : dCtx.lineTo(mx(pt.P), my(pt.T)));
+        dCtx.strokeStyle = r.regime === 'cool' ? '#0ea5e9' : (r.regime === 'warm' ? '#f97316' : '#10b981');
+        dCtx.lineWidth = 2.2;
+        dCtx.stroke();
+
+        // State 1 & State 2 Endpoint Dots
+        const p1x = mx(r.st1.P_MPa), p1y = my(r.st1.T);
+        const p2x = mx(r.st2.P_MPa), p2y = my(r.st2.T);
+        dCtx.beginPath(); dCtx.arc(p1x, p1y, 3.2, 0, Math.PI * 2);
+        dCtx.fillStyle = isDark ? '#f8fafc' : '#1e232a'; dCtx.fill();
+        dCtx.beginPath(); dCtx.arc(p2x, p2y, 3.6, 0, Math.PI * 2);
+        dCtx.fillStyle = r.regime === 'cool' ? '#0ea5e9' : '#f97316'; dCtx.fill();
+
+        // Animated Tracer Dot sliding along the isenthalp 1 -> 2
+        const fIdx = tracerU * (iso.length - 1);
+        const i0 = Math.floor(fIdx), i1 = Math.min(iso.length - 1, i0 + 1), fr = fIdx - i0;
+        const tx = mx(iso[i0].P + fr * (iso[i1].P - iso[i0].P));
+        const ty = my(iso[i0].T + fr * (iso[i1].T - iso[i0].T));
+        dCtx.beginPath(); dCtx.arc(tx, ty, 3.0, 0, Math.PI * 2);
+        dCtx.fillStyle = '#f59e0b'; dCtx.fill();
+      } else {
+        // TAB 2: COMPRESSIBILITY Z(T) & μ_JT(T) AT CURRENT P1
+        const tMin = gas.tMin, tMax = gas.tMax;
+        const mx = (T) => padL + ((T - tMin) / (tMax - tMin)) * pw;
+
+        const samples = [];
+        let muAbsMax = 1.2;
+        for (let i = 0; i <= 36; i++) {
+          const T = tMin + (i / 36) * (tMax - tMin);
+          const s = evalRKState(gas, T, state.P1);
+          samples.push(s);
+          if (Math.abs(s.muJT) > muAbsMax) muAbsMax = Math.abs(s.muJT) * 1.1;
+        }
+        muAbsMax = Math.min(18.0, muAbsMax);
+
+        const myMu = (mu) => padT + (0.5 - 0.45 * Math.max(-1, Math.min(1, mu / muAbsMax))) * ph;
+        const myZ  = (z)  => padT + (0.5 - 0.45 * Math.max(-1, Math.min(1, (z - 1.0) / 0.45))) * ph;
+
+        dCtx.fillText('μ / Z', 3, padT + 7);
+        dCtx.fillText(`T (${tMin}..${tMax} K)`, w - 66, h - 3);
+
+        // Zero-line for μ_JT = 0 (also Z = 1.0 ideal-gas baseline!)
+        const yMid = padT + 0.5 * ph;
+        dCtx.save(); dCtx.setLineDash([3, 3]);
+        dCtx.strokeStyle = isDark ? 'rgba(148,163,184,0.5)' : 'rgba(100,116,139,0.5)';
+        dCtx.beginPath(); dCtx.moveTo(padL, yMid); dCtx.lineTo(w - padR, yMid); dCtx.stroke();
+        dCtx.restore();
+
+        // Plot Z(T) in Emerald
+        dCtx.beginPath();
+        samples.forEach((s, i) => i === 0 ? dCtx.moveTo(mx(s.T), myZ(s.Z)) : dCtx.lineTo(mx(s.T), myZ(s.Z)));
+        dCtx.strokeStyle = '#10b981'; dCtx.lineWidth = 1.6; dCtx.stroke();
+
+        // Plot μ_JT(T) in Sky-Blue / Orange
+        dCtx.beginPath();
+        samples.forEach((s, i) => i === 0 ? dCtx.moveTo(mx(s.T), myMu(s.muJT)) : dCtx.lineTo(mx(s.T), myMu(s.muJT)));
+        dCtx.strokeStyle = isDark ? '#38bdf8' : '#0284c7'; dCtx.lineWidth = 2.0; dCtx.stroke();
+
+        // Current T1 vertical crosshair & operating dots
+        const cx = mx(state.T1);
+        dCtx.strokeStyle = isDark ? 'rgba(241,245,249,0.45)' : 'rgba(30,35,42,0.35)';
+        dCtx.beginPath(); dCtx.moveTo(cx, padT); dCtx.lineTo(cx, h - padB); dCtx.stroke();
+
+        dCtx.beginPath(); dCtx.arc(cx, myZ(r.st1.Z), 3.3, 0, Math.PI * 2); dCtx.fillStyle = '#10b981'; dCtx.fill();
+        dCtx.beginPath(); dCtx.arc(cx, myMu(r.st1.muJT), 3.6, 0, Math.PI * 2);
+        dCtx.fillStyle = r.st1.muJT >= 0 ? '#0ea5e9' : '#f97316'; dCtx.fill();
+
+        dCtx.font = 'bold 7.5px Inter, sans-serif';
+        dCtx.fillStyle = '#10b981'; dCtx.fillText('Z (mid=1)', padL + 4, padT + 9);
+        dCtx.fillStyle = isDark ? '#38bdf8' : '#0284c7'; dCtx.fillText('μ_JT (mid=0)', padL + 54, padT + 9);
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       9. FLOATING 3D ENGINEERING CALLOUT LABELS
+       ------------------------------------------------------------------------- */
+    const labelsLayer = document.getElementById('labels-layer');
+    const callouts = [
+      { text: 'Inlet State (P₁, T₁)', pos: new THREE.Vector3(-2.15, PIPE_Y + 1.92, 0) },
+      { text: 'Porous Sintered-Metal Plug (h₁ = h₂)', pos: new THREE.Vector3(0.0, PIPE_Y + 1.15, 0) },
+      { text: 'Adiabatic Insulation (Q̇ = 0)', pos: new THREE.Vector3(-1.35, PIPE_Y - 0.92, 0.35) },
+      { text: 'Downstream Plume (P₂, T₂)', pos: new THREE.Vector3(2.15, PIPE_Y + 1.92, 0) },
+      { text: 'Back-Pressure Valve', pos: new THREE.Vector3(3.65, PIPE_Y + 1.05, 0) }
+    ];
+
+    const calloutEls = callouts.map((def) => {
+      const el = document.createElement('div');
+      el.className = 'callout-label';
+      el.innerHTML = `<span class="callout-dot"></span><span class="c-txt">${def.text}</span>`;
+      labelsLayer.appendChild(el);
+      return { def, el };
+    });
+
+    const hudIds = ['hud-title', 'hud-toolbar', 'hud-controls', 'hud-telemetry'];
+    const projV = new THREE.Vector3();
+
+    function updateCallouts() {
+      if (!state.showLabels) { labelsLayer.style.display = 'none'; return; }
+      labelsLayer.style.display = 'block';
+      const w = window.innerWidth, h = window.innerHeight;
+      const hudRects = hudIds.map((id) => document.getElementById(id).getBoundingClientRect());
+
+      calloutEls.forEach(({ def, el }) => {
+        projV.copy(def.pos).project(camera);
+        if (projV.z > 1) { el.style.opacity = '0'; return; }
+        const px = (projV.x * 0.5 + 0.5) * w;
+        const py = (-projV.y * 0.5 + 0.5) * h;
+        el.style.left = `${px}px`; el.style.top = `${py}px`;
+        const r = el.getBoundingClientRect();
+        let ov = false;
+        for (const hr of hudRects) {
+          if (!(r.right < hr.left - 4 || r.left > hr.right + 4 || r.bottom < hr.top - 4 || r.top > hr.bottom + 4)) {
+            ov = true; break;
+          }
+        }
+        el.style.opacity = ov ? '0' : '1';
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       10. HUD TELEMETRY & INTERACTIVE CONTROLS WIRING
+       ------------------------------------------------------------------------- */
+    const slT1 = document.getElementById('slider-t1');
+    const slP1 = document.getElementById('slider-p1');
+    const slP2 = document.getElementById('slider-p2');
+
+    function syncSliderRangesForGas(gasKey, applyDefaults = false) {
+      const g = GAS_DB[gasKey];
+      slT1.min = g.tMin; slT1.max = g.tMax;
+      slT1.step = gasKey === 'he' ? 2 : 5;
+      slP1.min = 0.5; slP1.max = g.pMaxMPa; slP1.step = 0.5;
+
+      if (applyDefaults) {
+        state.T1 = g.defT1; state.P1 = g.defP1; state.P2 = g.defP2;
+      } else {
+        state.T1 = Math.max(g.tMin, Math.min(g.tMax, state.T1));
+        state.P1 = Math.max(0.5, Math.min(g.pMaxMPa, state.P1));
+      }
+      slT1.value = state.T1;
+      slP1.value = state.P1;
+      slP2.max = Math.max(0.2, state.P1 - 0.1).toFixed(1);
+      if (state.P2 >= state.P1) state.P2 = Math.max(0.1, state.P1 - 0.1);
+      slP2.value = state.P2;
+    }
+
+    function updateAll() {
+      slP2.max = Math.max(0.2, state.P1 - 0.1).toFixed(1);
+      if (state.P2 >= state.P1) {
+        state.P2 = Math.max(0.1, state.P1 - 0.1);
+        slP2.value = state.P2;
+      }
+
+      state.res = solveJouleThomson(state.gasKey, state.T1, state.P1, state.P2);
+      const r = state.res;
+      const g = r.gas;
+
+      // Control readouts
+      document.getElementById('val-t1').textContent = `${Math.round(state.T1)} K (${Math.round(state.T1 - 273.15)} °C)`;
+      document.getElementById('val-p1').textContent = `${state.P1.toFixed(1)} MPa`;
+      document.getElementById('val-p2').textContent = `${state.P2.toFixed(2)} MPa`;
+
+      // KPIs
+      document.getElementById('t-z1').textContent = r.st1.Z.toFixed(3);
+      document.getElementById('t-z2').textContent = `Z₂ = ${r.st2.Z.toFixed(3)}`;
+
+      const muSign = r.st1.muJT >= 0 ? '+' : '';
+      const elMu = document.getElementById('t-mu');
+      elMu.textContent = `${muSign}${r.st1.muJT.toFixed(2)} K/MPa`;
+      elMu.className = `kpi-num ${r.regime}`;
+      document.getElementById('t-mu2').textContent = `Exit ${r.st2.muJT >= 0 ? '+' : ''}${r.st2.muJT.toFixed(2)}`;
+
+      const dtSign = r.dT > 0.05 ? '+' : '';
+      const elDt = document.getElementById('t-dt');
+      elDt.textContent = `${dtSign}${r.dT.toFixed(1)} K`;
+      elDt.className = `kpi-num ${r.regime}`;
+      document.getElementById('t-t2').textContent = `T₂ = ${r.st2.T.toFixed(1)} K`;
+
+      document.getElementById('t-tinv').textContent = r.TinvAtP1 !== null ? `${Math.round(r.TinvAtP1)} K` : 'P₁ > P_max';
+      document.getElementById('t-tinvmax').textContent = `Max ${Math.round(r.invData.tMaxInv)} K`;
+      document.getElementById('t-dp').textContent = `${r.dP.toFixed(2)} MPa`;
+      document.getElementById('t-tr').textContent = `T_r ${r.Tr1.toFixed(2)}`;
+      document.getElementById('t-pr').textContent = `P_r ${r.Pr1.toFixed(2)}`;
+
+      document.getElementById('f-force').textContent = r.st1.Z < 0.995
+        ? 'Attractive (Z<1)'
+        : (r.st1.Z > 1.005 ? 'Repulsive (Z>1)' : 'Near-Ideal (Z≈1)');
+
+      // Regime Pill & Context Note
+      const pill = document.getElementById('regime-pill');
+      const pTxt = document.getElementById('regime-txt');
+      pill.className = `regime-pill ${r.regime}`;
+      if (r.regime === 'cool') {
+        pTxt.textContent = `❄ Cooling Regime (μ_JT > 0, ΔT = ${r.dT.toFixed(1)} K)`;
+      } else if (r.regime === 'warm') {
+        pTxt.textContent = `🔥 Warming Regime (μ_JT < 0, ΔT = +${r.dT.toFixed(1)} K)`;
+      } else {
+        pTxt.textContent = '≈ Inversion Point (μ_JT ≈ 0, ΔT ≈ 0)';
+      }
+
+      const noteEl = document.getElementById('eos-note');
+      const tcStr = `${g.Tc.toFixed(1)} K`, pcStr = `${(g.Pc / 1e6).toFixed(2)} MPa`;
+      if (r.regime === 'cool') {
+        noteEl.innerHTML = `<strong>${g.name} (T<sub>c</sub>=${tcStr}, P<sub>c</sub>=${pcStr}):</strong> Below T<sub>inv</sub> → overcoming intermolecular attraction absorbs kinetic energy, cooling gas.`;
+      } else if (r.regime === 'warm') {
+        noteEl.innerHTML = `<strong>${g.name} (T<sub>c</sub>=${tcStr}, P<sub>c</sub>=${pcStr}):</strong> Above T<sub>inv</sub> → repulsive excluded-volume work dominates, warming gas on throttling!`;
+      } else {
+        noteEl.innerHTML = `<strong>${g.name} (T<sub>c</sub>=${tcStr}, P<sub>c</sub>=${pcStr}):</strong> Right on the Joule-Thomson inversion locus where cooling and warming balance.`;
+      }
+
+      // Sync 3D Analog Gauges, Thermometers, Plume Glow, Frost & Valve Rotation
+      gaugeP1.setP(state.P1, g.pMaxMPa);
+      gaugeP2.setP(state.P2, g.pMaxMPa);
+      bpWheel.rotation.y = (1.0 - state.P2 / Math.max(0.5, state.P1)) * Math.PI * 3.0;
+
+      const tNorm1 = (r.st1.T - g.tMin) / Math.max(1, g.tMax - g.tMin);
+      const tNorm2 = (r.st2.T - g.tMin) / Math.max(1, g.tMax - g.tMin);
+      tempCol1.setT(tNorm1, 0x94a3b8);
+
+      const outHex = r.regime === 'cool' ? 0x0ea5e9 : (r.regime === 'warm' ? 0xf97316 : 0x10b981);
+      tempCol2.setT(tNorm2, outHex);
+
+      // Volumetric Downstream Plume Color & Intensity scaled by |ΔT|
+      const shiftMag = Math.min(1.0, Math.abs(r.dT) / 18.0);
+      mats.plumeOut.color.setHex(outHex);
+      mats.plumeOut.emissive.setHex(outHex);
+      mats.plumeOut.opacity = 0.16 + shiftMag * 0.28;
+      plumeLight.color.setHex(outHex);
+      plumeLight.intensity = 0.6 + shiftMag * 1.4;
+
+      // Downstream frost overlay when cooling reaches sub-zero temperatures (< 265 K)
+      mats.frost.opacity = (r.regime === 'cool' && r.st2.T < 265)
+        ? Math.min(0.62, (265 - r.st2.T) / 80.0)
+        : 0.0;
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.seg-btn[data-gas]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.gasKey = btn.dataset.gas;
+        document.querySelectorAll('.seg-btn[data-gas]').forEach((b) => b.classList.toggle('active', b === btn));
+        syncSliderRangesForGas(state.gasKey, true);
+        updateAll();
+      });
+    });
+
+    const PRESETS = {
+      n2cool: { gas: 'n2',  T1: 300, P1: 15.0, P2: 0.1 },
+      n2warm: { gas: 'n2',  T1: 760, P1: 18.0, P2: 0.1 },
+      hewarm: { gas: 'he',  T1: 300, P1: 6.0,  P2: 0.1 },
+      hecryo: { gas: 'he',  T1: 20,  P1: 1.8,  P2: 0.1 }
+    };
+    document.querySelectorAll('.chip-btn[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        state.gasKey = p.gas;
+        document.querySelectorAll('.seg-btn[data-gas]').forEach((b) => b.classList.toggle('active', b.dataset.gas === p.gas));
+        syncSliderRangesForGas(p.gas, false);
+        state.T1 = p.T1; state.P1 = p.P1; state.P2 = p.P2;
+        slT1.value = p.T1; slP1.value = p.P1; slP2.value = p.P2;
+        updateAll();
+      });
+    });
+
+    slT1.addEventListener('input', (e) => { state.T1 = parseFloat(e.target.value); updateAll(); });
+    slP1.addEventListener('input', (e) => { state.P1 = parseFloat(e.target.value); updateAll(); });
+    slP2.addEventListener('input', (e) => { state.P2 = parseFloat(e.target.value); updateAll(); });
+
+    document.querySelectorAll('.tab-btn[data-tab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.diagTab = b.dataset.tab;
+        document.querySelectorAll('.tab-btn[data-tab]').forEach((x) => x.classList.toggle('active', x === b));
+      });
+    });
+
+    document.getElementById('controls-toggle').addEventListener('click', () => {
+      const p = document.getElementById('hud-controls');
+      p.classList.toggle('collapsed');
+      document.getElementById('collapse-label').textContent = p.classList.contains('collapsed') ? 'Show' : 'Hide';
+    });
+
+    const btnPlay = document.getElementById('btn-play');
+    btnPlay.addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      btnPlay.classList.toggle('active', state.isPlaying);
+      document.getElementById('icon-play').style.display = state.isPlaying ? 'none' : 'block';
+      document.getElementById('icon-pause').style.display = state.isPlaying ? 'block' : 'none';
+      document.getElementById('txt-play').textContent = state.isPlaying ? 'Pause' : 'Play';
+    });
+
+    const btnCut = document.getElementById('btn-cutaway');
+    btnCut.addEventListener('click', () => {
+      state.cutaway = !state.cutaway;
+      btnCut.classList.toggle('active', state.cutaway);
+      cutawayMeshes.forEach((m) => (m.visible = state.cutaway));
+      fullMeshes.forEach((m) => (m.visible = !state.cutaway));
+    });
+
+    const btnLbl = document.getElementById('btn-labels');
+    btnLbl.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      btnLbl.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => { camResetting = true; });
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const next = state.theme === 'light' ? 'dark' : 'light';
+      state.theme = next;
+      document.documentElement.setAttribute('data-theme', next);
+      const isDark = next === 'dark';
+      document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
+      document.getElementById('icon-sun').style.display = isDark ? 'block' : 'none';
+      document.getElementById('txt-theme').textContent = isDark ? 'Light' : 'Dark';
+
+      scene.background.setHex(isDark ? 0x0f141c : 0xefede8);
+      hemiLight.color.setHex(isDark ? 0xcbd5e1 : 0xffffff);
+      hemiLight.groundColor.setHex(isDark ? 0x1e293b : 0xd8d3c8);
+      mats.plinth.color.setHex(isDark ? 0x1e293b : 0xe3dfd7);
+      mats.clay.color.setHex(isDark ? 0x334155 : 0xdad5cc);
+      scene.remove(gridHelper);
+      gridHelper = new THREE.GridHelper(24, 24, isDark ? 0x334155 : 0xc8c3b8, isDark ? 0x1e293b : 0xdcd8ce);
+      gridHelper.position.y = -0.24;
+      scene.add(gridHelper);
+
+      edgeMaterials.forEach((m) => {
+        m.color.setHex(isDark ? 0x7dd3fc : 0x2c3038);
+        m.opacity = isDark ? 0.34 : 0.26;
+      });
+    });
+
+    /* -------------------------------------------------------------------------
+       11. ANIMATION LOOP (Real-Gas Molecules, Porous Plug Flow & 2D Diagrams)
+       ------------------------------------------------------------------------- */
+    const clock = new THREE.Clock();
+    const dummy = new THREE.Object3D();
+    const colIn = new THREE.Color(0x94a3b8);
+    const colOut = new THREE.Color(0x0ea5e9);
+    const tmpCol = new THREE.Color();
+    let tracerU = 0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+      const r = state.res;
+
+      if (camResetting) {
+        camera.position.lerp(DEFAULT_CAM_POS, Math.min(1, dt * 6.5));
+        controls.target.lerp(DEFAULT_TARGET, Math.min(1, dt * 6.5));
+        if (camera.position.distanceTo(DEFAULT_CAM_POS) < 0.05) camResetting = false;
+      }
+
+      if (state.isPlaying) {
+        const outHex = r.regime === 'cool' ? 0x38bdf8 : (r.regime === 'warm' ? 0xf97316 : 0x34d399);
+        colOut.setHex(outHex);
+
+        // Velocity increases across porous plug as gas expands (mass continuity: rho*V = const)
+        const expBoost = Math.min(2.8, 1.0 + (r.dP / Math.max(1.0, state.P1)) * 1.45);
+        const baseSpeed = 0.72 + Math.min(1.0, r.dP * 0.05);
+
+        for (let i = 0; i < MOL_COUNT; i++) {
+          const m = molecules[i];
+          const inPlug = m.x > -0.44 && m.x < 0.44;
+          const afterPlug = m.x >= 0.44;
+
+          const spd = afterPlug ? baseSpeed * expBoost : (inPlug ? baseSpeed * 0.75 : baseSpeed);
+          m.x += dt * spd;
+          if (m.x > 3.25) m.x = -3.25;
+
+          // Tortuous micro-jitter inside porous plug
+          const tort = inPlug ? Math.sin(m.x * 24.0 + m.a) * 0.06 : 0;
+          const ang = m.a + elapsed * (afterPlug ? m.swirl * 1.3 : m.swirl * 0.4);
+          dummy.position.set(
+            m.x,
+            PIPE_Y + Math.cos(ang) * m.r + tort,
+            Math.sin(ang) * m.r
+          );
+          dummy.scale.setScalar(m.size * (afterPlug ? 0.92 : 1.08));
+          dummy.updateMatrix();
+          molMesh.setMatrixAt(i, dummy.matrix);
+
+          // Smooth color transition across the porous plug (-0.44 -> +0.44)
+          const fPlug = Math.max(0, Math.min(1, (m.x + 0.44) / 0.88));
+          tmpCol.copy(colIn).lerp(colOut, fPlug);
+          molMesh.setColorAt(i, tmpCol);
+        }
+        molMesh.instanceMatrix.needsUpdate = true;
+        if (molMesh.instanceColor) molMesh.instanceColor.needsUpdate = true;
+
+        tracerU = (tracerU + dt * 0.22) % 1.0;
+      }
+
+      drawDiagram(tracerU);
+      controls.update();
+      renderer.render(scene, camera);
+      updateCallouts();
+    }
+
+    const ro = new ResizeObserver(() => {
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    ro.observe(container);
+
+    function startApp() {
+      syncSliderRangesForGas(state.gasKey, true);
+      updateAll();
+      animate();
+    }
+
+    if (document.readyState === 'complete') {
+      startApp();
+    } else {
+      window.onload = startApp;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ME 300 Mod. 3 — High-Bypass Turbofan &amp; Afterburning Turbojet 3D</title>
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & STUDIO THEMES (Light Drafting Studio & Dark Aerospace Slate)
+       ========================================================================= */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+      --bg-canvas: #eef1f5;
+      --hud-bg: rgba(250, 251, 253, 0.88);
+      --hud-border: rgba(30, 41, 59, 0.14);
+      --hud-shadow: 0 8px 26px rgba(15, 23, 42, 0.08);
+      --text-primary: #18202c;
+      --text-secondary: #4e5b6e;
+      --text-muted: #7b8798;
+      --accent: #0e7490;
+      --accent-soft: rgba(14, 116, 144, 0.12);
+      --btn-bg: rgba(255, 255, 255, 0.86);
+      --btn-hover: rgba(255, 255, 255, 0.99);
+      --btn-active-bg: #18202c;
+      --btn-active-text: #ffffff;
+      --slider-track: rgba(30, 41, 59, 0.16);
+      --divider: rgba(30, 41, 59, 0.10);
+      --label-bg: rgba(250, 251, 253, 0.92);
+      --label-text: #18202c;
+      --label-dot: #0e7490;
+      --canvas-bg: rgba(255, 255, 255, 0.82);
+      --kpi-bg: rgba(14, 116, 144, 0.06);
+      --kpi-border: rgba(14, 116, 144, 0.18);
+
+      --cyan-fg: #0284c7;
+      --orange-fg: #c2410c;
+      --em-fg: #047857;
+      --violet-fg: #7c3aed;
+      --warn-bg: rgba(220, 38, 38, 0.14);
+      --warn-fg: #b91c1c;
+      --ab-bg: rgba(124, 58, 237, 0.15);
+      --ab-fg: #6d28d9;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0d121b;
+      --hud-bg: rgba(16, 23, 35, 0.86);
+      --hud-border: rgba(148, 163, 184, 0.20);
+      --hud-shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --btn-bg: rgba(30, 41, 59, 0.82);
+      --btn-hover: rgba(51, 65, 85, 0.96);
+      --btn-active-bg: #38bdf8;
+      --btn-active-text: #0f172a;
+      --slider-track: rgba(148, 163, 184, 0.25);
+      --divider: rgba(148, 163, 184, 0.14);
+      --label-bg: rgba(15, 23, 42, 0.90);
+      --label-text: #e2e8f0;
+      --label-dot: #38bdf8;
+      --canvas-bg: rgba(15, 23, 42, 0.78);
+      --kpi-bg: rgba(56, 189, 248, 0.10);
+      --kpi-border: rgba(56, 189, 248, 0.24);
+
+      --cyan-fg: #38bdf8;
+      --orange-fg: #fb923c;
+      --em-fg: #34d399;
+      --violet-fg: #a78bfa;
+      --warn-bg: rgba(248, 113, 113, 0.20);
+      --warn-fg: #fca5a5;
+      --ab-bg: rgba(167, 139, 250, 0.20);
+      --ab-fg: #c4b5fd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       FROSTED-GLASS HUD PANELS (Compact for Fullscreen & 580px-tall Iframe)
+       ========================================================================= */
+    .hud-panel {
+      position: fixed;
+      z-index: 20;
+      background: var(--hud-bg);
+      backdrop-filter: blur(11px);
+      -webkit-backdrop-filter: blur(11px);
+      border: 1px solid var(--hud-border);
+      border-radius: 12px;
+      box-shadow: var(--hud-shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Top-Left Title & Mode Bar */
+    #hud-title {
+      top: 10px;
+      left: 10px;
+      padding: 7px 10px;
+      width: 268px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .course-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    #hud-title h1 {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .seg-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      background: var(--slider-track);
+      padding: 3px;
+      border-radius: 8px;
+    }
+
+    .seg-btn {
+      padding: 4px 4px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover { color: var(--text-primary); }
+
+    .seg-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+    }
+
+    .status-pill {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+
+    .status-pill.warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .status-pill.ab   { background: var(--ab-bg);   color: var(--ab-fg); }
+
+    /* Top-Right Compact Toolbar */
+    #hud-toolbar {
+      top: 10px;
+      right: 10px;
+      padding: 5px 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 7px;
+      border-radius: 8px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--accent);
+    }
+
+    .tool-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    .tool-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Left Control Panel (max-width 235px, collapsible/scrollable) */
+    #hud-controls {
+      bottom: 10px;
+      left: 10px;
+      width: 235px;
+      max-width: 235px;
+      padding: 7px 10px;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .panel-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .collapse-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 9.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .collapse-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    #controls-body {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #hud-controls.collapsed #controls-body { display: none; }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: opacity 0.2s ease;
+    }
+
+    .control-group.disabled {
+      opacity: 0.38;
+      pointer-events: none;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--slider-track);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    /* Afterburner Toggle Row */
+    .ab-toggle-row {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 7px;
+      border-radius: 8px;
+      background: var(--ab-bg);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ab-fg);
+      cursor: pointer;
+    }
+
+    .ab-switch {
+      width: 28px;
+      height: 15px;
+      border-radius: 999px;
+      background: var(--slider-track);
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    .ab-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .ab-toggle-row.on .ab-switch {
+      background: #7c3aed;
+    }
+
+    .ab-toggle-row.on .ab-switch::after {
+      transform: translateX(13px);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding-top: 4px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .chip-btn {
+      padding: 3.5px 4px;
+      font-size: 9px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+      background: var(--btn-hover);
+    }
+
+    /* Right Telemetry & 2-Tab Diagram Panel (max-width 275px) */
+    #hud-telemetry {
+      bottom: 10px;
+      right: 10px;
+      width: 275px;
+      max-width: 275px;
+      padding: 7px 10px;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .kpi-card {
+      background: var(--kpi-bg);
+      border: 1px solid var(--kpi-border);
+      border-radius: 7px;
+      padding: 4px 5px;
+    }
+
+    .kpi-lbl {
+      font-size: 7.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .kpi-num.em   { color: var(--em-fg); }
+    .kpi-num.cyan { color: var(--cyan-fg); }
+    .kpi-num.org  { color: var(--orange-fg); }
+
+    /* Thrust Split Bar */
+    .split-wrap {
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .split-header {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .split-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--slider-track);
+    }
+
+    .split-seg-a {
+      height: 100%;
+      background: #0ea5e9;
+      transition: width 0.15s ease;
+    }
+
+    .split-seg-b {
+      height: 100%;
+      background: #f97316;
+      transition: width 0.15s ease;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .tab-btn {
+      padding: 3.5px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    #diag-canvas {
+      display: block;
+      width: 100%;
+      height: 112px;
+      border-radius: 8px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--hud-border);
+    }
+
+    /* =========================================================================
+       3D-PROJECTED ENGINEERING CALLOUT LABELS
+       ========================================================================= */
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .callout-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2.5px 7px;
+      border-radius: 999px;
+      background: var(--label-bg);
+      border: 1px solid var(--hud-border);
+      color: var(--label-text);
+      font-size: 9.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.16s ease;
+    }
+
+    .callout-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--label-dot);
+      flex-shrink: 0;
+    }
+
+    /* Compact responsive adjustments for 580px-tall embedded iframes */
+    @media (max-height: 620px), (max-width: 880px) {
+      #hud-title { width: 235px; padding: 6px 9px; }
+      #hud-title h1 { font-size: 11.5px; margin-bottom: 4px; }
+      #hud-controls { width: 222px; padding: 6px 8px; }
+      #hud-telemetry { width: 252px; padding: 6px 8px; }
+      .kpi-num { font-size: 10.5px; }
+      #diag-canvas { height: 92px; }
+      .tool-btn { padding: 4px 6px; font-size: 9.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D WebGL Viewport -->
+  <div id="canvas-container"></div>
+
+  <!-- 3D Engineering Callout Labels -->
+  <div id="labels-layer"></div>
+
+  <!-- Top-Left Title & Mode Bar -->
+  <div id="hud-title" class="hud-panel">
+    <div class="title-row">
+      <span class="course-tag">ME 300 · MOD 3</span>
+      <span style="font-family:var(--font-mono); font-size:9px; color:var(--text-muted);" id="isa-tag">ISA 10 km · 223 K</span>
+    </div>
+    <h1>Turbofan &amp; Turbojet Propulsion</h1>
+    <div class="seg-2" role="tablist">
+      <button id="mode-tf" class="seg-btn active" type="button">High-Bypass Turbofan</button>
+      <button id="mode-tj" class="seg-btn" type="button">Afterburning Turbojet</button>
+    </div>
+    <div id="pill-warn" class="status-pill warn">⚠ Core Energy Exhausted</div>
+    <div id="pill-ab" class="status-pill ab">⚡ Supersonic Afterburner Active (Ma₉ &gt; 1)</div>
+  </div>
+
+  <!-- Top-Right Compact Toolbar -->
+  <div id="hud-toolbar" class="hud-panel">
+    <button id="btn-play" class="tool-btn active" type="button" title="Play / Pause">
+      <svg id="icon-play" viewBox="0 0 24 24" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+      <svg id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+      <span id="txt-play">Pause</span>
+    </button>
+
+    <button id="btn-cutaway" class="tool-btn active" type="button" title="Toggle Cutaway vs X-Ray Ghost Shell">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v9l6 3"></path></svg>
+      <span id="txt-cutaway">Cutaway</span>
+    </button>
+
+    <button id="btn-labels" class="tool-btn active" type="button" title="Toggle 3D Callout Labels">
+      <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+      <span>Labels</span>
+    </button>
+
+    <button id="btn-reset" class="tool-btn" type="button" title="Reset Camera View">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+      <span>Reset</span>
+    </button>
+
+    <button id="btn-theme" class="tool-btn" type="button" title="Toggle Light / Dark Theme">
+      <svg id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <svg id="icon-sun" viewBox="0 0 24 24" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      <span id="txt-theme">Dark</span>
+    </button>
+  </div>
+
+  <!-- Left Control Panel -->
+  <div id="hud-controls" class="hud-panel">
+    <div class="panel-header" id="controls-toggle">
+      <span class="panel-title">Propulsion Controls</span>
+      <button class="collapse-btn" id="collapse-label" type="button">Hide</button>
+    </div>
+    <div id="controls-body">
+      <div class="control-group" id="grp-bpr">
+        <div class="control-top">
+          <span>Bypass Ratio (BPR α)</span>
+          <span class="control-val" id="val-bpr">8.0</span>
+        </div>
+        <input id="slider-bpr" type="range" min="1.0" max="12.0" step="0.5" value="8.0" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-top">
+          <span>Flight Mach (M₀)</span>
+          <span class="control-val" id="val-mach">0.82</span>
+        </div>
+        <input id="slider-mach" type="range" min="0.00" max="0.95" step="0.02" value="0.82" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-top">
+          <span>Pressure Ratio (rₚ)</span>
+          <span class="control-val" id="val-rp">32</span>
+        </div>
+        <input id="slider-rp" type="range" min="8" max="45" step="1" value="32" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-top">
+          <span>Turbine Inlet (T₄)</span>
+          <span class="control-val" id="val-t4">1,550 K</span>
+        </div>
+        <input id="slider-t4" type="range" min="1200" max="1850" step="25" value="1550" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-top">
+          <span>Altitude (h)</span>
+          <span class="control-val" id="val-alt">10.0 km</span>
+        </div>
+        <input id="slider-alt" type="range" min="0.0" max="15.0" step="0.5" value="10.0" />
+      </div>
+
+      <!-- Afterburner Toggle (Turbojet Mode) -->
+      <div class="ab-toggle-row" id="ab-toggle" role="switch" aria-checked="false">
+        <span>Afterburner (2150 K)</span>
+        <div class="ab-switch"></div>
+      </div>
+
+      <!-- Quick Preset Chips -->
+      <div class="preset-grid">
+        <button class="chip-btn" data-preset="cruise" type="button">Airliner Cruise</button>
+        <button class="chip-btn" data-preset="takeoff" type="button">Takeoff Static</button>
+        <button class="chip-btn" data-preset="m18dry" type="button">Mach 1.8 Dry</button>
+        <button class="chip-btn" data-preset="m20ab" type="button">Mach 2.0 AB</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Telemetry & 2-Tab Diagram Panel -->
+  <div id="hud-telemetry" class="hud-panel">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-lbl">Net Thrust F</div>
+        <div class="kpi-num cyan" id="t-thrust">52.4 kN</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">TSFC</div>
+        <div class="kpi-num org" id="t-tsfc">16.2 g/kN·s</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Propulsive ηₚ</div>
+        <div class="kpi-num em" id="t-etap">74.2%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Thermal η_th</div>
+        <div class="kpi-num" id="t-etath">48.5%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Exit Mach Ma₉</div>
+        <div class="kpi-num" id="t-ma9">1.08</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Overall ηₒ</div>
+        <div class="kpi-num em" id="t-etao">36.0%</div>
+      </div>
+    </div>
+
+    <!-- Thrust Split Bar -->
+    <div class="split-wrap">
+      <div class="split-header">
+        <span id="split-lbl-a" style="color:var(--cyan-fg);">Bypass 78%</span>
+        <span id="split-lbl-b" style="color:var(--orange-fg);">Core 22%</span>
+      </div>
+      <div class="split-bar">
+        <div class="split-seg-a" id="split-bar-a" style="width:78%;"></div>
+        <div class="split-seg-b" id="split-bar-b" style="width:22%;"></div>
+      </div>
+    </div>
+
+    <!-- 2-Tab Interactive Canvas -->
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="ts" type="button">T–s Cycle</button>
+      <button class="tab-btn" data-tab="bpr" type="button">ηₚ &amp; TSFC vs BPR</button>
+    </div>
+    <canvas id="diag-canvas" width="255" height="112"></canvas>
+  </div>
+
+  <!-- =========================================================================
+       THREE.JS 3D PROPULSION ENGINE SIMULATION (ES MODULE CDN)
+       ========================================================================= -->
+  <script type="module">
+    import * as THREE from 'https://esm.sh/three@0.160.0';
+    import { OrbitControls } from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+    /* -------------------------------------------------------------------------
+       1. EXACT SAE AS755 STATION-BY-STATION PROPULSION SOLVER
+       ------------------------------------------------------------------------- */
+    const GAMMA_C = 1.40;
+    const CP_C = 1.005;   // kJ/(kg·K)
+    const GAMMA_H = 1.33;
+    const CP_H = 1.150;   // kJ/(kg·K)
+    const R_AIR = 0.287;  // kJ/(kg·K)
+    const Q_HV = 43000.0; // kJ/kg Jet-A
+    const T_AB = 2150.0;  // K Afterburner target
+
+    function solvePropulsion(params) {
+      const { mode, bpr, M0, rp, T04, h, afterburner } = params;
+      const alpha = mode === 'turbofan' ? bpr : 0.0;
+
+      // 1. ISA Standard Atmosphere
+      const Ta = h <= 11.0 ? (288.15 - 6.5 * h) : 216.65;
+      const Pa = h <= 11.0
+        ? 101.325 * Math.pow(Ta / 288.15, 5.25588)
+        : 22.632 * Math.exp(-0.1577 * (h - 11.0));
+      const rho_a = (Pa * 1000.0) / (287.0 * Ta);
+      const a0 = Math.sqrt(GAMMA_C * 287.0 * Ta);
+      const V0 = M0 * a0;
+
+      // 2. Intake / Diffuser (0 -> 2)
+      const T02 = Ta * (1.0 + 0.5 * (GAMMA_C - 1.0) * M0 * M0);
+      const rd = M0 <= 1.0 ? 1.0 : Math.max(0.55, 1.0 - 0.075 * Math.pow(M0 - 1.0, 1.35));
+      const eta_d = 0.96;
+      const P02 = Pa * rd * Math.pow(1.0 + eta_d * 0.5 * (GAMMA_C - 1.0) * M0 * M0, GAMMA_C / (GAMMA_C - 1.0));
+
+      // 3. Fan & Bypass Stream (Turbofan mode)
+      const pi_f = alpha > 0 ? Math.max(1.30, 1.88 - 0.042 * alpha) : 1.0;
+      const eta_f = 0.89;
+      const T013 = alpha > 0
+        ? T02 * (1.0 + (Math.pow(pi_f, (GAMMA_C - 1.0) / GAMMA_C) - 1.0) / eta_f)
+        : T02;
+      const P013 = P02 * pi_f;
+      const eta_nb = 0.97;
+      let T19 = T013, V19 = 0.0;
+      if (alpha > 0 && P013 > Pa) {
+        T19 = T013 * (1.0 - eta_nb * (1.0 - Math.pow(Pa / P013, (GAMMA_C - 1.0) / GAMMA_C)));
+        V19 = Math.sqrt(Math.max(0, 2.0 * CP_C * 1000.0 * (T013 - T19)));
+      }
+
+      // 4. Core Compressor (2/13 -> 3)
+      const P03 = P02 * rp;
+      const r_hpc = Math.max(1.05, rp / pi_f);
+      const eta_c = 0.87;
+      const T03 = T013 * (1.0 + (Math.pow(r_hpc, (GAMMA_C - 1.0) / GAMMA_C) - 1.0) / eta_c);
+
+      // 5. Annular Combustor (3 -> 4)
+      const P04 = 0.96 * P03;
+      const eta_b = 0.98;
+      const f = Math.max(0, (CP_H * T04 - CP_C * T03) / Math.max(1.0, eta_b * Q_HV - CP_H * T04));
+
+      // 6. Twin-Spool Turbines (HPT + LPT, 4 -> 4.5 -> 5)
+      const eta_m = 0.99;
+      const eta_t = 0.90;
+      const w_hpc = CP_C * (T03 - T013);
+      const T045 = T04 - w_hpc / ((1.0 + f) * eta_m * CP_H);
+      const w_fan = alpha > 0 ? (1.0 + alpha) * CP_C * (T013 - T02) : 0.0;
+      const T05_raw = T045 - w_fan / ((1.0 + f) * eta_m * CP_H);
+      const term = 1.0 - (1.0 / eta_t) * (1.0 - T05_raw / T04);
+      const coreStarved = (term <= 0.08 || T05_raw <= Ta);
+      const T05 = Math.max(Ta + 10.0, T05_raw);
+      const P05 = P04 * Math.pow(Math.max(0.05, term), GAMMA_H / (GAMMA_H - 1.0));
+
+      // 7. Afterburner (Turbojet mode with AB ON, 5 -> 7)
+      const abActive = (mode === 'turbojet' && afterburner);
+      let T07 = T05, P07 = P05, f_ab = 0.0;
+      if (abActive) {
+        T07 = Math.max(T05 + 100.0, T_AB);
+        P07 = 0.95 * P05;
+        const eta_ab = 0.95;
+        f_ab = (1.0 + f) * (CP_H * (T07 - T05)) / Math.max(1.0, eta_ab * Q_HV - CP_H * T07);
+      }
+      const f_tot = f + f_ab;
+
+      // 8. Converging-Diverging Core Nozzle (7 -> 9)
+      const eta_n = 0.96;
+      const P9 = Pa;
+      const T9 = P07 > Pa
+        ? T07 * (1.0 - eta_n * (1.0 - Math.pow(Pa / P07, (GAMMA_H - 1.0) / GAMMA_H)))
+        : T07;
+      const V9 = Math.sqrt(Math.max(0, 2.0 * CP_H * 1000.0 * (T07 - T9)));
+      const a9 = Math.sqrt(GAMMA_H * 287.0 * Math.max(100.0, T9));
+      const M9 = V9 / a9;
+
+      // Dry reference velocity for Turbojet AB thrust split bar
+      const T9_dry = P05 > Pa
+        ? T05 * (1.0 - eta_n * (1.0 - Math.pow(Pa / P05, (GAMMA_H - 1.0) / GAMMA_H)))
+        : T05;
+      const V9_dry = Math.sqrt(Math.max(0, 2.0 * CP_H * 1000.0 * (T05 - T9_dry)));
+
+      // 9. Thrust, TSFC & Efficiencies
+      const m_dot_c = 58.0 * (rho_a / 1.225) * (1.0 + 0.35 * M0);
+      const m_dot_b = alpha * m_dot_c;
+      const m_dot_tot = (1.0 + alpha) * m_dot_c;
+      const F_core = m_dot_c * ((1.0 + f_tot) * V9 - V0);
+      const F_bypass = m_dot_b * (V19 - V0);
+      const F_total_N = F_core + F_bypass;
+      const F_total = F_total_N / 1000.0; // kN
+      const F_dry_kN = (m_dot_c * ((1.0 + f) * V9_dry - V0)) / 1000.0;
+
+      const m_dot_f = f_tot * m_dot_c;
+      const TSFC = F_total > 0.5 ? (m_dot_f * 1000.0) / F_total : 999.0;
+
+      const W_prop = Math.max(0, F_total_N * V0);
+      const dKE = Math.max(1.0,
+        0.5 * m_dot_c * ((1.0 + f_tot) * V9 * V9 - V0 * V0) +
+        0.5 * m_dot_b * (V19 * V19 - V0 * V0)
+      );
+      const eta_p = (V0 > 1.0 && F_total > 0) ? Math.min(0.98, Math.max(0, W_prop / dKE)) : 0.0;
+      const eta_th = Math.min(0.85, Math.max(0, dKE / Math.max(1.0, m_dot_f * Q_HV * 1000.0)));
+      const eta_o = eta_p * eta_th;
+
+      // 10. Relative Specific Entropy s (kJ/kg·K) at Stations 0, 2, 13, 3, 4, 5, 7, 9
+      const s0 = 0.0;
+      const s2 = CP_C * Math.log(T02 / Ta) - R_AIR * Math.log(Math.max(1e-4, P02 / Pa));
+      const s13 = s2 + CP_C * Math.log(T013 / T02) - R_AIR * Math.log(Math.max(1e-4, P013 / P02));
+      const s3 = s13 + CP_C * Math.log(T03 / T013) - R_AIR * Math.log(Math.max(1e-4, P03 / P013));
+      const s4 = s3 + CP_H * Math.log(T04 / T03) - R_AIR * Math.log(Math.max(1e-4, P04 / P03));
+      const s5 = s4 + CP_H * Math.log(T05 / T04) - R_AIR * Math.log(Math.max(1e-4, P05 / P04));
+      const s7 = abActive
+        ? s5 + CP_H * Math.log(T07 / T05) - R_AIR * Math.log(Math.max(1e-4, P07 / P05))
+        : s5;
+      const s9 = s7 + CP_H * Math.log(Math.max(100, T9) / T07) - R_AIR * Math.log(Math.max(1e-4, P9 / P07));
+
+      return {
+        mode, alpha, M0, rp, h, Ta, Pa, V0,
+        T02, P02, T013, P013, T19, V19,
+        T03, P03, T04, P04, T045, T05, P05,
+        T07, P07, T9, P9, V9, M9,
+        coreStarved, abActive,
+        m_dot_c, m_dot_b, m_dot_tot, m_dot_f,
+        F_core_kN: F_core / 1000.0,
+        F_bypass_kN: F_bypass / 1000.0,
+        F_dry_kN,
+        F_total, TSFC, eta_p, eta_th, eta_o,
+        stations: {
+          0: { T: Ta, s: s0, P: Pa },
+          2: { T: T02, s: s2, P: P02 },
+          13: { T: T013, s: s13, P: P013 },
+          3: { T: T03, s: s3, P: P03 },
+          4: { T: T04, s: s4, P: P04 },
+          5: { T: T05, s: s5, P: P05 },
+          7: { T: T07, s: s7, P: P07 },
+          9: { T: T9, s: s9, P: P9 }
+        }
+      };
+    }
+
+    /* -------------------------------------------------------------------------
+       2. SIMULATION STATE
+       ------------------------------------------------------------------------- */
+    const state = {
+      mode: 'turbofan',    // 'turbofan' | 'turbojet'
+      bpr: 8.0,
+      M0: 0.82,
+      rp: 32,
+      T04: 1550,
+      h: 10.0,
+      afterburner: false,
+      isPlaying: true,
+      cutawayMode: true,   // true = Cutaway, false = X-Ray Ghost Shell
+      showLabels: true,
+      theme: 'light',
+      diagTab: 'ts',       // 'ts' | 'bpr'
+      res: null
+    };
+    state.res = solvePropulsion(state);
+
+    /* -------------------------------------------------------------------------
+       3. THREE.JS SCENE, CAMERA, RENDERER & ORBIT CONTROLS
+       ------------------------------------------------------------------------- */
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xeef1f5);
+
+    const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
+    const DEFAULT_CAM_POS = new THREE.Vector3(0.65, 2.35, 9.45);
+    const DEFAULT_TARGET = new THREE.Vector3(0.15, 1.38, 0.0);
+    camera.position.copy(DEFAULT_CAM_POS);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(DEFAULT_TARGET);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 4.2;
+    controls.maxDistance = 18.0;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.update();
+
+    /* -------------------------------------------------------------------------
+       4. STUDIO LIGHTING & MATTE-CLAY ARCHITECTURAL CAD MATERIALS
+       ------------------------------------------------------------------------- */
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd4dbe4, 0.96);
+    hemiLight.position.set(0, 14, 0);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffaf4, 1.24);
+    keyLight.position.set(6, 12, 8);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -8;
+    keyLight.shadow.camera.right = 8;
+    keyLight.shadow.camera.top = 7;
+    keyLight.shadow.camera.bottom = -4;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdce8f8, 0.58);
+    fillLight.position.set(-7, 5, 4);
+    scene.add(fillLight);
+
+    const edgeMaterials = [];
+    function makeEdgeMat(opacity = 0.28) {
+      const m = new THREE.LineBasicMaterial({ color: 0x1e293b, transparent: true, opacity });
+      edgeMaterials.push(m);
+      return m;
+    }
+    const stdEdgeMat = makeEdgeMat(0.28);
+    const fineEdgeMat = makeEdgeMat(0.16);
+
+    function addEdges(mesh, threshold = 22, mat = stdEdgeMat) {
+      const line = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, threshold), mat);
+      mesh.add(line);
+      return line;
+    }
+
+    const mats = {
+      plinth: new THREE.MeshStandardMaterial({ color: 0xe2e6ec, roughness: 0.88, metalness: 0.04 }),
+      clay: new THREE.MeshStandardMaterial({ color: 0xd5dae2, roughness: 0.78, metalness: 0.08 }),
+      xray: new THREE.MeshPhysicalMaterial({ color: 0xcbd5e1, transparent: true, opacity: 0.22, roughness: 0.12, depthWrite: false }),
+      titanium: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.34, metalness: 0.72 }),
+      aluminum: new THREE.MeshStandardMaterial({ color: 0xdbe2ea, roughness: 0.28, metalness: 0.78 }),
+      steelDark: new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.48, metalness: 0.55 }),
+      lpShaft: new THREE.MeshStandardMaterial({ color: 0x0e7490, roughness: 0.35, metalness: 0.65 }),
+      hpShaft: new THREE.MeshStandardMaterial({ color: 0xc9a252, roughness: 0.32, metalness: 0.78 }),
+      stator: new THREE.MeshStandardMaterial({ color: 0x926c44, roughness: 0.55, metalness: 0.48 }),
+      liner: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.58, metalness: 0.48, side: THREE.DoubleSide }),
+      combFlame: new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xf97316, emissiveIntensity: 1.6, transparent: true, opacity: 0.76, roughness: 0.2 }),
+      abFlame: new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0xc084fc, emissiveIntensity: 1.9, transparent: true, opacity: 0.72, roughness: 0.15 }),
+      diamond: new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.88 }),
+      coreHot: new THREE.MeshStandardMaterial({ color: 0x94a3b8, emissive: 0xdc2626, emissiveIntensity: 0.25, roughness: 0.42, metalness: 0.58 })
+    };
+
+    const rigGroup = new THREE.Group();
+    scene.add(rigGroup);
+
+    const AXIS_Y = 1.48;
+
+    // Architectural Plinth Base & Overhead Test-Cell Pylon
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.24, 3.2), mats.plinth);
+    plinth.position.set(0.25, -0.12, 0); plinth.receiveShadow = true; plinth.castShadow = true;
+    addEdges(plinth, 15); rigGroup.add(plinth);
+
+    const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(36, 36), new THREE.ShadowMaterial({ opacity: 0.11 }));
+    shadowFloor.rotation.x = -Math.PI / 2; shadowFloor.position.y = -0.241; shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
+
+    // Rear-Side Test-Cell Gantry & Overhead Pylon (clear of cutaway view)
+    const gantryPost = new THREE.Mesh(new THREE.BoxGeometry(0.42, 3.35, 0.42), mats.clay);
+    gantryPost.position.set(0.0, 1.675, -1.35); gantryPost.castShadow = true; addEdges(gantryPost, 18); rigGroup.add(gantryPost);
+
+    const gantryArm = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.34, 1.55), mats.clay);
+    gantryArm.position.set(0.0, 3.18, -0.62); gantryArm.castShadow = true; addEdges(gantryArm, 18); rigGroup.add(gantryArm);
+
+    const pylonStrut = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.95, 0.22), mats.steelDark);
+    pylonStrut.position.set(0.0, 2.55, 0.0); addEdges(pylonStrut, 18); rigGroup.add(pylonStrut);
+
+    /* -------------------------------------------------------------------------
+       5. TWIN-SPOOL COAXIAL ROTATING HARDWARE (LP Inner + HP Outer)
+       ------------------------------------------------------------------------- */
+    const lpSpool = new THREE.Group();
+    lpSpool.position.set(0, AXIS_Y, 0);
+    rigGroup.add(lpSpool);
+
+    const hpSpool = new THREE.Group();
+    hpSpool.position.set(0, AXIS_Y, 0);
+    rigGroup.add(hpSpool);
+
+    // LP Inner Shaft (Teal/Steel, runs full core length)
+    const lpShaftMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 4.95, 20), mats.lpShaft);
+    lpShaftMesh.rotation.z = Math.PI / 2; lpShaftMesh.position.x = -0.25;
+    lpSpool.add(lpShaftMesh);
+
+    // HP Concentric Outer Hollow Shaft (Gold/Brass, connects HPC to HPT)
+    const hpShaftMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.135, 2.65, 20), mats.hpShaft);
+    hpShaftMesh.rotation.z = Math.PI / 2; hpShaftMesh.position.x = -0.35;
+    hpSpool.add(hpShaftMesh);
+
+    // Helper: Build Rotor Blade Stage
+    function addRotorStage(parent, x, rHub, rTip, nBlades, mat, pitch, chord = 0.055) {
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(rHub, rHub, 0.09, 20), mat);
+      hub.rotation.z = Math.PI / 2; hub.position.x = x;
+      parent.add(hub);
+
+      const len = rTip - rHub;
+      for (let i = 0; i < nBlades; i++) {
+        const a = (i / nBlades) * Math.PI * 2;
+        const b = new THREE.Mesh(new THREE.BoxGeometry(chord, len, 0.022), mat);
+        b.position.set(x, Math.cos(a) * (rHub + len / 2), Math.sin(a) * (rHub + len / 2));
+        b.rotation.x = a;
+        b.rotation.y = pitch;
+        parent.add(b);
+      }
+    }
+
+    // 6-Stage Converging HPC (HP Spool, x = -1.65 .. -0.55)
+    for (let s = 0; s < 6; s++) {
+      const x = -1.62 + s * 0.21;
+      const rTip = 0.46 - s * 0.018;
+      addRotorStage(hpSpool, x, 0.20 + s * 0.01, rTip, 16, mats.titanium, 0.42, 0.048);
+    }
+
+    // 2-Stage HPT (HP Spool, x = +0.58, +0.82)
+    addRotorStage(hpSpool, 0.58, 0.21, 0.43, 18, mats.hpShaft, -0.46, 0.052);
+    addRotorStage(hpSpool, 0.82, 0.21, 0.47, 18, mats.hpShaft, -0.46, 0.052);
+
+    // 3-Stage Expanding LPT (LP Spool, x = +1.12, +1.36, +1.60)
+    addRotorStage(lpSpool, 1.12, 0.19, 0.52, 18, mats.coreHot, -0.48, 0.055);
+    addRotorStage(lpSpool, 1.36, 0.19, 0.57, 20, mats.coreHot, -0.48, 0.055);
+    addRotorStage(lpSpool, 1.60, 0.19, 0.62, 20, mats.coreHot, -0.48, 0.055);
+
+    // Front Fan Assembly (LP Spool, scales radially with BPR in Turbofan mode)
+    const frontFanGroup = new THREE.Group();
+    frontFanGroup.position.x = -2.35;
+    lpSpool.add(frontFanGroup);
+
+    // Spiral-Striped Conical Nose Spinner
+    const spinner = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.68, 24), mats.steelDark);
+    spinner.rotation.z = Math.PI / 2; spinner.position.x = -0.34;
+    frontFanGroup.add(spinner);
+    const spiralStripe = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.018, 8, 20, Math.PI * 1.4), mats.aluminum);
+    spiralStripe.rotation.y = Math.PI / 2; spiralStripe.position.x = -0.25;
+    frontFanGroup.add(spiralStripe);
+
+    // 22 Swept Wide-Chord Titanium Fan Blades
+    const fanBladesGroup = new THREE.Group();
+    frontFanGroup.add(fanBladesGroup);
+    for (let i = 0; i < 22; i++) {
+      const a = (i / 22) * Math.PI * 2;
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.72, 0.028), mats.titanium);
+      blade.position.set(0, Math.cos(a) * 0.62, Math.sin(a) * 0.62);
+      blade.rotation.x = a;
+      blade.rotation.y = 0.52;
+      fanBladesGroup.add(blade);
+    }
+
+    /* -------------------------------------------------------------------------
+       6. STATIC CUTAWAY CASINGS, STATOR VANES, COMBUSTOR & RIGID FUEL MANIFOLD
+       ------------------------------------------------------------------------- */
+    const CUT_START = (55 * Math.PI) / 180;
+    const CUT_LEN = Math.PI * 2 - (125 * Math.PI) / 180;
+    const cutShells = [];
+    const xrayShells = [];
+
+    function addDualCasing(parent, rLeft, rRight, len, xPos, mat = mats.clay) {
+      const gCut = new THREE.CylinderGeometry(rRight, rLeft, len, 38, 1, true, CUT_START, CUT_LEN);
+      gCut.rotateZ(-Math.PI / 2);
+      const mCut = new THREE.Mesh(gCut, mat);
+      mCut.position.set(xPos, AXIS_Y, 0); mCut.castShadow = true;
+      addEdges(mCut, 25); parent.add(mCut); cutShells.push(mCut);
+
+      const gFull = new THREE.CylinderGeometry(rRight, rLeft, len, 38, 1, true);
+      gFull.rotateZ(-Math.PI / 2);
+      const mFull = new THREE.Mesh(gFull, mats.xray);
+      mFull.position.set(xPos, AXIS_Y, 0); mFull.visible = false;
+      addEdges(mFull, 25, fineEdgeMat); parent.add(mFull); xrayShells.push(mFull);
+      return { mCut, mFull };
+    }
+
+    // Core HPC, Combustor, HPT & LPT Casings
+    addDualCasing(rigGroup, 0.50, 0.42, 1.25, -1.08, mats.clay);
+    addDualCasing(rigGroup, 0.54, 0.54, 0.92, -0.02, mats.clay);
+    addDualCasing(rigGroup, 0.48, 0.68, 1.32, 1.12, mats.clay);
+
+    // Interleaved Casing-Anchored Stator Vanes
+    [-1.52, -1.10, -0.68, 0.96, 1.48].forEach((sx) => {
+      for (let i = 0; i < 8; i++) {
+        const a = CUT_START + 0.25 + (i / 7) * (CUT_LEN - 0.5);
+        const vane = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.22, 0.018), mats.stator);
+        vane.position.set(sx, AXIS_Y + Math.cos(a) * 0.34, Math.sin(a) * 0.34);
+        vane.rotation.x = a;
+        rigGroup.add(vane);
+      }
+    });
+
+    // Annular Combustor Liner, Glowing Flame Core & Rigid Stainless-Steel Fuel Manifold
+    const combLinerGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.78, 32, 1, true, CUT_START, CUT_LEN);
+    combLinerGeo.rotateZ(-Math.PI / 2);
+    const combLiner = new THREE.Mesh(combLinerGeo, mats.liner);
+    combLiner.position.set(-0.02, AXIS_Y, 0);
+    rigGroup.add(combLiner);
+
+    const combFlameGeo = new THREE.CylinderGeometry(0.36, 0.32, 0.72, 28, 1, true);
+    combFlameGeo.rotateZ(-Math.PI / 2);
+    const combFlameMesh = new THREE.Mesh(combFlameGeo, mats.combFlame);
+    combFlameMesh.position.set(0.0, AXIS_Y, 0);
+    rigGroup.add(combFlameMesh);
+
+    const combLight = new THREE.PointLight(0xf97316, 2.0, 3.8);
+    combLight.position.set(0.0, AXIS_Y, 0.35);
+    rigGroup.add(combLight);
+
+    // Rigid Fuel Manifold Ring + 10 Straight Radial Injector Tubes + Hex Nuts
+    const fuelRing = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.026, 10, 32), mats.aluminum);
+    fuelRing.rotation.y = Math.PI / 2; fuelRing.position.set(-0.38, AXIS_Y, 0);
+    rigGroup.add(fuelRing);
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2;
+      const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.22, 8), mats.aluminum);
+      tube.position.set(-0.38, AXIS_Y + Math.cos(a) * 0.47, Math.sin(a) * 0.47);
+      tube.rotation.x = a;
+      rigGroup.add(tube);
+      const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.04, 6), mats.hpShaft);
+      nut.position.set(-0.38, AXIS_Y + Math.cos(a) * 0.56, Math.sin(a) * 0.56);
+      nut.rotation.x = a;
+      rigGroup.add(nut);
+    }
+
+    /* -------------------------------------------------------------------------
+       7. MODE A: HIGH-BYPASS TURBOFAN NACELLE, OGVs & CORE PLUG
+       ------------------------------------------------------------------------- */
+    const turbofanGroup = new THREE.Group();
+    rigGroup.add(turbofanGroup);
+
+    const nacelleScaleGroup = new THREE.Group();
+    nacelleScaleGroup.position.set(0, AXIS_Y, 0);
+    turbofanGroup.add(nacelleScaleGroup);
+
+    // Sculpted Matte-Clay Bypass Nacelle (cutaway + xray)
+    const nacCutGeo = new THREE.CylinderGeometry(0.96, 1.06, 2.55, 42, 1, true, CUT_START, CUT_LEN);
+    nacCutGeo.rotateZ(-Math.PI / 2);
+    const nacCut = new THREE.Mesh(nacCutGeo, mats.clay);
+    nacCut.position.x = -1.65; nacCut.castShadow = true; addEdges(nacCut, 25);
+    nacelleScaleGroup.add(nacCut); cutShells.push(nacCut);
+
+    const nacFullGeo = new THREE.CylinderGeometry(0.96, 1.06, 2.55, 42, 1, true);
+    nacFullGeo.rotateZ(-Math.PI / 2);
+    const nacFull = new THREE.Mesh(nacFullGeo, mats.xray);
+    nacFull.position.x = -1.65; nacFull.visible = false; addEdges(nacFull, 25, fineEdgeMat);
+    nacelleScaleGroup.add(nacFull); xrayShells.push(nacFull);
+
+    // Metallic Aluminum Inlet Lip Ring
+    const inletLip = new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.075, 14, 42), mats.aluminum);
+    inletLip.rotation.y = Math.PI / 2; inletLip.position.x = -2.92;
+    nacelleScaleGroup.add(inletLip);
+
+    // Outlet Guide Vanes (OGVs) inside Bypass Duct
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      const ogv = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.48, 0.022), mats.aluminum);
+      ogv.position.set(-1.92, Math.cos(a) * 0.72, Math.sin(a) * 0.72);
+      ogv.rotation.x = a;
+      nacelleScaleGroup.add(ogv);
+    }
+
+    // Tapered Core Exhaust Plug Cone (Turbofan Mode)
+    const corePlug = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.15, 24), mats.steelDark);
+    corePlug.rotation.z = -Math.PI / 2; corePlug.position.set(2.35, AXIS_Y, 0);
+    addEdges(corePlug, 24); turbofanGroup.add(corePlug);
+
+    /* -------------------------------------------------------------------------
+       8. MODE B: AFTERBURNING TURBOJET (SPIKE INLET, AB DUCT, C-D PETALS, MACH DIAMONDS)
+       ------------------------------------------------------------------------- */
+    const turbojetGroup = new THREE.Group();
+    turbojetGroup.visible = false;
+    rigGroup.add(turbojetGroup);
+
+    // Supersonic Spike-Cone Diffuser Inlet (translates axially with M0)
+    addDualCasing(turbojetGroup, 0.56, 0.50, 1.25, -2.32, mats.clay);
+    const spikeCone = new THREE.Mesh(new THREE.ConeGeometry(0.28, 1.15, 24), mats.aluminum);
+    spikeCone.rotation.z = Math.PI / 2; spikeCone.position.set(-2.95, AXIS_Y, 0);
+    addEdges(spikeCone, 24); turbojetGroup.add(spikeCone);
+
+    // Extended Cutaway Afterburner Duct (x = 1.78 .. 3.42)
+    addDualCasing(turbojetGroup, 0.68, 0.66, 1.68, 2.60, mats.clay);
+
+    // Perforated Afterburner Thermal Liner
+    const abLinerGeo = new THREE.CylinderGeometry(0.58, 0.58, 1.52, 32, 1, true, CUT_START, CUT_LEN);
+    abLinerGeo.rotateZ(-Math.PI / 2);
+    const abLiner = new THREE.Mesh(abLinerGeo, mats.liner);
+    abLiner.position.set(2.60, AXIS_Y, 0);
+    turbojetGroup.add(abLiner);
+
+    // Concentric Metallic V-Gutter Flameholder Rings & Rigid Spray-Bar Manifold Rings
+    [0.24, 0.42].forEach((r) => {
+      const gutter = new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, 8, 28), mats.steelDark);
+      gutter.rotation.y = Math.PI / 2; gutter.position.set(2.25, AXIS_Y, 0);
+      turbojetGroup.add(gutter);
+    });
+    const abManifold = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.024, 10, 32), mats.aluminum);
+    abManifold.rotation.y = Math.PI / 2; abManifold.position.set(2.05, AXIS_Y, 0);
+    turbojetGroup.add(abManifold);
+
+    // Glowing Volumetric Afterburner Flame Core
+    const abFlameGeo = new THREE.CylinderGeometry(0.48, 0.52, 1.48, 28, 1, true);
+    abFlameGeo.rotateZ(-Math.PI / 2);
+    const abFlameMesh = new THREE.Mesh(abFlameGeo, mats.abFlame);
+    abFlameMesh.position.set(2.72, AXIS_Y, 0); abFlameMesh.visible = false;
+    turbojetGroup.add(abFlameMesh);
+
+    const abLight = new THREE.PointLight(0xa855f7, 0.0, 4.5);
+    abLight.position.set(3.2, AXIS_Y, 0.35);
+    turbojetGroup.add(abLight);
+
+    // Variable-Geometry C-D Exhaust Nozzle (16 Articulated Turkey-Feather Petals)
+    const nozzleGroup = new THREE.Group();
+    nozzleGroup.position.set(3.42, AXIS_Y, 0);
+    turbojetGroup.add(nozzleGroup);
+
+    const nozzlePetals = [];
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      const pivot = new THREE.Group();
+      pivot.rotation.x = a;
+      pivot.position.set(0, Math.cos(a) * 0.64, Math.sin(a) * 0.64);
+      const petal = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.035, 0.22), mats.steelDark);
+      petal.position.x = 0.31;
+      addEdges(petal, 20, fineEdgeMat);
+      pivot.add(petal);
+      nozzleGroup.add(pivot);
+      nozzlePetals.push(pivot);
+    }
+
+    // Animated Supersonic Mach Shock Diamonds (6 axisymmetric diamond cones)
+    const machDiamondsGroup = new THREE.Group();
+    machDiamondsGroup.position.set(4.15, AXIS_Y, 0);
+    machDiamondsGroup.visible = false;
+    turbojetGroup.add(machDiamondsGroup);
+
+    const machDiamonds = [];
+    for (let i = 0; i < 6; i++) {
+      const dGrp = new THREE.Group();
+      const c1 = new THREE.Mesh(new THREE.ConeGeometry(0.24 - i * 0.025, 0.28, 16), mats.diamond);
+      c1.rotation.z = Math.PI / 2; c1.position.x = -0.14;
+      const c2 = new THREE.Mesh(new THREE.ConeGeometry(0.24 - i * 0.025, 0.28, 16), mats.diamond);
+      c2.rotation.z = -Math.PI / 2; c2.position.x = 0.14;
+      dGrp.add(c1, c2);
+      machDiamondsGroup.add(dGrp);
+      machDiamonds.push(dGrp);
+    }
+
+    /* -------------------------------------------------------------------------
+       9. DUAL ANIMATED PARTICLE STREAMS (BYPASS AIR + CORE GAS PLUME)
+       ------------------------------------------------------------------------- */
+    const BYPASS_COUNT = 120;
+    const bypassMesh = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.036, 8, 6),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78 }),
+      BYPASS_COUNT
+    );
+    rigGroup.add(bypassMesh);
+    const bypassParts = Array.from({ length: BYPASS_COUNT }, (_, i) => ({
+      t: i / BYPASS_COUNT,
+      a: Math.random() * Math.PI * 2,
+      rFrac: 0.62 + Math.random() * 0.34
+    }));
+
+    const CORE_COUNT = 140;
+    const coreMesh = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.038, 8, 6),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }),
+      CORE_COUNT
+    );
+    rigGroup.add(coreMesh);
+    const coreParts = Array.from({ length: CORE_COUNT }, (_, i) => ({
+      t: i / CORE_COUNT,
+      a: Math.random() * Math.PI * 2,
+      r: 0.14 + Math.random() * 0.26
+    }));
+
+    /* -------------------------------------------------------------------------
+       10. LIVE 2-TAB 2D CANVAS CHART (T–s Cycle & ηₚ / TSFC vs BPR)
+       ------------------------------------------------------------------------- */
+    const diagCanvas = document.getElementById('diag-canvas');
+    const dCtx = diagCanvas.getContext('2d');
+
+    function drawDiagram(markerF) {
+      const w = diagCanvas.width, h = diagCanvas.height;
+      const isDark = state.theme === 'dark';
+      dCtx.clearRect(0, 0, w, h);
+
+      const padL = 26, padR = 10, padT = 10, padB = 16;
+      const pw = w - padL - padR, ph = h - padT - padB;
+
+      dCtx.strokeStyle = isDark ? 'rgba(148,163,184,0.35)' : 'rgba(30,41,59,0.28)';
+      dCtx.lineWidth = 1;
+      dCtx.beginPath();
+      dCtx.moveTo(padL, padT); dCtx.lineTo(padL, h - padB); dCtx.lineTo(w - padR, h - padB);
+      dCtx.stroke();
+
+      dCtx.fillStyle = isDark ? '#94a3b8' : '#4e5b6e';
+      dCtx.font = '600 8px Inter, sans-serif';
+      const r = state.res;
+
+      if (state.diagTab === 'ts') {
+        const st = r.stations;
+        const seq = r.abActive
+          ? [st[0], st[2], st[3], st[4], st[5], st[7], st[9]]
+          : [st[0], st[2], st[3], st[4], st[5], st[9]];
+        const labels = r.abActive ? ['0', '2', '3', '4', '5', '7', '9'] : ['0', '2', '3', '4', '5', '9'];
+
+        const sMax = Math.max(1.2, Math.max(...seq.map((p) => p.s)) * 1.15);
+        const sMin = -0.10;
+        const tMax = Math.max(1900, Math.max(...seq.map((p) => p.T)) * 1.12);
+        const tMin = 160;
+
+        const mx = (s) => padL + ((s - sMin) / (sMax - sMin)) * pw;
+        const my = (T) => padT + (1 - Math.max(0, Math.min(1, (T - tMin) / (tMax - tMin)))) * ph;
+
+        dCtx.fillText('T (K)', 2, padT + 7);
+        dCtx.fillText('s (kJ/kg·K)', w - 48, h - 3);
+
+        // Ambient constant-pressure reference line (0 -> 9)
+        dCtx.save();
+        dCtx.setLineDash([3, 3]);
+        dCtx.strokeStyle = isDark ? 'rgba(148,163,184,0.45)' : 'rgba(100,116,139,0.45)';
+        dCtx.beginPath();
+        dCtx.moveTo(mx(st[0].s), my(st[0].T));
+        dCtx.lineTo(mx(st[9].s), my(st[9].T));
+        dCtx.stroke();
+        dCtx.restore();
+
+        // Cycle path
+        dCtx.beginPath();
+        seq.forEach((pt, idx) => idx === 0 ? dCtx.moveTo(mx(pt.s), my(pt.T)) : dCtx.lineTo(mx(pt.s), my(pt.T)));
+        dCtx.strokeStyle = r.abActive ? '#a855f7' : (isDark ? '#38bdf8' : '#0e7490');
+        dCtx.lineWidth = 1.8;
+        dCtx.stroke();
+
+        // Station dots & labels
+        dCtx.font = 'bold 7.5px JetBrains Mono, monospace';
+        dCtx.fillStyle = isDark ? '#f1f5f9' : '#18202c';
+        seq.forEach((pt, idx) => {
+          const x = mx(pt.s), y = my(pt.T);
+          dCtx.beginPath(); dCtx.arc(x, y, 2.3, 0, Math.PI * 2); dCtx.fill();
+          dCtx.fillText(labels[idx], x + 3, y - 3);
+        });
+
+        // Animated moving state marker
+        const seg = Math.floor(markerF * (seq.length - 1));
+        const u = (markerF * (seq.length - 1)) % 1;
+        const pA = seq[seg], pB = seq[Math.min(seq.length - 1, seg + 1)];
+        dCtx.beginPath();
+        dCtx.arc(mx(pA.s + (pB.s - pA.s) * u), my(pA.T + (pB.T - pA.T) * u), 3.6, 0, Math.PI * 2);
+        dCtx.fillStyle = '#f59e0b'; dCtx.fill();
+      } else {
+        // TAB 2: η_p & TSFC vs BPR (0 .. 12)
+        const mx = (b) => padL + (b / 12.0) * pw;
+        const myEta = (e) => padT + (1 - Math.max(0, Math.min(1, e))) * ph;
+        const myTsfc = (t) => padT + (1 - Math.max(0, Math.min(1, t / 45.0))) * ph;
+
+        dCtx.fillText('ηₚ / TSFC', 2, padT + 7);
+        dCtx.fillText('BPR α (0..12)', w - 54, h - 3);
+
+        // Sweep BPR 0..12 at current flight conditions
+        const ptsEta = [], ptsTsfc = [];
+        for (let b = 0; b <= 12; b += 0.5) {
+          const s = solvePropulsion({
+            mode: b === 0 ? 'turbojet' : 'turbofan',
+            bpr: b, M0: Math.max(0.25, state.M0), rp: state.rp, T04: state.T04, h: state.h, afterburner: false
+          });
+          ptsEta.push({ b, v: s.eta_p });
+          ptsTsfc.push({ b, v: Math.min(45, s.TSFC) });
+        }
+
+        // Propulsive Efficiency (Emerald)
+        dCtx.beginPath();
+        ptsEta.forEach((p, i) => i === 0 ? dCtx.moveTo(mx(p.b), myEta(p.v)) : dCtx.lineTo(mx(p.b), myEta(p.v)));
+        dCtx.strokeStyle = '#10b981'; dCtx.lineWidth = 1.9; dCtx.stroke();
+
+        // TSFC (Amber)
+        dCtx.beginPath();
+        ptsTsfc.forEach((p, i) => i === 0 ? dCtx.moveTo(mx(p.b), myTsfc(p.v)) : dCtx.lineTo(mx(p.b), myTsfc(p.v)));
+        dCtx.strokeStyle = '#f59e0b'; dCtx.lineWidth = 1.8; dCtx.stroke();
+
+        // Legend
+        dCtx.font = 'bold 8px Inter, sans-serif';
+        dCtx.fillStyle = '#10b981'; dCtx.fillText('ηₚ', padL + 4, padT + 9);
+        dCtx.fillStyle = '#f59e0b'; dCtx.fillText('TSFC', padL + 22, padT + 9);
+
+        // Current Operating Point vertical marker
+        const curB = state.mode === 'turbofan' ? state.bpr : 0;
+        const cx = mx(curB);
+        dCtx.strokeStyle = isDark ? 'rgba(241,245,249,0.5)' : 'rgba(24,32,44,0.4)';
+        dCtx.beginPath(); dCtx.moveTo(cx, padT); dCtx.lineTo(cx, h - padB); dCtx.stroke();
+        dCtx.beginPath(); dCtx.arc(cx, myEta(r.eta_p), 3.6, 0, Math.PI * 2); dCtx.fillStyle = '#10b981'; dCtx.fill();
+        dCtx.beginPath(); dCtx.arc(cx, myTsfc(Math.min(45, r.TSFC)), 3.6, 0, Math.PI * 2); dCtx.fillStyle = '#f59e0b'; dCtx.fill();
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       11. 3D-PROJECTED ENGINEERING CALLOUT LABELS
+       ------------------------------------------------------------------------- */
+    const labelsLayer = document.getElementById('labels-layer');
+    const CALLOUTS = {
+      turbofan: [
+        { text: 'Front Fan (LP)', pos: new THREE.Vector3(-2.35, AXIS_Y + 1.18, 0) },
+        { text: 'Bypass Duct (α)', pos: new THREE.Vector3(-1.45, AXIS_Y - 1.12, 0.35) },
+        { text: 'Core HPC (HP)', pos: new THREE.Vector3(-1.05, AXIS_Y + 0.62, 0.35) },
+        { text: 'Annular Combustor', pos: new THREE.Vector3(0.0, AXIS_Y + 0.72, 0.35) },
+        { text: 'HPT / LPT Spools', pos: new THREE.Vector3(1.15, AXIS_Y + 0.85, 0.25) },
+        { text: 'Bypass & Core Plumes', pos: new THREE.Vector3(2.85, AXIS_Y - 0.65, 0) }
+      ],
+      turbojet: [
+        { text: 'Supersonic Spike Inlet', pos: new THREE.Vector3(-2.95, AXIS_Y + 0.68, 0) },
+        { text: 'Axial Compressor', pos: new THREE.Vector3(-1.15, AXIS_Y + 0.68, 0.25) },
+        { text: 'Annular Combustor', pos: new THREE.Vector3(0.0, AXIS_Y + 0.72, 0.25) },
+        { text: 'Turbine Stage', pos: new THREE.Vector3(1.15, AXIS_Y + 0.85, 0.25) },
+        { text: 'Afterburner Flameholder', pos: new THREE.Vector3(2.35, AXIS_Y + 0.88, 0.25) },
+        { text: 'C-D Nozzle & Mach Diamonds', pos: new THREE.Vector3(4.15, AXIS_Y - 0.78, 0) }
+      ]
+    };
+
+    const calloutEls = Array.from({ length: 6 }, () => {
+      const el = document.createElement('div');
+      el.className = 'callout-label';
+      el.innerHTML = `<span class="callout-dot"></span><span class="c-txt"></span>`;
+      labelsLayer.appendChild(el);
+      return el;
+    });
+
+    const hudIds = ['hud-title', 'hud-toolbar', 'hud-controls', 'hud-telemetry'];
+    const projV = new THREE.Vector3();
+
+    function updateCallouts() {
+      if (!state.showLabels) { labelsLayer.style.display = 'none'; return; }
+      labelsLayer.style.display = 'block';
+      const defs = CALLOUTS[state.mode];
+      const w = window.innerWidth, h = window.innerHeight;
+      const hudRects = hudIds.map((id) => document.getElementById(id).getBoundingClientRect());
+
+      defs.forEach((def, idx) => {
+        const el = calloutEls[idx];
+        el.querySelector('.c-txt').textContent = def.text;
+        projV.copy(def.pos).project(camera);
+        if (projV.z > 1) { el.style.opacity = '0'; return; }
+        const px = (projV.x * 0.5 + 0.5) * w;
+        const py = (-projV.y * 0.5 + 0.5) * h;
+        el.style.left = `${px}px`; el.style.top = `${py}px`;
+        const r = el.getBoundingClientRect();
+        let ov = false;
+        for (const hr of hudRects) {
+          if (!(r.right < hr.left - 4 || r.left > hr.right + 4 || r.bottom < hr.top - 4 || r.top > hr.bottom + 4)) {
+            ov = true; break;
+          }
+        }
+        el.style.opacity = ov ? '0' : '1';
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       12. HUD TELEMETRY & INTERACTIVE CONTROLS WIRING
+       ------------------------------------------------------------------------- */
+    const sliderBpr  = document.getElementById('slider-bpr');
+    const sliderMach = document.getElementById('slider-mach');
+    const sliderRp   = document.getElementById('slider-rp');
+    const sliderT4   = document.getElementById('slider-t4');
+    const sliderAlt  = document.getElementById('slider-alt');
+    const abToggle   = document.getElementById('ab-toggle');
+
+    function updateAll() {
+      state.res = solvePropulsion(state);
+      const r = state.res;
+
+      // Control labels
+      document.getElementById('val-bpr').textContent = state.mode === 'turbofan' ? state.bpr.toFixed(1) : '0.0';
+      document.getElementById('val-mach').textContent = state.M0.toFixed(2);
+      document.getElementById('val-rp').textContent = String(state.rp);
+      document.getElementById('val-t4').textContent = `${state.T04.toLocaleString()} K`;
+      document.getElementById('val-alt').textContent = `${state.h.toFixed(1)} km`;
+      document.getElementById('isa-tag').textContent = `ISA ${state.h.toFixed(1)} km · ${Math.round(r.Ta)} K`;
+
+      // Telemetry KPIs
+      document.getElementById('t-thrust').textContent = `${Math.max(0, r.F_total).toFixed(1)} kN`;
+      document.getElementById('t-tsfc').textContent = r.TSFC >= 999 ? 'N/A' : `${r.TSFC.toFixed(1)} g/kN·s`;
+      document.getElementById('t-etap').textContent = `${(r.eta_p * 100).toFixed(1)}%`;
+      document.getElementById('t-etath').textContent = `${(r.eta_th * 100).toFixed(1)}%`;
+      document.getElementById('t-ma9').textContent = r.M9.toFixed(2);
+      document.getElementById('t-etao').textContent = `${(r.eta_o * 100).toFixed(1)}%`;
+
+      // Thrust Split Bar
+      const segA = document.getElementById('split-bar-a');
+      const segB = document.getElementById('split-bar-b');
+      const lblA = document.getElementById('split-lbl-a');
+      const lblB = document.getElementById('split-lbl-b');
+      if (state.mode === 'turbofan') {
+        const tot = Math.max(0.1, Math.max(0, r.F_bypass_kN) + Math.max(0, r.F_core_kN));
+        const pctByp = Math.round((Math.max(0, r.F_bypass_kN) / tot) * 100);
+        const pctCore = 100 - pctByp;
+        segA.style.width = `${pctByp}%`; segA.style.background = '#0ea5e9';
+        segB.style.width = `${pctCore}%`; segB.style.background = '#f97316';
+        lblA.textContent = `Bypass ${pctByp}%`;
+        lblB.textContent = `Core ${pctCore}%`;
+      } else {
+        if (r.abActive && r.F_total > 0.1) {
+          const pctDry = Math.max(0, Math.min(100, Math.round((Math.max(0, r.F_dry_kN) / r.F_total) * 100)));
+          const pctAb = 100 - pctDry;
+          segA.style.width = `${pctDry}%`; segA.style.background = '#f97316';
+          segB.style.width = `${pctAb}%`; segB.style.background = '#8b5cf6';
+          lblA.textContent = `Core Dry ${pctDry}%`;
+          lblB.textContent = `AB Boost +${pctAb}%`;
+        } else {
+          segA.style.width = '100%'; segA.style.background = '#f97316';
+          segB.style.width = '0%';
+          lblA.textContent = 'Core Dry 100%';
+          lblB.textContent = 'AB OFF';
+        }
+      }
+
+      // Status & Warning Pills
+      document.getElementById('pill-warn').style.display = r.coreStarved ? 'inline-flex' : 'none';
+      document.getElementById('pill-ab').style.display = (r.abActive && r.M9 > 1.0 && !r.coreStarved) ? 'inline-flex' : 'none';
+
+      // 3D Geometry Morphing
+      const isTF = state.mode === 'turbofan';
+      turbofanGroup.visible = isTF;
+      frontFanGroup.visible = isTF;
+      turbojetGroup.visible = !isTF;
+
+      // Dynamic BPR radial scaling for Turbofan nacelle & fan blades
+      const bprScale = 0.78 + ((state.bpr - 1.0) / 11.0) * 0.42;
+      nacelleScaleGroup.scale.set(1, bprScale, bprScale);
+      fanBladesGroup.scale.set(1, bprScale, bprScale);
+
+      // Supersonic spike cone axial translation with Flight Mach M0
+      spikeCone.position.x = -2.85 - Math.min(0.45, Math.max(0, (state.M0 - 0.8) * 0.30));
+
+      // Combustor glow intensity from T04
+      const t4Norm = (state.T04 - 1200) / 650;
+      mats.combFlame.emissiveIntensity = 0.9 + t4Norm * 1.6;
+      combLight.intensity = 1.0 + t4Norm * 1.8;
+
+      // Afterburner Flame, Variable-Geometry C-D Nozzle Petals & Mach Diamonds
+      abFlameMesh.visible = r.abActive;
+      abLight.intensity = r.abActive ? 2.6 : 0.0;
+      machDiamondsGroup.visible = r.abActive && r.M9 > 1.02;
+
+      const petalAngle = r.abActive ? 0.16 : -0.18;
+      nozzlePetals.forEach((piv) => { piv.children[0].rotation.z = petalAngle; });
+
+      if (machDiamondsGroup.visible) {
+        const spacing = 0.42 + Math.min(0.45, (r.M9 - 1.0) * 0.25);
+        machDiamonds.forEach((d, i) => {
+          d.position.x = i * spacing;
+        });
+      }
+    }
+
+    function setMode(m) {
+      state.mode = m;
+      const isTF = m === 'turbofan';
+      document.getElementById('mode-tf').classList.toggle('active', isTF);
+      document.getElementById('mode-tj').classList.toggle('active', !isTF);
+      document.getElementById('grp-bpr').classList.toggle('disabled', !isTF);
+      abToggle.style.display = isTF ? 'none' : 'flex';
+
+      sliderMach.max = isTF ? '0.95' : '2.20';
+      if (isTF && state.M0 > 0.95) { state.M0 = 0.82; sliderMach.value = '0.82'; }
+      updateAll();
+    }
+
+    document.getElementById('mode-tf').addEventListener('click', () => setMode('turbofan'));
+    document.getElementById('mode-tj').addEventListener('click', () => setMode('turbojet'));
+
+    sliderBpr.addEventListener('input',  (e) => { state.bpr = parseFloat(e.target.value); updateAll(); });
+    sliderMach.addEventListener('input', (e) => { state.M0 = parseFloat(e.target.value); updateAll(); });
+    sliderRp.addEventListener('input',   (e) => { state.rp = parseInt(e.target.value, 10); updateAll(); });
+    sliderT4.addEventListener('input',   (e) => { state.T04 = parseInt(e.target.value, 10); updateAll(); });
+    sliderAlt.addEventListener('input',  (e) => { state.h = parseFloat(e.target.value); updateAll(); });
+
+    abToggle.addEventListener('click', () => {
+      state.afterburner = !state.afterburner;
+      abToggle.classList.toggle('on', state.afterburner);
+      abToggle.setAttribute('aria-checked', String(state.afterburner));
+      updateAll();
+    });
+
+    // Quick Preset Chips
+    const PRESETS = {
+      cruise:  { mode: 'turbofan', bpr: 8.5, M0: 0.82, rp: 34, T04: 1550, h: 10.5, ab: false },
+      takeoff: { mode: 'turbofan', bpr: 9.0, M0: 0.00, rp: 36, T04: 1650, h: 0.0,  ab: false },
+      m18dry:  { mode: 'turbojet', bpr: 0.0, M0: 1.80, rp: 22, T04: 1600, h: 12.0, ab: false },
+      m20ab:   { mode: 'turbojet', bpr: 0.0, M0: 2.00, rp: 24, T04: 1700, h: 12.5, ab: true }
+    };
+    document.querySelectorAll('.chip-btn[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        state.mode = p.mode;
+        if (p.mode === 'turbofan') { state.bpr = p.bpr; sliderBpr.value = p.bpr; }
+        state.M0 = p.M0; state.rp = p.rp; state.T04 = p.T04; state.h = p.h;
+        state.afterburner = p.ab;
+        abToggle.classList.toggle('on', state.afterburner);
+        sliderMach.max = p.mode === 'turbofan' ? '0.95' : '2.20';
+        sliderMach.value = p.M0; sliderRp.value = p.rp; sliderT4.value = p.T04; sliderAlt.value = p.h;
+        setMode(p.mode);
+      });
+    });
+
+    // Diagram Tabs
+    document.querySelectorAll('.tab-btn[data-tab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.diagTab = b.dataset.tab;
+        document.querySelectorAll('.tab-btn[data-tab]').forEach((x) => x.classList.toggle('active', x === b));
+      });
+    });
+
+    // Collapsible controls
+    document.getElementById('controls-toggle').addEventListener('click', () => {
+      const p = document.getElementById('hud-controls');
+      p.classList.toggle('collapsed');
+      document.getElementById('collapse-label').textContent = p.classList.contains('collapsed') ? 'Show' : 'Hide';
+    });
+
+    // Toolbar buttons
+    const btnPlay = document.getElementById('btn-play');
+    btnPlay.addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      btnPlay.classList.toggle('active', state.isPlaying);
+      document.getElementById('icon-play').style.display = state.isPlaying ? 'none' : 'block';
+      document.getElementById('icon-pause').style.display = state.isPlaying ? 'block' : 'none';
+      document.getElementById('txt-play').textContent = state.isPlaying ? 'Pause' : 'Play';
+    });
+
+    const btnCut = document.getElementById('btn-cutaway');
+    btnCut.addEventListener('click', () => {
+      state.cutawayMode = !state.cutawayMode;
+      btnCut.classList.toggle('active', state.cutawayMode);
+      document.getElementById('txt-cutaway').textContent = state.cutawayMode ? 'Cutaway' : 'X-Ray';
+      cutShells.forEach((m) => (m.visible = state.cutawayMode));
+      xrayShells.forEach((m) => (m.visible = !state.cutawayMode));
+    });
+
+    const btnLbl = document.getElementById('btn-labels');
+    btnLbl.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      btnLbl.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      camera.position.copy(DEFAULT_CAM_POS);
+      controls.target.copy(DEFAULT_TARGET);
+      controls.update();
+    });
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const next = state.theme === 'light' ? 'dark' : 'light';
+      state.theme = next;
+      document.documentElement.setAttribute('data-theme', next);
+      const isDark = next === 'dark';
+      document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
+      document.getElementById('icon-sun').style.display = isDark ? 'block' : 'none';
+      document.getElementById('txt-theme').textContent = isDark ? 'Light' : 'Dark';
+
+      scene.background.setHex(isDark ? 0x0d121b : 0xeef1f5);
+      hemiLight.color.setHex(isDark ? 0xcbd5e1 : 0xffffff);
+      hemiLight.groundColor.setHex(isDark ? 0x1e293b : 0xd4dbe4);
+      mats.plinth.color.setHex(isDark ? 0x1e293b : 0xe2e6ec);
+      mats.clay.color.setHex(isDark ? 0x334155 : 0xd5dae2);
+
+      edgeMaterials.forEach((m) => {
+        m.color.setHex(isDark ? 0x7dd3fc : 0x1e293b);
+        m.opacity = isDark ? 0.34 : 0.26;
+      });
+    });
+
+    /* -------------------------------------------------------------------------
+       13. ANIMATION LOOP (Twin-Spool Spin, Plumes, Mach Diamonds & Diagrams)
+       ------------------------------------------------------------------------- */
+    const clock = new THREE.Clock();
+    const dummy = new THREE.Object3D();
+    const tmpCol = new THREE.Color();
+    let diagMarker = 0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+      const r = state.res;
+
+      if (state.isPlaying) {
+        // Twin-Spool Rotation: HP Spool spins faster than LP Spool
+        const lpSpeed = 4.2 + state.M0 * 2.5;
+        const hpSpeed = lpSpeed * 1.75;
+        lpSpool.rotation.x += dt * lpSpeed;
+        hpSpool.rotation.x += dt * hpSpeed;
+
+        // Subtle Flame & Mach Diamond Shimmer
+        combFlameMesh.scale.set(1, 1 + Math.sin(elapsed * 15) * 0.04, 1 + Math.cos(elapsed * 13) * 0.04);
+        if (r.abActive) {
+          abFlameMesh.scale.set(1, 1 + Math.sin(elapsed * 22) * 0.05, 1 + Math.cos(elapsed * 19) * 0.05);
+          machDiamonds.forEach((d, i) => {
+            const p = 1.0 + Math.sin(elapsed * 20 - i * 0.8) * 0.08;
+            d.scale.set(1, p, p);
+          });
+        }
+
+        // Bypass Air Stream Particles (Turbofan mode only)
+        const isTF = state.mode === 'turbofan';
+        const bprScale = 0.78 + ((state.bpr - 1.0) / 11.0) * 0.42;
+        const bypSpeed = 0.35 + Math.min(1.5, r.V19 / 350.0);
+        for (let i = 0; i < BYPASS_COUNT; i++) {
+          const bp = bypassParts[i];
+          if (isTF) {
+            bp.t = (bp.t + dt * bypSpeed) % 1.0;
+            const x = -3.3 + bp.t * 6.4;
+            const rad = bp.rFrac * 0.96 * bprScale * (x > -0.4 ? (1.0 - (x + 0.4) * 0.06) : 1.0);
+            dummy.position.set(x, AXIS_Y + Math.cos(bp.a) * rad, Math.sin(bp.a) * rad);
+            dummy.scale.setScalar(1.0);
+          } else {
+            dummy.scale.setScalar(0);
+          }
+          dummy.updateMatrix();
+          bypassMesh.setMatrixAt(i, dummy.matrix);
+        }
+        bypassMesh.instanceMatrix.needsUpdate = true;
+
+        // Core Gas Stream Particles (Intake -> HPC -> Combustor -> Turbines -> Exhaust Plume)
+        const coreSpeed = 0.38 + Math.min(1.8, r.V9 / 550.0);
+        const xEnd = isTF ? 4.4 : 6.2;
+        for (let i = 0; i < CORE_COUNT; i++) {
+          const cp = coreParts[i];
+          cp.t = (cp.t + dt * coreSpeed) % 1.0;
+          const x = -3.2 + cp.t * (xEnd + 3.2);
+          const rad = cp.r * (x > 1.8 ? 1.15 : 1.0);
+          dummy.position.set(x, AXIS_Y + Math.cos(cp.a + elapsed * 3.0) * rad, Math.sin(cp.a + elapsed * 3.0) * rad);
+          dummy.scale.setScalar(1.0);
+          dummy.updateMatrix();
+          coreMesh.setMatrixAt(i, dummy.matrix);
+
+          // Thermal color along engine core
+          if (x < -1.6) tmpCol.setHex(0x38bdf8);
+          else if (x < -0.3) tmpCol.setHex(0xf59e0b);
+          else if (x < 1.7) tmpCol.setHex(0xf97316);
+          else tmpCol.setHex(r.abActive ? 0xc084fc : 0xfb923c);
+          coreMesh.setColorAt(i, tmpCol);
+        }
+        coreMesh.instanceMatrix.needsUpdate = true;
+        if (coreMesh.instanceColor) coreMesh.instanceColor.needsUpdate = true;
+
+        diagMarker = (diagMarker + dt * 0.16) % 1.0;
+      }
+
+      drawDiagram(diagMarker);
+      controls.update();
+      renderer.render(scene, camera);
+      updateCallouts();
+    }
+
+    // ResizeObserver for seamless fullscreen & iframe responsiveness
+    const ro = new ResizeObserver(() => {
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    ro.observe(container);
+
+    window.onload = function () {
+      updateAll();
+      animate();
+    };
+  </script>
+</body>
+</html>

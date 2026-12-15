@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ME 300 Mod. 8 — Steady-Flow Adiabatic Combustor 3D</title>
+
+  <!-- ES Module Import Map for Three.js 0.160.0 and OrbitControls -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & STUDIO THEMES (Light Matte-Clay & Dark Architectural CAD)
+       ========================================================================= */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+      --bg-canvas: #efede8;
+      --hud-bg: rgba(251, 250, 247, 0.88);
+      --hud-border: rgba(44, 48, 56, 0.14);
+      --hud-shadow: 0 8px 26px rgba(28, 32, 38, 0.08);
+      --text-primary: #1e232a;
+      --text-secondary: #555e6c;
+      --text-muted: #7c8594;
+      --accent: #c25934;
+      --accent-soft: rgba(194, 89, 52, 0.12);
+      --btn-bg: rgba(255, 255, 255, 0.85);
+      --btn-hover: rgba(255, 255, 255, 0.99);
+      --btn-active-bg: #1e232a;
+      --btn-active-text: #ffffff;
+      --slider-track: rgba(44, 48, 56, 0.16);
+      --divider: rgba(44, 48, 56, 0.10);
+      --label-bg: rgba(251, 250, 247, 0.92);
+      --label-text: #1e232a;
+      --label-dot: #c25934;
+      --canvas-bg: rgba(255, 255, 255, 0.84);
+      --kpi-bg: rgba(194, 89, 52, 0.07);
+      --kpi-border: rgba(194, 89, 52, 0.22);
+
+      --lean-fg:   #0369a1;
+      --lean-bg:   rgba(14, 165, 233, 0.16);
+      --stoich-fg: #6d28d9;
+      --stoich-bg: rgba(139, 92, 246, 0.16);
+      --rich-fg:   #b45309;
+      --rich-bg:   rgba(245, 158, 11, 0.18);
+      --crim-fg:   #be123c;
+      --crim-bg:   rgba(225, 29, 72, 0.15);
+      --em-fg:     #047857;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0f141c;
+      --hud-bg: rgba(18, 25, 36, 0.86);
+      --hud-border: rgba(148, 163, 184, 0.20);
+      --hud-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --btn-bg: rgba(30, 41, 59, 0.82);
+      --btn-hover: rgba(51, 65, 85, 0.96);
+      --btn-active-bg: #38bdf8;
+      --btn-active-text: #0f172a;
+      --slider-track: rgba(148, 163, 184, 0.25);
+      --divider: rgba(148, 163, 184, 0.14);
+      --label-bg: rgba(15, 23, 42, 0.90);
+      --label-text: #e2e8f0;
+      --label-dot: #38bdf8;
+      --canvas-bg: rgba(15, 23, 42, 0.80);
+      --kpi-bg: rgba(56, 189, 248, 0.10);
+      --kpi-border: rgba(56, 189, 248, 0.26);
+
+      --lean-fg:   #38bdf8;
+      --lean-bg:   rgba(56, 189, 248, 0.20);
+      --stoich-fg: #c4b5fd;
+      --stoich-bg: rgba(139, 92, 246, 0.24);
+      --rich-fg:   #fbbf24;
+      --rich-bg:   rgba(251, 191, 36, 0.20);
+      --crim-fg:   #fb7185;
+      --crim-bg:   rgba(251, 113, 133, 0.20);
+      --em-fg:     #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       FROSTED-GLASS HUD PANELS (Compact for Fullscreen & 580px-tall Iframe)
+       ========================================================================= */
+    .hud-panel {
+      position: fixed;
+      z-index: 20;
+      background: var(--hud-bg);
+      backdrop-filter: blur(11px);
+      -webkit-backdrop-filter: blur(11px);
+      border: 1px solid var(--hud-border);
+      border-radius: 12px;
+      box-shadow: var(--hud-shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Top-Left Title & Flame Regime Pill */
+    #hud-title {
+      top: 10px;
+      left: 10px;
+      padding: 7px 11px;
+      width: 288px;
+    }
+
+    .course-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1px;
+    }
+
+    #hud-title h1 {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .regime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .regime-pill.lean   { background: var(--lean-bg);   color: var(--lean-fg); }
+    .regime-pill.stoich { background: var(--stoich-bg); color: var(--stoich-fg); }
+    .regime-pill.rich   { background: var(--rich-bg);   color: var(--rich-fg); }
+
+    .regime-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Top-Right Compact Toolbar */
+    #hud-toolbar {
+      top: 10px;
+      right: 10px;
+      padding: 5px 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--accent);
+    }
+
+    .tool-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    .tool-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Bottom-Left Interactive Controls Card */
+    #hud-controls {
+      bottom: 10px;
+      left: 10px;
+      width: 288px;
+      padding: 8px 11px;
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .panel-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .collapse-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 9.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .collapse-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    #controls-body {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    #hud-controls.collapsed #controls-body { display: none; }
+
+    .seg-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      background: var(--slider-track);
+      padding: 2.5px;
+      border-radius: 8px;
+    }
+
+    .seg-btn {
+      padding: 4px 4px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover { color: var(--text-primary); }
+
+    .seg-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+
+    .chip-btn {
+      padding: 3.5px 2px;
+      font-size: 8.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .chip-btn:hover { border-color: var(--accent); background: var(--btn-hover); }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--slider-track);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .rxn-box {
+      padding: 4.5px 7px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      font-family: var(--font-mono);
+      font-size: 8.4px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
+    /* Bottom-Right Live Telemetry & 2-Tab Diagrams Card */
+    #hud-telemetry {
+      bottom: 10px;
+      right: 10px;
+      width: 316px;
+      padding: 8px 11px;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 5px;
+    }
+
+    .kpi-card {
+      background: var(--kpi-bg);
+      border: 1px solid var(--kpi-border);
+      border-radius: 7px;
+      padding: 4px 6px;
+    }
+
+    .kpi-lbl {
+      font-size: 7.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.22;
+      white-space: nowrap;
+    }
+
+    .kpi-num.lean   { color: var(--lean-fg); }
+    .kpi-num.stoich { color: var(--stoich-fg); }
+    .kpi-num.rich   { color: var(--rich-fg); }
+    .kpi-num.crim   { color: var(--crim-fg); }
+    .kpi-num.em     { color: var(--em-fg); }
+
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .tab-btn {
+      padding: 3.5px 5px;
+      border-radius: 6px;
+      border: 1px solid var(--hud-border);
+      background: var(--btn-bg);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-text);
+      border-color: transparent;
+    }
+
+    #diag-canvas {
+      display: block;
+      width: 100%;
+      height: 124px;
+      border-radius: 8px;
+      background: var(--canvas-bg);
+      border: 1px solid var(--hud-border);
+    }
+
+    /* =========================================================================
+       3D-PROJECTED ENGINEERING CALLOUT LABELS
+       ========================================================================= */
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .callout-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2.5px 7px;
+      border-radius: 999px;
+      background: var(--label-bg);
+      border: 1px solid var(--hud-border);
+      color: var(--label-text);
+      font-size: 9.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.16s ease;
+    }
+
+    .callout-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--label-dot);
+      flex-shrink: 0;
+    }
+
+    /* Compact responsive adjustments for 580px-tall embedded iframes */
+    @media (max-height: 620px), (max-width: 900px) {
+      #hud-title { width: 252px; padding: 6px 9px; }
+      #hud-title h1 { font-size: 11.5px; margin-bottom: 3px; }
+      #hud-controls { width: 252px; padding: 6px 9px; }
+      #hud-telemetry { width: 276px; padding: 6px 9px; }
+      .kpi-num { font-size: 10.5px; }
+      #diag-canvas { height: 98px; }
+      .tool-btn { padding: 4px 6px; font-size: 9.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D WebGL Viewport -->
+  <div id="canvas-container"></div>
+
+  <!-- Floating 3D Engineering Callout Labels -->
+  <div id="labels-layer"></div>
+
+  <!-- Top-Left Title & Regime Status Pill -->
+  <div id="hud-title" class="hud-panel">
+    <div class="course-tag">ME 300 · Mod 8 · Reacting Systems</div>
+    <h1>Steady-Flow Adiabatic Combustor</h1>
+    <span id="regime-pill" class="regime-pill stoich">
+      <span class="regime-dot"></span>
+      <span id="regime-txt">Stoichiometric (100% Air · Φ = 1.00)</span>
+    </span>
+  </div>
+
+  <!-- Top-Right Compact Toolbar -->
+  <div id="hud-toolbar" class="hud-panel">
+    <button id="btn-play" class="tool-btn active" type="button" title="Play / Pause Combustion Flow">
+      <svg id="icon-play" viewBox="0 0 24 24" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+      <svg id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+      <span id="txt-play">Pause</span>
+    </button>
+
+    <button id="btn-cutaway" class="tool-btn active" type="button" title="Toggle Combustor Cutaway">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v9l6 3"></path></svg>
+      <span>Cutaway</span>
+    </button>
+
+    <button id="btn-labels" class="tool-btn active" type="button" title="Toggle 3D Callout Labels">
+      <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+      <span>Labels</span>
+    </button>
+
+    <button id="btn-theme" class="tool-btn" type="button" title="Toggle Light / Dark Theme">
+      <svg id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      <svg id="icon-sun" viewBox="0 0 24 24" style="display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      <span id="txt-theme">Dark</span>
+    </button>
+
+    <button id="btn-reset" class="tool-btn" type="button" title="Reset Camera View">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+      <span>Reset</span>
+    </button>
+  </div>
+
+  <!-- Bottom-Left Interactive Controls Card -->
+  <div id="hud-controls" class="hud-panel">
+    <div class="panel-header" id="controls-toggle">
+      <span class="panel-title">Combustor Controls (ṁ_f = 0.05 kg/s)</span>
+      <button class="collapse-btn" id="collapse-label" type="button">Hide</button>
+    </div>
+    <div id="controls-body">
+      <!-- Fuel Type Switcher -->
+      <div class="seg-2">
+        <button class="seg-btn active" data-fuel="ch4" type="button">Methane (CH₄)</button>
+        <button class="seg-btn" data-fuel="c3h8" type="button">Propane (C₃H₈)</button>
+      </div>
+
+      <!-- Regime Presets -->
+      <div class="preset-row">
+        <button class="chip-btn" data-ta="85" type="button">Rich (85%)</button>
+        <button class="chip-btn" data-ta="100" type="button">Stoich (100%)</button>
+        <button class="chip-btn" data-ta="150" type="button">Lean (150%)</button>
+      </div>
+
+      <!-- % Theoretical Air -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>% Theoretical Air</span>
+          <span class="control-val" id="val-ta">100% (Φ = 1.00)</span>
+        </div>
+        <input id="slider-ta" type="range" min="80" max="200" step="1" value="100" />
+      </div>
+
+      <!-- Wall Heat Loss (% of LHV) -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>Wall Heat Loss Q̇<sub>loss</sub></span>
+          <span class="control-val" id="val-qloss">0% (Adiabatic)</span>
+        </div>
+        <input id="slider-qloss" type="range" min="0" max="40" step="1" value="0" />
+      </div>
+
+      <!-- Air Preheat Temp T_air -->
+      <div class="control-group">
+        <div class="control-top">
+          <span>Air Inlet Temp T<sub>air</sub></span>
+          <span class="control-val" id="val-tair">298 K (25 °C)</span>
+        </div>
+        <input id="slider-tair" type="range" min="298" max="650" step="2" value="298" />
+      </div>
+
+      <!-- Live Balanced Molar Chemical Equation -->
+      <div class="rxn-box" id="rxn-box">
+        CH₄ + 2.00(O₂+3.76N₂) → 1.00CO₂ + 2.00H₂O + 7.52N₂
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Live Telemetry & 2-Tab Diagrams Card -->
+  <div id="hud-telemetry" class="hud-panel">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-lbl" id="lbl-tflame">Flame T<sub>ad</sub></div>
+        <div class="kpi-num stoich" id="t-tflame">2,325 K</div>
+        <div class="kpi-sub" id="t-tflame-c">2,052 °C</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">AF Ratio (mass)</div>
+        <div class="kpi-num" id="t-af">17.19</div>
+        <div class="kpi-sub" id="t-afst">Stoich 17.19</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Dew Point T<sub>dp</sub></div>
+        <div class="kpi-num lean" id="t-tdp">59.3 °C</div>
+        <div class="kpi-sub" id="t-yh2o">y_H₂O 19.0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Equiv. Ratio Φ</div>
+        <div class="kpi-num" id="t-phi">1.000</div>
+        <div class="kpi-sub" id="t-mair">ṁ_a 0.86 kg/s</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">CO₂ / CO (%)</div>
+        <div class="kpi-num" id="t-coco">9.5 / 0.0%</div>
+        <div class="kpi-sub" id="t-o2">O₂ 0.0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Thermal Q̇<sub>rel</sub></div>
+        <div class="kpi-num em" id="t-qrel">2.50 MW</div>
+        <div class="kpi-sub" id="t-qloss-kw">Loss: 0 kW</div>
+      </div>
+    </div>
+
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="curve" type="button">T_flame vs % Air</button>
+      <button class="tab-btn" data-tab="comp" type="button">Exhaust Gas %</button>
+    </div>
+    <canvas id="diag-canvas" width="294" height="124"></canvas>
+  </div>
+
+  <!-- =========================================================================
+       THREE.JS 3D STEADY-FLOW ADIABATIC COMBUSTOR ENGINE
+       ========================================================================= -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    /* -------------------------------------------------------------------------
+       1. JANAF-CALIBRATED COMBUSTION THERMOCHEMISTRY & 1ST-LAW SOLVER
+       ------------------------------------------------------------------------- */
+    const T_REF = 298.15;   // K
+    const P_ATM = 101.325;  // kPa
+    const M_AIR = 28.97;    // kg/kmol dry air
+    const M_DOT_F = 0.05;   // kg/s fuel mass flow rate
+
+    const FUELS = {
+      ch4: {
+        key: 'ch4', formula: 'CH₄', name: 'Methane',
+        x: 1, y: 4, M: 16.043, hf0: -74850.0, // kJ/kmol at 298.15 K
+        aTh: 2.0, LHV_mol: 802310.0          // kJ/kmol
+      },
+      c3h8: {
+        key: 'c3h8', formula: 'C₃H₈', name: 'Propane',
+        x: 3, y: 8, M: 44.097, hf0: -103850.0,
+        aTh: 5.0, LHV_mol: 2044000.0
+      }
+    };
+
+    // Standard enthalpies of formation (kJ/kmol at 298.15 K)
+    const HF0 = {
+      CO2: -393520.0,
+      H2O: -241820.0,
+      CO:  -110530.0,
+      O2:  0.0,
+      N2:  0.0
+    };
+
+    // JANAF-calibrated molar cp(T) = c0 + c1*t + c2*t^2 + c3*t^3 (kJ/(kmol·K), t = T/1000)
+    // Integrated analytically from T_ref = 298.15 K to T (accurate <1% across 300..2600 K)
+    const CP_POLY = {
+      CO2: [22.26,  59.81,  -35.01,   7.469],
+      H2O: [32.24,   1.923,  10.55,  -3.595],
+      N2:  [28.90,  -1.571,   8.081, -2.873],
+      O2:  [25.48,  15.20,   -7.155,  1.312],
+      CO:  [28.16,   1.675,   5.372, -2.222]
+    };
+
+    function sensibleH(species, T) {
+      const [c0, c1, c2, c3] = CP_POLY[species];
+      const evalInt = (Tk) => {
+        const th = Tk / 1000.0;
+        return 1000.0 * (c0 * th + 0.5 * c1 * th * th + (c2 / 3.0) * th * th * th + 0.25 * c3 * th * th * th * th);
+      };
+      return evalInt(T) - evalInt(T_REF);
+    }
+
+    function dewPointFromPv(Pv_kPa) {
+      const pSafe = Math.max(0.05, Pv_kPa);
+      const lnR = Math.log(pSafe / 0.61094);
+      return (243.04 * lnR) / (17.625 - lnR);
+    }
+
+    function solveCombustion(fuelKey, taPct, qLossPct, Tair) {
+      const fuel = FUELS[fuelKey];
+      const fracTA = taPct / 100.0;
+      const phi = 1.0 / fracTA; // Equivalence ratio
+
+      const a = fracTA * fuel.aTh; // kmol O2 supplied per kmol fuel
+      const nN2 = 3.76 * a;
+
+      // Exact molar species balance (Lean/Stoich complete vs Rich incomplete CO formation)
+      let nCO2, nCO, nH2O, nO2;
+      if (taPct >= 100.0) {
+        nCO2 = fuel.x;
+        nCO  = 0.0;
+        nH2O = fuel.y / 2.0;
+        nO2  = a - fuel.aTh;
+      } else {
+        // Rich (80%..99% TA): H oxidizes to H2O, C partitions cleanly between CO2 and CO
+        nH2O = fuel.y / 2.0;
+        nCO  = Math.min(fuel.x, Math.max(0, 2.0 * (fuel.aTh - a)));
+        nCO2 = Math.max(0, fuel.x - nCO);
+        nO2  = 0.0;
+      }
+
+      const nTot = nCO2 + nCO + nH2O + nO2 + nN2;
+      const yCO2 = nCO2 / nTot;
+      const yCO  = nCO  / nTot;
+      const yH2O = nH2O / nTot;
+      const yO2  = nO2  / nTot;
+      const yN2  = nN2  / nTot;
+
+      // Air-Fuel Ratio (mass basis)
+      const AF_stoich = (fuel.aTh * 4.76 * M_AIR) / fuel.M;
+      const AF_actual = (a * 4.76 * M_AIR) / fuel.M;
+      const mAir = M_DOT_F * AF_actual;
+
+      // Reactant Enthalpy per kmol fuel (fuel at 298.15 K, air at Tair)
+      const H_R = fuel.hf0 + a * sensibleH('O2', Tair) + nN2 * sensibleH('N2', Tair);
+      const Q_loss_mol = (qLossPct / 100.0) * fuel.LHV_mol;
+
+      // Product Enthalpy H_P(T) per kmol fuel
+      const H_P = (T) =>
+        nCO2 * (HF0.CO2 + sensibleH('CO2', T)) +
+        nCO  * (HF0.CO  + sensibleH('CO',  T)) +
+        nH2O * (HF0.H2O + sensibleH('H2O', T)) +
+        nO2  * (HF0.O2  + sensibleH('O2',  T)) +
+        nN2  * (HF0.N2  + sensibleH('N2',  T));
+
+      // Solve T_ad (Q_loss = 0) and T_exit (with Q_loss) via bisection
+      const solveT = (targetH) => {
+        let lo = 300.0, hi = 3400.0;
+        for (let i = 0; i < 34; i++) {
+          const mid = 0.5 * (lo + hi);
+          if (H_P(mid) < targetH) lo = mid; else hi = mid;
+        }
+        return 0.5 * (lo + hi);
+      };
+
+      const T_ad = solveT(H_R);
+      const T_exit = qLossPct > 0.05 ? solveT(H_R - Q_loss_mol) : T_ad;
+
+      // Exhaust Water Dew-Point Temp (°C)
+      const Pv_H2O = yH2O * P_ATM;
+      const T_dp_C = dewPointFromPv(Pv_H2O);
+
+      // Actual Chemical Energy Released (MW) accounting for unburned CO in rich flames
+      const nDotF = M_DOT_F / fuel.M; // kmol/s
+      const Q_chem_mol = fuel.hf0 - (nCO2 * HF0.CO2 + nCO * HF0.CO + nH2O * HF0.H2O);
+      const Q_rel_MW = (nDotF * Q_chem_mol) / 1000.0;
+      const Q_loss_kW = nDotF * Q_loss_mol;
+
+      let regime = 'stoich';
+      if (taPct < 98.5) regime = 'rich';
+      else if (taPct > 101.5) regime = 'lean';
+
+      return {
+        fuel, taPct, qLossPct, Tair, phi, a,
+        nCO2, nCO, nH2O, nO2, nN2, nTot,
+        yCO2, yCO, yH2O, yO2, yN2,
+        AF_stoich, AF_actual, mAir,
+        T_ad, T_exit, T_dp_C, Pv_H2O,
+        Q_rel_MW, Q_loss_kW, regime
+      };
+    }
+
+    const state = {
+      fuelKey: 'ch4',
+      taPct: 100,
+      qLossPct: 0,
+      Tair: 298,
+      isPlaying: true,
+      cutaway: true,
+      showLabels: true,
+      theme: 'light',
+      diagTab: 'curve', // 'curve' | 'comp'
+      res: null
+    };
+    state.res = solveCombustion(state.fuelKey, state.taPct, state.qLossPct, state.Tair);
+
+    /* -------------------------------------------------------------------------
+       2. THREE.JS SCENE, CAMERA, RENDERER & ORBIT CONTROLS
+       ------------------------------------------------------------------------- */
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xefede8);
+
+    const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
+    const DEFAULT_CAM_POS = new THREE.Vector3(0.55, 2.85, 9.25);
+    const DEFAULT_TARGET = new THREE.Vector3(0.10, 1.55, 0.0);
+    camera.position.copy(DEFAULT_CAM_POS);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.copy(DEFAULT_TARGET);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 4.0;
+    controls.maxDistance = 17.5;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.update();
+
+    let camResetting = false;
+
+    /* -------------------------------------------------------------------------
+       3. STUDIO LIGHTING, PLINTH & MATTE-CLAY ARCHITECTURAL MATERIALS
+       ------------------------------------------------------------------------- */
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd8d3c8, 0.96);
+    hemiLight.position.set(0, 14, 0);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.22);
+    keyLight.position.set(7, 13, 9);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -7;
+    keyLight.shadow.camera.right = 7;
+    keyLight.shadow.camera.top = 7;
+    keyLight.shadow.camera.bottom = -3;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xdce8f8, 0.56);
+    fillLight.position.set(-8, 6, 5);
+    scene.add(fillLight);
+
+    let gridHelper = new THREE.GridHelper(24, 24, 0xc8c3b8, 0xdcd8ce);
+    gridHelper.position.y = -0.24;
+    scene.add(gridHelper);
+
+    const shadowFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(34, 34),
+      new THREE.ShadowMaterial({ opacity: 0.11 })
+    );
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.position.y = -0.242;
+    shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
+
+    const edgeMaterials = [];
+    function makeEdgeMat(opacity = 0.28) {
+      const m = new THREE.LineBasicMaterial({ color: 0x2c3038, transparent: true, opacity });
+      edgeMaterials.push(m);
+      return m;
+    }
+    const stdEdgeMat = makeEdgeMat(0.28);
+    const fineEdgeMat = makeEdgeMat(0.16);
+
+    function addEdges(mesh, threshold = 22, mat = stdEdgeMat) {
+      const line = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, threshold), mat);
+      mesh.add(line);
+      return line;
+    }
+
+    const mats = {
+      plinth: new THREE.MeshStandardMaterial({ color: 0xe3dfd7, roughness: 0.88, metalness: 0.04 }),
+      clay: new THREE.MeshStandardMaterial({ color: 0xdad5cc, roughness: 0.78, metalness: 0.06 }),
+      insulation: new THREE.MeshStandardMaterial({ color: 0xd99b52, roughness: 0.88, metalness: 0.02, side: THREE.DoubleSide }),
+      steelDark: new THREE.MeshStandardMaterial({ color: 0x3b4452, roughness: 0.48, metalness: 0.54 }),
+      liner: new THREE.MeshStandardMaterial({ color: 0x525d6d, roughness: 0.52, metalness: 0.56, side: THREE.DoubleSide }),
+      aluminum: new THREE.MeshStandardMaterial({ color: 0xd0d7e0, roughness: 0.32, metalness: 0.74 }),
+      brass: new THREE.MeshStandardMaterial({ color: 0xc9a252, roughness: 0.32, metalness: 0.78 }),
+      fuelYellow: new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.38, metalness: 0.42 }),
+      airBlue: new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.44, metalness: 0.38 }),
+      valveRed: new THREE.MeshStandardMaterial({ color: 0xc84b31, roughness: 0.48, metalness: 0.16 }),
+      flameInner: new THREE.MeshBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.90, depthWrite: false }),
+      flameMid: new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.58, depthWrite: false }),
+      flameOuter: new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.28, depthWrite: false }),
+      lossArrow: new THREE.MeshBasicMaterial({ color: 0xe11d48, transparent: true, opacity: 0.85 })
+    };
+
+    const rigGroup = new THREE.Group();
+    scene.add(rigGroup);
+
+    const AXIS_Y = 1.56;
+
+    // Architectural Studio Plinth
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.24, 3.2), mats.plinth);
+    plinth.position.set(0.1, -0.12, 0); plinth.receiveShadow = true; plinth.castShadow = true;
+    addEdges(plinth, 15); rigGroup.add(plinth);
+
+    // Steel Support Saddles
+    [-2.05, 1.55].forEach((sx) => {
+      const sad = new THREE.Mesh(new THREE.BoxGeometry(0.42, AXIS_Y - 0.78, 1.32), mats.clay);
+      sad.position.set(sx, (AXIS_Y - 0.78) / 2, 0); sad.castShadow = true; addEdges(sad, 18); rigGroup.add(sad);
+      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.08, 1.56), mats.steelDark);
+      foot.position.set(sx, 0.04, 0); addEdges(foot, 18); rigGroup.add(foot);
+    });
+
+    /* -------------------------------------------------------------------------
+       4. REUSABLE RIGID METALLIC PIPE BUILDER (FUEL & AIR INLETS)
+       ------------------------------------------------------------------------- */
+    const UP_AXIS = new THREE.Vector3(0, 1, 0);
+    function orientCyl(mesh, pA, pB) {
+      const d = new THREE.Vector3().subVectors(pB, pA);
+      if (d.length() < 1e-5) return;
+      mesh.position.copy(pA).addScaledVector(d, 0.5);
+      mesh.quaternion.setFromUnitVectors(UP_AXIS, d.normalize());
+    }
+
+    function buildRigidPipe(parent, waypoints, radius, mat) {
+      const pts = waypoints.map((p) => new THREE.Vector3(...p));
+      const grp = new THREE.Group();
+      parent.add(grp);
+      for (let i = 0; i < pts.length - 1; i++) {
+        const pA = pts[i], pB = pts[i + 1];
+        const l = pA.distanceTo(pB);
+        const seg = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, l, 14), mat);
+        orientCyl(seg, pA, pB); seg.castShadow = true; grp.add(seg);
+        if (l > 0.3) {
+          const dir = new THREE.Vector3().subVectors(pB, pA).normalize();
+          [0.08, l - 0.08].forEach((off) => {
+            const flg = new THREE.Mesh(new THREE.CylinderGeometry(radius * 1.42, radius * 1.42, 0.04, 14), mats.steelDark);
+            flg.position.copy(pA).addScaledVector(dir, off);
+            flg.quaternion.setFromUnitVectors(UP_AXIS, dir);
+            grp.add(flg);
+          });
+        }
+        if (i > 0) {
+          const elb = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.18, 12, 10), mat);
+          elb.position.copy(pts[i]); grp.add(elb);
+        }
+      }
+      return grp;
+    }
+
+    /* -------------------------------------------------------------------------
+       5. LEFT ASSEMBLY: SEPARATE FUEL LANCE, AIR PLENUM & 12-VANE RADIAL SWIRLER
+       ------------------------------------------------------------------------- */
+    // Rigid Yellow Fuel Supply Pipe entering center of burner from left-bottom
+    buildRigidPipe(rigGroup, [[-3.75, 0.25, 0], [-3.75, AXIS_Y, 0], [-1.78, AXIS_Y, 0]], 0.085, mats.fuelYellow);
+
+    // Fuel Control Handwheel Valve
+    const fuelWheel = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.025, 10, 20), mats.valveRed);
+    fuelWheel.rotation.x = Math.PI / 2; fuelWheel.position.set(-3.25, AXIS_Y + 0.24, 0); rigGroup.add(fuelWheel);
+
+    // Precision Multi-Hole Brass Fuel Injector Nozzle Tip (x = -1.78)
+    const fuelNozzle = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.28, 18), mats.brass);
+    fuelNozzle.rotation.z = -Math.PI / 2; fuelNozzle.position.set(-1.66, AXIS_Y, 0); rigGroup.add(fuelNozzle);
+
+    // Rigid Blue-Gray Air Supply Pipe feeding Annular Swirl Plenum from top-left
+    buildRigidPipe(rigGroup, [[-2.65, 3.15, 0], [-2.65, AXIS_Y + 0.45, 0]], 0.14, mats.airBlue);
+
+    // Cutaway Annular Air Plenum & 12-Vane Radial Swirler (x = -2.65 .. -1.78)
+    const CUT_START = (54 * Math.PI) / 180;
+    const CUT_LEN = Math.PI * 2 - (135 * Math.PI) / 180;
+    const cutawayMeshes = [];
+    const fullMeshes = [];
+
+    const airPlenum = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.56, 0.56, 0.95, 32, 1, true, CUT_START, CUT_LEN),
+      mats.airBlue
+    );
+    airPlenum.rotation.z = -Math.PI / 2; airPlenum.position.set(-2.32, AXIS_Y, 0);
+    addEdges(airPlenum, 25); rigGroup.add(airPlenum);
+
+    // 12 Angled Metallic Swirler Vanes wrapping around Fuel Lance
+    const swirlerGrp = new THREE.Group();
+    swirlerGrp.position.set(-1.90, AXIS_Y, 0);
+    rigGroup.add(swirlerGrp);
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      const vane = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.34, 0.024), mats.aluminum);
+      vane.position.set(0, Math.cos(a) * 0.32, Math.sin(a) * 0.32);
+      vane.rotation.x = a; vane.rotation.y = 0.62;
+      swirlerGrp.add(vane);
+    }
+
+    /* -------------------------------------------------------------------------
+       6. CENTRAL 135° CUTAWAY SWIRL-STABILIZED COMBUSTION CHAMBER
+       ------------------------------------------------------------------------- */
+    const CHAMB_X = 0.05;
+    const CHAMB_L = 3.75;
+    const R_OUT = 0.94;
+    const R_INS = 0.84;
+    const R_LIN = 0.66;
+
+    function addChamberLayer(r, len, mat, allowFull = false) {
+      const gCut = new THREE.CylinderGeometry(r, r, len, 42, 1, true, CUT_START, CUT_LEN);
+      gCut.rotateZ(-Math.PI / 2);
+      const mCut = new THREE.Mesh(gCut, mat);
+      mCut.position.set(CHAMB_X, AXIS_Y, 0); mCut.castShadow = true;
+      addEdges(mCut, 25); rigGroup.add(mCut); cutawayMeshes.push(mCut);
+
+      if (allowFull) {
+        const gFull = new THREE.CylinderGeometry(r, r, len, 42, 1, true);
+        gFull.rotateZ(-Math.PI / 2);
+        const mFull = new THREE.Mesh(gFull, mat);
+        mFull.position.set(CHAMB_X, AXIS_Y, 0); mFull.visible = false;
+        addEdges(mFull, 25); rigGroup.add(mFull); fullMeshes.push(mFull);
+      }
+      return mCut;
+    }
+
+    addChamberLayer(R_OUT, CHAMB_L, mats.clay, true);
+    const insulWallMesh = addChamberLayer(R_INS, CHAMB_L - 0.04, mats.insulation, false);
+    addChamberLayer(R_LIN, CHAMB_L - 0.16, mats.liner, false);
+
+    // Cutaway Refractory Insulation Section Caps
+    [CUT_START, CUT_START + CUT_LEN].forEach((ang) => {
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(CHAMB_L - 0.04, R_INS - R_LIN, 0.03), mats.insulation);
+      const rMid = 0.5 * (R_INS + R_LIN);
+      cap.position.set(CHAMB_X, AXIS_Y + Math.cos(ang) * rMid, Math.sin(ang) * rMid);
+      cap.rotation.x = ang; addEdges(cap, 20, fineEdgeMat); rigGroup.add(cap); cutawayMeshes.push(cap);
+    });
+
+    // Bolted Front & Rear Combustor Flange Rings
+    [-1.82, 1.92].forEach((fx) => {
+      const flg = new THREE.Mesh(new THREE.TorusGeometry(R_OUT + 0.06, 0.08, 12, 34), mats.steelDark);
+      flg.rotation.y = Math.PI / 2; flg.position.set(fx, AXIS_Y, 0); rigGroup.add(flg);
+    });
+
+    // Converging Exhaust Collector Cone & Exit Flue Duct (x = 1.92 .. 3.65)
+    const exhConeGeo = new THREE.CylinderGeometry(0.46, R_OUT, 1.15, 36, 1, true, CUT_START, CUT_LEN);
+    exhConeGeo.rotateZ(-Math.PI / 2);
+    const exhCone = new THREE.Mesh(exhConeGeo, mats.clay);
+    exhCone.position.set(2.50, AXIS_Y, 0); addEdges(exhCone, 25); rigGroup.add(exhCone);
+
+    const exhPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.85, 28, 1, true), mats.steelDark);
+    exhPipe.rotation.z = Math.PI / 2; exhPipe.position.set(3.45, AXIS_Y, 0); addEdges(exhPipe, 25); rigGroup.add(exhPipe);
+
+    // Exhaust High-Temperature Thermocouple Probe & Live Vertical Temp Column (x = 3.25)
+    const tcProbe = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.024, 0.95, 12), mats.brass);
+    tcProbe.position.set(3.25, AXIS_Y + 0.45, 0); rigGroup.add(tcProbe);
+    const tcFrame = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.25, 0.10), mats.steelDark);
+    tcFrame.position.set(3.25, AXIS_Y + 1.48, 0); addEdges(tcFrame, 18); rigGroup.add(tcFrame);
+    const tcBarMat = new THREE.MeshBasicMaterial({ color: 0x8b5cf6 });
+    const tcBar = new THREE.Mesh(new THREE.BoxGeometry(0.09, 1.0, 0.06), tcBarMat);
+    tcBar.position.set(3.25, AXIS_Y + 1.28, 0.035); rigGroup.add(tcBar);
+
+    /* -------------------------------------------------------------------------
+       7. DYNAMIC MULTI-LAYER VOLUMETRIC SWIRL FLAME & WALL HEAT-LOSS ARROWS
+       ------------------------------------------------------------------------- */
+    const flameAnchor = new THREE.Group();
+    flameAnchor.position.set(-1.55, AXIS_Y, 0);
+    rigGroup.add(flameAnchor);
+
+    // Sculpted 3-layer flame cones (pivot at burner face x = 0, extending toward +X)
+    function makeFlameCone(rBase, length, mat) {
+      const geo = new THREE.ConeGeometry(rBase, length, 24, 1, true);
+      geo.rotateZ(-Math.PI / 2);
+      geo.translate(length * 0.5, 0, 0);
+      return new THREE.Mesh(geo, mat);
+    }
+
+    const flameInner = makeFlameCone(0.28, 1.35, mats.flameInner);
+    const flameMid   = makeFlameCone(0.42, 2.05, mats.flameMid);
+    const flameOuter = makeFlameCone(0.54, 2.75, mats.flameOuter);
+    flameAnchor.add(flameOuter, flameMid, flameInner);
+
+    const flameLight = new THREE.PointLight(0x60a5fa, 2.4, 5.2);
+    flameLight.position.set(-0.35, AXIS_Y, 0.45);
+    rigGroup.add(flameLight);
+
+    // Radiant Heat-Loss Arrows emerging from combustor walls (visible when Q_loss > 0%)
+    const lossArrowsGrp = new THREE.Group();
+    lossArrowsGrp.visible = false;
+    rigGroup.add(lossArrowsGrp);
+    const lossArrows = [];
+    for (let i = 0; i < 6; i++) {
+      const aGrp = new THREE.Group();
+      aGrp.position.set(-1.15 + i * 0.48, AXIS_Y + R_OUT + 0.15, 0);
+      const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.24, 8), mats.lossArrow);
+      const hd = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.13, 10), mats.lossArrow);
+      hd.position.y = 0.16; aGrp.add(sh, hd); lossArrowsGrp.add(aGrp);
+      lossArrows.push({ grp: aGrp, phase: i * 0.35 });
+    }
+
+    /* -------------------------------------------------------------------------
+       8. 280 INSTANCED FLOW PARTICLES (FUEL, SWIRLING AIR & COLOR-CODED EXHAUST)
+       ------------------------------------------------------------------------- */
+    const PART_COUNT = 280;
+    const partMesh = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.044, 8, 6),
+      new THREE.MeshBasicMaterial({ color: 0xffffff }),
+      PART_COUNT
+    );
+    rigGroup.add(partMesh);
+
+    const flowParts = Array.from({ length: PART_COUNT }, (_, i) => ({
+      t: i / PART_COUNT,
+      kind: i % 5 === 0 ? 'fuel' : 'air', // 20% fuel core, 80% swirling air
+      r: 0.14 + Math.random() * 0.42,
+      a: Math.random() * Math.PI * 2,
+      swirlRate: 3.5 + Math.random() * 2.5,
+      speciesRoll: Math.random()
+    }));
+
+    /* -------------------------------------------------------------------------
+       9. LIVE 2-TAB 2D CANVAS DIAGRAMS (T_flame vs % Air & Exhaust Gas %)
+       ------------------------------------------------------------------------- */
+    const diagCanvas = document.getElementById('diag-canvas');
+    const dCtx = diagCanvas.getContext('2d');
+
+    function drawDiagram() {
+      const w = diagCanvas.width, h = diagCanvas.height;
+      const isDark = state.theme === 'dark';
+      dCtx.clearRect(0, 0, w, h);
+
+      const padL = 28, padR = 10, padT = 10, padB = 16;
+      const pw = w - padL - padR, ph = h - padT - padB;
+
+      dCtx.strokeStyle = isDark ? 'rgba(148,163,184,0.35)' : 'rgba(44,48,56,0.28)';
+      dCtx.lineWidth = 1;
+      dCtx.beginPath();
+      dCtx.moveTo(padL, padT); dCtx.lineTo(padL, h - padB); dCtx.lineTo(w - padR, h - padB);
+      dCtx.stroke();
+
+      dCtx.fillStyle = isDark ? '#94a3b8' : '#555e6c';
+      dCtx.font = '600 8px Inter, sans-serif';
+      const r = state.res;
+
+      if (state.diagTab === 'curve') {
+        // TAB 1: T_ad & T_exit vs % Theoretical Air (80%..200%)
+        const tMin = 800, tMax = 2800;
+        const mx = (ta) => padL + ((ta - 80.0) / 120.0) * pw;
+        const my = (Tk) => padT + (1 - Math.max(0, Math.min(1, (Tk - tMin) / (tMax - tMin)))) * ph;
+
+        dCtx.fillText('T (K)', 2, padT + 7);
+        dCtx.fillText('% Theoretical Air (80..200%)', w - 112, h - 3);
+
+        // Shaded Rich (<100%) vs Lean (>100%) zones
+        const x100 = mx(100);
+        dCtx.fillStyle = isDark ? 'rgba(251,191,36,0.08)' : 'rgba(245,158,11,0.08)';
+        dCtx.fillRect(padL, padT, x100 - padL, ph);
+        dCtx.fillStyle = isDark ? 'rgba(56,189,248,0.08)' : 'rgba(14,165,233,0.07)';
+        dCtx.fillRect(x100, padT, w - padR - x100, ph);
+
+        // Stoichiometric vertical dashed line
+        dCtx.save(); dCtx.setLineDash([3, 3]);
+        dCtx.strokeStyle = isDark ? '#c4b5fd' : '#7c3aed';
+        dCtx.beginPath(); dCtx.moveTo(x100, padT); dCtx.lineTo(x100, h - padB); dCtx.stroke();
+        dCtx.restore();
+
+        // Adiabatic T_ad curve (dashed if Q_loss > 0, solid if adiabatic)
+        dCtx.save();
+        if (state.qLossPct > 0) dCtx.setLineDash([3, 3]);
+        dCtx.beginPath();
+        for (let ta = 80; ta <= 200; ta += 4) {
+          const s = solveCombustion(state.fuelKey, ta, 0, state.Tair);
+          const x = mx(ta), y = my(s.T_ad);
+          if (ta === 80) dCtx.moveTo(x, y); else dCtx.lineTo(x, y);
+        }
+        dCtx.strokeStyle = isDark ? '#c4b5fd' : '#7c3aed';
+        dCtx.lineWidth = state.qLossPct > 0 ? 1.2 : 2.0;
+        dCtx.stroke();
+        dCtx.restore();
+
+        // Actual T_exit curve when Q_loss > 0
+        if (state.qLossPct > 0) {
+          dCtx.beginPath();
+          for (let ta = 80; ta <= 200; ta += 4) {
+            const s = solveCombustion(state.fuelKey, ta, state.qLossPct, state.Tair);
+            const x = mx(ta), y = my(s.T_exit);
+            if (ta === 80) dCtx.moveTo(x, y); else dCtx.lineTo(x, y);
+          }
+          dCtx.strokeStyle = '#f97316'; dCtx.lineWidth = 2.0; dCtx.stroke();
+        }
+
+        // Current Operating Point Marker
+        const cx = mx(state.taPct);
+        const cy = my(r.T_exit);
+        dCtx.beginPath(); dCtx.arc(cx, cy, 4.0, 0, Math.PI * 2);
+        dCtx.fillStyle = r.regime === 'rich' ? '#f59e0b' : (r.regime === 'lean' ? '#0ea5e9' : '#8b5cf6');
+        dCtx.fill();
+        dCtx.strokeStyle = isDark ? '#0f172a' : '#ffffff'; dCtx.lineWidth = 1.3; dCtx.stroke();
+
+        dCtx.font = 'bold 7.5px Inter, sans-serif';
+        dCtx.fillStyle = isDark ? '#fbbf24' : '#b45309'; dCtx.fillText('RICH', padL + 3, padT + 9);
+        dCtx.fillStyle = isDark ? '#38bdf8' : '#0369a1'; dCtx.fillText('LEAN', x100 + 6, padT + 9);
+      } else {
+        // TAB 2: EXHAUST SPECIES MOLE FRACTION BAR CHART
+        dCtx.fillText('mol%', 3, padT + 7);
+        const bars = [
+          { lbl: 'N₂',  val: r.yN2  * 100, col: '#64748b' },
+          { lbl: 'H₂O', val: r.yH2O * 100, col: '#0ea5e9' },
+          { lbl: 'CO₂', val: r.yCO2 * 100, col: '#f97316' },
+          { lbl: 'O₂',  val: r.yO2  * 100, col: '#10b981' },
+          { lbl: 'CO',  val: r.yCO  * 100, col: '#e11d48' }
+        ];
+        const bw = pw / (bars.length * 1.65);
+        bars.forEach((b, i) => {
+          const x = padL + 10 + i * (pw / bars.length);
+          // Scale bars nicely (max 80% for N2, visually clear for minor species)
+          const bh = Math.max(b.val > 0.05 ? 3 : 0, (Math.min(82, b.val) / 82.0) * ph);
+          dCtx.fillStyle = b.col;
+          dCtx.fillRect(x, h - padB - bh, bw, bh);
+
+          dCtx.fillStyle = isDark ? '#e2e8f0' : '#1e232a';
+          dCtx.font = 'bold 7.5px JetBrains Mono, monospace';
+          dCtx.fillText(`${b.val.toFixed(1)}`, x - 2, h - padB - bh - 3);
+
+          dCtx.fillStyle = isDark ? '#94a3b8' : '#555e6c';
+          dCtx.font = 'bold 8px Inter, sans-serif';
+          dCtx.fillText(b.lbl, x + 2, h - 3);
+        });
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       10. FLOATING 3D ENGINEERING CALLOUT LABELS
+       ------------------------------------------------------------------------- */
+    const labelsLayer = document.getElementById('labels-layer');
+    const callouts = [
+      { text: 'Fuel Lance (CH₄)', pos: new THREE.Vector3(-3.25, AXIS_Y - 0.55, 0) },
+      { text: '12-Vane Air Swirler', pos: new THREE.Vector3(-2.15, AXIS_Y + 0.92, 0) },
+      { text: 'Primary Swirl Flame Zone', pos: new THREE.Vector3(-0.35, AXIS_Y + 1.15, 0) },
+      { text: 'Refractory Liner & Insulation', pos: new THREE.Vector3(0.45, AXIS_Y - 1.05, 0.35) },
+      { text: 'Exhaust Thermocouple (T_exit)', pos: new THREE.Vector3(3.25, AXIS_Y + 2.28, 0) }
+    ];
+
+    const calloutEls = callouts.map((def) => {
+      const el = document.createElement('div');
+      el.className = 'callout-label';
+      el.innerHTML = `<span class="callout-dot"></span><span class="c-txt">${def.text}</span>`;
+      labelsLayer.appendChild(el);
+      return { def, el };
+    });
+
+    const hudIds = ['hud-title', 'hud-toolbar', 'hud-controls', 'hud-telemetry'];
+    const projV = new THREE.Vector3();
+
+    function updateCallouts() {
+      if (!state.showLabels) { labelsLayer.style.display = 'none'; return; }
+      labelsLayer.style.display = 'block';
+      callouts[0].text = `Fuel Lance (${FUELS[state.fuelKey].formula})`;
+
+      const w = window.innerWidth, h = window.innerHeight;
+      const hudRects = hudIds.map((id) => document.getElementById(id).getBoundingClientRect());
+
+      calloutEls.forEach(({ def, el }) => {
+        el.querySelector('.c-txt').textContent = def.text;
+        projV.copy(def.pos).project(camera);
+        if (projV.z > 1) { el.style.opacity = '0'; return; }
+        const px = (projV.x * 0.5 + 0.5) * w;
+        const py = (-projV.y * 0.5 + 0.5) * h;
+        el.style.left = `${px}px`; el.style.top = `${py}px`;
+        const r = el.getBoundingClientRect();
+        let ov = false;
+        for (const hr of hudRects) {
+          if (!(r.right < hr.left - 4 || r.left > hr.right + 4 || r.bottom < hr.top - 4 || r.top > hr.bottom + 4)) {
+            ov = true; break;
+          }
+        }
+        el.style.opacity = ov ? '0' : '1';
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       11. HUD TELEMETRY, FLAME COLOR/LENGTH MORPHING & CONTROLS WIRING
+       ------------------------------------------------------------------------- */
+    function updateAll() {
+      state.res = solveCombustion(state.fuelKey, state.taPct, state.qLossPct, state.Tair);
+      const r = state.res;
+
+      // Control readouts
+      document.getElementById('val-ta').textContent = `${state.taPct}% (Φ = ${r.phi.toFixed(2)})`;
+      document.getElementById('val-qloss').textContent = state.qLossPct === 0
+        ? '0% (Adiabatic)'
+        : `${state.qLossPct}% (${Math.round(r.Q_loss_kW)} kW)`;
+      document.getElementById('val-tair').textContent = `${state.Tair} K (${Math.round(state.Tair - 273.15)} °C)`;
+
+      // Live Balanced Reaction Equation
+      const terms = [];
+      if (r.nCO2 > 0.005) terms.push(`${r.nCO2.toFixed(2)}CO₂`);
+      if (r.nCO  > 0.005) terms.push(`${r.nCO.toFixed(2)}CO`);
+      terms.push(`${r.nH2O.toFixed(2)}H₂O`);
+      if (r.nO2  > 0.005) terms.push(`${r.nO2.toFixed(2)}O₂`);
+      terms.push(`${r.nN2.toFixed(2)}N₂`);
+      document.getElementById('rxn-box').textContent =
+        `${r.fuel.formula} + ${r.a.toFixed(2)}(O₂+3.76N₂) → ${terms.join(' + ')}`;
+
+      // Telemetry KPIs
+      document.getElementById('lbl-tflame').innerHTML = state.qLossPct === 0 ? 'Flame T<sub>ad</sub>' : 'Exit T<sub>prod</sub>';
+      const elTf = document.getElementById('t-tflame');
+      elTf.textContent = `${Math.round(r.T_exit).toLocaleString()} K`;
+      elTf.className = `kpi-num ${r.regime}`;
+      document.getElementById('t-tflame-c').textContent = state.qLossPct === 0
+        ? `${Math.round(r.T_ad - 273.15).toLocaleString()} °C`
+        : `T_ad ${Math.round(r.T_ad)} K`;
+
+      document.getElementById('t-af').textContent = r.AF_actual.toFixed(2);
+      document.getElementById('t-afst').textContent = `Stoich ${r.AF_stoich.toFixed(2)}`;
+      document.getElementById('t-tdp').textContent = `${r.T_dp_C.toFixed(1)} °C`;
+      document.getElementById('t-yh2o').textContent = `y_H₂O ${(r.yH2O * 100).toFixed(1)}%`;
+      document.getElementById('t-phi').textContent = r.phi.toFixed(3);
+      document.getElementById('t-mair').textContent = `ṁ_a ${r.mAir.toFixed(2)} kg/s`;
+
+      const elCoco = document.getElementById('t-coco');
+      elCoco.textContent = `${(r.yCO2 * 100).toFixed(1)} / ${(r.yCO * 100).toFixed(1)}%`;
+      elCoco.className = `kpi-num ${r.yCO > 0.001 ? 'crim' : ''}`;
+      document.getElementById('t-o2').textContent = `O₂ ${(r.yO2 * 100).toFixed(1)}%`;
+
+      document.getElementById('t-qrel').textContent = `${r.Q_rel_MW.toFixed(2)} MW`;
+      document.getElementById('t-qloss-kw').textContent = `Loss: ${Math.round(r.Q_loss_kW)} kW`;
+
+      // Regime Pill
+      const pill = document.getElementById('regime-pill');
+      const pTxt = document.getElementById('regime-txt');
+      pill.className = `regime-pill ${r.regime}`;
+      if (r.regime === 'rich') {
+        pTxt.textContent = `Rich Diffusion Flame (${state.taPct}% Air · CO Formed)`;
+      } else if (r.regime === 'lean') {
+        pTxt.textContent = `Lean Premixed Flame (${state.taPct}% Air · Excess O₂)`;
+      } else {
+        pTxt.textContent = `Stoichiometric Peak T_ad (100% Air · Φ = 1.00)`;
+      }
+
+      // 3D Flame Color, Length & Luminosity Morphing by Equivalence Ratio Φ
+      let lenScale, radScale, cIn, cMid, cOut;
+      if (state.taPct < 100) {
+        // Rich: Long, luminous golden-yellow / smoky orange diffusion flame
+        const fRich = Math.min(1, (100 - state.taPct) / 20.0);
+        lenScale = 1.05 + fRich * 0.62;
+        radScale = 1.05 + fRich * 0.22;
+        cIn  = new THREE.Color(0x93c5fd).lerp(new THREE.Color(0xfef08a), fRich);
+        cMid = new THREE.Color(0x60a5fa).lerp(new THREE.Color(0xf59e0b), fRich);
+        cOut = new THREE.Color(0xf97316).lerp(new THREE.Color(0xdc2626), fRich);
+      } else {
+        // Stoichiometric -> Lean: Shortens and shifts to crisp cyan-blue premixed flame
+        const fLean = Math.min(1, (state.taPct - 100) / 100.0);
+        lenScale = 1.05 - fLean * 0.45;
+        radScale = 1.02 - fLean * 0.20;
+        cIn  = new THREE.Color(0xe0e7ff).lerp(new THREE.Color(0x7dd3fc), fLean);
+        cMid = new THREE.Color(0x818cf8).lerp(new THREE.Color(0x0ea5e9), fLean);
+        cOut = new THREE.Color(0x38bdf8).lerp(new THREE.Color(0x0284c7), fLean);
+      }
+
+      flameInner.scale.set(lenScale, radScale, radScale);
+      flameMid.scale.set(lenScale, radScale, radScale);
+      flameOuter.scale.set(lenScale, radScale, radScale);
+
+      mats.flameInner.color.copy(cIn);
+      mats.flameMid.color.copy(cMid);
+      mats.flameOuter.color.copy(cOut);
+      flameLight.color.copy(cMid);
+      flameLight.intensity = 1.3 + Math.max(0, (r.T_exit - 1000) / 1400) * 2.2;
+
+      // Wall Heat-Loss Arrows visibility & Thermocouple Column Height
+      lossArrowsGrp.visible = state.qLossPct > 0;
+      const tNormBar = Math.max(0.08, Math.min(1.0, (r.T_exit - 800) / 1900));
+      tcBar.scale.y = tNormBar * 1.12;
+      tcBar.position.y = AXIS_Y + 0.90 + (tNormBar * 1.12) / 2;
+      tcBarMat.color.copy(cMid);
+
+      drawDiagram();
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.seg-btn[data-fuel]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.fuelKey = btn.dataset.fuel;
+        document.querySelectorAll('.seg-btn[data-fuel]').forEach((b) => b.classList.toggle('active', b === btn));
+        updateAll();
+      });
+    });
+
+    document.querySelectorAll('.chip-btn[data-ta]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.taPct = parseInt(btn.dataset.ta, 10);
+        document.getElementById('slider-ta').value = state.taPct;
+        updateAll();
+      });
+    });
+
+    document.getElementById('slider-ta').addEventListener('input',    (e) => { state.taPct = parseInt(e.target.value, 10); updateAll(); });
+    document.getElementById('slider-qloss').addEventListener('input', (e) => { state.qLossPct = parseInt(e.target.value, 10); updateAll(); });
+    document.getElementById('slider-tair').addEventListener('input',  (e) => { state.Tair = parseInt(e.target.value, 10); updateAll(); });
+
+    document.querySelectorAll('.tab-btn[data-tab]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.diagTab = b.dataset.tab;
+        document.querySelectorAll('.tab-btn[data-tab]').forEach((x) => x.classList.toggle('active', x === b));
+        drawDiagram();
+      });
+    });
+
+    document.getElementById('controls-toggle').addEventListener('click', () => {
+      const p = document.getElementById('hud-controls');
+      p.classList.toggle('collapsed');
+      document.getElementById('collapse-label').textContent = p.classList.contains('collapsed') ? 'Show' : 'Hide';
+    });
+
+    const btnPlay = document.getElementById('btn-play');
+    btnPlay.addEventListener('click', () => {
+      state.isPlaying = !state.isPlaying;
+      btnPlay.classList.toggle('active', state.isPlaying);
+      document.getElementById('icon-play').style.display = state.isPlaying ? 'none' : 'block';
+      document.getElementById('icon-pause').style.display = state.isPlaying ? 'block' : 'none';
+      document.getElementById('txt-play').textContent = state.isPlaying ? 'Pause' : 'Play';
+    });
+
+    const btnCut = document.getElementById('btn-cutaway');
+    btnCut.addEventListener('click', () => {
+      state.cutaway = !state.cutaway;
+      btnCut.classList.toggle('active', state.cutaway);
+      cutawayMeshes.forEach((m) => (m.visible = state.cutaway));
+      fullMeshes.forEach((m) => (m.visible = !state.cutaway));
+    });
+
+    const btnLbl = document.getElementById('btn-labels');
+    btnLbl.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      btnLbl.classList.toggle('active', state.showLabels);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => { camResetting = true; });
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const next = state.theme === 'light' ? 'dark' : 'light';
+      state.theme = next;
+      document.documentElement.setAttribute('data-theme', next);
+      const isDark = next === 'dark';
+      document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
+      document.getElementById('icon-sun').style.display = isDark ? 'block' : 'none';
+      document.getElementById('txt-theme').textContent = isDark ? 'Light' : 'Dark';
+
+      scene.background.setHex(isDark ? 0x0f141c : 0xefede8);
+      hemiLight.color.setHex(isDark ? 0xcbd5e1 : 0xffffff);
+      hemiLight.groundColor.setHex(isDark ? 0x1e293b : 0xd8d3c8);
+      mats.plinth.color.setHex(isDark ? 0x1e293b : 0xe3dfd7);
+      mats.clay.color.setHex(isDark ? 0x334155 : 0xdad5cc);
+      scene.remove(gridHelper);
+      gridHelper = new THREE.GridHelper(24, 24, isDark ? 0x334155 : 0xc8c3b8, isDark ? 0x1e293b : 0xdcd8ce);
+      gridHelper.position.y = -0.24;
+      scene.add(gridHelper);
+
+      edgeMaterials.forEach((m) => {
+        m.color.setHex(isDark ? 0x7dd3fc : 0x2c3038);
+        m.opacity = isDark ? 0.34 : 0.26;
+      });
+      drawDiagram();
+    });
+
+    /* -------------------------------------------------------------------------
+       12. ANIMATION LOOP (Turbulent Swirl Flame, Particles & Heat-Loss Arrows)
+       ------------------------------------------------------------------------- */
+    const clock = new THREE.Clock();
+    const dummy = new THREE.Object3D();
+    const tmpCol = new THREE.Color();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+      const r = state.res;
+
+      if (camResetting) {
+        camera.position.lerp(DEFAULT_CAM_POS, Math.min(1, dt * 6.5));
+        controls.target.lerp(DEFAULT_TARGET, Math.min(1, dt * 6.5));
+        if (camera.position.distanceTo(DEFAULT_CAM_POS) < 0.05) camResetting = false;
+      }
+
+      if (state.isPlaying) {
+        // Turbulent high-frequency flame flicker
+        const flick1 = 1.0 + Math.sin(elapsed * 22.0) * 0.045;
+        const flick2 = 1.0 + Math.cos(elapsed * 17.5) * 0.055;
+        flameAnchor.scale.set(flick1, flick2, flick2);
+
+        // Rising Wall Heat-Loss Arrows scaled by qLossPct
+        if (state.qLossPct > 0) {
+          const lossF = state.qLossPct / 40.0;
+          lossArrows.forEach((a) => {
+            const f = (elapsed * (0.9 + lossF) + a.phase) % 1.0;
+            a.grp.position.y = AXIS_Y + R_OUT + 0.05 + f * 0.72;
+            a.grp.scale.setScalar(0.65 + lossF * 0.65);
+          });
+        }
+
+        // Advance 280 Fuel, Swirling Air & Species-Coded Exhaust Particles
+        const flowSpeed = 0.28 + (state.taPct / 200.0) * 0.16;
+        for (let i = 0; i < PART_COUNT; i++) {
+          const p = flowParts[i];
+          p.t = (p.t + dt * flowSpeed) % 1.0;
+
+          let x, y, z;
+          if (p.t < 0.22) {
+            // Upstream Inlet (Fuel center lance vs Air outer annulus)
+            const u = p.t / 0.22;
+            x = -2.85 + u * 1.15;
+            const rad = p.kind === 'fuel' ? 0.05 : (0.28 + p.r * 0.45);
+            const ang = p.a + (p.kind === 'air' ? u * 2.5 : 0);
+            y = AXIS_Y + Math.cos(ang) * rad;
+            z = Math.sin(ang) * rad;
+            tmpCol.setHex(p.kind === 'fuel' ? 0xfacc15 : 0x38bdf8);
+          } else if (p.t < 0.62) {
+            // Swirling Primary Reaction Zone (-1.70 -> +1.55)
+            const u = (p.t - 0.22) / 0.40;
+            x = -1.70 + u * 3.25;
+            const rad = p.r * (0.45 + 0.65 * Math.sin(u * Math.PI * 0.85));
+            const ang = p.a + elapsed * p.swirlRate + u * 5.5;
+            y = AXIS_Y + Math.cos(ang) * rad;
+            z = Math.sin(ang) * rad;
+            if (r.regime === 'rich') tmpCol.setHex(0xf59e0b);
+            else if (r.regime === 'lean') tmpCol.setHex(0x38bdf8);
+            else tmpCol.setHex(0xa78bfa);
+          } else {
+            // Exhaust Collector & Plume (+1.55 -> +4.45), color-coded by live exhaust species mole fractions!
+            const u = (p.t - 0.62) / 0.38;
+            x = 1.55 + u * 2.95;
+            const taper = x < 3.0 ? (1.0 - (x - 1.55) * 0.24) : 0.65;
+            const rad = p.r * taper;
+            const ang = p.a + elapsed * 1.8;
+            y = AXIS_Y + Math.cos(ang) * rad;
+            z = Math.sin(ang) * rad;
+
+            // Sample color strictly from live product mole fractions (yCO, yO2, yH2O, yCO2, yN2)
+            const roll = p.speciesRoll;
+            if (roll < r.yCO * 3.2) tmpCol.setHex(0xe11d48);        // Unburned CO / soot (rich)
+            else if (roll < r.yCO * 3.2 + r.yO2 * 2.4) tmpCol.setHex(0x10b981); // Excess O2 (lean)
+            else if (roll < r.yCO * 3.2 + r.yO2 * 2.4 + r.yH2O) tmpCol.setHex(0x38bdf8); // H2O vapor
+            else if (roll < r.yCO * 3.2 + r.yO2 * 2.4 + r.yH2O + r.yCO2) tmpCol.setHex(0xf97316); // CO2
+            else tmpCol.setHex(0x94a3b8);                            // N2 ballast
+          }
+
+          dummy.position.set(x, y, z);
+          dummy.scale.setScalar(1.0);
+          dummy.updateMatrix();
+          partMesh.setMatrixAt(i, dummy.matrix);
+          partMesh.setColorAt(i, tmpCol);
+        }
+        partMesh.instanceMatrix.needsUpdate = true;
+        if (partMesh.instanceColor) partMesh.instanceColor.needsUpdate = true;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+      updateCallouts();
+    }
+
+    const ro = new ResizeObserver(() => {
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    ro.observe(container);
+
+    function startApp() {
+      updateAll();
+      animate();
+    }
+
+    if (document.readyState === 'complete') {
+      startApp();
+    } else {
+      window.onload = startApp;
+    }
+  </script>
+</body>
+</html>
