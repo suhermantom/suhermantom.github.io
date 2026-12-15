@@ -855,8 +855,26 @@ sys.modules["kilojoule.templates.kSI"] = _kj_def
 
 _USER_NS = {"__name__": "__main__"}
 
+_ACTIVE_IMAGES = []
+
+def _capture_mpl():
+    if "matplotlib.pyplot" not in sys.modules:
+        return
+    try:
+        import base64, matplotlib.pyplot as plt
+        for num in plt.get_fignums():
+            fig = plt.figure(num)
+            img_buf = io.BytesIO()
+            fig.savefig(img_buf, format="png", dpi=110, bbox_inches="tight")
+            b64 = base64.b64encode(img_buf.getvalue()).decode("ascii")
+            _ACTIVE_IMAGES.append(f'<img src="data:image/png;base64,{b64}" alt="Matplotlib Figure" style="max-width:100%;height:auto;border-radius:8px;margin-top:8px;display:block;background:#ffffff;"/>')
+        plt.close("all")
+    except Exception:
+        pass
+
 def _run_cell(code_str):
     _ACTIVE_DIAGRAMS.clear()
+    _ACTIVE_IMAGES.clear()
     lines = code_str.splitlines()
     is_showcalc = False
     if lines and lines[0].strip().startswith("%%showcalc"):
@@ -868,6 +886,12 @@ def _run_cell(code_str):
     old_out, old_err = sys.stdout, sys.stderr
     sys.stdout = sys.stderr = buf
     try:
+        if "matplotlib" in cleaned:
+            try:
+                import matplotlib
+                matplotlib.use("Agg")
+            except Exception:
+                pass
         exec(compile(cleaned, "<cell>", "exec"), _USER_NS)
         if is_showcalc:
             for k, v in _USER_NS.items():
@@ -875,12 +899,13 @@ def _run_cell(code_str):
                     continue
                 if isinstance(v, (Quantity, int, float)):
                     print(f"{k} = {v}")
+        _capture_mpl()
     except Exception:
         import traceback
         traceback.print_exc()
     finally:
         sys.stdout, sys.stderr = old_out, old_err
-    svgs = "".join(d.to_svg() for d in _ACTIVE_DIAGRAMS)
+    svgs = "".join(d.to_svg() for d in _ACTIVE_DIAGRAMS) + "".join(_ACTIVE_IMAGES)
     return {"text": buf.getvalue(), "svg": svgs}
 `;
 
@@ -1003,6 +1028,25 @@ def _run_cell(code_str):
             output.textContent = "⏳ " + msg;
           });
           const codeToRun = isEditing ? editor.value : originalCode;
+          // Auto-mount referenced .csv datasets into Pyodide virtual FS
+          const csvMatches = [...codeToRun.matchAll(/['"]([^'"]+\.csv)['"]/gi)].map((m) => m[1]);
+          for (const csvPath of new Set(csvMatches)) {
+            if (/^https?:\/\//i.test(csvPath)) continue;
+            const norm = csvPath.replace(/^\.\//, "");
+            try {
+              const resp = await fetch(norm);
+              if (resp.ok) {
+                const txt = await resp.text();
+                const parts = norm.split("/");
+                let cur = "";
+                for (let i = 0; i < parts.length - 1; i++) {
+                  cur = cur ? cur + "/" + parts[i] : parts[i];
+                  try { py.FS.mkdir(cur); } catch (_) {}
+                }
+                py.FS.writeFile(norm, txt, { encoding: "utf8" });
+              }
+            } catch (_) {}
+          }
           if (/\b(?:import|from)\s+(numpy|scipy|matplotlib|pandas|sympy)\b/.test(codeToRun)) {
             output.textContent = "⏳ Loading scientific Python packages...";
             await py.loadPackagesFromImports(codeToRun);
